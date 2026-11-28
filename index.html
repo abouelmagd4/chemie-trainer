@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chemie-Trainer Bochum</title>
+<title>Medizin-Trainer Bochum</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Chemie">
+<meta name="apple-mobile-web-app-title" content="Medizin">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#1846d1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,10 +145,18 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 <main id="app"></main>
 <script src="data.js"></script>
 <script src="data2.js"></script>
+<script src="ana/data.js"></script>
 <script>
 {
-const S = window.STUNDEN, Q = window.FRAGEN;
-Q.forEach((q,i)=>{q.id=i});
+const FA=[
+ {id:'chemie',name:'Chemie',sym:'Ch',no:'Fach 1',unit:'Stunde',units:'Stunden',exam:'4.2.2027',S:window.STUNDEN,Q:window.FRAGEN,pdf:n=>n<=12?'pdf/s'+n+'_':null,k0:true,info:'Alle Altfragen (★) aus den Klausuren seit 2014, sortiert nach Vorlesungsstunde, plus neue Varianten im gleichen Stil.',src:'Quellen: Altklausuren WS 2013/14 – WS 2025/26 und Vorlesungsfolien. Fragen ohne ★ sind neue Übungsvarianten.'},
+ {id:'anatomie',name:'Anatomie I',sym:'An',no:'Fach 2',unit:'Vorlesung',units:'Vorlesungen',exam:'3.2.2027',S:window.ANA.stunden,Q:window.ANA.fragen,pdf:n=>n<=4?'pdf/ana/v'+n+'_':null,info:'Fragen zu jeder Vorlesung im Klausurstil (40 MC-Fragen, 60 %). Altfragen (★) kommen dazu, sobald Altklausuren da sind.',src:'Quellen: Vorlesungsfolien Anatomie I, WS 2026/27. Alle Fragen sind neue Übungsfragen.'},
+ {id:'bio',name:'Biologie',sym:'Bi',no:'Fach 3',soon:true},{id:'physik',name:'Physik',sym:'Ph',no:'Fach 4',soon:true},
+ {id:'termi',name:'Terminologie',sym:'Te',no:'Fach 5',soon:true},{id:'psycho',name:'Psychologie',sym:'Ps',no:'Fach 6',soon:true}];
+FA.forEach(f=>f.Q&&f.Q.forEach((q,i)=>{q.id=f.id+i}));
+let F=null,S=[],Q=[];
+function useF(id){F=FA.find(f=>f.id===id);S=F.S;Q=F.Q;sel=new Set();try{JSON.parse(localStorage.getItem('sel_'+id)||(id==='chemie'?localStorage.getItem('chemSel'):null)||'[]').forEach(n=>sel.add(n))}catch(e){}}
+const fOf = h => h.f||'chemie';
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L = 'ABCDEFGH';
@@ -180,8 +188,9 @@ async function pushDb(){ if(!dbRef) return; try{await dbRef.set({attempts:hist.s
 const isOk = (q,i)=> Array.isArray(q.a) ? q.a.includes(i) : q.a===i;
 const corr = q => Array.isArray(q.a) ? q.a : [q.a];
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const keyName = k => k==='mix'?'Alle Stunden':k==='alt'?'Nur Altfragen':k.startsWith('c:')?'Stunden '+k.slice(2).split(',').join(', '):'Stunde '+k.slice(1);
-const att = k => hist.filter(h=>h.k===k);
+const keyName = k => k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
+const fh = () => hist.filter(h=>fOf(h)===F.id);
+const att = k => fh().filter(h=>h.k===k);
 const best = k => {const a=att(k);return a.length?Math.max(...a.map(h=>h.p)):null};
 const fmtD = d => new Date(d).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+' '+new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
 function pool(k){ if(k==='mix') return Q; if(k.startsWith('c:')){const set=k.slice(2).split(',').map(Number);return Q.filter(q=>set.includes(q.s));} if(k==='alt') return Q.filter(q=>q.alt); const n=+k.slice(1); return Q.filter(q=>q.s===n); }
@@ -189,38 +198,40 @@ function pool(k){ if(k==='mix') return Q; if(k.startsWith('c:')){const set=k.sli
 /* ---------- Startseite ---------- */
 function home(){
   const nAlt = Q.filter(q=>q.alt).length;
-  const last = hist.slice(-1)[0];
+  const last = fh().slice(-1)[0];
   const tiles = S.map(s=>{
     const k='s'+s.n, qs=pool(k), b=best(k), n=att(k).length;
-    if(s.soon||!qs.length) return `<div class="tile soon" aria-disabled="true"><span class="no">Stunde ${s.n}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">kommt bald</span></div>`;
-    return `<button class="tile" data-k="${k}"><span class="no">Stunde ${s.n}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">${qs.length} Fragen · <span class="star">★</span> ${qs.filter(q=>q.alt).length}${n?` · Bestes ${b} %`:''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
+    if(s.soon||!qs.length) return `<div class="tile soon" aria-disabled="true"><span class="no">${F.unit} ${s.n}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">kommt bald</span></div>`;
+    return `<button class="tile" data-k="${k}"><span class="no">${F.unit} ${s.n}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">${qs.length} Fragen · <span class="star">★</span> ${qs.filter(q=>q.alt).length}${n?` · Bestes ${b} %`:''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
   }).join('');
-  const recent = hist.slice(-8).reverse();
+  const recent = fh().slice(-8).reverse();
+  const ready = S.filter(s=>!s.soon&&pool('s'+s.n).length).length;
   app.innerHTML = `
-  <header class="band top"><div class="wrap">
-    <h1>Chemie-Trainer für die Klausur am 4.2.2027</h1>
-    <p>Alle Altfragen (★) aus den Klausuren seit 2014, sortiert nach Vorlesungsstunde, plus neue Varianten im gleichen Stil. Bestanden ab 60 %.</p>
+  <header class="band top"><div class="wrap"><button class="ghost" id="backF" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Alle Fächer</button>
+    <h1 style="margin-top:14px">${esc(F.name)} – Klausur am ${F.exam}</h1>
+    <p>${esc(F.info)} Bestanden ab 60 %.</p>
     <div class="stats">
       <div class="stat"><b>${Q.length}</b><span>Fragen bisher</span></div>
       <div class="stat"><b>${nAlt} ★</b><span>Altfragen</span></div>
-      <div class="stat"><b>${hist.length}</b><span>Tests gemacht</span></div>
+      <div class="stat"><b>${fh().length}</b><span>Tests gemacht</span></div>
       <div class="stat"><b>${last?last.p+' %':'–'}</b><span>Letztes Ergebnis</span></div>
     </div>
   </div></header>
   <section class="band"><div class="wrap">
-    <div class="sec"><h2>Wähle eine Stunde</h2><p>Stunde 1–12 sind fertig. Stunde 13–24 folgen.</p></div>
+    <div class="sec"><h2>Wähle eine ${F.unit}</h2><p>${ready} von ${S.length} ${F.units} sind fertig. Die anderen folgen.</p></div>
     <div class="grid">
-      <button class="tile mix" data-k="mix"><span class="no">Gemischt</span><span class="sym">∑</span><span class="nm">Alle Stunden</span><span class="sb">Klausur-Simulation</span><span class="meta">${Q.length} Fragen${best('mix')!==null?' · Bestes '+best('mix')+' %':''}</span></button>
-      <button class="tile pick" id="pick"><span class="no">Eigene Auswahl</span><span class="sym">+</span><span class="nm">Mehrere Stunden</span><span class="sb">z. B. 3 + 5 + 6</span><span class="meta">selbst zusammenstellen</span></button>
-      <button class="tile alt" data-k="alt"><span class="no">Nur Klausur</span><span class="sym">★</span><span class="nm">Nur Altfragen</span><span class="sb">alle Stunden</span><span class="meta">${nAlt} Fragen${best('alt')!==null?' · Bestes '+best('alt')+' %':''}</span></button>
+      <button class="tile mix" data-k="mix"><span class="no">Gemischt</span><span class="sym">∑</span><span class="nm">Alle ${F.units}</span><span class="sb">Klausur-Simulation</span><span class="meta">${Q.length} Fragen${best('mix')!==null?' · Bestes '+best('mix')+' %':''}</span></button>
+      <button class="tile pick" id="pick"><span class="no">Eigene Auswahl</span><span class="sym">+</span><span class="nm">Mehrere ${F.units}</span><span class="sb">z. B. 3 + 5 + 6</span><span class="meta">selbst zusammenstellen</span></button>
+      ${nAlt?`<button class="tile alt" data-k="alt"><span class="no">Nur Klausur</span><span class="sym">★</span><span class="nm">Nur Altfragen</span><span class="sb">alle ${F.units}</span><span class="meta">${nAlt} Fragen${best('alt')!==null?' · Bestes '+best('alt')+' %':''}</span></button>`:''}
       ${tiles}
     </div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap panel">
     <div class="sec"><h2>Dein Verlauf</h2><p>${dbRef?'Gespeichert in deinem Konto – auf allen Geräten.':'Gespeichert in diesem Browser.'}</p></div>
-    ${recent.length?`<div class="scroll"><table class="hist"><thead><tr><th>Datum</th><th>Test</th><th>Modus</th><th style="text-align:right">Richtig</th><th style="text-align:right">Ergebnis</th><th></th></tr></thead><tbody>${recent.map(rowH).join('')}</tbody></table></div>`:`<p class="muted">Noch kein Test. Starte mit Stunde 1 – deine Ergebnisse erscheinen dann hier.</p>`}
+    ${recent.length?`<div class="scroll"><table class="hist"><thead><tr><th>Datum</th><th>Test</th><th>Modus</th><th style="text-align:right">Richtig</th><th style="text-align:right">Ergebnis</th><th></th></tr></thead><tbody>${recent.map(rowH).join('')}</tbody></table></div>`:`<p class="muted">Noch kein Test. Starte mit ${F.unit} 1 – deine Ergebnisse erscheinen dann hier.</p>`}
   </div></section>
-  <p class="foot">Quellen: Altklausuren WS 2013/14 – WS 2025/26 und Vorlesungsfolien Prof. Marcus-Alic. Fragen ohne ★ sind neue Übungsvarianten.</p>`;
+  <p class="foot">${esc(F.src)}</p>`;
+  document.getElementById('backF').onclick=faecher;
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setup(b.dataset.k));
   document.getElementById('pick').onclick=()=>picker();
   window.scrollTo(0,0);
@@ -228,25 +239,24 @@ function home(){
 
 /* ---------- Mehrere Stunden auswählen ---------- */
 let sel = new Set();
-try{ JSON.parse(localStorage.getItem('chemSel')||'[]').forEach(n=>sel.add(n)); }catch(e){}
 function picker(){
   const avail = S.filter(s=>!s.soon && Q.some(q=>q.s===s.n));
   const n = Q.filter(q=>sel.has(q.s)).length, na = Q.filter(q=>sel.has(q.s)&&q.alt).length;
-  const recent = hist.filter(h=>h.k.startsWith('c:')).slice(-6).reverse();
+  const recent = fh().filter(h=>h.k.startsWith('c:')).slice(-6).reverse();
   app.innerHTML = `
   <header class="band top"><div class="wrap"><button class="ghost" id="back" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Übersicht</button>
-    <h1 style="margin-top:14px">Mehrere Stunden kombinieren</h1>
-    <p>Tippe die Stunden an, die du zusammen üben willst – z. B. 3 und 10 oder 3, 5 und 6.</p></div></header>
+    <h1 style="margin-top:14px">Mehrere ${F.units} kombinieren</h1>
+    <p>Tippe die ${F.units} an, die du zusammen üben willst – z. B. 3 und 10 oder 3, 5 und 6.</p></div></header>
   <section class="band"><div class="wrap">
-    <div class="grid">${avail.map(s=>`<button class="tile chk ${sel.has(s.n)?'on':''}" data-n="${s.n}" aria-pressed="${sel.has(s.n)}"><span class="no">Stunde ${s.n} <b class="tick">${sel.has(s.n)?'✓':''}</b></span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="meta">${Q.filter(q=>q.s===s.n).length} Fragen</span></button>`).join('')}</div>
+    <div class="grid">${avail.map(s=>`<button class="tile chk ${sel.has(s.n)?'on':''}" data-n="${s.n}" aria-pressed="${sel.has(s.n)}"><span class="no">${F.unit} ${s.n} <b class="tick">${sel.has(s.n)?'✓':''}</b></span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="meta">${Q.filter(q=>q.s===s.n).length} Fragen</span></button>`).join('')}</div>
     <div class="nav" style="margin-top:18px;align-items:center">
       <div><button class="ghost" id="all">Alle</button> <button class="ghost" id="none">Keine</button></div>
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="muted" style="font-size:15px">${sel.size} Stunde(n) · ${n} Fragen · ★ ${na}</span>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="muted" style="font-size:15px">${sel.size} ${sel.size===1?F.unit:F.units} · ${n} Fragen · ★ ${na}</span>
       <button class="big" id="goSel" ${sel.size?'':'disabled style="opacity:.45"'}>Weiter →</button></div>
     </div>
     ${recent.length?`<div class="panel" style="margin-top:10px"><div class="lbl">Letzte Kombinationen</div><div class="scroll"><table class="hist"><tbody>${recent.map(rowH).join('')}</tbody></table></div></div>`:''}
   </div></section>`;
-  const save=()=>{try{localStorage.setItem('chemSel',JSON.stringify([...sel]))}catch(e){}};
+  const save=()=>{try{localStorage.setItem('sel_'+F.id,JSON.stringify([...sel]))}catch(e){}};
   app.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const v=+b.dataset.n; sel.has(v)?sel.delete(v):sel.add(v); save(); picker();});
   document.getElementById('all').onclick=()=>{avail.forEach(s=>sel.add(s.n));save();picker()};
   document.getElementById('none').onclick=()=>{sel.clear();save();picker()};
@@ -259,11 +269,11 @@ const rowH = h => `<tr><td>${fmtD(h.d)}</td><td>${esc(keyName(h.k))}</td><td>${h
 let opt = {m:'pruef', f:'alle', sh:true};
 function skriptBox(k){
   if(!/^s\d+$/.test(k)) return '';
-  const n=+k.slice(1); if(n>12) return '';
-  return `<div class="panel skript"><div class="lbl">📘 Skript zu Stunde ${n}</div>
-    <a class="pdfbtn" href="pdf/s${n}_de.pdf" target="_blank" rel="noopener">📄 Deutsch</a>
-    <a class="pdfbtn pa" href="pdf/s${n}_ar.pdf" target="_blank" rel="noopener">📄 بالمصري</a>
-    <div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالمصري</a></div></div>`;
+  const n=+k.slice(1), base=F.pdf&&F.pdf(n); if(!base) return '';
+  return `<div class="panel skript"><div class="lbl">📘 Skript zu ${F.unit} ${n}</div>
+    <a class="pdfbtn" href="${base}de.pdf" target="_blank" rel="noopener">📄 Deutsch</a>
+    <a class="pdfbtn pa" href="${base}ar.pdf" target="_blank" rel="noopener">📄 بالمصري</a>
+    ${F.k0?`<div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالمصري</a></div>`:''}</div>`;
 }
 function setup(k){
   const qs = pool(k), a = att(k);
@@ -320,7 +330,7 @@ function quiz(){
   <section class="band" style="padding-top:8px"><div class="qwrap">
     <div class="dots">${st.items.map((x,j)=>{let c=x.ans!==null?'done':'';if(lern&&x.ans!==null)c=isOk(x.q,x.ans)?'rok':'rbad';return `<button data-j="${j}" class="${c} ${j===st.i?'cur':''} ${x.q.alt?'st':''}" aria-label="Frage ${j+1}">${j+1}</button>`}).join('')}</div>
     <article class="card">
-      ${q.alt?`<span class="badge a">★ Altfrage · ${esc(q.alt)}</span>`:`<span class="badge">Neue Variante</span>`} <span class="badge">Stunde ${q.s}</span>
+      ${q.alt?`<span class="badge a">★ Altfrage · ${esc(q.alt)}</span>`:`<span class="badge">Neue Variante</span>`} <span class="badge">${F.unit} ${q.s}</span>
       <div class="qt">${esc(q.q)}</div>
       <div class="opts">${opts}</div>
       <button class="tr" id="tr">${it.ar?'Arabisch ausblenden':'Auf Arabisch übersetzen · <span class="arw">ترجم للعربي</span>'}</button>
@@ -343,7 +353,7 @@ function quiz(){
 }
 function finish(){
   const n=st.items.length, r=st.items.filter(x=>x.ans!==null&&isOk(x.q,x.ans)).length, p=Math.round(r/n*100);
-  const h={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), k:st.k, d:new Date().toISOString(), r, n, p, m:st.m};
+  const h={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), k:st.k, f:F.id, d:new Date().toISOString(), r, n, p, m:st.m};
   hist.push(h); saveLocal(); pushDb();
   result(h);
 }
@@ -375,8 +385,31 @@ function result(h){
   window.scrollTo(0,0);
 }
 
-function render(){ if(!st) home(); }
-loadLocal(); home(); initDb();
+function render(){ if(!st) (F?home():faecher()); }
+/* ---------- Fächer ---------- */
+function faecher(){
+  F=null; window.scrollTo(0,0);
+  const tiles = FA.map(f=>{
+    if(f.soon) return `<div class="tile soon" aria-disabled="true"><span class="no">${f.no}</span><span class="sym">${f.sym}</span><span class="nm">${esc(f.name)}</span><span class="meta">kommt bald</span></div>`;
+    const h=hist.filter(x=>fOf(x)===f.id), b=h.length?Math.max(...h.map(x=>x.p)):null, last=h.slice(-1)[0];
+    return `<button class="tile" data-f="${f.id}"><span class="no">${f.no} · Klausur ${f.exam}</span><span class="sym">${f.sym}</span><span class="nm">${esc(f.name)}</span><span class="sb">${f.Q.length} Fragen · ★ ${f.Q.filter(q=>q.alt).length}</span><span class="meta">${h.length} Tests${last?' · zuletzt '+last.p+' %':''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
+  }).join('');
+  app.innerHTML = `
+  <header class="band top"><div class="wrap">
+    <h1>Medizin-Trainer · 1. Semester</h1>
+    <p>Ruhr-Universität Bochum, WS 2026/27. Wähle ein Fach. Alle Klausuren: Anfang Februar 2027, bestanden ab 60 %.</p>
+    <div class="stats">
+      <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
+      <div class="stat"><b>${FA.reduce((a,f)=>a+(f.Q?f.Q.length:0),0)}</b><span>Fragen</span></div>
+      <div class="stat"><b>${hist.length}</b><span>Tests gemacht</span></div>
+    </div>
+  </div></header>
+  <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
+}
+loadLocal();
+(()=>{let l=null;try{l=new URLSearchParams(location.search).get('fach')}catch(e){} if(l&&FA.some(f=>f.id===l&&!f.soon)){useF(l);home()}else faecher();})();
+initDb();
 }
 </script>
 </body>

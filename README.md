@@ -1,5 +1,8 @@
-# Chemie-Trainer Bochum
+# Medizin-Trainer Bochum
 
-Quiz-Website für „Chemie für Mediziner“ (RUB, WS 2026/27): Altfragen ★ und neue Varianten, Stunde 1–12, mit arabischer Übersetzung.
+Quiz-Website für das 1. Semester Medizin (RUB, WS 2026/27): mehrere Fächer, Altfragen ★ und neue Varianten, Skript-PDFs (Deutsch + Ägyptisch) und arabische Übersetzung jeder Frage.
+
+- Chemie: Stunde 1–12
+- Anatomie I: Vorlesung 1–4 (weitere folgen)
 
 Live: https://chemie-1semester-abouelmagd.pages.dev
