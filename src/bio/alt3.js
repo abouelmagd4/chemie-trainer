@@ -1,0 +1,14 @@
+module.exports=[
+{s:11, alt:"Anatomie HK 18/19", q:"Welche Aussage zum Zellzyklus ist richtig?", o:["Am Ende der S-Phase besitzt eine Zelle vier Diplosomen.","Der Nukleolus löst sich in der G2-Phase auf.","In der Prometaphase zerfällt die Kernhülle und der Spindelapparat baut sich auf.","Alle Zellen des Erwachsenen können aus der G0- in die G1-Phase übertreten.","Die Zytokinese erfolgt durch Bildung einer Zonula occludens in der Äquatorialebene."], a:2,
+ e:"Nach der S-Phase gibt es zwei Diplosomen; der Nukleolus löst sich in der Prophase auf; viele ausdifferenzierte Zellen (z. B. Neurone) bleiben in G0; die Zytokinese macht ein Aktin-Myosin-Ring.",
+ qa:"أنهي جملة صح عن دورة الخلية؟", oa:["في آخر S-Phase الخلية فيها 4 Diplosomen.","النوية بتختفي في G2.","في الـ Prometaphase الغلاف بيتفك والمغزل بيتبني.","كل خلايا الكبار تقدر ترجع من G0 لـ G1.","الـ Zytokinese بتحصل بـ Zonula occludens في النص."],
+ ea:"بعد S فيه 2 Diplosom، والنوية بتختفي في Prophase، والأعصاب بتفضل في G0، والانقسام بحلقة أكتين وميوسين."},
+{s:11, alt:"Anatomie HK 19/20", q:"Welche Aussage zur Stoffaufnahme und -abgabe von Zellen ist falsch?", o:["Bei der Pinozytose gelangen Stoffe durch die Plasmamembran direkt ins Zytoplasma.","Endozytose ist eine Stoffaufnahme unter Bildung membranumhüllter Vesikel.","Bei der holokrinen Sekretion werden Stoffe durch Auflösung von Zellen frei.","Clathrin ist ein Hüllprotein der rezeptorvermittelten Endozytose.","Sekretorische Vesikel schnüren sich vom trans-Golgi-Netzwerk ab."], a:0,
+ e:"Auch bei der Pinozytose entstehen Vesikel (z. B. an Caveolae) – die Stoffe gehen nicht direkt durch die Membran.",
+ qa:"أنهي جملة غلط عن دخول وخروج المواد؟", oa:["في الـ Pinozytose المواد بتعدي الغشاء على طول للسيتوبلازم.","الـ Endozytose = دخول بحويصلات بغشاء.","في الـ holokrin المواد بتخرج لما الخلية تتحلل.","الـ Clathrin غلاف الإدخال بالمستقبلات.","حويصلات الإفراز بتطلع من trans-Golgi."],
+ ea:"حتى في الـ Pinozytose بتتعمل حويصلات، المواد مش بتعدي الغشاء على طول."},
+{s:11, alt:"Anatomie HK 19/20", q:"Welche Zuordnung von Organell und Funktion ist falsch?", o:["Akrosom – Vorratsvesikel für Enzyme zum Abbau von Nukleinsäuren","Golgi-Apparat – Synthese von Mukopolysacchariden","Raues ER – N-Glykosylierung sekretorischer Proteine","Proteasom – Abbau poly-ubiquitinierter Proteine","55S-Ribosom – Proteinsynthese in der mitochondrialen Matrix"], a:0,
+ e:"Das Akrosom (spezialisiertes Lysosom des Spermiums) enthält Enzyme zum Auflösen der Eihüllen (z. B. Hyaluronidase, Akrosin), nicht für Nukleinsäuren.",
+ qa:"أنهي ربط بين العضية ووظيفتها غلط؟", oa:["الـ Akrosom – مخزن إنزيمات لتكسير الأحماض النووية","جولجي – صنع السكريات المخاطية","الشبكة الخشنة – N-Glykosylierung","البروتيازوم – تكسير البروتينات اللي عليها Ubiquitin","ريبوسوم 55S – بروتينات جوه الميتوكوندريا"],
+ ea:"الـ Akrosom (ليسوسوم الحيوان المنوي) فيه إنزيمات بتدوّب غلاف البويضة، مش للأحماض النووية."}
+];
