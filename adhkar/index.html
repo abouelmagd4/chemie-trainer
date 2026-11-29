@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>حصنك – أذكار ومصحف ومواقيت</title>
+<title>قريب – أذكار ومصحف ومواقيت</title>
 <meta name="theme-color" content="#1b2a6b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -168,7 +168,7 @@ let cdT=null;
 function vHome(){
   const T=times(), N=nextPrayer(), pm=hDone('m'), pe=hDone('e'), Lm=hList('m').length, Le=hList('e').length;
   const H=HAD&&HAD.length?HAD[(((dayNo()+hadOff)%HAD.length)+HAD.length)%HAD.length]:null;
-  app.innerHTML=`<header class="top"><p style="margin:0;opacity:.85">${greet()}</p><h1>حصنك</h1><p class="ay">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p><div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
+  app.innerHTML=`<header class="top"><p style="margin:0;opacity:.85">${greet()}</p><h1>قريب</h1><p class="ay">﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾</p><div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
   <div class="wrap">
     <div class="card"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
       <div class="times">${PN.map(([k,n])=>`<div class="${k===N.k?'nx':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div>
