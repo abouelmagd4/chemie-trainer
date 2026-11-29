@@ -160,6 +160,9 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 .ftools{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--mute);flex-wrap:wrap;gap:8px}
 .ftools button{background:none;border:0;color:var(--mute);font:600 14px Inter,sans-serif;padding:6px}
 .kbd{border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px}
+.mks{display:inline-flex;gap:4px;vertical-align:middle}.mks.qm{float:right}
+.mk{background:none;border:0;color:var(--mute);min-width:40px;min-height:40px;border-radius:10px;font-size:20px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.mk:hover{background:var(--card)}.mk.on{color:var(--flame)}
 </style>
 </head>
 <body>
@@ -176,7 +179,13 @@ const FA=[
  {id:'anatomie',name:'Anatomie I',sym:'An',no:'Fach 2',unit:'Vorlesung',units:'Vorlesungen',exam:'3.2.2027',S:window.ANA.stunden,Q:window.ANA.fragen,pdf:n=>n<=14?'pdf/ana/v'+n+'_':null,info:'Fragen zu jeder Vorlesung im Klausurstil (40 MC-Fragen, 60 %). Altfragen (★) aus den Klausuren 2014–2025 plus neue Varianten.',src:'Quellen: Vorlesungsfolien Anatomie I, WS 2026/27. Altklausuren WS 2014/15 – WS 2024/25. Fragen ohne ★ sind neue Übungsfragen.'},
  {id:'bio',name:'Biologie',sym:'Bi',no:'Fach 3',unit:'Vorlesung',units:'Vorlesungen',exam:'(Termin folgt)',S:window.BIO.stunden,Q:window.BIO.fragen,pdf:n=>(n>=8&&n<=11)?'pdf/bio/v'+n+'_':null,info:'Reihenfolge wie im Vorlesungsplan. Zellbiologie (Napirei) ist fertig, mit Altfragen (★) aus Bio- und Anatomie-Klausuren plus neuen Varianten.',src:'Quellen: Vorlesungsfolien Biologie für Mediziner WS 2026/27, Bio-Klausur WS 22/23, Anatomie-Klausuren 2014–2021. Fragen ohne ★ sind neue Übungsfragen.'},{id:'physik',name:'Physik',sym:'Ph',no:'Fach 4',soon:true},
  {id:'termi',name:'Terminologie',sym:'Te',no:'Fach 5',soon:true},{id:'psycho',name:'Psychologie',sym:'Ps',no:'Fach 6',soon:true}];
-FA.forEach(f=>f.Q&&f.Q.forEach((q,i)=>{q.id=f.id+i}));
+const hsh=t=>{let h=5381;for(const ch of String(t))h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36)};
+FA.forEach(f=>f.Q&&f.Q.forEach((q,i)=>{q.id=f.id+i;q.mk='q'+f.id+'_'+hsh(q.q)}));
+let marks={}; try{marks=JSON.parse(localStorage.getItem('marks')||'{}')}catch(e){}
+const isM=(id,t)=>!!(marks[id]&&marks[id][t]);
+function togM(id,t){marks[id]=marks[id]||{}; marks[id][t]=!marks[id][t]; if(!marks[id].b&&!marks[id].f) delete marks[id]; try{localStorage.setItem('marks',JSON.stringify(marks))}catch(e){}}
+const mkBtns=(id,cls)=>`<span class="mks ${cls||''}"><button class="mk ${isM(id,'b')?'on':''}" data-mt="b" data-mid="${id}" title="Speichern" aria-label="Speichern" aria-pressed="${isM(id,'b')}">${isM(id,'b')?'🔖':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'}</button><button class="mk ${isM(id,'f')?'on':''}" data-mt="f" data-mid="${id}" title="Markieren" aria-label="Markieren" aria-pressed="${isM(id,'f')}">${isM(id,'f')?'🚩':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'}</button></span>`;
+const bindMk=(redraw)=>app.querySelectorAll('.mk').forEach(b=>b.onclick=e=>{e.stopPropagation();togM(b.dataset.mid,b.dataset.mt);redraw()});
 let F=null,S=[],Q=[];
 function useF(id){F=FA.find(f=>f.id===id);S=F.S;Q=F.Q;sel=new Set();try{JSON.parse(localStorage.getItem('sel_'+id)||(id==='chemie'?localStorage.getItem('chemSel'):null)||'[]').forEach(n=>sel.add(n))}catch(e){}}
 const fOf = h => h.f||'chemie';
@@ -211,12 +220,12 @@ async function pushDb(){ if(!dbRef) return; try{await dbRef.set({attempts:hist.s
 const isOk = (q,i)=> Array.isArray(q.a) ? q.a.includes(i) : q.a===i;
 const corr = q => Array.isArray(q.a) ? q.a : [q.a];
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const keyName = k => k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
+const keyName = k => k==='bm'?'🔖 Gespeichert':k==='fl'?'🚩 Markiert':k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
 const fh = () => hist.filter(h=>fOf(h)===F.id);
 const att = k => fh().filter(h=>h.k===k);
 const best = k => {const a=att(k);return a.length?Math.max(...a.map(h=>h.p)):null};
 const fmtD = d => new Date(d).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+' '+new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-function pool(k){ if(k==='mix') return Q; if(k.startsWith('c:')){const set=k.slice(2).split(',').map(Number);return Q.filter(q=>set.includes(q.s));} if(k==='alt') return Q.filter(q=>q.alt); const n=+k.slice(1); return Q.filter(q=>q.s===n); }
+function pool(k){ if(k==='bm'||k==='fl') return Q.filter(q=>isM(q.mk,k[0])); if(k==='mix') return Q; if(k.startsWith('c:')){const set=k.slice(2).split(',').map(Number);return Q.filter(q=>set.includes(q.s));} if(k==='alt') return Q.filter(q=>q.alt); const n=+k.slice(1); return Q.filter(q=>q.s===n); }
 
 /* ---------- Startseite ---------- */
 function home(){
@@ -246,6 +255,7 @@ function home(){
       <button class="tile mix" data-k="mix"><span class="no">Gemischt</span><span class="sym">∑</span><span class="nm">Alle ${F.units}</span><span class="sb">Klausur-Simulation</span><span class="meta">${Q.length} Fragen${best('mix')!==null?' · Bestes '+best('mix')+' %':''}</span></button>
       <button class="tile pick" id="pick"><span class="no">Eigene Auswahl</span><span class="sym">+</span><span class="nm">Mehrere ${F.units}</span><span class="sb">z. B. 3 + 5 + 6</span><span class="meta">selbst zusammenstellen</span></button>
       ${nAlt?`<button class="tile alt" data-k="alt"><span class="no">Nur Klausur</span><span class="sym">★</span><span class="nm">Nur Altfragen</span><span class="sb">alle ${F.units}</span><span class="meta">${nAlt} Fragen${best('alt')!==null?' · Bestes '+best('alt')+' %':''}</span></button>`:''}
+      ${markTiles()}
       ${tiles}
     </div>
   </div></section>
@@ -260,6 +270,10 @@ function home(){
   window.scrollTo(0,0);
 }
 
+function markTiles(){
+  return ['bm','fl'].map(k=>{const nq=pool(k).length,nc=cardsFor(k).length; if(!nq&&!nc) return '';
+    return `<button class="tile" data-k="${k}" style="border-color:var(--flame)"><span class="no">${k==='bm'?'Zum Wiederholen':'Mit Flagge'}</span><span class="sym">${k==='bm'?'🔖':'🚩'}</span><span class="nm">${k==='bm'?'Gespeichert':'Markiert'}</span><span class="sb">alle ${F.units}</span><span class="meta">${nq} Fragen · 🃏 ${nc}</span></button>`}).join('');
+}
 /* ---------- Mehrere Stunden auswählen ---------- */
 let sel = new Set();
 function picker(){
@@ -304,7 +318,7 @@ function setup(k){
   app.innerHTML = `
   <header class="band top"><div class="wrap"><button class="ghost" id="back" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Übersicht</button>
     <h1 style="margin-top:14px">${esc(keyName(k))}${k[0]==='s'?' – '+esc(S.find(s=>'s'+s.n===k).name):''}</h1>
-    <p>${qs.length} Fragen · ${qs.filter(q=>q.alt).length} Altfragen ★ · ${qs.filter(q=>!q.alt).length} neue Varianten</p></div></header>
+    <p>${(k==='bm'||k==='fl')?'Deine '+(k==='bm'?'gespeicherten':'markierten')+' Fragen und Karten aus allen '+F.units+'. ':''}${qs.length} Fragen · ${qs.filter(q=>q.alt).length} Altfragen ★ · ${qs.filter(q=>!q.alt).length} neue Varianten</p></div></header>
   <section class="band"><div class="wrap">${skriptBox(k)}${cardBox(k)}</div><div class="wrap setup">
     <div class="panel">
       <div class="lbl">Modus</div>
@@ -323,10 +337,10 @@ function setup(k){
   app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const o=b.parentNode.dataset.o;opt[o]=o==='sh'?b.dataset.v==='1':b.dataset.v;sync()});
   sync();
   document.getElementById('back').onclick=k.startsWith('c:')?picker:home;
-  if(/^s\d+$/.test(k)) bindCardBox(k);
+  bindCardBox(k);
   document.getElementById('go').onclick=()=>{
     let list = qs.filter(q=>opt.f==='alle'||(opt.f==='alt'?q.alt:!q.alt));
-    if(!list.length){list=qs}
+    if(!list.length){list=qs} if(!list.length) return;
     start(k, list);
   };
   window.scrollTo(0,0);
@@ -354,7 +368,7 @@ function quiz(){
   <section class="band" style="padding-top:8px"><div class="qwrap">
     <div class="dots">${st.items.map((x,j)=>{let c=x.ans!==null?'done':'';if(lern&&x.ans!==null)c=isOk(x.q,x.ans)?'rok':'rbad';return `<button data-j="${j}" class="${c} ${j===st.i?'cur':''} ${x.q.alt?'st':''}" aria-label="Frage ${j+1}">${j+1}</button>`}).join('')}</div>
     <article class="card">
-      ${q.alt?`<span class="badge a">★ Altfrage · ${esc(q.alt)}</span>`:`<span class="badge">Neue Variante</span>`} <span class="badge">${F.unit} ${q.s}</span>
+      ${q.alt?`<span class="badge a">★ Altfrage · ${esc(q.alt)}</span>`:`<span class="badge">Neue Variante</span>`} <span class="badge">${F.unit} ${q.s}</span>${mkBtns(q.mk,'qm')}
       <div class="qt">${esc(q.q)}</div>
       <div class="opts">${opts}</div>
       <button class="tr" id="tr">${it.ar?'Arabisch ausblenden':'Auf Arabisch übersetzen · <span class="arw">ترجم للعربي</span>'}</button>
@@ -367,6 +381,7 @@ function quiz(){
   </div></section>`;
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(locked) return; it.ans=+b.dataset.oi; st.warn=false; quiz(); });
   app.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{st.i=+b.dataset.j;quiz()});
+  bindMk(quiz);
   document.getElementById('tr').onclick=()=>{it.ar=!it.ar;quiz()};
   document.getElementById('x').onclick=()=>{st=null;home()};
   const p=document.getElementById('prev'); if(p) p.onclick=()=>{if(st.i>0){st.i--;quiz()}};
@@ -412,29 +427,29 @@ function result(h){
 /* ---------- Karteikarten ---------- */
 const CARDS = window.CARDS||{};
 const IV=[0,1,3,7,16,35];
-const cardsOf = n => (((CARDS[F.id]||{})[n])||[]).map((c,i)=>Object.assign({id:F.id+'_'+n+'_'+i,s:n},c));
+const cardsOf = n => (((CARDS[F.id]||{})[n])||[]).map(c=>Object.assign({id:F.id+'_'+hsh(c.q),s:n},c));
+const allCards = () => Object.keys(CARDS[F.id]||{}).flatMap(n=>cardsOf(+n));
+const cardsFor = k => /^s\d+$/.test(k)?cardsOf(+k.slice(1)):(k==='bm'||k==='fl')?allCards().filter(c=>isM(c.id,k[0])):[];
 let box={}; try{box=JSON.parse(localStorage.getItem('cardBox')||'{}')}catch(e){}
 const saveBox=()=>{try{localStorage.setItem('cardBox',JSON.stringify(box))}catch(e){}};
 const isDue = c => !box[c.id] || box[c.id].d<=Date.now();
 const known = c => box[c.id]&&box[c.id].b>=3;
 function cardBox(k){
-  if(!/^s\d+$/.test(k)) return '';
-  const n=+k.slice(1), cs=cardsOf(n); if(!cs.length) return '';
+  const cs=cardsFor(k); if(!cs.length) return ''; const n=k[0]==='s'?k.slice(1):'';
   const due=cs.filter(isDue).length, kn=cs.filter(known).length;
-  return `<div class="panel kk"><div class="lbl">🃏 Karteikarten zu ${F.unit} ${n} · <span class="arw">كروت المراجعة</span></div>
+  return `<div class="panel kk"><div class="lbl">🃏 Karteikarten${n?' zu '+F.unit+' '+n:''} · <span class="arw">كروت المراجعة</span></div>
     <span class="muted" style="font-size:15px">${cs.length} Karten · ${due} fällig · ${kn} sicher gewusst</span>
     <button class="big" id="fcDue" style="min-height:44px;padding:10px 18px" ${due?'':'disabled style="opacity:.45"'}>Fällige lernen (${due})</button>
     <button class="ghost" id="fcAll" style="min-height:44px">Alle ${cs.length} Karten</button></div>`;
 }
 function bindCardBox(k){
-  const n=+k.slice(1);
-  const a=document.getElementById('fcDue'); if(a) a.onclick=()=>flashStart(n,true,k);
-  const b=document.getElementById('fcAll'); if(b) b.onclick=()=>flashStart(n,false,k);
+  const a=document.getElementById('fcDue'); if(a) a.onclick=()=>flashStart(k,true);
+  const b=document.getElementById('fcAll'); if(b) b.onclick=()=>flashStart(k,false);
 }
 let fs=null;
-function flashStart(n,dueOnly,k){
-  let cs=cardsOf(n); if(dueOnly) cs=cs.filter(isDue);
-  fs={n,k,total:cs.length,queue:shuffle(cs),flip:false,know:0,learn:0,seen:new Set(),undo:[]};
+function flashStart(k,dueOnly){
+  let cs=cardsFor(k); if(dueOnly) cs=cs.filter(isDue); if(!cs.length) return;
+  fs={k,total:cs.length,queue:shuffle(cs),flip:false,know:0,learn:0,seen:new Set(),undo:[]};
   flash();
 }
 function flash(){
@@ -445,17 +460,18 @@ function flash(){
   <div class="qtop"><div class="row"><button class="ghost" id="fx" style="min-height:40px;padding:6px 12px">✕</button><div class="prog"><i style="width:${done/fs.total*100}%"></i></div><b style="white-space:nowrap">${Math.min(done+1,fs.total)} / ${fs.total}</b></div></div>
   <section class="band" style="padding-top:10px"><div class="qwrap">
     <div class="fc ${fs.flip?'flip':''}" id="card" role="button" tabindex="0" aria-label="Karte umdrehen">
-      <div>${c.alt?`<span class="badge a">★ Altfrage · ${esc(c.alt)}</span> `:''}<span class="badge">${F.name} · ${F.unit} ${c.s}</span></div>
+      <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1">${c.alt?`<span class="badge a">★ Altfrage · ${esc(c.alt)}</span> `:''}<span class="badge">${F.name} · ${F.unit} ${c.s}</span></div>${mkBtns(c.id)}</div>
       <div class="side">${fs.flip?'ANTWORT':'FRAGE'}</div>
       <div class="mid">${fs.flip?`<div class="fq" style="font-size:17px;font-weight:600;color:var(--mute)">${esc(c.q)}</div><div class="fa">${esc(c.a)}</div>${c.x?`<div class="fx">${esc(c.x)}</div>`:''}`:`<div class="fq">${esc(c.q)}</div>`}</div>
       <div class="tap">↻ ${fs.flip?'Tippen = Frage wieder zeigen':'Tippen oder Leertaste = umdrehen'}</div>
     </div>
     <div class="fbtn">${fs.flip?`<button class="nl" id="nl">↻ Noch lernen <i>${fs.learn}</i></button><button class="wi" id="wi">✓ Weiß ich <i>${fs.know}</i></button>`:`<button class="show" id="sh">Antwort zeigen</button>`}</div>
     <div class="ftools"><button id="un" ${fs.undo.length?'':'disabled style="opacity:.4"'}>↶ Rückgängig</button>
-      <span><span class="kbd">Leertaste</span> umdrehen · <span class="kbd">←</span> noch lernen · <span class="kbd">→</span> weiß ich</span></div>
+      <span><span class="kbd">Leertaste</span> umdrehen · <span class="kbd">←</span> noch lernen · <span class="kbd">→</span> weiß ich · <span class="kbd">B</span> 🔖 · <span class="kbd">F</span> 🚩</span></div>
   </div></section>`;
   const flip=()=>{fs.flip=!fs.flip;flash()};
   document.getElementById('card').onclick=flip;
+  bindMk(flash);
   const sh=document.getElementById('sh'); if(sh) sh.onclick=flip;
   const nl=document.getElementById('nl'); if(nl) nl.onclick=()=>rate(false);
   const wi=document.getElementById('wi'); if(wi) wi.onclick=()=>rate(true);
@@ -472,7 +488,7 @@ function rate(ok){
   saveBox(); fs.flip=false; flash();
 }
 function flashEnd(){
-  const cs=cardsOf(fs.n), k=fs.k;
+  const k=fs.k, cs=cardsFor(k);
   app.innerHTML = `<section class="band"><div class="qwrap" style="text-align:center">
     <div style="font-size:54px">🎉</div><h2>Runde geschafft!</h2>
     <p class="muted" style="font-size:16px">${fs.total} Karten · ${fs.know} gewusst · ${fs.learn}× noch lernen<br>Sicher gewusst insgesamt: ${cs.filter(known).length} / ${cs.length}</p>
@@ -480,13 +496,14 @@ function flashEnd(){
     <div class="nav" style="justify-content:center;gap:12px;margin-top:18px"><button class="ghost" id="bk">Zurück</button><button class="big" id="ag">Alle Karten nochmal</button></div>
   </div></section>`;
   document.getElementById('bk').onclick=()=>{fs=null;setup(k)};
-  document.getElementById('ag').onclick=()=>flashStart(fs.n,false,k);
+  document.getElementById('ag').onclick=()=>flashStart(k,false);
 }
 document.addEventListener('keydown',e=>{
   if(!fs||!document.getElementById('card')) return;
   if(e.code==='Space'){e.preventDefault();fs.flip=!fs.flip;flash()}
   else if(fs.flip&&e.key==='ArrowLeft') rate(false);
   else if(fs.flip&&e.key==='ArrowRight') rate(true);
+  else if(e.key==='b'||e.key==='f'){togM(fs.queue[0].id,e.key);flash()}
 });
 
 function render(){ if(!st&&!fs) (F?home():faecher()); }
