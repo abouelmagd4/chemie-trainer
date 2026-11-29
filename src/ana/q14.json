@@ -1,0 +1,389 @@
+[
+{
+"q": "Wo findet die Befruchtung meist statt?",
+"o": [
+"Ampulle der Tuba uterina",
+"Cavum uteri",
+"Ovar",
+"Zervix",
+"Vagina"
+],
+"a": 0,
+"e": "Innerhalb von 24 h nach der Ovulation.",
+"qa": "الإخصاب غالباً بيحصل فين؟",
+"oa": [
+"أمبولة قناة فالوب",
+"تجويف الرحم",
+"المبيض",
+"عنق الرحم",
+"المهبل"
+],
+"ea": "خلال 24 ساعة من التبويض."
+},
+{
+"q": "Was löst die Akrosomenreaktion aus und wozu dient sie?",
+"o": [
+"Bindung an ZP3 → Enzymfreisetzung → Durchdringen der Zona pellucida",
+"Depolarisation der Eizelle → Polyspermieblock",
+"hCG → Gelbkörpererhalt",
+"Kapazitation im Hoden",
+"Kortikale Granula → Aushärtung der Zona"
+],
+"a": 0,
+"e": "Hyaluronidase und Akrosin; sie dient dem Eindringen, nicht dem Polyspermieblock.",
+"qa": "الـ Akrosomenreaktion بتحصل إزاي وليه؟",
+"oa": [
+"ارتباط بـ ZP3 ← إنزيمات ← اختراق الـ Zona",
+"تغيير شحنة البويضة ← منع حيوان تاني",
+"hCG ← الجسم الأصفر",
+"Kapazitation في الخصية",
+"الحبيبات القشرية ← تصلب الـ Zona"
+],
+"ea": "Hyaluronidase وAkrosin؛ للدخول مش للمنع."
+},
+{
+"q": "Was unterscheidet ICSI von der klassischen IVF?",
+"o": [
+"Ein Spermium wird direkt in die Eizelle injiziert.",
+"Die Befruchtung findet im Uterus statt.",
+"Es werden keine Eizellen entnommen.",
+"Es wird ein Zellkern einer Körperzelle übertragen.",
+"Die Embryonen werden nicht übertragen."
+],
+"a": 0,
+"e": "IVF: Spermien werden nur zur Eizelle gegeben.",
+"qa": "الفرق بين ICSI والـ IVF؟",
+"oa": [
+"حيوان منوي واحد بيتحقن جوه البويضة",
+"الإخصاب في الرحم",
+"مفيش سحب بويضات",
+"بننقل نواة خلية جسمية",
+"الأجنة مش بتتنقل"
+],
+"ea": "في الـ IVF بنحط الحيوانات المنوية جنب البويضة بس."
+},
+{
+"q": "Was ist typisch für die Furchung?",
+"o": [
+"schnelle Mitosen ohne Größenzunahme",
+"Meiosen mit Halbierung der Chromosomen",
+"starke Größenzunahme des Keims",
+"Bildung der drei Keimblätter",
+"Einnistung in das Endometrium"
+],
+"a": 0,
+"e": "Verkürzter Zellzyklus (S- und M-Phase), Zona pellucida hält den Verband.",
+"qa": "إيه المميز في الـ Furchung؟",
+"oa": [
+"انقسامات ميتوزية سريعة من غير ما الحجم يزيد",
+"Meiose",
+"الجنين بيكبر جامد",
+"تكوين الطبقات التلاتة",
+"الانغراس"
+],
+"ea": "دورة قصيرة (S وM)، والـ Zona ماسكاه."
+},
+{
+"q": "Bis zu welchem Stadium sind die Blastomeren totipotent?",
+"o": [
+"8-Zell-Stadium",
+"Blastozyste",
+"Gastrula",
+"Morula mit 64 Zellen",
+"Keimscheibe"
+],
+"a": 0,
+"e": "Danach Übergang zur Pluripotenz (Morula/Embryoblast).",
+"qa": "الـ Blastomeren totipotent لحد أنهي مرحلة؟",
+"oa": [
+"مرحلة الـ 8 خلايا",
+"البلاستوسيست",
+"الـ Gastrula",
+"Morula 64 خلية",
+"القرص"
+],
+"ea": "بعدها pluripotent."
+},
+{
+"q": "Welche Aussage zur Morula ist richtig?",
+"o": [
+"Durch Kompaktierung bilden sich Tight Junctions und Zellpolarität.",
+"Sie besitzt bereits eine Blastozystenhöhle.",
+"Sie ist bereits im Endometrium implantiert.",
+"Sie besteht aus drei Keimblättern.",
+"Sie hat keine Zona pellucida mehr."
+],
+"a": 0,
+"e": "16–32 Zellen, Tag 3–4, noch in der Tube.",
+"qa": "الـ Morula – أنهي صح؟",
+"oa": [
+"بالـ Kompaktierung بتتعمل Tight Junctions وقطبية.",
+"فيها تجويف خلاص.",
+"انغرست خلاص.",
+"فيها تلات طبقات.",
+"من غير Zona."
+],
+"ea": "16–32 خلية، يوم 3–4، لسه في القناة."
+},
+{
+"q": "Was entsteht aus dem Embryoblasten?",
+"o": [
+"der Embryo (über Epiblast alle drei Keimblätter)",
+"die Plazenta",
+"das Chorion",
+"der Synzytiotrophoblast",
+"nur der Dottersack"
+],
+"a": 0,
+"e": "Trophoblast → extraembryonale Anteile (Plazenta).",
+"qa": "الـ Embryoblast بيطلّع إيه؟",
+"oa": [
+"الجنين (عن طريق الـ Epiblast التلات طبقات)",
+"المشيمة",
+"الكوريون",
+"الـ Synzytiotrophoblast",
+"كيس المح بس"
+],
+"ea": "التروفوبلاست ← المشيمة."
+},
+{
+"alt": "HK 14/15",
+"q": "Welche Aussage zur Implantation des Konzeptus ist richtig?",
+"o": [
+"Die Implantation ist durch invasives Wachstum des Synzytiotrophoblasten gekennzeichnet.",
+"Die Implantation erfolgt während der ersten 5 Tage nach der Befruchtung.",
+"Außerhalb der Gebärmutter kann keine Embryonalentwicklung erfolgen.",
+"Die Primärzotten enthalten kindliche Kapillaren.",
+"Die spätere Ventralseite des Embryos weist zur Uterusschleimhaut."
+],
+"a": 0,
+"e": "Tag 6–10; Eileiterschwangerschaft möglich; Primärzotten nur Trophoblast.",
+"qa": "الانغراس – أنهي صح؟",
+"oa": [
+"بيتميز بغزو الـ Synzytiotrophoblast.",
+"في أول 5 أيام.",
+"مفيش تطور برّه الرحم.",
+"الزغب الأولية فيها شعيرات.",
+"البطن ناحية البطانة."
+],
+"ea": "يوم 6–10؛ الحمل خارج الرحم ممكن؛ الزغب الأولية تروفوبلاست بس."
+},
+{
+"q": "Welches Hormon bildet der Synzytiotrophoblast und weist man im Schwangerschaftstest nach?",
+"o": [
+"hCG",
+"FSH",
+"Oxytocin",
+"Prolaktin",
+"Östrogen aus dem Follikel"
+],
+"a": 0,
+"e": "hCG erhält den Gelbkörper (Corpus luteum graviditatis) → Progesteron.",
+"qa": "الـ Synzytiotrophoblast بيعمل أنهي هرمون اللي بيتقاس في اختبار الحمل؟",
+"oa": [
+"hCG",
+"FSH",
+"أوكسيتوسين",
+"برولاكتين",
+"إستروجين من الحويصلة"
+],
+"ea": "hCG بيحافظ على الجسم الأصفر ← بروجستيرون."
+},
+{
+"q": "Wo liegt der Epiblast der zweiblättrigen Keimscheibe?",
+"o": [
+"zur Amnionhöhle hin (spätere Dorsalseite)",
+"zum Dottersack hin (spätere Ventralseite)",
+"im Trophoblasten",
+"in der Chorionhöhle",
+"im Haftstiel"
+],
+"a": 0,
+"e": "Hypoblast liegt zum Dottersack = Ventralseite.",
+"qa": "الـ Epiblast فين في القرص ثنائي الطبقة؟",
+"oa": [
+"ناحية الأمنيون (الضهر بعدين)",
+"ناحية كيس المح (البطن)",
+"في التروفوبلاست",
+"في تجويف الكوريون",
+"في الـ Haftstiel"
+],
+"ea": "الـ Hypoblast ناحية كيس المح = البطن."
+},
+{
+"alt": "HK 14/15",
+"q": "Welche Aussage zur Gastrulation ist richtig?",
+"o": [
+"Durch die Gastrulation entstehen Ektoderm, Mesoderm und Entoderm.",
+"Während der Gastrulation entstehen Epiblast und Hypoblast.",
+"Bei der Gastrulation wandeln sich Mesenchymzellen zu Epithel um.",
+"Das Neuralrohr entsteht bei der Gastrulation.",
+"Die Gastrulation findet in der ersten Woche statt."
+],
+"a": 0,
+"e": "3. Woche; Epithel → Mesenchym (EMT).",
+"qa": "الـ Gastrulation – أنهي صح؟",
+"oa": [
+"بيتكوّن الإكتوديرم والميزوديرم والإندوديرم.",
+"بيتكوّن Epiblast وHypoblast.",
+"ميزنكيم ← طلائي.",
+"الأنبوبة العصبية بتتعمل فيها.",
+"في الأسبوع الأول."
+],
+"ea": "الأسبوع 3؛ طلائي ← ميزنكيم."
+},
+{
+"alt": "HK 20/21",
+"q": "Welche Aussage zur Gastrulation ist falsch?",
+"o": [
+"Vorläuferzellen für Mesoderm und Endoderm entstehen aus Ektoderm.",
+"Der Epiblast bildet extraembryonales Mesoderm.",
+"Das axiale Mesoderm bildet den Chordafortsatz.",
+"Der Primitivknoten entspricht der dorsalen Urmundlippe der Amphibien.",
+"Bei der Gastrulation geht Epithel in Mesenchym über."
+],
+"a": 0,
+"e": "Alle drei Keimblätter stammen aus dem Epiblasten.",
+"qa": "الـ Gastrulation – أنهي غلط؟",
+"oa": [
+"سلف الميزوديرم والإندوديرم من الإكتوديرم.",
+"الـ Epiblast بيعمل ميزوديرم برّاني.",
+"الميزوديرم المحوري بيعمل الـ Chordafortsatz.",
+"الـ Primitivknoten زي الشفة الضهرية.",
+"طلائي ← ميزنكيم."
+],
+"ea": "التلاتة من الـ Epiblast."
+},
+{
+"alt": "HK 23/24",
+"q": "Welche Gemeinsamkeit haben Gastrulation, Sklerotombildung und Metastasierung von Karzinomen?",
+"o": [
+"epithelio-mesenchymale Transition",
+"Apoptose",
+"Epithelialisierung",
+"Sekretion von Kollagen I",
+"Differenzierung"
+],
+"a": 0,
+"e": "Zellen lösen sich aus dem Epithelverband und werden wanderfähig.",
+"qa": "إيه المشترك بين Gastrulation وSklerotom والانتشار؟",
+"oa": [
+"epithelio-mesenchymale Transition",
+"Apoptose",
+"Epithelialisierung",
+"كولاجين I",
+"تمايز"
+],
+"ea": "الخلايا بتنفك من الطلائي وتمشي."
+},
+{
+"alt": "HK 16/17",
+"q": "Welche Aussage zu den Keimblättern ist richtig?",
+"o": [
+"Die Wirbelkörper entwickeln sich aus dem paraxialen Mesoderm.",
+"Die Blutgefäße entwickeln sich aus dem Endoderm.",
+"Die Lungen entwickeln sich aus dem Mesoderm.",
+"Die Nieren entwickeln sich aus dem Endoderm.",
+"Die Skelettmuskulatur entwickelt sich aus dem Ektoderm."
+],
+"a": 0,
+"e": "Gefäße Mesoderm, Lunge Endoderm, Niere intermediäres Mesoderm, Muskel Mesoderm.",
+"qa": "الطبقات – أنهي صح؟",
+"oa": [
+"الفقرات من الميزوديرم الـ paraxial.",
+"الأوعية من الإندوديرم.",
+"الرئة من الميزوديرم.",
+"الكلى من الإندوديرم.",
+"العضلات من الإكتوديرم."
+],
+"ea": "الأوعية ميزوديرم، الرئة إندوديرم، الكلية ميزوديرم وسطاني."
+},
+{
+"alt": "NK 18/19",
+"q": "Welche Aussage zur Frühentwicklung ist richtig?",
+"o": [
+"Die Nieren entstehen aus dem intermediären Mesoderm.",
+"Die Extremitätenanlagen entstehen aus dem paraxialen Mesoderm.",
+"Die Skelettmuskulatur entsteht hauptsächlich aus den Seitenplatten.",
+"Das extraembryonale Mesoderm entsteht aus dem Amnionepithel.",
+"Das Endoderm entsteht aus dem Hypoblast."
+],
+"a": 0,
+"e": "Endoderm aus dem Epiblasten (verdrängt den Hypoblasten).",
+"qa": "التطور المبكر – أنهي صح؟",
+"oa": [
+"الكلى من الميزوديرم الوسطاني.",
+"الأطراف من الـ paraxial.",
+"العضلات من الـ Seitenplatten.",
+"الميزوديرم البرّاني من الأمنيون.",
+"الإندوديرم من الـ Hypoblast."
+],
+"ea": "الإندوديرم من الـ Epiblast."
+},
+{
+"alt": "HK 24/25",
+"q": "Aus welcher Quelle stammt das Nebennierenmark?",
+"o": [
+"Neuralleiste",
+"Neuralrohr",
+"paraxiales Mesoderm",
+"Endoderm",
+"intermediäres Mesoderm"
+],
+"a": 0,
+"e": "NN-Rinde dagegen aus dem Mesoderm.",
+"qa": "لب الغدة الكظرية جاي منين؟",
+"oa": [
+"Neuralleiste",
+"Neuralrohr",
+"paraxiales Mesoderm",
+"إندوديرم",
+"ميزوديرم وسطاني"
+],
+"ea": "القشرة من الميزوديرم."
+},
+{
+"alt": "HK 24/25",
+"q": "Welche Struktur induziert die Entstehung der Neuralplatte?",
+"o": [
+"Chorda dorsalis",
+"Neuralleiste",
+"Epiblast",
+"Hypoblast",
+"Primitivknoten"
+],
+"a": 0,
+"e": "Induktion des darüberliegenden Ektoderms durch Signale der Chorda.",
+"qa": "مين بيحرّض الـ Neuralplatte؟",
+"oa": [
+"Chorda dorsalis",
+"Neuralleiste",
+"Epiblast",
+"Hypoblast",
+"Primitivknoten"
+],
+"ea": "إشارات الـ Chorda للإكتوديرم اللي فوقها."
+},
+{
+"alt": "HK 23/24",
+"q": "Wie stellen sich die Eihäute bei eineiigen Zwillingen dar, die durch Teilung des Embryoblasten entstanden sind?",
+"o": [
+"monochorial – diamniotisch",
+"dichorial – diamniotisch",
+"dichorial – monoamniotisch",
+"monochorial – monoamniotisch",
+"dichorial – dizygotisch"
+],
+"a": 0,
+"e": "Trophoblast (Chorion) ist schon gemeinsam, das Amnion entsteht erst danach doppelt.",
+"qa": "أغشية التوائم المتطابقة لو الـ Embryoblast اتقسم؟",
+"oa": [
+"monochorial – diamniotisch",
+"dichorial – diamniotisch",
+"dichorial – monoamniotisch",
+"monochorial – monoamniotisch",
+"dichorial – dizygotisch"
+],
+"ea": "التروفوبلاست مشترك، والأمنيون بيتعمل بعدين اتنين."
+}
+]
