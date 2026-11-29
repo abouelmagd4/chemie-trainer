@@ -112,6 +112,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 .opt:hover{border-color:var(--blue)}
 .opt .L{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:700;background:var(--card)}
 .opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--bg))}
+.numrow{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.numrow input{width:110px;padding:9px 12px;border-radius:999px;border:1px solid var(--line,#d6dbe6);font:inherit;font-size:16px;background:var(--card,#fff);color:inherit}
 .opt.sel .L{background:var(--blue);color:#fff}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .L{background:var(--ok);color:#fff}
 .opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .L{background:var(--bad);color:#fff}
@@ -414,7 +415,7 @@ function picker(){
 const rowH = h => `<tr><td>${fmtD(h.d)}</td><td>${esc(keyName(h.k))}</td><td>${h.m==='lern'?'Lernen':'Prüfung'}</td><td class="r">${h.r} / ${h.n}</td><td class="r">${h.p} %</td><td><span class="pill ${h.p>=PASS?'ok':'bad'}">${h.p>=PASS?'bestanden':'nicht bestanden'}</span></td></tr>`;
 
 /* ---------- Test einrichten ---------- */
-let opt = {m:'pruef', f:'alle', sh:true};
+let opt = {m:'pruef', f:'alle', sh:true, n:0};
 function skriptBox(k){
   if(!/^s\d+$/.test(k)) return '';
   const n=+k.slice(1), base=F.pdf&&F.pdf(n); if(!base) return '';
@@ -436,6 +437,9 @@ function setup(k){
       <div class="seg" data-o="m"><button data-v="pruef">Prüfung – Lösung am Ende</button><button data-v="lern">Lernen – Lösung sofort</button></div>
       <div class="lbl">Fragen</div>
       <div class="seg" data-o="f"><button data-v="alle">Alle</button><button data-v="alt">Nur ★ Altfragen</button><button data-v="neu">Nur Varianten</button></div>
+      <div class="lbl">Anzahl der Fragen</div>
+      <div class="seg" data-o="n"><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button><button data-v="0">Alle</button></div>
+      <div class="numrow"><span class="muted">oder eigene Zahl:</span><input id="nq" type="number" inputmode="numeric" min="1" max="${qs.length}" placeholder="z. B. 12" value="${opt.n&&![10,15,20].includes(opt.n)?opt.n:''}"></div>
       <div class="lbl">Reihenfolge</div>
       <div class="seg" data-o="sh"><button data-v="1">Fragen und Antworten mischen</button><button data-v="0">Original-Reihenfolge</button></div>
       <button class="big" id="go">Test starten</button>
@@ -445,13 +449,15 @@ function setup(k){
     </div>
   </div></section>`;
   const sync=()=>app.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(String(opt[g.dataset.o]===true?'1':opt[g.dataset.o]===false?'0':opt[g.dataset.o])===b.dataset.v))));
-  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const o=b.parentNode.dataset.o;opt[o]=o==='sh'?b.dataset.v==='1':b.dataset.v;sync()});
+  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const o=b.parentNode.dataset.o;opt[o]=o==='sh'?b.dataset.v==='1':o==='n'?+b.dataset.v:b.dataset.v;if(o==='n'){const i=document.getElementById('nq');if(i)i.value=''}sync()});
+  const nq=document.getElementById('nq'); nq.oninput=()=>{const v=parseInt(nq.value,10);opt.n=v>0?v:0;sync()};
   sync();
   document.getElementById('back').onclick=k.startsWith('c:')?picker:home;
   bindCardBox(k);
   document.getElementById('go').onclick=()=>{
     let list = qs.filter(q=>opt.f==='alle'||(opt.f==='alt'?q.alt:!q.alt));
     if(!list.length){list=qs} if(!list.length) return;
+    if(opt.n>0&&opt.n<list.length){const pick=new Set(shuffle(list).slice(0,opt.n));list=list.filter(q=>pick.has(q))}
     start(k, list);
   };
   window.scrollTo(0,0);
@@ -742,7 +748,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 21:00</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 21:30</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
