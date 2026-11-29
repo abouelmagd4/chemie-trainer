@@ -117,7 +117,6 @@ body.reading{padding-bottom:0;overflow:hidden;height:100dvh;background:#0e1330}b
   <button data-t="masjid"><i>🕌</i>المسجد</button>
 </nav>
 <script src="hisn.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 'use strict';
 const app=document.getElementById('app');
@@ -300,22 +299,31 @@ async function fillPage(el,n){ if(!el||el.dataset.filled==='1'||el.dataset.busy=
   setTimeout(()=>fitBox(el.querySelector('.mbox'),el.querySelector('.mtxt'),n),400);
 }
 let PF=null, pfEls=null;
-const idxOf=n=>604-n, pOf=i=>604-i;
-function ensureFill(p){ for(let k=p-2;k<=p+3;k++) if(k>=1&&k<=604) fillPage(pfEls[idxOf(k)],k); }
+let wLo=1,wHi=604; const idxOf=n=>wHi-n, pOf=i=>wHi-i;
+function ensureFill(p){ for(let k=p-2;k<=p+3;k++) if(k>=wLo&&k<=wHi) fillPage(pfEls[idxOf(k)],k); }
+let pfLib=null;
+function loadPF(){ if(window.St&&St.PageFlip) return Promise.resolve(true); if(pfLib) return pfLib;
+  pfLib=new Promise(res=>{ const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js'; sc.async=true;
+    const t=setTimeout(()=>res(false),5000); sc.onload=()=>{clearTimeout(t);res(!!(window.St&&St.PageFlip))}; sc.onerror=()=>{clearTimeout(t);res(false)}; document.head.appendChild(sc); });
+  return pfLib; }
 async function openPage(n){ n=Math.max(1,Math.min(604,n)); tab='quran'; qPage=n; document.body.classList.add('reading');
-  if(PF&&document.getElementById('book')){ PF.turnToPage(idxOf(n)); ensureFill(n); return; }
+  if(!PF&&!(window.St&&St.PageFlip)){ app.innerHTML='<div class="mus"><p class="merr" style="margin:auto">…</p></div>'; await loadPF(); if(qPage!==n) return; }
+  if(PF&&document.getElementById('book')&&n>=wLo+2&&n<=wHi-2){ PF.turnToPage(idxOf(n)); ensureFill(n); return; }
+  if(PF){ try{PF.destroy()}catch(e){} PF=null; }
   vBook(n); }
 function vBook(n){
   const st=document.getElementById('mstage');
   app.innerHTML=`<div class="mus" id="mus"><div class="mstage" id="mstage"><div id="book"></div></div></div>`;
   const stage=document.getElementById('mstage'), book=document.getElementById('book');
-  let html=''; for(let i=0;i<604;i++) html+=`<div class="page"></div>`; book.innerHTML=html;
+  wLo=Math.max(1,n-14); wHi=Math.min(604,n+14);
+  let html=''; for(let k=wHi;k>=wLo;k--) html+=`<div class="page"></div>`; book.innerHTML=html;
   pfEls=[...book.children];
   const W=stage.clientWidth, H=stage.clientHeight, two=W>H*1.15, pw=Math.floor(two?Math.min(W/2,H*0.7):W), ph=Math.floor(H);
   if(window.St&&St.PageFlip){
     PF=new St.PageFlip(book,{width:pw,height:ph,size:'fixed',showCover:false,usePortrait:!two,maxShadowOpacity:0.45,mobileScrollSupport:false,flippingTime:750,startPage:idxOf(n),drawShadow:true,swipeDistance:20,clickEventForward:true,useMouseEvents:true});
     PF.loadFromHTML(pfEls);
-    PF.on('flip',e=>{ const p=pOf(e.data); qPage=p; LS.set('qpos',{p,name:pageHead(p,pageCache[p]).name}); ensureFill(p); vib(5); });
+    PF.on('flip',e=>{ const p=pOf(e.data); qPage=p; LS.set('qpos',{p,name:pageHead(p,pageCache[p]).name}); ensureFill(p); vib(5);
+      if((p<=wLo+1&&wLo>1)||(p>=wHi-1&&wHi<604)) setTimeout(()=>{ if(qPage===p){ try{PF.destroy()}catch(e){} PF=null; vBook(p);} },900); });
     ensureFill(n);
   }else{ PF=null; fallbackReader(n); return; }
   LS.set('qpos',{p:n,name:''});
