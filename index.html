@@ -223,6 +223,8 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .cd .cdn{font:700 clamp(44px,8vw,60px)/1 'Playfair Display',Georgia,serif;color:var(--gold);min-width:2ch;text-align:center}
 .cd b{display:block;font-size:17px}.cd span{display:block;font-size:14px;opacity:.85}.cd .arw{font-family:Amiri,serif;font-size:17px;opacity:.9}
 .cdsmall{margin:10px 0 0!important}.cdsmall b{color:var(--gold);font-size:20px}
+.moti{display:block;direction:rtl;text-align:right;background:none;border:0;border-right:3px solid var(--gold);border-radius:0;padding:4px 14px 4px 0;margin:14px 0 6px;color:#fff;max-width:560px;width:100%}
+.moti .mt{display:block;font:400 21px/1.6 Amiri,serif}.moti .mr{display:block;font:400 14px Amiri,serif;color:var(--gold);margin-top:2px}
 </style>
 </head>
 <body>
@@ -575,6 +577,22 @@ function countdown(){
   const f=ex[0], n=daysTo(exD(f));
   return `<div class="cd"><div class="cdn">${n}</div><div><b>${n===1?'Tag':'Tage'} bis zur ersten Klausur</b><span>${esc(f.name)} · ${f.exam}${n?` · noch ${Math.floor(n/7)} Wochen und ${n%7} Tage`:' · heute! Viel Erfolg 🍀'}</span><span class="arw">فاضل ${n} يوم على أول امتحان</span></div></div>`;
 }
+
+const MOTI=[
+ ['«وَأَنَّ سَعْيَهُ سَوْفَ يُرَى»','النجم ٤٠'],
+ ['عليك السعي، وعلى الله التوفيق.',''],
+ ['«إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ»','التوبة ١٢٠'],
+ ['كل التعب اللي حاسس بيه دلوقتي هيتبخر أول ما تشوف النتيجة.',''],
+ ['«فَإِنَّ مَعَ الْعُسْرِ يُسْرًا»','الشرح ٥'],
+ ['بعد كام سنة هتبقى دكتور… وكل ساعة مذاكرة النهارده حتة من الطريق ده.',''],
+ ['«وَقُل رَّبِّ زِدْنِي عِلْمًا»','طه ١١٤'],
+ ['خطوة صغيرة كل يوم أحسن من مجهود كبير مرة واحدة.',''],
+ ['«مَن سلك طريقًا يلتمس فيه علمًا، سهّل الله له به طريقًا إلى الجنة»','رواه مسلم'],
+ ['فكّر في أول مريض هتساعده… هو مستنيك.',''],
+ ['«لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا»','البقرة ٢٨٦'],
+ ['مش لازم تبقى مثالي، لازم بس تكمّل.','']];
+let motiI=Math.floor(Date.now()/864e5)%MOTI.length;
+const motiHTML=()=>{const [t,r]=MOTI[motiI];return `<button class="moti" id="moti" title="Nächster Spruch"><span class="mt">${t}</span>${r?`<span class="mr">${r}</span>`:''}</button>`};
 /* ---------- Fächer ---------- */
 function faecher(){
   F=null; window.scrollTo(0,0);
@@ -588,6 +606,7 @@ function faecher(){
     <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&sess.email||'')} ${syncOk?'· ☁️ synchronisiert':''}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer</h1>
     ${countdown()}
+    ${motiHTML()}
     <p>Ruhr-Universität Bochum, WS 2026/27. Wähle ein Fach. Alle Klausuren: Anfang Februar 2027, bestanden ab 60 %.</p>
     <div class="stats">
       <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
@@ -598,6 +617,7 @@ function faecher(){
   <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
   const lo=document.getElementById('lo'); if(lo) lo.onclick=logout;
+  const mo=document.getElementById('moti'); if(mo) mo.onclick=()=>{motiI=(motiI+1)%MOTI.length; mo.outerHTML=motiHTML(); const n=document.getElementById('moti'); n.onclick=mo.onclick;};
 }
 
 /* ---------- Konto (Supabase, ohne Bibliothek) ---------- */
