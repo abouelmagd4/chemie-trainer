@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erstes Semester Medizin</title>
+<title>Medizin-Trainer</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -520,7 +520,7 @@ function faecher(){
   app.innerHTML = `
   <header class="band top"><div class="wrap">
     <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&sess.email||'')} ${syncOk?'· ☁️ synchronisiert':''}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
-    <h1>Erstes Semester Medizin</h1>
+    <h1>Medizin-Trainer</h1>
     <p>Ruhr-Universität Bochum, WS 2026/27. Wähle ein Fach. Alle Klausuren: Anfang Februar 2027, bestanden ab 60 %.</p>
     <div class="stats">
       <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
@@ -581,7 +581,7 @@ let lv={t:'in',msg:'',err:false,busy:false};
 function loginView(){
   F=null;
   const T=lv.t;
-  app.innerHTML=`<header class="band top"><div class="wrap"><h1>Erstes Semester Medizin</h1><p>Ruhr-Universität Bochum · Bitte melde dich an. <span class="arw">سجّل دخول عشان تكمل</span></p></div></header>
+  app.innerHTML=`<header class="band top"><div class="wrap"><h1>Medizin-Trainer</h1><p>Ruhr-Universität Bochum · Bitte melde dich an. <span class="arw">سجّل دخول عشان تكمل</span></p></div></header>
   <section class="band"><div class="wrap" style="max-width:520px">
     <div class="panel">
       ${T==='new'?'':`<div class="seg" style="margin-bottom:14px"><button data-t="in" aria-pressed="${T==='in'}">Anmelden</button><button data-t="up" aria-pressed="${T==='up'}">Registrieren</button></div>`}
