@@ -239,10 +239,10 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 
 [hidden]{display:none!important}
 /* Pomodoro */
-#pomoBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:var(--royal);color:#fff;border:1px solid rgba(242,181,68,.6);border-radius:999px;min-width:54px;height:54px;padding:0 16px;display:flex;align-items:center;gap:8px;font:600 16px Inter,sans-serif;box-shadow:0 8px 24px rgba(16,27,77,.35);cursor:pointer}
+#pomoBtn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:var(--royal);color:#fff;border:1px solid rgba(242,181,68,.6);border-radius:999px;min-width:54px;height:54px;padding:0 16px;display:flex;align-items:center;gap:8px;font:600 16px Inter,sans-serif;box-shadow:0 8px 24px rgba(16,27,77,.35);cursor:pointer}
 #pomoBtn .pt{font-variant-numeric:tabular-nums;color:var(--gold)}
 #pomoBtn.brk{background:#0f6b4f}
-#pomoSheet{position:fixed;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:61;width:min(340px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#pomoSheet{position:fixed;left:14px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:61;width:min(340px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 #pomoSheet h3{font-size:20px;margin:0 0 4px}
 #pomoSheet .row{display:flex;gap:10px;margin:12px 0}
 #pomoSheet label{flex:1;font-size:13px;color:var(--mute)}
@@ -268,6 +268,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 #pvpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 8px 90px}
 #pvpages canvas{display:block;margin:0 auto 12px;max-width:100%;height:auto;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #pvpages .pvload{color:#fff;text-align:center;padding:40px}
+.thb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;min-height:36px;padding:4px 12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -347,7 +348,7 @@ function home(){
   const ready = S.filter(s=>!s.soon&&pool('s'+s.n).length).length;
   app.innerHTML = `
   <header class="band top"><div class="wrap"><button class="ghost" id="backF" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Alle Fächer</button>
-    <h1 style="margin-top:14px">${esc(F.name)} – Klausur am ${F.exam}</h1>${exD(F)&&daysTo(exD(F))>=0?`<p class="cdsmall">⏳ Noch <b>${daysTo(exD(F))}</b> Tage bis zu dieser Klausur</p>`:''}
+    <h1 style="margin-top:14px">${esc(F.name)} – Klausur am ${F.exam}</h1>${exD(F)&&daysTo(exD(F))>=0?`<p class="cdsmall">⏳ Noch <b>${daysTo(exD(F))}</b> Tage bis zu dieser Klausur · ${Math.floor(daysTo(exD(F))/7)} Wochen und ${daysTo(exD(F))%7} Tage</p>`:''}
     <div class="mrow" style="grid-template-columns:minmax(0,1fr)">${dhikrHTML()}</div>
     <p>${esc(F.info)} Bestanden ab 60 %.</p>
     <div class="stats">
@@ -622,7 +623,7 @@ const daysTo = d => { if(!d) return null; const t=new Date(); t.setHours(0,0,0,0
 function countdown(){
   const ex=FA.filter(f=>!f.soon&&exD(f)&&daysTo(exD(f))>=0).sort((a,b)=>exD(a)-exD(b)); if(!ex.length) return '';
   const f=ex[0], n=daysTo(exD(f));
-  return `<div class="cd"><div class="cdn">${n}</div><div><b>${n===1?'Tag':'Tage'} bis zur ersten Klausur</b><span>${esc(f.name)} · ${f.exam}${n?` · noch ${Math.floor(n/7)} Wochen und ${n%7} Tage`:' · heute! Viel Erfolg 🍀'}</span></div></div>`;
+  return `<div class="cd"><div class="cdn">${n}</div><div><b>${n===1?'Tag':'Tage'} bis zur ersten Klausur</b>${n?'':'<span>Heute! Viel Erfolg 🍀</span>'}</div></div>`;
 }
 
 const MOTI=[
@@ -656,7 +657,7 @@ function faecher(){
   }).join('');
   app.innerHTML = `
   <header class="band top"><div class="wrap">
-    <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&sess.email||'')} ${syncOk?'· ☁️ synchronisiert':''}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&sess.email||'')} ${syncOk?'· ☁️ synchronisiert':''}${themeBtn()}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer</h1>
     ${countdown()}
     <div class="mrow">${motiHTML()}${dhikrHTML()}</div>
@@ -668,7 +669,7 @@ function faecher(){
   </div></header>
   <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
-  const lo=document.getElementById('lo'); if(lo) lo.onclick=logout;
+  const lo=document.getElementById('lo'); if(lo) lo.onclick=logout; bindTheme();
   bindDhikr();
   const mo=document.getElementById('moti'); if(mo) mo.onclick=()=>{motiI=(motiI+1)%MOTI.length; mo.outerHTML=motiHTML(); const n=document.getElementById('moti'); n.onclick=mo.onclick;};
 }
@@ -737,7 +738,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 05:50</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 06:00</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
@@ -778,6 +779,13 @@ try{Object.assign(pomo,JSON.parse(localStorage.getItem('pomo')||'{}'))}catch(e){
 window._pomo=pomo;
 const pSave=()=>{try{localStorage.setItem('pomo',JSON.stringify(pomo))}catch(e){}};
 const pBtn=document.getElementById('pomoBtn'), pSheet=document.getElementById('pomoSheet'), pBan=document.getElementById('pomoBanner');
+let theme='auto'; try{theme=localStorage.getItem('theme')||'auto'}catch(e){}
+function applyTheme(){ if(theme==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',theme);
+  const dark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=dark?'#0b1024':'#1b2a6b'; }
+applyTheme();
+window.themeBtn=()=>`<button class="thb" id="thb" title="Hell / Dunkel">${theme==='dark'?'🌙 Dunkel':theme==='light'?'☀️ Hell':'🌗 Auto'}</button>`;
+window.bindTheme=()=>{const b=document.getElementById('thb'); if(b) b.onclick=()=>{theme=theme==='auto'?'dark':theme==='dark'?'light':'auto'; try{localStorage.setItem('theme',theme)}catch(e){} applyTheme(); b.outerHTML=themeBtn(); bindTheme();};};
 const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 const pLeft=()=>pomo.run?pomo.endAt-Date.now():(pomo.left||0);
 let swReg=null; if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{})}
