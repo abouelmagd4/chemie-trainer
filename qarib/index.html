@@ -105,6 +105,19 @@ body.reading{padding-bottom:0;overflow:hidden;height:100dvh;background:#0e1330}b
 @media (prefers-color-scheme:dark){.mpn{color:var(--gold);background:#171d42;box-shadow:inset 0 0 0 2px #171d42,inset 0 0 0 3px #c9a227}}
 .merr{text-align:center;width:100%;color:var(--mute);font-family:Amiri,serif}
 .tstat{display:flex;gap:10px;justify-content:center;margin-top:10px}.tstat>*{background:rgba(255,255,255,.12);border:0;border-radius:16px;padding:8px 18px;color:#fff;min-width:120px;display:flex;flex-direction:column;align-items:center}.tstat span{font-size:15px;color:var(--gold)}.tstat b{font-size:24px}
+
+.mstage{position:relative}
+.leaf{position:absolute;inset:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom));border-radius:10px 4px 4px 10px;overflow:hidden;background:#fffdf6}
+@media (prefers-color-scheme:dark){.leaf,.leaf .bk{background:#171d42}}
+.leaf .face{height:100%;width:100%;display:flex;min-width:0}.leaf .face>.pin{flex:1;min-width:0;width:100%}
+.leaf.under{display:none}.leaf.under::after{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,var(--sh,0)),transparent 45%);pointer-events:none}
+.leaf.mov{display:none;transform-origin:right center;background:transparent;overflow:visible;transform-style:preserve-3d;will-change:transform;z-index:3}
+.leaf.mov .fr,.leaf.mov .bk{position:absolute;inset:0;border-radius:inherit;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffdf6}
+.leaf.mov .fr{display:flex}.leaf.mov .fr>.face{flex:1;min-width:0}
+.leaf.mov .bk{transform:rotateY(180deg);background:linear-gradient(to right,#efe7d2,#fbf7ec 60%,#f3ecd8)}
+@media (prefers-color-scheme:dark){.leaf.mov .fr{background:#171d42}.leaf.mov .bk{background:linear-gradient(to right,#121738,#1d2452 60%,#151b44)}}
+.leaf.mov .shd{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.45),rgba(0,0,0,.05) 60%,rgba(255,255,255,.15));opacity:0;border-radius:inherit}
+.leaf.cur{z-index:2}
 </style>
 </head>
 <body>
@@ -195,7 +208,7 @@ async function loadHadith(){ const n=hadNo(); if(HAD_CUR&&HAD_CUR.key===n) retur
 let tab='home', adP=null;
 function setTab(t){ if(t!=='quran'||tab==='quran') qPage=null; document.body.classList.remove('reading'); tab=t; window.scrollTo(0,0); render(); }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
-function render(){ fix(); if(tab==='quran'&&qPage&&document.getElementById('book')) return; document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.t===tab)));
+function render(){ fix(); if(tab==='quran'&&qPage&&document.getElementById('stage2')) return; document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.t===tab)));
   ({home:vHome,adhkar:vAdhkar,quran:vQuran,tasbih:vTasbih,masjid:vMasjid})[tab](); }
 
 function greet(){ const h=new Date().getHours(); return h<12?'صباح الخير ☀️':h<17?'مساء النور 🌤':'مساء الخير 🌙'; }
@@ -214,7 +227,7 @@ function vHome(){
     </div>
     <div class="card" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 29.11 – 19:55</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 29.11 – 20:05</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
   </div>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{adP=b.dataset.go;setTab('adhkar')});
@@ -298,51 +311,49 @@ async function fillPage(el,n){ if(!el||el.dataset.filled==='1'||el.dataset.busy=
   requestAnimationFrame(()=>fitBox(el.querySelector('.mbox'),el.querySelector('.mtxt'),n));
   setTimeout(()=>fitBox(el.querySelector('.mbox'),el.querySelector('.mtxt'),n),400);
 }
-let PF=null, pfEls=null;
-let wLo=1,wHi=604; const idxOf=n=>wHi-n, pOf=i=>wHi-i;
-function ensureFill(p){ for(let k=p-2;k<=p+3;k++) if(k>=wLo&&k<=wHi) fillPage(pfEls[idxOf(k)],k); }
-let pfLib=null;
-function loadPF(){ if(window.St&&St.PageFlip) return Promise.resolve(true); if(pfLib) return pfLib;
-  pfLib=new Promise(res=>{ const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js'; sc.async=true;
-    const t=setTimeout(()=>res(false),5000); sc.onload=()=>{clearTimeout(t);res(!!(window.St&&St.PageFlip))}; sc.onerror=()=>{clearTimeout(t);res(false)}; document.head.appendChild(sc); });
-  return pfLib; }
+/* ---------- Eigenes Umblättern: Blatt dreht sich um den Buchrücken und folgt dem Finger ---------- */
+async function prep(n){ if(n<1||n>604) return null; try{ const [P]=await Promise.all([fetchPage(n),fontFor(n)]); return P; }catch(e){ return null; } }
+function leafHTML(n){ return `<div class="face">${pageInner(n,pageCache[n]||null,!pageCache[n])}</div>`; }
+function fitIn(el,n){ if(!el) return; fitBox(el.querySelector('.mbox'),el.querySelector('.mtxt'),n); }
 async function openPage(n){ n=Math.max(1,Math.min(604,n)); tab='quran'; qPage=n; document.body.classList.add('reading');
-  if(!PF&&!(window.St&&St.PageFlip)){ app.innerHTML='<div class="mus"><p class="merr" style="margin:auto">…</p></div>'; await loadPF(); if(qPage!==n) return; }
-  if(PF&&document.getElementById('book')&&n>=wLo+2&&n<=wHi-2){ PF.turnToPage(idxOf(n)); ensureFill(n); return; }
-  if(PF){ try{PF.destroy()}catch(e){} PF=null; }
-  vBook(n); }
-function vBook(n){
-  const st=document.getElementById('mstage');
-  app.innerHTML=`<div class="mus" id="mus"><div class="mstage" id="mstage"><div id="book"></div></div></div>`;
-  const stage=document.getElementById('mstage'), book=document.getElementById('book');
-  wLo=Math.max(1,n-14); wHi=Math.min(604,n+14);
-  let html=''; for(let k=wHi;k>=wLo;k--) html+=`<div class="page"></div>`; book.innerHTML=html;
-  pfEls=[...book.children];
-  const W=stage.clientWidth, H=stage.clientHeight, two=W>H*1.15, pw=Math.floor(two?Math.min(W/2,H*0.7):W), ph=Math.floor(H);
-  let okPF=false;
-  if(window.St&&St.PageFlip){ try{
-    PF=new St.PageFlip(book,{width:pw,height:ph,size:'fixed',showCover:false,usePortrait:!two,maxShadowOpacity:0.45,mobileScrollSupport:false,flippingTime:750,startPage:idxOf(n),drawShadow:true,swipeDistance:20,clickEventForward:true,useMouseEvents:true});
-    PF.loadFromHTML(pfEls);
-    PF.on('flip',e=>{ const p=pOf(e.data); qPage=p; LS.set('qpos',{p,name:pageHead(p,pageCache[p]).name}); ensureFill(p); vib(5);
-      if((p<=wLo+1&&wLo>1)||(p>=wHi-1&&wHi<604)) setTimeout(()=>{ if(qPage===p){ try{PF.destroy()}catch(e){} PF=null; vBook(p);} },900); });
-    ensureFill(n); okPF=true;
-  }catch(e){ try{PF&&PF.destroy()}catch(_){} PF=null; } }
-  if(!okPF){ PF=null; book.innerHTML=''; fallbackReader(n); return; }
-  LS.set('qpos',{p:n,name:''});
-  book.addEventListener('click',e=>{ const t=e.target.closest('[data-idx],[data-bm]'); if(!t) return;
-    if(t.dataset.bm){ const p=+t.dataset.bm, bm=LS.get('qbm',null); LS.set('qbm',bm&&bm.p===p?null:{p,name:pageHead(p,pageCache[p]).name}); const el=pfEls[idxOf(p)]; el.dataset.filled=''; fillPage(el,p); vib(10); return; }
-    closeBook(); },true);
-  document.onkeydown=e=>{ if(!PF||!qPage) return; if(e.key==='ArrowLeft') PF.flipPrev(); if(e.key==='ArrowRight') PF.flipNext(); };
+  if(!document.getElementById('stage2')){ app.innerHTML=`<div class="mus"><div class="mstage" id="stage2"><div class="leaf under" id="lu"></div><div class="leaf cur" id="lc"></div><div class="leaf mov" id="lm"><div class="fr"></div><div class="bk"></div><i class="shd"></i></div></div></div>`; bindFlip(); }
+  const lc=document.getElementById('lc'); if(!pageCache[n]) lc.innerHTML='<div class="face"><p class="merr" style="margin:auto">…</p></div>';
+  await prep(n); if(qPage!==n) return;
+  lc.innerHTML=leafHTML(n); fitIn(lc,n); requestAnimationFrame(()=>fitIn(lc,n)); setTimeout(()=>fitIn(lc,n),350);
+  LS.set('qpos',{p:n,name:pageHead(n,pageCache[n]).name});
+  prep(n+1); prep(n-1); prep(n+2);
 }
-function closeBook(){ try{PF&&PF.destroy()}catch(e){} PF=null; qPage=null; document.body.classList.remove('reading'); vQuran(); }
-/* Fallback ohne Bibliothek: einfache Seite mit Wischen */
-function fallbackReader(n){ const book=document.getElementById('book'); book.innerHTML='<div class="page solo"></div>'; const el=book.firstChild; el.dataset.filled=''; qPage=n; fillPage(el,n);
-  let x0=null; book.ontouchstart=e=>{x0=e.touches[0].clientX}; book.ontouchend=e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50){ const m=Math.max(1,Math.min(604,qPage+(dx>0?1:-1))); qPage=m; el.dataset.filled=''; fillPage(el,m); LS.set('qpos',{p:m,name:''}); } };
-  book.onclick=e=>{ const t=e.target.closest('[data-idx]'); if(t) closeBook(); };
+function closeBook(){ qPage=null; document.body.classList.remove('reading'); vQuran(); }
+let flipping=false;
+function bindFlip(){
+  const st=document.getElementById('stage2'), lc=document.getElementById('lc'), lu=document.getElementById('lu'), lm=document.getElementById('lm');
+  const fr=lm.querySelector('.fr'), shd=lm.querySelector('.shd');
+  let x0=null,y0=null,mode=null,dir=0,W=1,tgt=0,ang=0;
+  const setA=a=>{ ang=a; lm.style.transform=`perspective(${W*2.6}px) rotateY(${a}deg)`; const k=Math.sin(a*Math.PI/180); shd.style.opacity=(a<90?k*0.5:0); lu.style.setProperty('--sh',String((1-Math.abs(a-90)/90)*0.4)); fr.style.visibility=a>90?'hidden':'visible'; };
+  const start=d=>{ const n=qPage, t=n+d; if(t<1||t>604||!pageCache[t]) return false; dir=d; tgt=t; W=st.clientWidth;
+    if(d>0){ fr.innerHTML=leafHTML(n); lu.innerHTML=leafHTML(t); } else { fr.innerHTML=leafHTML(t); lu.innerHTML=leafHTML(n); }
+    lc.style.visibility='hidden'; lm.style.display='block'; lu.style.display='block'; fitIn(fr,d>0?n:t); fitIn(lu,d>0?t:n); setA(d>0?0:180); return true; };
+  const finish=commit=>{ flipping=true; const from=ang, to=commit?(dir>0?180:0):(dir>0?0:180), t0=performance.now(), dur=Math.max(160,Math.abs(to-from)/180*560);
+    const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); setA(from+(to-from)*e);
+      if(k<1) return requestAnimationFrame(step);
+      if(commit){ const n=tgt; qPage=n; lc.innerHTML=leafHTML(n); fitIn(lc,n); LS.set('qpos',{p:n,name:pageHead(n,pageCache[n]).name}); prep(n+1); prep(n-1); prep(n+dir*2); vib(6); }
+      lm.style.display='none'; lu.style.display='none'; lc.style.visibility=''; flipping=false; };
+    requestAnimationFrame(step); };
+  st.addEventListener('touchstart',e=>{ if(flipping) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY; mode=null; },{passive:true});
+  st.addEventListener('touchmove',e=>{ if(x0==null||flipping) return; const dx=e.touches[0].clientX-x0, dy=e.touches[0].clientY-y0;
+    if(!mode){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; if(Math.abs(dx)>Math.abs(dy)&&start(dx>0?1:-1)) mode='flip'; else { x0=null; return; } }
+    e.preventDefault(); const p=Math.max(0,Math.min(1,Math.abs(dx)/(W*0.85))); setA(dir>0?p*180:180-p*180); },{passive:false});
+  st.addEventListener('touchend',e=>{ if(mode==='flip'){ const dx=e.changedTouches[0].clientX-x0; finish(Math.abs(dx)>W*0.2); } x0=null; mode=null; });
+  st.addEventListener('click',e=>{ const t=e.target.closest('[data-idx],[data-bm]'); if(!t||flipping) return;
+    if(t.dataset.bm){ const p=+t.dataset.bm, bm=LS.get('qbm',null); LS.set('qbm',bm&&bm.p===p?null:{p,name:pageHead(p,pageCache[p]).name}); lc.innerHTML=leafHTML(p); fitIn(lc,p); vib(10); return; }
+    closeBook(); });
+  const key=d=>{ if(flipping||!qPage) return; if(start(d)) finish(true); };
+  document.onkeydown=e=>{ if(!qPage) return; if(e.key==='ArrowLeft') key(1); if(e.key==='ArrowRight') key(-1); };
+  window.addEventListener('resize',()=>{ if(qPage) fitIn(lc,qPage); });
 }
-function vReader(){ if(qPage) vBook(qPage); }
+function vReader(){ if(qPage) openPage(qPage); }
 function vQuran(){
-  if(qPage&&document.getElementById('book')) return;
+  if(qPage&&document.getElementById('stage2')) return;
   document.body.classList.remove('reading');
   loadSurahs(); const q=LS.get('qpos',null), bm=LS.get('qbm',null);
   app.innerHTML=`<header class="top"><h1>المصحف</h1><p class="ay">﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾</p></header>
@@ -423,7 +434,7 @@ function vMasjid(){
 }
 
 /* ---------- Erinnerung ---------- */
-function nudge(){ fix(); const p=period(); if(!p||hDone(p)>=hList(p).length) return; const k=today()+p; if(LS.get('nudge','')===k) return; LS.set('nudge',k);
+function nudge(){ fix(); if(document.body.classList.contains('reading')) return; const p=period(); if(!p||hDone(p)>=hList(p).length) return; const k=today()+p; if(LS.get('nudge','')===k) return; LS.set('nudge',k);
   const w=document.createElement('div'); w.className='nudge';
   w.innerHTML=`<div><div style="font-size:36px">${p==='m'?'☀️':'🌙'}</div><b>${p==='m'?'صباح الخير':'مساء الخير'}</b><p>${p==='m'?'ابدأ يومك بأذكار الصباح':'متنساش أذكار المساء'}</p><button class="big" id="ng">يلا نبدأ</button><button class="ghost" id="nl" style="margin-top:8px;width:100%">بعدين</button></div>`;
   document.body.appendChild(w); w.querySelector('#ng').onclick=()=>{w.remove();adP=p;setTab('adhkar')}; w.querySelector('#nl').onclick=()=>w.remove(); }
