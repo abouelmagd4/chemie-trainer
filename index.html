@@ -236,10 +236,44 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 @keyframes pop{50%{transform:scale(1.18)}}
 .dbtns{display:flex;flex-direction:column;gap:4px}
 .dbtns button{width:32px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:16px;line-height:1;padding:0}
+
+[hidden]{display:none!important}
+/* Pomodoro */
+#pomoBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:var(--royal);color:#fff;border:1px solid rgba(242,181,68,.6);border-radius:999px;min-width:54px;height:54px;padding:0 16px;display:flex;align-items:center;gap:8px;font:600 16px Inter,sans-serif;box-shadow:0 8px 24px rgba(16,27,77,.35);cursor:pointer}
+#pomoBtn .pt{font-variant-numeric:tabular-nums;color:var(--gold)}
+#pomoBtn.brk{background:#0f6b4f}
+#pomoSheet{position:fixed;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:61;width:min(340px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#pomoSheet h3{font-size:20px;margin:0 0 4px}
+#pomoSheet .row{display:flex;gap:10px;margin:12px 0}
+#pomoSheet label{flex:1;font-size:13px;color:var(--mute)}
+#pomoSheet input{width:100%;margin-top:4px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:600 18px Inter,sans-serif;background:var(--bg);color:var(--ink);text-align:center}
+#pomoSheet .chips{display:flex;gap:6px;flex-wrap:wrap}
+#pomoSheet .chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 10px;font-size:13px}
+#pomoSheet .act{display:flex;gap:8px;margin-top:14px}
+#pomoSheet .act button{flex:1;min-height:46px;padding:10px}
+#pomoSheet .nt{font-size:12px;color:var(--mute);margin:10px 0 0}
+#pomoBanner{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:80;width:min(460px,calc(100vw - 24px));background:var(--royal);color:#fff;border:1.5px solid var(--gold);border-radius:22px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pbin .35s ease-out}
+#pomoBanner h3{font-size:22px;margin:0 0 4px;color:#fff}#pomoBanner p{margin:0 0 12px;opacity:.9}
+#pomoBanner .act{display:flex;gap:8px}#pomoBanner .act button{flex:1;min-height:44px}
+#pomoBanner .ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+@keyframes pbin{from{transform:translate(-50%,-30px);opacity:0}}
+.pomoflash{animation:pflash 1.2s ease-out}
+@keyframes pflash{0%{box-shadow:inset 0 0 0 0 rgba(242,181,68,0)}30%{box-shadow:inset 0 0 0 10px rgba(242,181,68,.8)}100%{box-shadow:inset 0 0 0 0 rgba(242,181,68,0)}}
+/* PDF-Viewer */
+#pdfv{position:fixed;inset:0;z-index:50;background:#2b2f3a;display:flex;flex-direction:column}
+#pdfv .pvbar{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--royal);color:#fff}
+#pdfv .pvbar button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;width:40px;height:40px}
+#pdfv #pvt{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfv #pvo{color:var(--gold);text-decoration:none;font-size:14px}
+#pvpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 8px 90px}
+#pvpages canvas{display:block;margin:0 auto 12px;max-width:100%;height:auto;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#pvpages .pvload{color:#fff;text-align:center;padding:40px}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<div id="pomoBtn" hidden></div><div id="pomoSheet" hidden></div><div id="pomoBanner" hidden></div>
+<div id="pdfv" hidden><div class="pvbar"><button id="pvx" aria-label="Schließen">✕</button><span id="pvt"></span><a id="pvo" target="_blank" rel="noopener">↗ extern</a></div><div id="pvpages"></div></div>
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script src="ana/data.js"></script>
@@ -677,6 +711,7 @@ async function cloudLoad(){
   }catch(e){syncOk=false}
 }
 function startApp(){
+  setTimeout(()=>typeof pDraw==='function'&&pDraw(),0);
   if(!sess){ return loginView(); }
   try{ const ou=localStorage.getItem('sb_uid'); if(ou&&ou!==sess.uid){ hist=[];box={};marks={}; localStorage.setItem('chemHist','[]');localStorage.setItem('cardBox','{}');localStorage.setItem('marks','{}');} localStorage.setItem('sb_uid',sess.uid); }catch(e){}
   let l=null;try{l=new URLSearchParams(location.search).get('fach')}catch(e){}
@@ -685,11 +720,11 @@ function startApp(){
 }
 let lv={t:'in',msg:'',err:false,busy:false};
 function loginView(){
-  F=null;
+  F=null; try{pDraw()}catch(e){}
   const T=lv.t;
   app.innerHTML=`<div class="login"><div class="lbox">
     <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H5a2 2 0 0 0-2 2v3.5a5.5 5.5 0 0 0 11 0V6a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></div>
-    <h1>Medizin-Trainer</h1><p class="tag">Wissen, das bleibt. <span class="arw" style="font-family:Amiri,serif">· سجّل دخول عشان تكمل</span></p>
+    <h1>Medizin-Trainer</h1><p class="tag">Wissen, das bleibt.</p>
     <div class="panel">
       ${T==='new'?'':`<div class="seg" style="margin-bottom:14px"><button data-t="in" aria-pressed="${T==='in'}">Anmelden</button><button data-t="up" aria-pressed="${T==='up'}">Registrieren</button></div>`}
       <form id="lf" autocomplete="on">
@@ -702,7 +737,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 05:40</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 05:50</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
@@ -736,6 +771,80 @@ async function logout(){ try{ if(sess) await sbAuth('logout',null,'POST',sess.at
 (()=>{ try{ const h=new URLSearchParams(location.hash.slice(1)); if(h.get('access_token')){ sess={at:h.get('access_token'),rt:h.get('refresh_token'),exp:Date.now()+(+h.get('expires_in')||3600)*1000,uid:null,email:null};
   try{const p=JSON.parse(atob(sess.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));sess.uid=p.sub;sess.email=p.email}catch(e){}
   saveSess(); history.replaceState(null,'',location.pathname+location.search); if(h.get('type')==='recovery') lv={t:'new',msg:''}; } }catch(e){} })();
+
+/* ---------- Pomodoro ---------- */
+let pomo={work:25,brk:5,mode:'work',endAt:0,left:0,run:false};
+try{Object.assign(pomo,JSON.parse(localStorage.getItem('pomo')||'{}'))}catch(e){}
+window._pomo=pomo;
+const pSave=()=>{try{localStorage.setItem('pomo',JSON.stringify(pomo))}catch(e){}};
+const pBtn=document.getElementById('pomoBtn'), pSheet=document.getElementById('pomoSheet'), pBan=document.getElementById('pomoBanner');
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const pLeft=()=>pomo.run?pomo.endAt-Date.now():(pomo.left||0);
+let swReg=null; if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{})}
+function pNotify(title,body){
+  try{ if(window.Notification&&Notification.permission==='granted'){ if(swReg&&swReg.showNotification) swReg.showNotification(title,{body,icon:'icon-192.png',silent:true,tag:'pomo'}); else new Notification(title,{body,silent:true}); } }catch(e){}
+}
+function pDraw(){
+  pBtn.hidden=!sess; if(!sess){pSheet.hidden=true;return}
+  const l=pLeft(), active=pomo.run||pomo.left>0;
+  pBtn.className=pomo.mode==='brk'&&active?'brk':'';
+  pBtn.innerHTML=active?`${pomo.mode==='brk'?'☕':'⏱'} <span class="pt">${fmt(l)}</span>${pomo.run?'':' ⏸'}`:'⏱';
+  pBtn.setAttribute('aria-label','Pomodoro-Timer');
+}
+function pSheetDraw(){
+  const active=pomo.run||pomo.left>0;
+  pSheet.innerHTML=`<h3>Pomodoro</h3><div class="muted">${active?(pomo.mode==='brk'?'Pause läuft':'Lernzeit läuft')+' · noch '+fmt(pLeft()):'Lernen in Blöcken – mit Pausen.'}</div>
+   <div class="row"><label>Lernen (Min.)<input id="pw1" type="number" min="1" max="180" value="${pomo.work}" inputmode="numeric"></label><label>Pause (Min.)<input id="pb1" type="number" min="1" max="60" value="${pomo.brk}" inputmode="numeric"></label></div>
+   <div class="chips"><button data-p="25,5">25 / 5</button><button data-p="50,10">50 / 10</button><button data-p="90,15">90 / 15</button></div>
+   <div class="act">${active?`<button class="ghost" id="pr">Zurücksetzen</button><button class="big" id="pp">${pomo.run?'Anhalten':'Weiter'}</button>`:`<button class="big" id="ps">Start</button>`}</div>
+   <p class="nt">🔕 Kein Ton – am Ende erscheint ein Hinweis auf der Seite${window.Notification?' und eine Mitteilung':''}.${window.Notification&&Notification.permission==='default'?' <button class="ghost" id="pn" style="min-height:32px;padding:4px 10px;font-size:12px;margin-top:6px">Mitteilungen erlauben</button>':''}</p>`;
+  const num=id=>Math.max(1,Math.min(180,parseInt(document.getElementById(id).value)||1));
+  pSheet.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [w,k]=b.dataset.p.split(',');pomo.work=+w;pomo.brk=+k;pSave();pSheetDraw()});
+  const st=document.getElementById('ps'); if(st) st.onclick=()=>{pomo.work=num('pw1');pomo.brk=num('pb1');pStart('work')};
+  const pp=document.getElementById('pp'); if(pp) pp.onclick=()=>{ if(pomo.run){pomo.left=pLeft();pomo.run=false}else{pomo.endAt=Date.now()+pomo.left;pomo.run=true} pSave();pDraw();pSheetDraw(); };
+  const pr=document.getElementById('pr'); if(pr) pr.onclick=()=>{pomo.run=false;pomo.left=0;pomo.mode='work';pSave();pDraw();pSheetDraw();};
+  const pn=document.getElementById('pn'); if(pn) pn.onclick=()=>{try{Notification.requestPermission().then(()=>pSheetDraw())}catch(e){}};
+}
+function pStart(mode){ pomo.mode=mode; pomo.run=true; pomo.left=0; pomo.endAt=Date.now()+(mode==='work'?pomo.work:pomo.brk)*60000; pSave(); pSheet.hidden=true; pBan.hidden=true; pDraw();
+  if(window.Notification&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}} }
+function pDone(){
+  const wasWork=pomo.mode==='work'; pomo.run=false; pomo.left=0; pSave(); pDraw();
+  const t=wasWork?'Zeit für eine Pause ☕':'Pause vorbei – weiter geht’s 💪', b=wasWork?`Du hast ${pomo.work} Minuten gelernt. Gönn dir ${pomo.brk} Minuten Pause.`:`Starte die nächsten ${pomo.work} Minuten.`;
+  pBan.innerHTML=`<h3>${t}</h3><p>${b}</p><div class="act"><button class="ghost" id="bx">Schließen</button><button class="big" id="bgo">${wasWork?'Pause starten':'Lernen starten'}</button></div>`;
+  pBan.hidden=false; document.getElementById('bx').onclick=()=>{pBan.hidden=true};
+  document.getElementById('bgo').onclick=()=>pStart(wasWork?'brk':'work');
+  document.body.classList.remove('pomoflash'); void document.body.offsetWidth; document.body.classList.add('pomoflash');
+  if(navigator.vibrate) navigator.vibrate([200,100,200]);
+  pNotify(t,b); flashTitle(t);
+}
+let ftT=null; const baseTitle=document.title;
+function flashTitle(t){ clearInterval(ftT); let i=0; ftT=setInterval(()=>{document.title=(i++%2)?baseTitle:'⏰ '+t; if(i>40){clearInterval(ftT);document.title=baseTitle}},1000); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){clearInterval(ftT);document.title=baseTitle; pTick();} });
+function pTick(){ if(pomo.run&&pLeft()<=0) pDone(); else pDraw(); if(!pSheet.hidden&&(pomo.run)) {const m=pSheet.querySelector('.muted'); if(m) m.textContent=(pomo.mode==='brk'?'Pause läuft':'Lernzeit läuft')+' · noch '+fmt(pLeft());} }
+setInterval(pTick,1000);
+pBtn.onclick=()=>{ pSheet.hidden=!pSheet.hidden; if(!pSheet.hidden) pSheetDraw(); };
+document.addEventListener('click',e=>{ if(!pSheet.hidden&&!pSheet.contains(e.target)&&!pBtn.contains(e.target)) pSheet.hidden=true; });
+
+/* ---------- PDF im Trainer öffnen (Timer bleibt sichtbar) ---------- */
+let pdfLib=null;
+function loadPdfLib(){ if(pdfLib) return pdfLib; pdfLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res(window.pdfjsLib)};sc.onerror=rej;document.head.appendChild(sc)}); return pdfLib; }
+const pv=document.getElementById('pdfv'), pvp=document.getElementById('pvpages');
+let pvJob=0;
+async function openPdf(url,title){
+  pv.hidden=false; document.body.style.overflow='hidden';
+  document.getElementById('pvt').textContent=title||'Skript'; document.getElementById('pvo').href=url;
+  pvp.innerHTML='<div class="pvload">Skript wird geladen …</div>'; const job=++pvJob;
+  try{
+    const lib=await loadPdfLib(); const doc=await lib.getDocument(url).promise; if(job!==pvJob) return;
+    pvp.innerHTML=''; const W=Math.min(pvp.clientWidth-16,900), dpr=Math.min(window.devicePixelRatio||1,2);
+    for(let i=1;i<=doc.numPages;i++){ if(job!==pvJob) return;
+      const pg=await doc.getPage(i), v0=pg.getViewport({scale:1}), sc=W/v0.width, v=pg.getViewport({scale:sc*dpr});
+      const c=document.createElement('canvas'); c.width=v.width; c.height=v.height; c.style.width=(v.width/dpr)+'px'; pvp.appendChild(c);
+      await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise; }
+  }catch(e){ pvp.innerHTML=`<div class="pvload">Konnte das PDF nicht laden. <a href="${url}" target="_blank" style="color:#f2b544">Extern öffnen</a></div>`; }
+}
+document.getElementById('pvx').onclick=()=>{pv.hidden=true;pvJob++;pvp.innerHTML='';document.body.style.overflow=''};
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a||a.id==='pvo'||pv.contains(a)) return; e.preventDefault(); openPdf(a.getAttribute('href'),(a.closest('.skript')?.querySelector('.lbl')?.textContent||'Skript').replace('📘','').trim()+' · '+a.textContent.replace('📄','').trim()); });
 loadLocal();
 if(lv.t==='new') loginView(); else startApp();
 }
