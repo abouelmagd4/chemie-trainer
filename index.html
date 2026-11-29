@@ -575,7 +575,7 @@ const daysTo = d => { if(!d) return null; const t=new Date(); t.setHours(0,0,0,0
 function countdown(){
   const ex=FA.filter(f=>!f.soon&&exD(f)&&daysTo(exD(f))>=0).sort((a,b)=>exD(a)-exD(b)); if(!ex.length) return '';
   const f=ex[0], n=daysTo(exD(f));
-  return `<div class="cd"><div class="cdn">${n}</div><div><b>${n===1?'Tag':'Tage'} bis zur ersten Klausur</b><span>${esc(f.name)} · ${f.exam}${n?` · noch ${Math.floor(n/7)} Wochen und ${n%7} Tage`:' · heute! Viel Erfolg 🍀'}</span><span class="arw">فاضل ${n} يوم على أول امتحان</span></div></div>`;
+  return `<div class="cd"><div class="cdn">${n}</div><div><b>${n===1?'Tag':'Tage'} bis zur ersten Klausur</b><span>${esc(f.name)} · ${f.exam}${n?` · noch ${Math.floor(n/7)} Wochen und ${n%7} Tage`:' · heute! Viel Erfolg 🍀'}</span></div></div>`;
 }
 
 const MOTI=[
