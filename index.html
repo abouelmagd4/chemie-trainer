@@ -678,7 +678,7 @@ function faecher(){
   }).join('');
   app.innerHTML = `
   <header class="band top"><div class="wrap">
-    <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&sess.email||'')} ${syncOk?'· ☁️ synchronisiert':''}${themeBtn()}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&(sess.name||sess.email)||'')} ${syncOk?'· ☁️ synchronisiert':''}${themeBtn()}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer</h1>
     ${countdown()}
     <div class="mrow">${motiHTML()}${dhikrHTML()}</div>
@@ -706,7 +706,7 @@ async function sbAuth(path,body,method,token){
   if(!r.ok) throw new Error(j.msg||j.error_description||j.message||j.error||('Fehler '+r.status));
   return j;
 }
-function setSess(j){ sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id,email:j.user&&j.user.email}; saveSess(); }
+function setSess(j){ sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id,email:j.user&&j.user.email,name:(j.user&&j.user.user_metadata&&j.user.user_metadata.name)||(sess&&sess.name)||''}; saveSess(); }
 async function token(){
   if(!sess) return null;
   if(sess.exp-Date.now()<120000){ try{ const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:sess.rt}); setSess(j);}catch(e){ if(/invalid|not found|revoked|expired/i.test(e.message)){sess=null;saveSess();} return null;} }
@@ -719,7 +719,7 @@ async function rest(path,opt){
   return r.status===204?null:r.json().catch(()=>null);
 }
 let pushT=null, syncOk=false;
-function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{})},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{})},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
@@ -738,10 +738,30 @@ function startApp(){
   setAuthCookie();
   setTimeout(()=>typeof pDraw==='function'&&pDraw(),0);
   if(!sess){ return loginView(); }
+  if(!sess.name){ return ensureName(); }
   try{ const ou=localStorage.getItem('sb_uid'); if(ou&&ou!==sess.uid){ hist=[];box={};marks={}; localStorage.setItem('chemHist','[]');localStorage.setItem('cardBox','{}');localStorage.setItem('marks','{}'); localStorage.setItem('dhC','{}'); if(typeof dhC!=='undefined'){for(const k in dhC) delete dhC[k];}} localStorage.setItem('sb_uid',sess.uid); }catch(e){}
   let l=null;try{l=new URLSearchParams(location.search).get('fach')}catch(e){}
   if(l&&FA.some(f=>f.id===l&&!f.soon)){useF(l);home()}else faecher();
   cloudLoad().then(()=>{ if(!st&&!fs) render(); });
+}
+async function ensureName(){
+  try{ const u=await sbAuth('user',null,'GET',await token()); const n=u&&u.user_metadata&&u.user_metadata.name; if(n){ sess.name=n; saveSess(); return startApp(); } }catch(e){ if(!sess) return loginView(); }
+  nameView();
+}
+function nameView(msg){
+  app.innerHTML=`<div class="login"><div class="lbox">
+    <h1>Wie heißt du?</h1><p class="tag">ايه اسمك؟</p>
+    <div class="panel"><form id="nf">
+      <div class="lbl">Dein Name <span class="arw">(اسمك)</span></div>
+      <input class="inp" id="nm" type="text" autocomplete="name" minlength="2" maxlength="40" required placeholder="z. B. Ahmed Abouelmagd">
+      <button class="big" style="width:100%;margin-top:16px">Speichern</button>
+    </form>${msg?`<p style="margin-top:14px;color:var(--bad);font-weight:600">${esc(msg)}</p>`:''}
+    <p class="muted" style="margin-top:12px">Nur einmal nötig. Deine Freunde sehen später diesen Namen.</p></div>
+  </div></div>`;
+  document.getElementById('nf').onsubmit=async e=>{ e.preventDefault(); const n=document.getElementById('nm').value.trim().replace(/\s+/g,' ');
+    if(n.length<2) return nameView('Bitte gib deinen Namen ein.');
+    const b=e.target.querySelector('button'); b.disabled=true; b.textContent='Bitte warten …';
+    try{ await sbAuth('user',{data:{name:n}},'PUT',await token()); sess.name=n; saveSess(); startApp(); cloudSave(); }catch(err){ nameView('Konnte nicht speichern. Internet prüfen.'); } };
 }
 let lv={t:'in',msg:'',err:false,busy:false};
 function loginView(){
@@ -753,6 +773,7 @@ function loginView(){
     <div class="panel">
       ${T==='new'?'':`<div class="seg" style="margin-bottom:14px"><button data-t="in" aria-pressed="${T==='in'}">Anmelden</button><button data-t="up" aria-pressed="${T==='up'}">Registrieren</button></div>`}
       <form id="lf" autocomplete="on">
+        ${T==='up'?`<div class="lbl">Name <span class="arw">(الاسم)</span></div><input class="inp" id="nm" type="text" autocomplete="name" minlength="2" maxlength="40" required value="${esc(lv.nm||'')}">`:''}
         ${T==='new'?`<div class="lbl">Neues Passwort festlegen</div>`:`<div class="lbl">E-Mail</div><input class="inp" id="em" type="email" autocomplete="email" required value="${esc(lv.em||'')}">`}
         ${T==='fg'?'':`<div class="lbl">${T==='new'?'Neues ':''}Passwort</div><input class="inp" id="pw" type="password" minlength="6" autocomplete="${T==='in'?'current-password':'new-password'}" required>`}
         ${T==='up'?`<div class="lbl">Einladungscode <span class="arw">(كود الدعوة)</span></div><input class="inp" id="cd" type="text" autocomplete="off" required>`:''}
@@ -762,18 +783,18 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 21:45</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 22:00</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
   const bk=document.getElementById('bk'); if(bk) bk.onclick=()=>{lv={t:'in',msg:''};loginView()};
   document.getElementById('lf').onsubmit=async e=>{
     e.preventDefault(); const v=id=>{const x=document.getElementById(id);return x?x.value.trim():''};
-    const em=v('em'), pw=(document.getElementById('pw')||{}).value||'', cd=v('cd');
-    const btn=e.target.querySelector('button.big'); btn.disabled=true; btn.textContent='Bitte warten …'; lv.em=em;
+    const nm=v('nm').replace(/\s+/g,' '), em=v('em'), pw=(document.getElementById('pw')||{}).value||'', cd=v('cd');
+    const btn=e.target.querySelector('button.big'); btn.disabled=true; btn.textContent='Bitte warten …'; lv.em=em; lv.nm=nm;
     try{
       if(T==='in'){ setSess(await sbAuth('token?grant_type=password',{email:em,password:pw})); lv={t:'in',msg:''}; return startApp(); }
-      if(T==='up'){ const j=await sbAuth('signup',{email:em,password:pw,data:{code:cd}});
+      if(T==='up'){ const j=await sbAuth('signup',{email:em,password:pw,data:{code:cd,name:nm}});
         if(j.access_token){ setSess(j); lv={t:'in',msg:''}; return startApp(); }
         lv={t:'in',em,msg:'Konto erstellt! Bestätige deine E-Mail (Link im Postfach) und melde dich dann an.'}; }
       if(T==='fg'){ await sbAuth('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:em}); lv={t:'in',msg:'Falls ein Konto existiert, ist ein Link unterwegs. Schau in dein Postfach.'}; }
@@ -786,7 +807,7 @@ function loginView(){
       else if(/at least|Password should/i.test(m)) m='Passwort zu kurz (mindestens 6 Zeichen).';
       else if(/not confirmed/i.test(m)) m='Bitte zuerst die E-Mail bestätigen (Link im Postfach).';
       else if(/Failed to fetch|NetworkError/i.test(m)) m='Keine Verbindung zum Server. Internet prüfen.';
-      lv={t:T,msg:m,err:true,em};
+      lv={t:T,msg:m,err:true,em,nm};
     }
     loginView();
   };
@@ -794,7 +815,7 @@ function loginView(){
 async function logout(){ try{ if(sess) await sbAuth('logout',null,'POST',sess.at) }catch(e){} sess=null; saveSess(); st=null; fs=null; lv={t:'in',msg:'Abgemeldet.'}; loginView(); }
 // Rückkehr vom Passwort-Link (#access_token=…&type=recovery)
 (()=>{ try{ const h=new URLSearchParams(location.hash.slice(1)); if(h.get('access_token')){ sess={at:h.get('access_token'),rt:h.get('refresh_token'),exp:Date.now()+(+h.get('expires_in')||3600)*1000,uid:null,email:null};
-  try{const p=JSON.parse(atob(sess.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));sess.uid=p.sub;sess.email=p.email}catch(e){}
+  try{const p=JSON.parse(atob(sess.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));sess.uid=p.sub;sess.email=p.email;sess.name=(p.user_metadata&&p.user_metadata.name)||''}catch(e){}
   saveSess(); history.replaceState(null,'',location.pathname+location.search); if(h.get('type')==='recovery') lv={t:'new',msg:''}; } }catch(e){} })();
 
 /* ---------- Pomodoro ---------- */
