@@ -227,7 +227,7 @@ function vHome(){
     </div>
     <div class="card" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 29.11 – 20:05</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 29.11 – 20:10</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
   </div>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{adP=b.dataset.go;setTab('adhkar')});
@@ -323,6 +323,8 @@ async function openPage(n){ n=Math.max(1,Math.min(604,n)); tab='quran'; qPage=n;
   LS.set('qpos',{p:n,name:pageHead(n,pageCache[n]).name});
   prep(n+1); prep(n-1); prep(n+2);
 }
+async function openSurah(sn){ const x=SUR&&SUR.find(s=>s.n===sn); if(x&&x.p) return openPage(x.p[0]);
+  try{ const j=await (await fetch('https://api.alquran.cloud/v1/ayah/'+sn+':1')).json(); openPage(j.data.page); }catch(e){ alert('محتاج إنترنت علشان السورة تتحمّل'); } }
 function closeBook(){ qPage=null; document.body.classList.remove('reading'); vQuran(); }
 let flipping=false;
 function bindFlip(){
