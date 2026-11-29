@@ -624,7 +624,6 @@ function faecher(){
     <h1>Medizin-Trainer</h1>
     ${countdown()}
     <div class="mrow">${motiHTML()}${dhikrHTML()}</div>
-    <p>Ruhr-Universität Bochum, WS 2026/27. Wähle ein Fach. Alle Klausuren: Anfang Februar 2027, bestanden ab 60 %.</p>
     <div class="stats">
       <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
       <div class="stat"><b>${FA.reduce((a,f)=>a+(f.Q?f.Q.length:0),0)}</b><span>Fragen</span></div>
@@ -701,7 +700,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 05:30</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 05:35</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
