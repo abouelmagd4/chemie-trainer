@@ -1,0 +1,368 @@
+[
+{
+"alt": "HK 14/15",
+"q": "Welche Aussage zu den Blutgefäßen ist richtig?",
+"o": [
+"Die Tunica adventitia enthält die Vasa vasorum.",
+"Die Tunica adventitia bildet die luminale Auskleidung der Gefäße.",
+"Elastische oder kollagene Fasern kommen nur in der Tunica interna vor.",
+"Die Tunica media enthält quergestreifte Muskelzellen.",
+"Herznahe Arterien sind vom muskulären Typ."
+],
+"a": 0,
+"e": "Intima kleidet aus; Media = glatte Muskulatur; herznahe Arterien elastisch.",
+"qa": "الأوعية – أنهي صح؟",
+"oa": [
+"الـ Adventitia فيها الـ Vasa vasorum.",
+"الـ Adventitia بتبطّن التجويف.",
+"الألياف في الـ Intima بس.",
+"الـ Media فيها عضلات مخططة.",
+"الشرايين جنب القلب عضلية."
+],
+"ea": "الـ Intima بتبطّن؛ الـ Media ملساء؛ اللي جنب القلب مرنة."
+},
+{
+"alt": "HK 16/17",
+"q": "Welche Aussage zu Gefäßen ist richtig?",
+"o": [
+"Die Membrana elastica interna ist deutlich sichtbar in Arterien vom muskulären Typ.",
+"Das Endothel schließt mit einer Basalmembran zum Lumen ab.",
+"In der Tunica media liegen die Vasa vasorum.",
+"Venen zeigen einen einschichtigen Wandaufbau.",
+"Die großen Venen der Eingeweide zeigen zahlreiche Venenklappen."
+],
+"a": 0,
+"e": "Basalmembran liegt unter dem Endothel (nicht zum Lumen); Eingeweidevenen sind klappenfrei.",
+"qa": "الأوعية – أنهي صح؟",
+"oa": [
+"الـ Elastica interna واضحة في الشرايين العضلية.",
+"البطانة بتقفل بغشاء قاعدي ناحية التجويف.",
+"الـ Vasa vasorum في الـ Media.",
+"الأوردة جدارها طبقة واحدة.",
+"أوردة الأحشاء فيها صمامات كتير."
+],
+"ea": "الغشاء القاعدي تحت البطانة؛ أوردة الأحشاء من غير صمامات."
+},
+{
+"alt": "HK 20/21",
+"q": "Welche Aussage zur Histologie der Blutgefäße ist richtig?",
+"o": [
+"Das Stratum subendotheliale gehört zur Tunica interna.",
+"Die Tunica interna kennzeichnet ein hochprismatisches Endothel.",
+"Venen besitzen kein Endothel.",
+"In der Tunica media liegen die Vasa vasorum.",
+"Die Tunica adventitia enthält die Membrana elastica interna."
+],
+"a": 0,
+"e": "Intima = Endothel + Basalmembran + Stratum subendotheliale + Elastica interna.",
+"qa": "هيستولوجيا الأوعية – أنهي صح؟",
+"oa": [
+"الـ Stratum subendotheliale جزء من الـ Intima.",
+"بطانة الـ Intima عمودية.",
+"الأوردة من غير بطانة.",
+"الـ Vasa vasorum في الـ Media.",
+"الـ Adventitia فيها الـ Elastica interna."
+],
+"ea": "الـ Intima = بطانة + غشاء قاعدي + Stratum subendotheliale + Elastica interna."
+},
+{
+"alt": "HK 23/24",
+"q": "Welche Aussage ist richtig?",
+"o": [
+"Atherosklerose beginnt in der Tunica interna.",
+"Arteriolen haben einen Innendurchmesser von ca. 12,5 mm.",
+"Kapillaren kennzeichnet eine gut ausgeprägte Tunica media.",
+"Weibel-Palade-Körper liegen in den glatten Muskelzellen der Media.",
+"Die A. carotis communis ist vom muskulären Typ."
+],
+"a": 0,
+"e": "Arteriolen < 20 µm; Kapillaren ohne Media; Weibel-Palade-Körper im Endothel; A. carotis communis elastisch.",
+"qa": "أنهي صح؟",
+"oa": [
+"التصلب بيبدأ في الـ Intima.",
+"قطر الشرينات حوالي 12,5 مم.",
+"الشعيرات ليها Media واضحة.",
+"Weibel-Palade في عضلات الـ Media.",
+"الـ A. carotis communis نوع عضلي."
+],
+"ea": "الشرينات أقل من 20 µm؛ الشعيرات من غير Media؛ Weibel-Palade في البطانة؛ الكاروتيد مرن."
+},
+{
+"alt": "Altklausur",
+"q": "Welche Arterie gehört zum elastischen Typ?",
+"o": [
+"A. carotis communis",
+"A. radialis",
+"A. femoralis (distal)",
+"Arteriolen",
+"A. mesenterica inferior (Äste)"
+],
+"a": 0,
+"e": "Elastisch = herznah: Aorta, Truncus pulmonalis, Truncus brachiocephalicus, A. carotis communis, A. subclavia.",
+"qa": "أنهي شريان من النوع المرن؟",
+"oa": [
+"A. carotis communis",
+"A. radialis",
+"A. femoralis البعيد",
+"الشرينات",
+"فروع A. mesenterica inferior"
+],
+"ea": "المرن = جنب القلب."
+},
+{
+"q": "Was beschreibt die Windkesselfunktion?",
+"o": [
+"Elastische herznahe Arterien formen den stoßweisen in einen kontinuierlichen Blutstrom um.",
+"Arteriolen regulieren den peripheren Widerstand.",
+"Venen speichern Blut bei niedrigem Druck.",
+"Venenklappen verhindern Rückfluss.",
+"Kapillaren tauschen Gase aus."
+],
+"a": 0,
+"e": "Dehnung in der Systole, Rückstellung in der Diastole.",
+"qa": "إيه هي وظيفة الـ Windkessel؟",
+"oa": [
+"الشرايين المرنة بتحوّل الدفع المتقطع لتيار مستمر.",
+"الشرينات بتتحكم في المقاومة.",
+"الأوردة بتخزن الدم.",
+"الصمامات بتمنع الرجوع.",
+"الشعيرات بتبادل الغازات."
+],
+"ea": "بتتمط في الانقباض وترجع في الانبساط."
+},
+{
+"q": "Welche Gefäße sind die Widerstandsgefäße?",
+"o": [
+"Arteriolen",
+"Aorta",
+"Kapillaren",
+"Venen",
+"Lymphgefäße"
+],
+"a": 0,
+"e": "Kleiner Durchmesser + relativ dicke Muskelwand → regulieren den Blutdruck.",
+"qa": "أنهي أوعية هي أوعية المقاومة؟",
+"oa": [
+"الشرينات",
+"الأورطى",
+"الشعيرات",
+"الأوردة",
+"الليمف"
+],
+"ea": "رفيعة وعضلتها تخينة ← بتتحكم في الضغط."
+},
+{
+"q": "Welche Venen sind klappenfrei?",
+"o": [
+"Venen des Kopfes",
+"oberflächliche Beinvenen",
+"tiefe Beinvenen",
+"Armvenen",
+"V. saphena magna"
+],
+"a": 0,
+"e": "Klappenfrei: große herznahe Venen, Kopf, Eingeweide, Wirbelkanal.",
+"qa": "أنهي أوردة من غير صمامات؟",
+"oa": [
+"أوردة الراس",
+"أوردة الرجل السطحية",
+"أوردة الرجل العميقة",
+"أوردة الدراع",
+"V. saphena magna"
+],
+"ea": "جنب القلب، الراس، الأحشاء، قناة العمود الفقري."
+},
+{
+"q": "Woraus bestehen Venenklappen?",
+"o": [
+"Intimaduplikaturen (Taschenklappen)",
+"glatter Muskulatur der Media",
+"Adventitia",
+"Knorpel",
+"Herzmuskelgewebe"
+],
+"a": 0,
+"e": "Taschenklappen aus Falten der Intima.",
+"qa": "صمامات الأوردة معمولة من إيه؟",
+"oa": [
+"طيّات في الـ Intima (صمامات جيبية)",
+"عضلات الـ Media",
+"الـ Adventitia",
+"غضروف",
+"عضلة قلب"
+],
+"ea": "طيّات في الـ Intima."
+},
+{
+"q": "Was ist kein klassischer Risikofaktor der Atherosklerose?",
+"o": [
+"niedriger Blutdruck",
+"Rauchen",
+"Diabetes mellitus",
+"erhöhte Blutfette",
+"Bluthochdruck"
+],
+"a": 0,
+"e": "Risikofaktoren: Rauchen, Diabetes, Hyperlipidämie, Hypertonie.",
+"qa": "أنهي مش عامل خطر للتصلب؟",
+"oa": [
+"الضغط الواطي",
+"التدخين",
+"السكر",
+"الدهون العالية",
+"الضغط العالي"
+],
+"ea": "التدخين، السكر، الدهون، الضغط العالي."
+},
+{
+"q": "Woraus besteht die Wand einer Kapillare?",
+"o": [
+"Endothel, Basallamina und Perizyten",
+"Endothel und glatte Muskulatur",
+"Intima, Media, Adventitia",
+"nur Basallamina",
+"Endothel und Elastica interna"
+],
+"a": 0,
+"e": "Keine Media; Ø 4–10 µm.",
+"qa": "جدار الشعيرة معمول من إيه؟",
+"oa": [
+"بطانة وBasallamina وPerizyten",
+"بطانة وعضلات ملساء",
+"Intima وMedia وAdventitia",
+"Basallamina بس",
+"بطانة وElastica interna"
+],
+"ea": "من غير Media؛ 4–10 µm."
+},
+{
+"q": "Wo findet man diskontinuierliche Kapillaren (Sinusoide)?",
+"o": [
+"Leber, Milz, Knochenmark",
+"Gehirn",
+"Skelettmuskel",
+"Haut",
+"Lunge"
+],
+"a": 0,
+"e": "Fenestriert: Niere, Darm, endokrine Drüsen; kontinuierlich: Muskel, Haut, ZNS.",
+"qa": "الشعيرات المتقطعة (Sinusoide) فين؟",
+"oa": [
+"الكبد، الطحال، النخاع",
+"المخ",
+"العضلات",
+"الجلد",
+"الرئة"
+],
+"ea": "المثقبة: الكلية والأمعاء والغدد الصما؛ المتصلة: العضلات والجلد والمخ."
+},
+{
+"alt": "NK 18/19",
+"q": "Welche Aussage zum lymphatischen System ist falsch?",
+"o": [
+"Lymphgefäße münden in arterielle Blutgefäße.",
+"In Lymphgefäßen sind Klappen zahlreich vorhanden.",
+"Lymphkapillaren beginnen blind im Gewebe.",
+"Lymphgefäße transportieren Antigene zu den Lymphknoten.",
+"Der Wandaufbau der Lymphgefäße entspricht dem der Venen."
+],
+"a": 0,
+"e": "Lymphe mündet in die Venenwinkel.",
+"qa": "الليمف – أنهي غلط؟",
+"oa": [
+"الأوعية الليمفاوية بتصب في شرايين.",
+"الأوعية الليمفاوية فيها صمامات كتير.",
+"الشعيرات الليمفاوية بتبدأ مقفولة.",
+"الليمف بينقل الأنتيجين للعقد.",
+"جدارها زي الأوردة."
+],
+"ea": "الليمف بيصب في زاوية الأوردة."
+},
+{
+"alt": "HK 14/15",
+"q": "Welche Aussage zum Lymphatischen System ist falsch?",
+"o": [
+"Lymphkapillaren kennzeichnet ein hochprismatisches Endothel.",
+"Im Lymphknoten treffen Antigene und Lymphozyten aufeinander.",
+"Lymphkapillaren beginnen blind im Bindegewebe.",
+"Lymphgefäße nehmen Gewebsflüssigkeit aus dem Interstitium auf.",
+"Große Lymphstämme sind Ductus thoracicus und Ductus lymphaticus."
+],
+"a": 0,
+"e": "Lymphkapillaren: flaches Endothel, fast keine Basalmembran.",
+"qa": "الليمف – أنهي غلط؟",
+"oa": [
+"بطانة الشعيرات الليمفاوية عمودية.",
+"في العقدة الأنتيجين بيقابل الليمفوسايت.",
+"الشعيرات بتبدأ مقفولة.",
+"بتاخد سايل النسيج.",
+"الجذوع الكبيرة Ductus thoracicus وDuctus lymphaticus."
+],
+"ea": "البطانة مفلطحة والغشاء القاعدي تقريباً مش موجود."
+},
+{
+"alt": "HK 24/25",
+"q": "Welche Aussage trifft zu?",
+"o": [
+"Der Ductus thoracicus mündet in den linken Venenwinkel.",
+"Der Ductus lymphaticus dexter sammelt die Lymphe aus dem rechten Bein.",
+"Der Ductus thoracicus ist paarig angelegt.",
+"Lymphgefäße führen venöses Blut.",
+"Lymphknoten sind nur im Halsbereich zu finden."
+],
+"a": 0,
+"e": "Ductus lymphaticus dexter: rechter oberer Körperquadrant; Ductus thoracicus unpaar.",
+"qa": "أنهي صح؟",
+"oa": [
+"الـ Ductus thoracicus بيصب في زاوية الأوردة الشمال.",
+"الـ Ductus lymphaticus dexter بيجمع من الرجل اليمين.",
+"الـ Ductus thoracicus زوجي.",
+"الليمف بينقل دم وريدي.",
+"العقد في الرقبة بس."
+],
+"ea": "الـ dexter = الربع اليمين الفوقاني؛ الـ thoracicus فردي."
+},
+{
+"alt": "HK 23/24",
+"q": "Welche Aussage ist richtig?",
+"o": [
+"Der Ductus lymphaticus dexter sammelt die Lymphe des rechten oberen Körperquadranten.",
+"Der Ductus thoracicus mündet im rechten Venenwinkel.",
+"Der Ductus thoracicus ist paarig.",
+"Die Lymphgefäße transportieren venöses Blut zum Herzen.",
+"Lymphknoten sind nur im Halsbereich zu finden."
+],
+"a": 0,
+"e": "Rechter Arm, rechte Kopf-/Hals- und Brustseite → rechter Venenwinkel.",
+"qa": "أنهي صح؟",
+"oa": [
+"الـ Ductus lymphaticus dexter بيجمع الربع اليمين الفوقاني.",
+"الـ Ductus thoracicus بيصب في الزاوية اليمين.",
+"الـ Ductus thoracicus زوجي.",
+"الليمف بينقل دم وريدي للقلب.",
+"العقد في الرقبة بس."
+],
+"ea": "الدراع اليمين ويمين الراس والصدر ← الزاوية اليمين."
+},
+{
+"q": "Wie entsteht ein sekundäres Lymphödem typischerweise?",
+"o": [
+"nach Entfernung von Lymphknoten (z. B. Achselausräumung bei Brustkrebs)",
+"durch zu viele Erythrozyten",
+"durch Atherosklerose",
+"durch Venenklappen",
+"durch Vitaminmangel"
+],
+"a": 0,
+"e": "Der Lymphabfluss ist unterbrochen → Flüssigkeit staut sich.",
+"qa": "الوذمة الليمفاوية الثانوية بتحصل إزاي غالباً؟",
+"oa": [
+"بعد شيل عقد (زي عقد الإبط في سرطان الثدي)",
+"كرات حمرا كتير",
+"تصلب الشرايين",
+"صمامات الأوردة",
+"نقص فيتامين"
+],
+"ea": "التصريف بيتقطع ← السايل بيتجمع."
+}
+]
