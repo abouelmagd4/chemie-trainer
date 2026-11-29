@@ -163,6 +163,8 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 .mks{display:inline-flex;gap:4px;vertical-align:middle}.mks.qm{float:right}
 .mk{background:none;border:0;color:var(--mute);min-width:40px;min-height:40px;border-radius:10px;font-size:20px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .mk:hover{background:var(--card)}.mk.on{color:var(--flame)}
+.inp{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);margin-top:6px}
+.inp:focus{outline:none;border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -183,7 +185,7 @@ const hsh=t=>{let h=5381;for(const ch of String(t))h=((h*33)^ch.charCodeAt(0))>>
 FA.forEach(f=>f.Q&&f.Q.forEach((q,i)=>{q.id=f.id+i;q.mk='q'+f.id+'_'+hsh(q.q)}));
 let marks={}; try{marks=JSON.parse(localStorage.getItem('marks')||'{}')}catch(e){}
 const isM=(id,t)=>!!(marks[id]&&marks[id][t]);
-function togM(id,t){marks[id]=marks[id]||{}; marks[id][t]=!marks[id][t]; if(!marks[id].b&&!marks[id].f) delete marks[id]; try{localStorage.setItem('marks',JSON.stringify(marks))}catch(e){}}
+function togM(id,t){marks[id]=marks[id]||{}; marks[id][t]=!marks[id][t]; if(!marks[id].b&&!marks[id].f) delete marks[id]; try{localStorage.setItem('marks',JSON.stringify(marks))}catch(e){} cloudSave();}
 const mkBtns=(id,cls)=>`<span class="mks ${cls||''}"><button class="mk ${isM(id,'b')?'on':''}" data-mt="b" data-mid="${id}" title="Speichern" aria-label="Speichern" aria-pressed="${isM(id,'b')}">${isM(id,'b')?'🔖':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'}</button><button class="mk ${isM(id,'f')?'on':''}" data-mt="f" data-mid="${id}" title="Markieren" aria-label="Markieren" aria-pressed="${isM(id,'f')}">${isM(id,'f')?'🚩':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'}</button></span>`;
 const bindMk=(redraw)=>app.querySelectorAll('.mk').forEach(b=>b.onclick=e=>{e.stopPropagation();togM(b.dataset.mid,b.dataset.mt);redraw()});
 let F=null,S=[],Q=[];
@@ -199,7 +201,7 @@ let dbRef = null;
 
 /* ---------- Speicher: lokal + Konto (db) ---------- */
 function loadLocal(){try{hist=JSON.parse(localStorage.getItem('chemHist')||'[]')}catch(e){hist=[]}}
-function saveLocal(){try{localStorage.setItem('chemHist',JSON.stringify(hist))}catch(e){}}
+function saveLocal(){try{localStorage.setItem('chemHist',JSON.stringify(hist))}catch(e){} if(typeof cloudSave==='function') cloudSave();}
 async function initDb(){
   try{
     const db = await window.claude?.use?.('db'); const user = await window.claude?.use?.('user');
@@ -431,7 +433,7 @@ const cardsOf = n => (((CARDS[F.id]||{})[n])||[]).map(c=>Object.assign({id:F.id+
 const allCards = () => Object.keys(CARDS[F.id]||{}).flatMap(n=>cardsOf(+n));
 const cardsFor = k => /^s\d+$/.test(k)?cardsOf(+k.slice(1)):(k==='bm'||k==='fl')?allCards().filter(c=>isM(c.id,k[0])):[];
 let box={}; try{box=JSON.parse(localStorage.getItem('cardBox')||'{}')}catch(e){}
-const saveBox=()=>{try{localStorage.setItem('cardBox',JSON.stringify(box))}catch(e){}};
+const saveBox=()=>{try{localStorage.setItem('cardBox',JSON.stringify(box))}catch(e){} cloudSave();};
 const isDue = c => !box[c.id] || box[c.id].d<=Date.now();
 const known = c => box[c.id]&&box[c.id].b>=3;
 function cardBox(k){
@@ -506,7 +508,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='b'||e.key==='f'){togM(fs.queue[0].id,e.key);flash()}
 });
 
-function render(){ if(!st&&!fs) (F?home():faecher()); }
+function render(){ if(!sess) return loginView(); if(!st&&!fs) (F?home():faecher()); }
 /* ---------- Fächer ---------- */
 function faecher(){
   F=null; window.scrollTo(0,0);
@@ -517,6 +519,7 @@ function faecher(){
   }).join('');
   app.innerHTML = `
   <header class="band top"><div class="wrap">
+    <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&sess.email||'')} ${syncOk?'· ☁️ synchronisiert':''}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer · 1. Semester</h1>
     <p>Ruhr-Universität Bochum, WS 2026/27. Wähle ein Fach. Alle Klausuren: Anfang Februar 2027, bestanden ab 60 %.</p>
     <div class="stats">
@@ -527,10 +530,106 @@ function faecher(){
   </div></header>
   <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
+  const lo=document.getElementById('lo'); if(lo) lo.onclick=logout;
 }
+
+/* ---------- Konto (Supabase, ohne Bibliothek) ---------- */
+const SB_URL='https://mmkvomucayfplpdldaza.supabase.co', SB_KEY='sb_publishable__uuqgosaiZxJvBaGf5YgqA_AY9OD4dt';
+let sess=null; try{sess=JSON.parse(localStorage.getItem('sb_sess')||'null')}catch(e){}
+const saveSess=()=>{try{sess?localStorage.setItem('sb_sess',JSON.stringify(sess)):localStorage.removeItem('sb_sess')}catch(e){}};
+async function sbAuth(path,body,method,token){
+  const r=await fetch(SB_URL+'/auth/v1/'+path,{method:method||'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json',...(token?{'Authorization':'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});
+  let j={}; try{j=await r.json()}catch(e){}
+  if(!r.ok) throw new Error(j.msg||j.error_description||j.message||j.error||('Fehler '+r.status));
+  return j;
+}
+function setSess(j){ sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id,email:j.user&&j.user.email}; saveSess(); }
+async function token(){
+  if(!sess) return null;
+  if(sess.exp-Date.now()<120000){ try{ const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:sess.rt}); setSess(j);}catch(e){ if(/invalid|not found|revoked|expired/i.test(e.message)){sess=null;saveSess();} return null;} }
+  return sess.at;
+}
+async function rest(path,opt){
+  const t=await token(); if(!t) throw new Error('nicht angemeldet');
+  const r=await fetch(SB_URL+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({'apikey':SB_KEY,'Authorization':'Bearer '+t,'Content-Type':'application/json'},(opt&&opt.headers)||{})}));
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){} throw new Error(m||('Fehler '+r.status));}
+  return r.status===204?null:r.json().catch(()=>null);
+}
+let pushT=null, syncOk=false;
+function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{hist:hist.slice(-600),box,marks},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+async function cloudLoad(){
+  try{
+    const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
+    const d=rows&&rows[0]&&rows[0].data; syncOk=true;
+    if(d){
+      const ids=new Set(hist.map(h=>h.id)); (d.hist||[]).forEach(h=>{if(!ids.has(h.id))hist.push(h)}); hist.sort((a,b)=>a.d<b.d?-1:1);
+      Object.entries(d.box||{}).forEach(([k,v])=>{ if(!box[k]||v.d>box[k].d) box[k]=v });
+      marks=Object.assign({},marks,d.marks||{});
+      saveLocal(); saveBox(); try{localStorage.setItem('marks',JSON.stringify(marks))}catch(e){}
+    }
+    cloudSave();
+  }catch(e){syncOk=false}
+}
+function startApp(){
+  if(!sess){ return loginView(); }
+  try{ const ou=localStorage.getItem('sb_uid'); if(ou&&ou!==sess.uid){ hist=[];box={};marks={}; localStorage.setItem('chemHist','[]');localStorage.setItem('cardBox','{}');localStorage.setItem('marks','{}');} localStorage.setItem('sb_uid',sess.uid); }catch(e){}
+  let l=null;try{l=new URLSearchParams(location.search).get('fach')}catch(e){}
+  if(l&&FA.some(f=>f.id===l&&!f.soon)){useF(l);home()}else faecher();
+  cloudLoad().then(()=>{ if(!st&&!fs) render(); });
+}
+let lv={t:'in',msg:'',err:false,busy:false};
+function loginView(){
+  F=null;
+  const T=lv.t;
+  app.innerHTML=`<header class="band top"><div class="wrap"><h1>Medizin-Trainer · 1. Semester</h1><p>Ruhr-Universität Bochum · Bitte melde dich an. <span class="arw">سجّل دخول عشان تكمل</span></p></div></header>
+  <section class="band"><div class="wrap" style="max-width:520px">
+    <div class="panel">
+      ${T==='new'?'':`<div class="seg" style="margin-bottom:14px"><button data-t="in" aria-pressed="${T==='in'}">Anmelden</button><button data-t="up" aria-pressed="${T==='up'}">Registrieren</button></div>`}
+      <form id="lf" autocomplete="on">
+        ${T==='new'?`<div class="lbl">Neues Passwort festlegen</div>`:`<div class="lbl">E-Mail</div><input class="inp" id="em" type="email" autocomplete="email" required value="${esc(lv.em||'')}">`}
+        ${T==='fg'?'':`<div class="lbl">${T==='new'?'Neues ':''}Passwort</div><input class="inp" id="pw" type="password" minlength="6" autocomplete="${T==='in'?'current-password':'new-password'}" required>`}
+        ${T==='up'?`<div class="lbl">Einladungscode <span class="arw">(كود الدعوة)</span></div><input class="inp" id="cd" type="text" autocomplete="off" required>`:''}
+        <button class="big" style="width:100%;margin-top:16px" >${T==='in'?'Anmelden':T==='up'?'Konto erstellen':T==='fg'?'Link zum Zurücksetzen senden':'Passwort speichern'}</button>
+      </form>
+      ${lv.msg?`<p style="margin-top:14px;color:${lv.err?'var(--bad)':'var(--ok)'};font-weight:600">${esc(lv.msg)}</p>`:''}
+      ${T==='in'?`<p style="margin-top:14px"><button class="ghost" id="fg" style="min-height:40px">Passwort vergessen?</button></p>`:''}
+      ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
+    </div>
+  </div></section>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
+  const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
+  const bk=document.getElementById('bk'); if(bk) bk.onclick=()=>{lv={t:'in',msg:''};loginView()};
+  document.getElementById('lf').onsubmit=async e=>{
+    e.preventDefault(); const v=id=>{const x=document.getElementById(id);return x?x.value.trim():''};
+    const em=v('em'), pw=(document.getElementById('pw')||{}).value||'', cd=v('cd');
+    const btn=e.target.querySelector('button.big'); btn.disabled=true; btn.textContent='Bitte warten …'; lv.em=em;
+    try{
+      if(T==='in'){ setSess(await sbAuth('token?grant_type=password',{email:em,password:pw})); lv={t:'in',msg:''}; return startApp(); }
+      if(T==='up'){ const j=await sbAuth('signup',{email:em,password:pw,data:{code:cd}});
+        if(j.access_token){ setSess(j); lv={t:'in',msg:''}; return startApp(); }
+        lv={t:'in',em,msg:'Konto erstellt! Bestätige deine E-Mail (Link im Postfach) und melde dich dann an.'}; }
+      if(T==='fg'){ await sbAuth('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:em}); lv={t:'in',msg:'Falls ein Konto existiert, ist ein Link unterwegs. Schau in dein Postfach.'}; }
+      if(T==='new'){ await sbAuth('user',{password:pw},'PUT',sess&&sess.at); lv={t:'in',msg:''}; return startApp(); }
+    }catch(err){
+      let m=err.message||'';
+      if(/Database error|saving new user|Einladungscode/i.test(m)) m='Falscher Einladungscode. (الكود غلط)';
+      else if(/Invalid login/i.test(m)) m='E-Mail oder Passwort falsch. (الإيميل أو الباسورد غلط)';
+      else if(/already registered|already exists/i.test(m)) m='Diese E-Mail hat schon ein Konto – bitte anmelden.';
+      else if(/at least|Password should/i.test(m)) m='Passwort zu kurz (mindestens 6 Zeichen).';
+      else if(/not confirmed/i.test(m)) m='Bitte zuerst die E-Mail bestätigen (Link im Postfach).';
+      else if(/Failed to fetch|NetworkError/i.test(m)) m='Keine Verbindung zum Server. Internet prüfen.';
+      lv={t:T,msg:m,err:true,em};
+    }
+    loginView();
+  };
+}
+async function logout(){ try{ if(sess) await sbAuth('logout',null,'POST',sess.at) }catch(e){} sess=null; saveSess(); st=null; fs=null; lv={t:'in',msg:'Abgemeldet.'}; loginView(); }
+// Rückkehr vom Passwort-Link (#access_token=…&type=recovery)
+(()=>{ try{ const h=new URLSearchParams(location.hash.slice(1)); if(h.get('access_token')){ sess={at:h.get('access_token'),rt:h.get('refresh_token'),exp:Date.now()+(+h.get('expires_in')||3600)*1000,uid:null,email:null};
+  try{const p=JSON.parse(atob(sess.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));sess.uid=p.sub;sess.email=p.email}catch(e){}
+  saveSess(); history.replaceState(null,'',location.pathname+location.search); if(h.get('type')==='recovery') lv={t:'new',msg:''}; } }catch(e){} })();
 loadLocal();
-(()=>{let l=null;try{l=new URLSearchParams(location.search).get('fach')}catch(e){} if(l&&FA.some(f=>f.id===l&&!f.soon)){useF(l);home()}else faecher();})();
-initDb();
+if(lv.t==='new') loginView(); else startApp();
 }
 </script>
 </body>
