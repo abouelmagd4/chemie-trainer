@@ -1,0 +1,404 @@
+[
+{
+"q": "In welcher Reihenfolge verläuft die Blutbildung vor der Geburt?",
+"o": [
+"Dottersack → Leber/Milz → Knochenmark",
+"Leber → Dottersack → Knochenmark",
+"Knochenmark → Leber → Milz",
+"Milz → Dottersack → Knochenmark",
+"Thymus → Leber → Knochenmark"
+],
+"a": 0,
+"e": "Megaloblastisch (Dottersack, ab 3. SSW) → hepatolienal (ab 6. SSW) → medullär (ab 5. Monat).",
+"qa": "ترتيب تكوين الدم قبل الولادة؟",
+"oa": [
+"كيس المح ← الكبد/الطحال ← النخاع",
+"الكبد ← كيس المح ← النخاع",
+"النخاع ← الكبد ← الطحال",
+"الطحال ← كيس المح ← النخاع",
+"الثيموس ← الكبد ← النخاع"
+],
+"ea": "كيس المح (أسبوع 3) ← الكبد/الطحال (أسبوع 6) ← النخاع (شهر 5)."
+},
+{
+"q": "Ab wann ist das Knochenmark der Hauptort der Blutbildung?",
+"o": [
+"ab dem 5. Fetalmonat",
+"ab der 3. SSW",
+"ab der 6. SSW",
+"erst nach der Geburt",
+"ab dem 2. Lebensjahr"
+],
+"a": 0,
+"e": "Medulläre Phase ab dem 5. Monat, lebenslang.",
+"qa": "النخاع بيبقى المكان الأساسي من إمتى؟",
+"oa": [
+"من الشهر الخامس",
+"من الأسبوع 3",
+"من الأسبوع 6",
+"بعد الولادة بس",
+"من السنة التانية"
+],
+"ea": "المرحلة النخاعية من الشهر 5 وطول العمر."
+},
+{
+"q": "Welches Hämoglobin ist typisch für den Fetus?",
+"o": [
+"HbF = α2γ2",
+"HbA = α2β2",
+"HbS",
+"HbA2 = α2δ2",
+"HbF = α2β2"
+],
+"a": 0,
+"e": "HbF bindet O₂ stärker; nach der Geburt Switch zu HbA (α2β2).",
+"qa": "أنهي هيموجلوبين بتاع الجنين؟",
+"oa": [
+"HbF = α2γ2",
+"HbA = α2β2",
+"HbS",
+"HbA2 = α2δ2",
+"HbF = α2β2"
+],
+"ea": "HbF بيمسك الأكسجين أقوى؛ بعد الولادة بيتحول لـ HbA."
+},
+{
+"alt": "Altklausur",
+"q": "Welche Aussage zu Knochen ist richtig?",
+"o": [
+"Rotes Knochenmark liegt beim Erwachsenen im Röhrenknochen bevorzugt in der Spongiosa der Epiphysen.",
+"Beim Erwachsenen ist die Diaphyse mit rotem Knochenmark gefüllt.",
+"Gelbes Knochenmark ist der Hauptort der Hämatopoese.",
+"Beim Neugeborenen enthalten nur Wirbel rotes Knochenmark.",
+"Rotes Knochenmark fehlt beim Erwachsenen im Becken."
+],
+"a": 0,
+"e": "Erwachsene: rotes Mark in platten Knochen, Wirbeln, Rippen, Sternum, Ilium, proximalen Epiphysen von Humerus/Femur.",
+"qa": "العضم – أنهي صح؟",
+"oa": [
+"النخاع الأحمر عند الكبير في العضمة الطويلة غالباً في إسفنجية الـ Epiphysen.",
+"عند الكبير الـ Diaphyse مليانة نخاع أحمر.",
+"النخاع الأصفر هو المكان الأساسي لتكوين الدم.",
+"عند المولود الفقرات بس فيها نخاع أحمر.",
+"مفيش نخاع أحمر في الحوض عند الكبير."
+],
+"ea": "عند الكبير: عضم مفلطح، فقرات، ضلوع، قص، حوض، وأطراف Humerus/Femur القريبة."
+},
+{
+"q": "Woraus besteht das Stroma des Knochenmarks hauptsächlich?",
+"o": [
+"Retikulumzellen mit Kollagen-Typ-III-Fasern",
+"Fibroblasten mit Kollagen Typ I",
+"Chondrozyten mit Kollagen Typ II",
+"Elastische Fasern",
+"Epithelzellen mit Basallamina"
+],
+"a": 0,
+"e": "Retikuläres Bindegewebe (Kollagen III) bildet das Gerüst und die Stammzellnische.",
+"qa": "ستروما النخاع معمولة أساساً من إيه؟",
+"oa": [
+"Retikulumzellen وكولاجين III",
+"فيبروبلاست وكولاجين I",
+"خلايا غضروف وكولاجين II",
+"ألياف مرنة",
+"خلايا طلائية وBasallamina"
+],
+"ea": "نسيج شبكي (كولاجين III) هو الهيكل والعش."
+},
+{
+"q": "Welche Aussage zu den Knochenmarksinus ist richtig?",
+"o": [
+"Endothel mit Poren und unterbrochene Basallamina",
+"kontinuierliches Endothel mit dicker Basallamina",
+"Sie besitzen eine dicke Media aus glatter Muskulatur",
+"Die Blutbildung findet im Lumen der Sinus statt",
+"Reife Zellen gelangen über Lymphgefäße ins Blut"
+],
+"a": 0,
+"e": "Weite Sinusoide; Blutbildung zwischen ihnen; reife Zellen wandern durch die Wand (Diapedese).",
+"qa": "جيوب النخاع – أنهي صح؟",
+"oa": [
+"بطانة فيها مسام وBasallamina متقطعة",
+"بطانة متصلة وBasallamina تخينة",
+"ليها طبقة عضلات ملساء تخينة",
+"تكوين الدم بيحصل جوه الجيب",
+"الخلايا الناضجة بتوصل للدم عن طريق الليمف"
+],
+"ea": "جيوب واسعة؛ التكوين بينها؛ والخلايا بتعدي الجدار."
+},
+{
+"q": "Was liegt im Zentrum eines Erythroblastennestes?",
+"o": [
+"ein Makrophage",
+"ein Megakaryozyt",
+"eine Fettzelle",
+"ein Osteoklast",
+"eine Plasmazelle"
+],
+"a": 0,
+"e": "Der zentrale Makrophage liefert Eisen und phagozytiert die ausgestoßenen Kerne.",
+"qa": "إيه اللي في نص عش الإريثروبلاست؟",
+"oa": [
+"ماكروفاج",
+"ميجاكاريوسايت",
+"خلية دهن",
+"أوستيوكلاست",
+"بلازما سيل"
+],
+"ea": "الماكروفاج بيدي حديد وياكل الأنوية."
+},
+{
+"q": "Wofür eignet sich eine Knochenmark-Stanzbiopsie besonders im Vergleich zum Aspirat?",
+"o": [
+"Beurteilung der Lage und Architektur der Zellen (Histologie)",
+"Beurteilung feiner Zelldetails im Ausstrich",
+"Bestimmung der Blutgruppe",
+"Messung des Hämoglobins",
+"Zählung der Retikulozyten im Blut"
+],
+"a": 0,
+"e": "Aspirat → Ausstrich (Zytologie); Stanze → Histologie (Lage, Zellreichtum, Fett, Fasern).",
+"qa": "الـ Stanzbiopsie أحسن من السحب في إيه؟",
+"oa": [
+"نشوف ترتيب الخلايا والبنية (هيستولوجي)",
+"نشوف تفاصيل الخلية في المسحة",
+"فصيلة الدم",
+"قياس الهيموجلوبين",
+"عد الريتيكولوسايت في الدم"
+],
+"ea": "السحب ← مسحة؛ الأسطوانة ← هيستولوجي وترتيب."
+},
+{
+"q": "Welche Zellen gehen aus dem gemeinsamen lymphatischen Vorläufer (CLP) hervor?",
+"o": [
+"B-, T- und NK-Zellen",
+"Erythrozyten und Thrombozyten",
+"Monozyten und Makrophagen",
+"Neutrophile Granulozyten",
+"Mastzellen und Basophile"
+],
+"a": 0,
+"e": "CMP → Ery, Thrombo, Granulo, Mono; CLP → B, T, NK.",
+"qa": "الـ CLP بيطلّع إيه؟",
+"oa": [
+"B وT وNK",
+"حمرا وصفايح",
+"مونوسايت وماكروفاج",
+"نيوتروفيل",
+"ماست وبازوفيل"
+],
+"ea": "CMP ← حمرا/صفايح/محببة/مونو؛ CLP ← B/T/NK."
+},
+{
+"alt": "HK 24/25",
+"q": "Welche Aussage zur Regeneration von Geweben trifft zu?",
+"o": [
+"Darmepithelzellen werden nach 2–4 Tagen durch Stammzellen aus den Krypten ersetzt.",
+"Blutzellen regenerieren aus mesenchymalen Stammzellen im Knochenmark.",
+"Fettgewebe enthält keine Stammzellen.",
+"Zellen des Stratum basale der Epidermis sind pluripotent.",
+"Satellitenzellen regenerieren Herzmuskelzellen."
+],
+"a": 0,
+"e": "Blutzellen stammen aus hämatopoetischen Stammzellen; Satellitenzellen nur im Skelettmuskel.",
+"qa": "التجدد – أنهي صح؟",
+"oa": [
+"بطانة الأمعاء بتتجدد كل 2–4 أيام من خلايا جذعية في الـ Krypten.",
+"خلايا الدم بتتجدد من خلايا جذعية ميزنكيمية.",
+"الدهن مفيهوش خلايا جذعية.",
+"الـ Stratum basale خلاياه pluripotent.",
+"الـ Satellitenzellen بتجدد عضلة القلب."
+],
+"ea": "خلايا الدم من الجذعية المكوّنة للدم؛ والساتيلايت في العضلات الهيكلية بس."
+},
+{
+"q": "Welche Zelle ist das letzte Stadium der Erythropoese mit Zellkern?",
+"o": [
+"orthochromatischer Erythroblast (Normoblast)",
+"Proerythroblast",
+"Retikulozyt",
+"basophiler Erythroblast",
+"Myelozyt"
+],
+"a": 0,
+"e": "Normoblast stößt den Kern aus → Retikulozyt (ohne Kern, mit RNA-Resten).",
+"qa": "آخر مرحلة في الحمرا ليها نواة؟",
+"oa": [
+"Normoblast",
+"Proerythroblast",
+"Retikulozyt",
+"basophiler Erythroblast",
+"Myelozyt"
+],
+"ea": "الـ Normoblast بيرمي النواة ← Retikulozyt."
+},
+{
+"q": "Welches Merkmal kennzeichnet den Proerythroblasten?",
+"o": [
+"großer Kern mit Nukleolen und stark basophiles Zytoplasma",
+"kleiner pyknotischer Kern und rotes Zytoplasma",
+"kein Kern, RNA-Reste",
+"bohnenförmiger Kern mit spezifischen Granula",
+"gelappter polyploider Kern"
+],
+"a": 0,
+"e": "Unreife Zellen: groß, Nukleolen, viele Ribosomen (blau).",
+"qa": "إيه اللي يميز الـ Proerythroblast؟",
+"oa": [
+"نواة كبيرة فيها نويات وسيتوبلازم أزرق غامق",
+"نواة صغيرة منكمشة وسيتوبلازم أحمر",
+"من غير نواة وفيه RNA",
+"نواة فولة وحبيبات مميزة",
+"نواة مفصصة polyploid"
+],
+"ea": "الصغيرة: كبيرة، نويات، ريبوسومات كتير."
+},
+{
+"q": "Wo wird Erythropoetin (EPO) hauptsächlich gebildet?",
+"o": [
+"Niere",
+"Leber",
+"Knochenmark",
+"Milz",
+"Thymus"
+],
+"a": 0,
+"e": "Bei O₂-Mangel bildet die Niere EPO → Erythropoese ↑ (renale Anämie bei Niereninsuffizienz).",
+"qa": "الـ EPO بيتعمل فين أساساً؟",
+"oa": [
+"الكلية",
+"الكبد",
+"النخاع",
+"الطحال",
+"الثيموس"
+],
+"ea": "الكلية لما الأكسجين يقل؛ عشان كده أنيميا في الفشل الكلوي."
+},
+{
+"q": "In welchem Stadium der Granulopoese erscheinen erstmals die spezifischen Granula?",
+"o": [
+"Myelozyt",
+"Myeloblast",
+"Promyelozyt",
+"Metamyelozyt",
+"Stabkerniger"
+],
+"a": 0,
+"e": "Promyelozyt: Azurgranula; Myelozyt: spezifische Granula (neutro/eo/baso unterscheidbar).",
+"qa": "الحبيبات المميزة بتظهر أول مرة في أنهي مرحلة؟",
+"oa": [
+"Myelozyt",
+"Myeloblast",
+"Promyelozyt",
+"Metamyelozyt",
+"Stabkerniger"
+],
+"ea": "Promyelozyt: أزور؛ Myelozyt: مميزة."
+},
+{
+"alt": "NK 18/19",
+"q": "Welche Zelle ist die größte Zelle des Knochenmarks?",
+"o": [
+"Megakaryozyt",
+"Proerythroblast",
+"Myeloblast",
+"Fettzelle",
+"Plasmazelle"
+],
+"a": 0,
+"e": "Megakaryozyt: bis 100 µm, gelappter polyploider Kern (meist 16n).",
+"qa": "أكبر خلية في النخاع؟",
+"oa": [
+"Megakaryozyt",
+"Proerythroblast",
+"Myeloblast",
+"خلية دهن",
+"بلازما سيل"
+],
+"ea": "لحد 100 µm، نواة مفصصة polyploid."
+},
+{
+"q": "Wie entsteht der polyploide Kern des Megakaryozyten?",
+"o": [
+"Endomitose: DNA-Replikation ohne Zellteilung",
+"Fusion mehrerer Monozyten",
+"Fusion von Myoblasten",
+"Amitose",
+"Meiose"
+],
+"a": 0,
+"e": "Osteoklasten entstehen durch Fusion (viele Kerne); Megakaryozyten durch Endomitose (ein gelappter Kern).",
+"qa": "نواة الميجاكاريوسايت الـ polyploid بتيجي إزاي؟",
+"oa": [
+"Endomitose: الـ DNA بيتضاعف من غير انقسام",
+"اندماج مونوسايت",
+"اندماج ميوبلاست",
+"Amitose",
+"انقسام اختزالي"
+],
+"ea": "الأوستيوكلاست اندماج؛ الميجاكاريوسايت Endomitose."
+},
+{
+"q": "Was enthalten die δ-Granula (dense bodies) der Thrombozyten?",
+"o": [
+"Ca²⁺, Serotonin, Histamin, ADP",
+"von-Willebrand-Faktor und Fibrinogen",
+"Hämoglobin",
+"Myeloperoxidase",
+"Heparin und IgE"
+],
+"a": 0,
+"e": "α-Granula: PF4, vWF, Gerinnungsfaktoren.",
+"qa": "حبيبات δ في الصفايح فيها إيه؟",
+"oa": [
+"Ca²⁺، سيروتونين، هيستامين، ADP",
+"vWF وفيبرينوجين",
+"هيموجلوبين",
+"Myeloperoxidase",
+"هيبارين وIgE"
+],
+"ea": "حبيبات α: PF4، vWF، عوامل تجلط."
+},
+{
+"q": "Welche Struktur hält die Scheibenform des ruhenden Thrombozyten aufrecht?",
+"o": [
+"Ring aus marginalen Mikrotubuli",
+"Spektrin-Netz",
+"Intermediärfilamente",
+"Zellkern",
+"Kollagenfasern"
+],
+"a": 0,
+"e": "Marginale Mikrotubuli im Hyalomer; aktiviert → kugelig mit Pseudopodien.",
+"qa": "إيه اللي بيحافظ على شكل القرص في الصفيحة؟",
+"oa": [
+"حلقة Mikrotubuli على الحرف",
+"شبكة Spektrin",
+"Intermediärfilamente",
+"النواة",
+"ألياف كولاجين"
+],
+"ea": "Mikrotubuli في الـ Hyalomer."
+},
+{
+"q": "Was ist der erste Schritt der Blutstillung durch Thrombozyten?",
+"o": [
+"Adhäsion an freiliegendes Kollagen (über vWF)",
+"Aggregation",
+"Fibrinbildung",
+"Freisetzung der Granula",
+"Gefäßkontraktion"
+],
+"a": 0,
+"e": "Adhäsion → Freisetzung → Aggregation → Gefäßkontraktion → Gerinnung.",
+"qa": "أول خطوة في وقف النزيف بالصفايح؟",
+"oa": [
+"الالتصاق بالكولاجين المكشوف (vWF)",
+"التجمع",
+"تكوين الفيبرين",
+"إفراز الحبيبات",
+"انقباض الوعا"
+],
+"ea": "التصاق ← إفراز ← تجمع ← انقباض ← تجلط."
+}
+]
