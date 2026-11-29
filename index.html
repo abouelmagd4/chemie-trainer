@@ -457,13 +457,27 @@ function setup(k){
   document.getElementById('go').onclick=()=>{
     let list = qs.filter(q=>opt.f==='alle'||(opt.f==='alt'?q.alt:!q.alt));
     if(!list.length){list=qs} if(!list.length) return;
-    if(opt.n>0&&opt.n<list.length){const pick=new Set(shuffle(list).slice(0,opt.n));list=list.filter(q=>pick.has(q))}
+    if(opt.n>0&&opt.n<list.length){const pick=spread(list,opt.n);list=list.filter(q=>pick.has(q))}
     start(k, list);
   };
   window.scrollTo(0,0);
 }
 
 /* ---------- Quiz ---------- */
+/* Auswahl über das ganze Thema verteilt: pro Vorlesung anteilig, innerhalb der Vorlesung gleichmäßig von Anfang bis Ende */
+function spread(list,n){
+  const g=new Map(); list.forEach(q=>{const k=q.s??0; if(!g.has(k)) g.set(k,[]); g.get(k).push(q)});
+  const grp=[...g.values()], tot=list.length;
+  let alloc=grp.map(a=>Math.floor(n*a.length/tot));
+  if(n>=grp.length) alloc=alloc.map(x=>Math.max(1,x));
+  let rest=n-alloc.reduce((a,b)=>a+b,0);
+  const ord=shuffle(grp.map((_,i)=>i)).sort((i,j)=>(n*grp[j].length/tot-alloc[j])-(n*grp[i].length/tot-alloc[i]));
+  for(let t=0;rest>0&&t<ord.length*4;t++){const i=ord[t%ord.length]; if(alloc[i]<grp[i].length){alloc[i]++;rest--}}
+  while(rest<0){const i=alloc.indexOf(Math.max(...alloc)); alloc[i]--; rest++}
+  const out=new Set();
+  grp.forEach((a,gi)=>{const m=Math.min(alloc[gi],a.length); for(let i=0;i<m;i++){const lo=Math.floor(i*a.length/m), hi=Math.floor((i+1)*a.length/m); out.add(a[lo+Math.floor(Math.random()*Math.max(1,hi-lo))])}});
+  return out;
+}
 function start(k, list){
   const qs = opt.sh ? shuffle(list) : list.slice();
   st = {k, m:opt.m, items: qs.map(q=>({q, ord: opt.sh?shuffle(q.o.map((_,i)=>i)):q.o.map((_,i)=>i), ans:null, ar:false})), i:0, warn:false};
@@ -748,7 +762,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 21:30</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 21:45</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
