@@ -638,7 +638,7 @@ const MOTI=[
  ['مش لازم تبقى مثالي، لازم بس تكمّل.','']];
 const DHIKR=['أستغفر الله العظيم وأتوب إليه','لا حول ولا قوة إلا بالله','لا إله إلا الله وحده لا شريك له','اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ','سبحان الله وبحمده، سبحان الله العظيم','سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته','الحمد لله رب العالمين','الله أكبر','حسبي الله لا إله إلا هو، عليه توكلت','رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا'];
 let dhI=0, dhC={}; try{dhI=+(localStorage.getItem('dhI')||0)%DHIKR.length; dhC=JSON.parse(localStorage.getItem('dhC')||'{}')}catch(e){}
-const dhSave=()=>{try{localStorage.setItem('dhI',dhI);localStorage.setItem('dhC',JSON.stringify(dhC))}catch(e){}};
+const dhSave=()=>{try{localStorage.setItem('dhI',dhI);localStorage.setItem('dhC',JSON.stringify(dhC))}catch(e){} if(typeof cloudSave==='function') cloudSave();};
 const dhikrHTML=()=>`<div class="dhikr" id="dhikr"><button class="dtap" id="dtap" aria-label="Zählen"><span class="dt">${DHIKR[dhI]}</span><span class="dc" id="dc">${dhC[dhI]||0}</span></button><div class="dbtns"><button id="dnext" aria-label="Nächster Dhikr" title="الذكر اللي بعده">‹</button><button id="dreset" aria-label="Zurücksetzen" title="تصفير العداد">↺</button></div></div>`;
 function bindDhikr(){
   const t=document.getElementById('dtap'); if(!t) return;
@@ -698,7 +698,7 @@ async function rest(path,opt){
   return r.status===204?null:r.json().catch(()=>null);
 }
 let pushT=null, syncOk=false;
-function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{hist:hist.slice(-600),box,marks},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{})},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
@@ -707,6 +707,7 @@ async function cloudLoad(){
       const ids=new Set(hist.map(h=>h.id)); (d.hist||[]).forEach(h=>{if(!ids.has(h.id))hist.push(h)}); hist.sort((a,b)=>a.d<b.d?-1:1);
       Object.entries(d.box||{}).forEach(([k,v])=>{ if(!box[k]||v.d>box[k].d) box[k]=v });
       marks=Object.assign({},marks,d.marks||{});
+      if(d.dhC&&typeof dhC!=='undefined'){ Object.entries(d.dhC).forEach(([k,v])=>{ if(!dhC[k]||v>dhC[k]) dhC[k]=v }); try{localStorage.setItem('dhC',JSON.stringify(dhC))}catch(e){} }
       saveLocal(); saveBox(); try{localStorage.setItem('marks',JSON.stringify(marks))}catch(e){}
     }
     cloudSave();
@@ -715,7 +716,7 @@ async function cloudLoad(){
 function startApp(){
   setTimeout(()=>typeof pDraw==='function'&&pDraw(),0);
   if(!sess){ return loginView(); }
-  try{ const ou=localStorage.getItem('sb_uid'); if(ou&&ou!==sess.uid){ hist=[];box={};marks={}; localStorage.setItem('chemHist','[]');localStorage.setItem('cardBox','{}');localStorage.setItem('marks','{}');} localStorage.setItem('sb_uid',sess.uid); }catch(e){}
+  try{ const ou=localStorage.getItem('sb_uid'); if(ou&&ou!==sess.uid){ hist=[];box={};marks={}; localStorage.setItem('chemHist','[]');localStorage.setItem('cardBox','{}');localStorage.setItem('marks','{}'); localStorage.setItem('dhC','{}'); if(typeof dhC!=='undefined'){for(const k in dhC) delete dhC[k];}} localStorage.setItem('sb_uid',sess.uid); }catch(e){}
   let l=null;try{l=new URLSearchParams(location.search).get('fach')}catch(e){}
   if(l&&FA.some(f=>f.id===l&&!f.soon)){useF(l);home()}else faecher();
   cloudLoad().then(()=>{ if(!st&&!fs) render(); });
@@ -739,7 +740,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 06:15</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 16:10</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
