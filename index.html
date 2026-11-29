@@ -293,6 +293,9 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .vprog{float:right;color:var(--mute);font-weight:500}.vmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.vmeta b{flex:1;min-width:160px}.var{font-family:Amiri,serif;color:var(--mute)}
 .vdone{font-size:13px;padding:6px 12px}.vdone.on{background:#e3f4ea;border-color:#2f8a5b;color:#1f6b44}
 .vlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.vit{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line)}.vit.on{border-color:var(--gold,#f2b544);background:rgba(242,181,68,.15);font-weight:600}.vit small{margin-left:auto;color:var(--mute)}
+.vgrp{margin-top:12px}.vgh{font-weight:700;font-size:14px;margin:12px 0 6px;color:var(--ink)}.vgh span{font-family:Amiri,serif;font-weight:400;color:var(--mute);margin-left:6px}
+.vlec{margin-bottom:14px}.vlh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tile.vidt{border-color:#f2b544}.tile.vidt .sym{color:#f2b544}
 .vbadge{background:#f2b544;color:#1b2a6b;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:6px}
 .qvbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:0;background:#1b2a6b;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}.qvbtn span{font-family:Amiri,serif;color:#f2b544;font-weight:400}
 .qvmod{position:fixed;inset:0;background:rgba(10,16,45,.72);z-index:1000;display:flex;align-items:center;justify-content:center;padding:14px}
@@ -371,7 +374,7 @@ function home(){
   const tiles = S.map(s=>{
     const k='s'+s.n, qs=pool(k), b=best(k), n=att(k).length;
     if(s.soon||!qs.length) return `<div class="tile soon" aria-disabled="true"><span class="no">${F.unit} ${s.n}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">kommt bald</span></div>`;
-    return `<button class="tile" data-k="${k}"><span class="no">${F.unit} ${s.n}${vidsOf(s.n).length?' <span class="vbadge">▶ Video</span>':''}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">${qs.length} Fragen · <span class="star">★</span> ${qs.filter(q=>q.alt).length}${cardsOf(s.n).length?' · 🃏 '+cardsOf(s.n).length:''}${n?` · Bestes ${b} %`:''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
+    return `<button class="tile" data-k="${k}"><span class="no">${F.unit} ${s.n}${vidsOf(s.n).length?` <span class="vbadge">▶ ${vidsOf(s.n).length} Video${vidsOf(s.n).length>1?'s':''}</span>`:''}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">${qs.length} Fragen · <span class="star">★</span> ${qs.filter(q=>q.alt).length}${cardsOf(s.n).length?' · 🃏 '+cardsOf(s.n).length:''}${n?` · Bestes ${b} %`:''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
   }).join('');
   const recent = fh().slice(-8).reverse();
   const ready = S.filter(s=>!s.soon&&pool('s'+s.n).length).length;
@@ -393,6 +396,7 @@ function home(){
       <button class="tile mix" data-k="mix"><span class="no">Gemischt</span><span class="sym">∑</span><span class="nm">Alle ${F.units}</span><span class="sb">Klausur-Simulation</span><span class="meta">${Q.length} Fragen${best('mix')!==null?' · Bestes '+best('mix')+' %':''}</span></button>
       <button class="tile pick" id="pick"><span class="no">Eigene Auswahl</span><span class="sym">+</span><span class="nm">Mehrere ${F.units}</span><span class="sb">z. B. 3 + 5 + 6</span><span class="meta">selbst zusammenstellen</span></button>
       ${nAlt?`<button class="tile alt" data-k="alt"><span class="no">Nur Klausur</span><span class="sym">★</span><span class="nm">Nur Altfragen</span><span class="sb">alle ${F.units}</span><span class="meta">${nAlt} Fragen${best('alt')!==null?' · Bestes '+best('alt')+' %':''}</span></button>`:''}
+      ${allVids().length?`<button class="tile vidt" id="vidt"><span class="no">Erklärvideos</span><span class="sym">▶</span><span class="nm">${allVids().length} Video${allVids().length>1?'s':''}</span><span class="sb">nach ${F.units} sortiert</span></button>`:''}
       ${markTiles()}
       ${tiles}
     </div>
@@ -405,6 +409,7 @@ function home(){
   document.getElementById('backF').onclick=faecher;
   bindDhikr();
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setup(b.dataset.k));
+  const vt=document.getElementById('vidt'); if(vt) vt.onclick=videosPage;
   document.getElementById('pick').onclick=()=>picker();
   window.scrollTo(0,0);
 }
@@ -446,8 +451,8 @@ let opt = {m:'pruef', f:'alle', sh:true, n:0};
 /* ---------- Erklärvideos ---------- */
 const VIDEOS={anatomie:{7:[{p:3,t:'Das Sarkomer',ar:'الساركومير',src:'src/video/ana07-3.mp4',poster:'src/video/ana07-3.jpg',d:'1:45'}]}};
 /* Videos zu einzelnen Altfragen: Schlüssel = Anfang des Fragetexts */
-const QVID=[{f:'anatomie',m:'Glanzstreifen',src:'src/video/alt-ana07-glanz.mp4',poster:'src/video/alt-ana07-glanz.jpg',t:'Glanzstreifen – Altfrage erklärt'},
-  {f:'anatomie',m:'Welche Aussage zu den Muskeln ist falsch?',src:'src/video/alt-ana07-hzone.mp4',poster:'src/video/alt-ana07-hzone.jpg',t:'H-Zone bei Kontraktion – Altfrage erklärt'}];
+const QVID=[{f:'anatomie',n:7,m:'Glanzstreifen',src:'src/video/alt-ana07-glanz.mp4',poster:'src/video/alt-ana07-glanz.jpg',t:'Glanzstreifen – Altfrage erklärt',d:'1:21'},
+  {f:'anatomie',n:7,m:'Welche Aussage zu den Muskeln ist falsch?',src:'src/video/alt-ana07-hzone.mp4',poster:'src/video/alt-ana07-hzone.jpg',t:'H-Zone bei Kontraktion – Altfrage erklärt',d:'0:59'}];
 const qVid=q=>QVID.find(v=>(!F||v.f===F.id)&&q&&q.q&&q.q.includes(v.m));
 const qVidBtn=q=>{ const v=qVid(q); return v?`<button class="qvbtn" data-qv="${QVID.indexOf(v)}">🎬 Video-Erklärung <span>شرح بالفيديو</span></button>`:''; };
 function openQVid(i){ const v=QVID[i]; if(!v) return; const w=document.createElement('div'); w.className='qvmod';
@@ -455,16 +460,33 @@ function openQVid(i){ const v=QVID[i]; if(!v) return; const w=document.createEle
   document.body.appendChild(w); const close=()=>{ const vd=w.querySelector('video'); try{vd.pause()}catch(e){} w.remove(); };
   w.querySelector('#qvx').onclick=close; w.onclick=e=>{ if(e.target===w) close(); }; }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-qv]'); if(b){ e.preventDefault(); e.stopPropagation(); openQVid(+b.dataset.qv); } },true);
-const vidsOf=(n)=>(VIDEOS[F.id]&&VIDEOS[F.id][n])||[];
+const vidsOf=(n)=>((VIDEOS[F.id]&&VIDEOS[F.id][n])||[]).concat(QVID.filter(v=>v.f===F.id&&v.n===n).map(v=>({alt:1,t:v.t.replace(' – Altfrage erklärt',''),src:v.src,poster:v.poster,d:v.d||''})));
 let vSel={};
+const allVids=()=>{ const out=[]; (S||[]).forEach(x=>vidsOf(x.n).forEach(v=>out.push(Object.assign({n:x.n,ln:x.name},v)))); return out; };
+const vSeen=()=>{ try{return JSON.parse(localStorage.getItem('vseen')||'{}')}catch(e){return {}} };
+const vRow=(x,j,on,seen)=>`<button class="vit${on?' on':''}" data-vi="${j}"><span>${seen[x.src]?'✓':'▶'}</span>${x.alt?esc(x.t):'Teil '+x.p+' · '+esc(x.t)}<small>${x.d||''}</small></button>`;
 function videoBox(k){
   if(!/^s\d+$/.test(k)) return ''; const n=+k.slice(1), V=vidsOf(n); if(!V.length) return '';
-  let seen={}; try{seen=JSON.parse(localStorage.getItem('vseen')||'{}')}catch(e){}
-  const i=Math.min(vSel[F.id+n]||0,V.length-1), v=V[i], done=V.filter(x=>seen[x.src]).length;
-  return `<div class="panel vbox"><div class="lbl">🎓 Erklärvideo${V.length>1?'s':''} <span class="vprog">${done} / ${V.length} ✓</span></div>
+  const seen=vSeen(), i=Math.min(vSel[F.id+n]||0,V.length-1), v=V[i], done=V.filter(x=>seen[x.src]).length;
+  const parts=V.map((x,j)=>[x,j]).filter(([x])=>!x.alt), alts=V.map((x,j)=>[x,j]).filter(([x])=>x.alt);
+  return `<div class="panel vbox"><div class="lbl">🎬 Videos zu ${F.unit} ${n} <span class="vprog">${done} / ${V.length} ✓</span></div>
     <video id="vid" controls playsinline webkit-playsinline preload="metadata" poster="${v.poster||''}" src="${v.src}"></video>
-    <div class="vmeta"><b>Teil ${v.p} · ${esc(v.t)}</b>${v.ar?` <span class="var">${esc(v.ar)}</span>`:''}<button class="ghost vdone${seen[v.src]?' on':''}" id="vdone">${seen[v.src]?'✓ gesehen':'als gesehen markieren'}</button></div>
-    ${V.length>1?`<div class="vlist">${V.map((x,j)=>`<button class="vit${j===i?' on':''}" data-vi="${j}"><span>${seen[x.src]?'✓':'▶'}</span>Teil ${x.p} · ${esc(x.t)}<small>${x.d||''}</small></button>`).join('')}</div>`:''}</div>`;
+    <div class="vmeta"><b>${v.alt?'★ ':'Teil '+v.p+' · '}${esc(v.t)}</b>${v.ar?` <span class="var">${esc(v.ar)}</span>`:''}<button class="ghost vdone${seen[v.src]?' on':''}" id="vdone">${seen[v.src]?'✓ gesehen':'als gesehen markieren'}</button></div>
+    ${parts.length?`<div class="vgrp"><div class="vgh">📘 Erklärvideos <span>شرح المحاضرة</span></div><div class="vlist">${parts.map(([x,j])=>vRow(x,j,j===i,seen)).join('')}</div></div>`:''}
+    ${alts.length?`<div class="vgrp"><div class="vgh">★ Altfragen erklärt <span>شرح الأسئلة القديمة</span></div><div class="vlist">${alts.map(([x,j])=>vRow(x,j,j===i,seen)).join('')}</div></div>`:''}</div>`;
+}
+function videosPage(){
+  const V=allVids(), seen=vSeen(), by={}; V.forEach(v=>{ (by[v.n]=by[v.n]||[]).push(v); });
+  app.innerHTML=`<header class="band top"><div class="wrap"><button class="ghost" id="vback" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← ${esc(F.name)}</button>
+    <h1 style="margin-top:14px">🎬 Erklärvideos</h1><p>${V.length} Videos · ${V.filter(v=>seen[v.src]).length} gesehen ✓</p></div></header>
+  <section class="band"><div class="wrap">${Object.keys(by).map(n=>{ const L=by[n], parts=L.filter(v=>!v.alt), alts=L.filter(v=>v.alt);
+    return `<div class="panel vlec"><div class="vlh"><b>${F.unit} ${n} · ${esc(L[0].ln)}</b><button class="ghost" data-open="${n}">Öffnen →</button></div>
+      ${parts.length?`<div class="vgh">📘 Erklärvideos</div><div class="vlist">${parts.map(v=>`<button class="vit" data-go="${n}" data-src="${v.src}"><span>${seen[v.src]?'✓':'▶'}</span>Teil ${v.p} · ${esc(v.t)}<small>${v.d||''}</small></button>`).join('')}</div>`:''}
+      ${alts.length?`<div class="vgh">★ Altfragen erklärt</div><div class="vlist">${alts.map(v=>`<button class="vit" data-go="${n}" data-src="${v.src}"><span>${seen[v.src]?'✓':'▶'}</span>${esc(v.t)}<small>${v.d||''}</small></button>`).join('')}</div>`:''}</div>`; }).join('')}</div></section>`;
+  document.getElementById('vback').onclick=home;
+  app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>setup('s'+b.dataset.open));
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ const n=+b.dataset.go; vSel[F.id+n]=vidsOf(n).findIndex(v=>v.src===b.dataset.src); setup('s'+n); setTimeout(()=>{ const v=document.querySelector('.vbox'); if(v) v.scrollIntoView({behavior:'smooth',block:'start'}); },60); });
+  window.scrollTo(0,0);
 }
 function bindVideo(k){
   const el=document.getElementById('vid'); if(!el) return; const n=+k.slice(1), V=vidsOf(n), i=Math.min(vSel[F.id+n]||0,V.length-1), v=V[i];
@@ -927,7 +949,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 00:50</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:10</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
