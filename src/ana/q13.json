@@ -1,0 +1,370 @@
+[
+{
+"alt": "HK 14/15",
+"q": "Welche Aussage bezüglich der vorgeburtlichen Entwicklung des Menschen ist richtig?",
+"o": [
+"Am Ende der Embryonalperiode ist der Embryo etwas mehr als 2 cm groß.",
+"Die Befruchtung ist mit dem vollständigen Eindringen des Spermiums abgeschlossen.",
+"Die Fetalzeit beginnt mit der 16. Entwicklungswoche.",
+"Die Furchungsteilungen finden in der Gebärmutter statt.",
+"Die Determination von Zellen ist morphologisch erkennbar."
+],
+"a": 0,
+"e": "Befruchtung endet mit Vorkernvereinigung; Fetalzeit ab 9. EW; Furchung in der Tube; Determination unsichtbar.",
+"qa": "التطور قبل الولادة – أنهي صح؟",
+"oa": [
+"في آخر فترة الـ Embryo طوله أكتر من 2 سم بشوية.",
+"الإخصاب بيخلص بدخول الحيوان المنوي.",
+"الـ Fetus بيبدأ أسبوع 16.",
+"الانقسامات في الرحم.",
+"الـ Determination باينة تحت الميكروسكوب."
+],
+"ea": "الإخصاب بيخلص باتحاد النواتين؛ الـ Fetus من أسبوع 9؛ الانقسامات في القناة."
+},
+{
+"q": "Bis wann reicht die Embryonalperiode?",
+"o": [
+"bis Ende der 8. Entwicklungswoche",
+"bis Ende der 4. Entwicklungswoche",
+"bis Ende der 12. Entwicklungswoche",
+"bis zur 20. SSW",
+"bis zur Geburt"
+],
+"a": 0,
+"e": "Danach Fetalperiode (9. EW bis Geburt): Wachstum und Ausreifung.",
+"qa": "فترة الـ Embryo لحد إمتى؟",
+"oa": [
+"لحد آخر أسبوع 8 تطور",
+"لحد أسبوع 4",
+"لحد أسبوع 12",
+"لحد أسبوع 20 حمل",
+"لحد الولادة"
+],
+"ea": "بعدها الـ Fetus: نمو ونضوج."
+},
+{
+"q": "Welche Zellen sind totipotent?",
+"o": [
+"Zygote und Blastomeren bis zum 8-Zell-Stadium",
+"Embryoblastzellen",
+"embryonale Stammzellen",
+"hämatopoetische Stammzellen",
+"iPS-Zellen"
+],
+"a": 0,
+"e": "Totipotent = ganzer Organismus inkl. Plazenta; ESC/iPSC/Embryoblast sind pluripotent.",
+"qa": "أنهي خلايا totipotent؟",
+"oa": [
+"الزيجوت والخلايا لحد مرحلة الـ 8",
+"خلايا الـ Embryoblast",
+"الخلايا الجذعية الجنينية",
+"الجذعية المكوّنة للدم",
+"خلايا iPS"
+],
+"ea": "totipotent = كائن كامل + مشيمة."
+},
+{
+"alt": "HK 14/15",
+"q": "Welche Aussage zu Stammzellen bzw. Blastomeren ist richtig?",
+"o": [
+"Aus differenzierten Körperzellen können durch Reprogrammierung pluripotente Stammzellen werden.",
+"Embryonale Stammzellen können aus allen drei Keimblättern gewonnen werden.",
+"Stammzellen kommen nicht in adulten Geweben vor.",
+"Beim Menschen führt der Verlust von Blastomeren in der Regel zu Fehlbildungen.",
+"Stammzellen teilen sich ausschließlich asymmetrisch."
+],
+"a": 0,
+"e": "ESC aus dem Embryoblasten; Blastomeren sind totipotent → Verlust einzelner wird ersetzt.",
+"qa": "الخلايا الجذعية – أنهي صح؟",
+"oa": [
+"الخلايا المتمايزة ممكن تترجع pluripotent بالـ Reprogrammierung.",
+"الـ ESC بنجيبها من التلات طبقات.",
+"مفيش خلايا جذعية في البالغين.",
+"فقدان Blastomeren بيعمل عيوب.",
+"الانقسام دايماً غير متماثل."
+],
+"ea": "الـ ESC من الـ Embryoblast؛ الـ Blastomeren totipotent."
+},
+{
+"alt": "HK 16/17",
+"q": "Welche Aussage über Stammzellen ist falsch?",
+"o": [
+"Adulte Stammzellen können sich zu Derivaten aller Keimblätter entwickeln.",
+"Embryonale Stammzellen sind pluripotent.",
+"Stammzellen teilen sich sowohl symmetrisch als auch asymmetrisch.",
+"iPS-Zellen können aus differenzierten Körperzellen des Patienten hergestellt werden.",
+"Pluripotente Stammzellen verfügen über Telomerase-Aktivität."
+],
+"a": 0,
+"e": "Adulte Stammzellen sind multipotent.",
+"qa": "الخلايا الجذعية – أنهي غلط؟",
+"oa": [
+"الجذعية البالغة تقدر تعمل كل الطبقات.",
+"الـ ESC pluripotent.",
+"بتنقسم متماثل وغير متماثل.",
+"الـ iPS من خلايا المريض.",
+"الـ pluripotent فيها تيلوميريز."
+],
+"ea": "البالغة multipotent."
+},
+{
+"alt": "NK 18/19",
+"q": "Welche Aussage zur Entwicklungspotenz ist richtig?",
+"o": [
+"Adulte Stammzellen sind u. a. in der Epidermis vorhanden.",
+"Multipotente Stammzellen können Derivate aller drei Keimblätter bilden.",
+"Progenitorzellen sind pluripotent.",
+"Embryonale Stammzellen sind auf endodermale Derivate beschränkt.",
+"Differenzierte Zellen exprimieren Oct3/4 und Sox2."
+],
+"a": 0,
+"e": "Oct3/4 und Sox2 = Pluripotenzfaktoren.",
+"qa": "قدرة التطور – أنهي صح؟",
+"oa": [
+"فيه جذعية بالغة في البشرة.",
+"الـ multipotent بتعمل التلات طبقات.",
+"الـ Progenitor pluripotent.",
+"الـ ESC للإندوديرم بس.",
+"المتمايزة فيها Oct3/4 وSox2."
+],
+"ea": "Oct3/4 وSox2 = عوامل الـ pluripotency."
+},
+{
+"alt": "HK 20/21",
+"q": "Was versteht man unter therapeutischem Klonen?",
+"o": [
+"Herstellung humaner embryonaler Stammzellen durch somatischen Kerntransfer",
+"Produktion von iPS-Zellen zum Organersatz",
+"genetische Korrektur von Mutationen",
+"Zeugung gewebskompatibler Geschwister",
+"Produktion von Nutztieren durch Kerntransfer"
+],
+"a": 0,
+"e": "Reproduktives Klonen = Herstellung eines Lebewesens (Embryos) durch Kerntransfer.",
+"qa": "يعني إيه الاستنساخ العلاجي؟",
+"oa": [
+"عمل ESC بشرية بنقل نواة جسمية",
+"عمل iPS لبديل الأعضاء",
+"تصليح الطفرات",
+"إخوات متوافقين للزرع",
+"حيوانات مزرعة بنقل النواة"
+],
+"ea": "التكاثري = عمل كائن بنقل النواة."
+},
+{
+"alt": "NK 18/19",
+"q": "Welche Aussage zum Klonen ist falsch?",
+"o": [
+"Menschliche Embryonen konnten bisher nicht geklont werden.",
+"Reproduktives Klonen von Vertebraten gelang zuerst bei Amphibien.",
+"Zum Klonen von Säugetieren sind viele erfolglose Experimente nötig.",
+"Somatische Zellkerne werden in kernlose Eizellen eingebracht.",
+"Therapeutisches Klonen kann dem Organersatz dienen."
+],
+"a": 0,
+"e": "Durch somatischen Kerntransfer wurden auch menschliche Embryonen (zur ESC-Gewinnung) hergestellt.",
+"qa": "الاستنساخ – أنهي غلط؟",
+"oa": [
+"محدش استنسخ أجنة بشرية لحد دلوقتي.",
+"أول مرة في البرمائيات.",
+"محتاج محاولات فاشلة كتير.",
+"نواة جسمية في بويضة من غير نواة.",
+"العلاجي لبديل الأعضاء."
+],
+"ea": "اتعمل أجنة بشرية بنقل النواة (عشان ESC)."
+},
+{
+"alt": "HK 24/25",
+"q": "Mit welchen Faktoren erzeugte Yamanaka iPS-Zellen?",
+"o": [
+"Oct4, Sox2, Klf4, c-Myc",
+"EPO, G-CSF, TPO, IL-3",
+"p53, Rb, BRCA1, APC",
+"Kollagen I, II, III, IV",
+"ZP1, ZP2, ZP3, Akrosin"
+],
+"a": 0,
+"e": "Transkriptionsfaktoren, die Pluripotenzgene aktivieren.",
+"qa": "Yamanaka عمل iPS بأنهي عوامل؟",
+"oa": [
+"Oct4, Sox2, Klf4, c-Myc",
+"EPO, G-CSF, TPO, IL-3",
+"p53, Rb, BRCA1, APC",
+"كولاجين I–IV",
+"ZP1–3, Akrosin"
+],
+"ea": "عوامل نسخ بتشغّل جينات الـ pluripotency."
+},
+{
+"alt": "HK 16/17",
+"q": "Welche Aussage zu menschlichen Keimzellen ist richtig?",
+"o": [
+"Keimzellen entwickeln sich aus Urkeimzellen, die zwischen der 3. und 6. Woche vom Dottersack in die Keimdrüsenanlagen wandern.",
+"Väterliches und mütterliches Genom sind gleichwertig.",
+"Durch die Akrosomreaktion wird die Befruchtung durch ein zweites Spermium verhindert.",
+"Menschliche Eizellen haben einen Durchmesser von ca. 60 µm.",
+"Spermatozyten II besitzen einen diploiden Chromosomensatz."
+],
+"a": 0,
+"e": "Imprinting → nicht gleichwertig; Polyspermieblock durch kortikale Granula; Eizelle ~120 µm; Spermatozyt II haploid.",
+"qa": "الخلايا الجنسية – أنهي صح؟",
+"oa": [
+"بتيجي من Urkeimzellen بتهاجر بين أسبوع 3 و6 من كيس المح للغدد.",
+"الجينومين متساويين.",
+"الـ Akrosomreaktion بتمنع حيوان تاني.",
+"البويضة 60 µm.",
+"Spermatozyten II دبلويد."
+],
+"ea": "Imprinting؛ الحبيبات القشرية؛ 120 µm؛ هابلويد."
+},
+{
+"q": "In welchem Stadium ruht die primäre Oozyte bis kurz vor dem Eisprung?",
+"o": [
+"Prophase I (Diktyotän)",
+"Metaphase II",
+"Anaphase I",
+"Interphase G1",
+"Telophase II"
+],
+"a": 0,
+"e": "2. Arrest: Metaphase II bis zur Befruchtung.",
+"qa": "الـ Oozyt الأولية بتستنى في أنهي مرحلة لحد قبل التبويض؟",
+"oa": [
+"Prophase I (Diktyotän)",
+"Metaphase II",
+"Anaphase I",
+"G1",
+"Telophase II"
+],
+"ea": "التوقف التاني: Metaphase II لحد الإخصاب."
+},
+{
+"q": "Welche Zellen bilden die Blut-Hoden-Schranke?",
+"o": [
+"Sertoli-Zellen (Tight Junctions)",
+"Leydig-Zellen",
+"Spermatogonien",
+"Follikelepithelzellen",
+"Makrophagen"
+],
+"a": 0,
+"e": "Sertoli-Zellen = somatische Ammenzellen der Spermatogenese.",
+"qa": "مين بيعمل حاجز الدم والخصية؟",
+"oa": [
+"خلايا Sertoli (Tight Junctions)",
+"خلايا Leydig",
+"Spermatogonien",
+"خلايا الحويصلة",
+"ماكروفاج"
+],
+"ea": "Sertoli = المربيات."
+},
+{
+"alt": "Altklausur",
+"q": "Wann ist die Befruchtung abgeschlossen?",
+"o": [
+"mit der Vereinigung der Vorkerne",
+"mit dem Eindringen des Spermiums in die Zona pellucida",
+"mit der Fusion von Spermienmembran und Oolemma",
+"mit der Akrosomreaktion",
+"mit der Implantation"
+],
+"a": 0,
+"e": "Laut Embryonenschutzgesetz Beginn des schutzwürdigen Lebens.",
+"qa": "الإخصاب بيخلص إمتى؟",
+"oa": [
+"باتحاد النواتين الأوليتين",
+"بدخول الـ Zona pellucida",
+"بالتحام الأغشية",
+"بالـ Akrosomreaktion",
+"بالانغراس"
+],
+"ea": "وده بداية الحياة المحمية بالقانون."
+},
+{
+"q": "Was verhindert der langsame Polyspermieblock?",
+"o": [
+"das Eindringen weiterer Spermien durch Veränderung der Zona pellucida (kortikale Granula)",
+"die Meiose II",
+"die Kapazitation",
+"die Furchung",
+"die Implantation"
+],
+"a": 0,
+"e": "Schnell: Depolarisation; langsam: kortikale Reaktion → Zona-Reaktion.",
+"qa": "الـ Polyspermieblock البطيء بيعمل إيه؟",
+"oa": [
+"بيمنع حيوانات تانية بتغيير الـ Zona (الحبيبات القشرية)",
+"بيوقف Meiose II",
+"بيمنع الـ Kapazitation",
+"بيمنع الانقسام",
+"بيمنع الانغراس"
+],
+"ea": "السريع: تغيير الشحنة؛ البطيء: الحبيبات القشرية."
+},
+{
+"alt": "HK 23/24",
+"q": "Welche Aussage zu pathologischen Befruchtungsabläufen ist richtig?",
+"o": [
+"Zwei paternale Genome können zu Blasenmolen führen.",
+"Triploide Babys werden geboren, sind jedoch unfruchtbar.",
+"Y-Spermien können das fehlende maternale Genom kompensieren.",
+"Paternales und maternales Genom sind gleichwertig.",
+"Dispermie hat Zwillingsschwangerschaften zur Folge."
+],
+"a": 0,
+"e": "Triploidie → meist Abort; Imprinting → nicht gleichwertig.",
+"qa": "الإخصاب المرضي – أنهي صح؟",
+"oa": [
+"جينومين من الأب ممكن يعملوا حمل عنقودي.",
+"أطفال تريبلويد بيتولدوا بس عُقم.",
+"حيوان Y يعوّض جينوم الأم.",
+"الجينومين متساويين.",
+"Dispermie ← توأم."
+],
+"ea": "Triploidie غالباً إجهاض؛ والجينومين مش متساويين."
+},
+{
+"q": "Was ist genomisches Imprinting?",
+"o": [
+"unterschiedliche Aktivität von Genen je nach mütterlicher oder väterlicher Herkunft (DNA-Methylierung)",
+"Austausch von Chromosomenabschnitten in der Meiose",
+"Mutation in Keimzellen",
+"Verdopplung der DNA ohne Zellteilung",
+"Einbau von Spermien-Mitochondrien"
+],
+"a": 0,
+"e": "Methylierung von Cytosin legt Gene still.",
+"qa": "يعني إيه Imprinting؟",
+"oa": [
+"نشاط الجينات بيختلف حسب هي من الأم ولا الأب (ميثلة)",
+"تبادل أجزاء في الـ Meiose",
+"طفرة في الخلايا الجنسية",
+"تضاعف DNA من غير انقسام",
+"دخول ميتوكوندريا الحيوان المنوي"
+],
+"ea": "ميثلة السيتوزين بتطفي الجين."
+},
+{
+"alt": "HK 24/25",
+"q": "In welchen Fällen darf eine Blastozystenbiopsie (PID) durchgeführt werden?",
+"o": [
+"zum Ausschluss schwerer Erbkrankheiten des Embryos",
+"zur Bestimmung des Geschlechts",
+"zur Herstellung von iPS-Zellen",
+"zum Klonen",
+"routinemäßig bei jeder IVF"
+],
+"a": 0,
+"e": "Embryonenschutzgesetz: nur bei schweren Erbkrankheiten.",
+"qa": "إمتى مسموح بعينة البلاستوسيست (PID)؟",
+"oa": [
+"لاستبعاد مرض وراثي خطير",
+"لتحديد الجنس",
+"لعمل iPS",
+"للاستنساخ",
+"في كل IVF"
+],
+"ea": "قانون حماية الأجنة: الأمراض الخطيرة بس."
+}
+]
