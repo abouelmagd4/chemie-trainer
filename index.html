@@ -219,6 +219,10 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .login .seg button{border:0;background:transparent}
 .login .seg button[aria-pressed=true]{background:var(--blue)}
 .login .foot{color:#9aa6d6;padding:18px 0 0}
+.cd{display:flex;align-items:center;gap:16px;margin:16px 0 4px;background:rgba(255,255,255,.08);border:1px solid rgba(242,181,68,.45);border-radius:20px;padding:12px 18px;max-width:560px}
+.cd .cdn{font:700 clamp(44px,8vw,60px)/1 'Playfair Display',Georgia,serif;color:var(--gold);min-width:2ch;text-align:center}
+.cd b{display:block;font-size:17px}.cd span{display:block;font-size:14px;opacity:.85}.cd .arw{font-family:Amiri,serif;font-size:17px;opacity:.9}
+.cdsmall{margin:10px 0 0!important}.cdsmall b{color:var(--gold);font-size:20px}
 </style>
 </head>
 <body>
@@ -296,7 +300,7 @@ function home(){
   const ready = S.filter(s=>!s.soon&&pool('s'+s.n).length).length;
   app.innerHTML = `
   <header class="band top"><div class="wrap"><button class="ghost" id="backF" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Alle Fächer</button>
-    <h1 style="margin-top:14px">${esc(F.name)} – Klausur am ${F.exam}</h1>
+    <h1 style="margin-top:14px">${esc(F.name)} – Klausur am ${F.exam}</h1>${daysTo(exD(F))>=0?`<p class="cdsmall">⏳ Noch <b>${daysTo(exD(F))}</b> Tage bis zu dieser Klausur</p>`:''}
     <p>${esc(F.info)} Bestanden ab 60 %.</p>
     <div class="stats">
       <div class="stat"><b>${Q.length}</b><span>Fragen bisher</span></div>
@@ -563,6 +567,14 @@ document.addEventListener('keydown',e=>{
 });
 
 function render(){ if(!sess) return loginView(); if(!st&&!fs) (F?home():faecher()); }
+
+const exD = f => { const m=/(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(f&&f.exam||''); return m?new Date(+m[3],+m[2]-1,+m[1]):null; };
+const daysTo = d => { if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/864e5); };
+function countdown(){
+  const ex=FA.filter(f=>!f.soon&&exD(f)&&daysTo(exD(f))>=0).sort((a,b)=>exD(a)-exD(b)); if(!ex.length) return '';
+  const f=ex[0], n=daysTo(exD(f));
+  return `<div class="cd"><div class="cdn">${n}</div><div><b>${n===1?'Tag':'Tage'} bis zur ersten Klausur</b><span>${esc(f.name)} · ${f.exam}${n?` · noch ${Math.floor(n/7)} Wochen und ${n%7} Tage`:' · heute! Viel Erfolg 🍀'}</span><span class="arw">فاضل ${n} يوم على أول امتحان</span></div></div>`;
+}
 /* ---------- Fächer ---------- */
 function faecher(){
   F=null; window.scrollTo(0,0);
@@ -575,6 +587,7 @@ function faecher(){
   <header class="band top"><div class="wrap">
     <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&sess.email||'')} ${syncOk?'· ☁️ synchronisiert':''}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer</h1>
+    ${countdown()}
     <p>Ruhr-Universität Bochum, WS 2026/27. Wähle ein Fach. Alle Klausuren: Anfang Februar 2027, bestanden ab 60 %.</p>
     <div class="stats">
       <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
