@@ -1,0 +1,345 @@
+[
+{
+"alt": "NK 18/19",
+"q": "Welche Aussage zum kardiovaskulären System ist richtig?",
+"o": [
+"Die rechte Herzkammer pumpt das Blut in den Lungenkreislauf.",
+"Das kritische Herzgewicht liegt bei 250 Gramm.",
+"Das Herz ist in seiner Längsachse ca. 22 cm lang.",
+"Über die Vv. pulmonales gelangt das Blut in den rechten Vorhof.",
+"Venen führen grundsätzlich sauerstoffarmes Blut."
+],
+"a": 0,
+"e": "Kritisches Herzgewicht 500 g; Länge ca. 12 cm; Vv. pulmonales → linker Vorhof; Lungenvenen führen O₂-reiches Blut.",
+"qa": "القلب والأوعية – أنهي صح؟",
+"oa": [
+"البطين اليمين بيضخ الدم للدورة الرئوية.",
+"الوزن الحرج 250 جرام.",
+"طول القلب حوالي 22 سم.",
+"الـ Vv. pulmonales بتوصل للأذين اليمين.",
+"الأوردة دايماً دمها قليل الأكسجين."
+],
+"ea": "الحرج 500 جرام؛ الطول 12 سم؛ الأوردة الرئوية للأذين الشمال ودمها مليان أكسجين."
+},
+{
+"alt": "HK 20/21",
+"q": "Welche Aussage zum Herz-Kreislaufsystem ist richtig?",
+"o": [
+"Der rechte Vorhof nimmt das sauerstoffarme Blut aus dem Körperkreislauf auf.",
+"Arterien leiten immer sauerstoffreiches Blut.",
+"Der rechte Ventrikel pumpt das Blut in den Körperkreislauf.",
+"Das kritische Herzgewicht liegt bei 250 Gramm.",
+"Endarterien haben untereinander Querverbindungen."
+],
+"a": 0,
+"e": "Truncus pulmonalis ist eine Arterie mit O₂-armem Blut; Endarterien haben keine Querverbindungen.",
+"qa": "القلب والدورة – أنهي صح؟",
+"oa": [
+"الأذين اليمين بيستقبل الدم قليل الأكسجين من الجسم.",
+"الشرايين دايماً دمها مليان أكسجين.",
+"البطين اليمين بيضخ للجسم.",
+"الوزن الحرج 250 جرام.",
+"الـ Endarterien ليها كباري بينها."
+],
+"ea": "الـ Truncus pulmonalis شريان دمه قليل الأكسجين؛ والـ Endarterien ملهاش كباري."
+},
+{
+"alt": "Altklausur",
+"q": "Wie schwer ist ein normales, gesundes Herz im Mittel?",
+"o": [
+"ca. 300 g",
+"ca. 150 g",
+"ca. 500 g",
+"ca. 600 g",
+"ca. 750 g"
+],
+"a": 0,
+"e": "Mittel ca. 300 g; 500 g = kritisches Herzgewicht.",
+"qa": "متوسط وزن القلب السليم؟",
+"oa": [
+"حوالي 300 جرام",
+"حوالي 150 جرام",
+"حوالي 500 جرام",
+"حوالي 600 جرام",
+"حوالي 750 جرام"
+],
+"ea": "300 جرام؛ و500 = الوزن الحرج."
+},
+{
+"alt": "HK 24/25",
+"q": "Welche Aussage trifft zu?",
+"o": [
+"Der linke Vorhof sammelt das Blut aus dem Lungenkreislauf.",
+"Das mittlere Herzgewicht liegt bei etwa 400 g.",
+"Im p.-a.-Strahlengang liegt der rechte Ventrikel am weitesten rechts.",
+"Die Facies diaphragmatica beschreibt den linken Vorhof.",
+"Die Längsachse des Herzens ist etwa 18 cm lang."
+],
+"a": 0,
+"e": "Rechter Herzrand im Röntgen = rechter Vorhof; Facies diaphragmatica = v. a. Ventrikel; Länge ca. 12 cm.",
+"qa": "أنهي صح؟",
+"oa": [
+"الأذين الشمال بيجمع الدم من الدورة الرئوية.",
+"متوسط وزن القلب 400 جرام.",
+"في الأشعة p.a. البطين اليمين أبعد حاجة يمين.",
+"الـ Facies diaphragmatica = الأذين الشمال.",
+"طول القلب 18 سم."
+],
+"ea": "الحرف اليمين = الأذين اليمين؛ الوش السفلي = البطينين؛ الطول 12 سم."
+},
+{
+"q": "Wie sind Arterien definiert?",
+"o": [
+"Gefäße, die vom Herzen wegführen",
+"Gefäße mit sauerstoffreichem Blut",
+"Gefäße mit Venenklappen",
+"Gefäße, die zum Herzen hinführen",
+"Gefäße ohne Tunica media"
+],
+"a": 0,
+"e": "Die Richtung entscheidet: Arterien weg vom Herzen, Venen zum Herzen hin.",
+"qa": "تعريف الشريان؟",
+"oa": [
+"وعا طالع من القلب",
+"وعا دمه مليان أكسجين",
+"وعا فيه صمامات",
+"وعا راجع للقلب",
+"وعا من غير Media"
+],
+"ea": "الاتجاه هو اللي بيحدد."
+},
+{
+"alt": "NK 18/19",
+"q": "Welche Aussage zu Gefäßen ist falsch?",
+"o": [
+"Ein Verschluss von Kollateralen führt zum Infarkt.",
+"In der Tunica adventitia liegen die Vasa vasorum.",
+"Eine sekundäre Funktion der Blutgefäße ist die Temperaturregulation.",
+"Anastomosen sind Verbindungen zwischen Gefäßen.",
+"Die Tunica media ist meistens der breiteste Wandabschnitt."
+],
+"a": 0,
+"e": "Kollateralen verhindern gerade den Infarkt; ein Endarterienverschluss führt zum Infarkt.",
+"qa": "الأوعية – أنهي غلط؟",
+"oa": [
+"سدة الـ Kollateralen بتعمل Infarkt.",
+"الـ Vasa vasorum في الـ Adventitia.",
+"تنظيم الحرارة وظيفة ثانوية.",
+"الـ Anastomosen وصلات بين الأوعية.",
+"الـ Media غالباً أعرض طبقة."
+],
+"ea": "الـ Kollateralen بتمنع الـ Infarkt؛ سدة Endarterie هي اللي بتعمله."
+},
+{
+"q": "Welche ist eine primäre Funktion der Blutgefäße?",
+"o": [
+"Gastransport",
+"Temperaturregulation",
+"Hormontransport",
+"Blutstillung",
+"Peniserektion"
+],
+"a": 0,
+"e": "Primär: Nährstoff- und Gastransport; alles andere sekundär.",
+"qa": "أنهي وظيفة أساسية للأوعية؟",
+"oa": [
+"نقل الغازات",
+"تنظيم الحرارة",
+"نقل الهرمونات",
+"وقف النزيف",
+"الانتصاب"
+],
+"ea": "الأساسي: نقل الغذا والغازات؛ الباقي ثانوي."
+},
+{
+"q": "Welches Gewebe ist physiologisch gefäßfrei?",
+"o": [
+"Hornhaut (Kornea)",
+"Skelettmuskel",
+"Leber",
+"Lunge",
+"Dermis"
+],
+"a": 0,
+"e": "Gefäßfrei: Knorpel, Kornea, Linse (auch Epithelien).",
+"qa": "أنهي نسيج من غير أوعية؟",
+"oa": [
+"القرنية",
+"العضلات الهيكلية",
+"الكبد",
+"الرئة",
+"الأدمة"
+],
+"ea": "الغضروف والقرنية والعدسة."
+},
+{
+"alt": "HK 19/20",
+"q": "Welche Aussage zum Gefäßsystem ist am ehesten richtig?",
+"o": [
+"In einem Pfortadersystem kommen zwei hintereinander geschaltete Kapillargebiete vor.",
+"Arterien leiten das Blut typischerweise zu den Herzkammern zurück.",
+"Lymphstämme münden in die A. subclavia.",
+"Venen leiten immer sauerstoffarmes Blut.",
+"Der erste unpaare Abgang der Aorta abdominalis ist die A. mesenterica superior."
+],
+"a": 0,
+"e": "Erster unpaarer Abgang: Truncus coeliacus; Lymphe mündet in die Venenwinkel.",
+"qa": "الأوعية – أنهي صح؟",
+"oa": [
+"في الـ Pfortadersystem منطقتين شعيرات ورا بعض.",
+"الشرايين بترجع الدم للقلب.",
+"الليمف بيصب في A. subclavia.",
+"الأوردة دايماً قليلة الأكسجين.",
+"أول فرع فردي من الأورطى البطني هو A. mesenterica superior."
+],
+"ea": "أول فرع فردي = Truncus coeliacus؛ الليمف بيصب في زاوية الأوردة."
+},
+{
+"q": "Welche Organe versorgt der Truncus coeliacus?",
+"o": [
+"Leber, Milz, Magen, Pankreas, Duodenum",
+"Jejunum und Ileum",
+"Colon descendens und Rektum",
+"Nieren",
+"Beine"
+],
+"a": 0,
+"e": "A. mesenterica superior: Jejunum, Ileum, Colon ascendens/transversum.",
+"qa": "الـ Truncus coeliacus بيغذي إيه؟",
+"oa": [
+"الكبد، الطحال، المعدة، البنكرياس، الاتني عشر",
+"الصايم واللفايفي",
+"القولون النازل والمستقيم",
+"الكلى",
+"الرجلين"
+],
+"ea": "المساريقي العلوي: الصايم واللفايفي والقولون الصاعد والمستعرض."
+},
+{
+"q": "Was ist typisch für Endarterien?",
+"o": [
+"Keine Querverbindungen – Verschluss führt zum Infarkt",
+"Viele Anastomosen",
+"Sie liegen nur in der Haut",
+"Sie führen venöses Blut",
+"Ein Verschluss bleibt ohne Folgen"
+],
+"a": 0,
+"e": "Beispiele: Gehirn, Niere, Milz, Netzhaut; Koronararterien funktionell.",
+"qa": "إيه المميز في الـ Endarterien؟",
+"oa": [
+"ملهاش كباري – السدة بتعمل Infarkt",
+"كباري كتير",
+"في الجلد بس",
+"دمها وريدي",
+"السدة ملهاش أثر"
+],
+"ea": "المخ، الكلية، الطحال، الشبكية؛ والتاجية وظيفياً."
+},
+{
+"alt": "HK 16/17",
+"q": "Welche Gefäße sind Vasa privata?",
+"o": [
+"Gefäße, die das jeweilige Organ selbst versorgen (z. B. Koronararterien)",
+"Gefäße, die dem ganzen Körper dienen (z. B. Truncus pulmonalis)",
+"Lymphgefäße",
+"Gefäße der Gefäßwand ausschließlich",
+"Kapillaren der Niere"
+],
+"a": 0,
+"e": "Vasa publica dienen dem Gesamtorganismus, Vasa privata dem Organ selbst.",
+"qa": "إيه هي الـ Vasa privata؟",
+"oa": [
+"أوعية بتغذي العضو نفسه (زي التاجية)",
+"أوعية بتخدم الجسم كله (زي الـ Truncus pulmonalis)",
+"أوعية ليمفاوية",
+"أوعية جدار الوعا بس",
+"شعيرات الكلية"
+],
+"ea": "الـ publica للجسم كله والـ privata للعضو نفسه."
+},
+{
+"q": "Welche Vene wird bei der Blutabnahme in der Ellenbeuge typischerweise punktiert?",
+"o": [
+"V. mediana cubiti",
+"V. saphena magna",
+"V. jugularis interna",
+"V. femoralis",
+"V. portae"
+],
+"a": 0,
+"e": "Sie verbindet V. cephalica und V. basilica; Pumpen der Hand füllt die Venen.",
+"qa": "سحب الدم من الكوع غالباً من أنهي وريد؟",
+"oa": [
+"V. mediana cubiti",
+"V. saphena magna",
+"V. jugularis interna",
+"V. femoralis",
+"V. portae"
+],
+"ea": "بتوصل بين الـ cephalica والـ basilica."
+},
+{
+"q": "Warum lässt man den Patienten vor der Venenpunktion die Hand „pumpen“?",
+"o": [
+"Die Muskeln transportieren Blut nach proximal → die Venen füllen sich stärker.",
+"Damit die Arterien enger werden",
+"Um die Blutgerinnung zu hemmen",
+"Damit die Venenklappen sich auflösen",
+"Um den Blutdruck zu senken"
+],
+"a": 0,
+"e": "Muskelpumpe + Stauung → pralle Venen.",
+"qa": "ليه المريض بيقفل ويفتح إيده قبل السحب؟",
+"oa": [
+"العضلات بتزق الدم لفوق ← الأوردة تتملي",
+"عشان الشرايين تضيق",
+"عشان يمنع التجلط",
+"عشان الصمامات تختفي",
+"عشان يوطّي الضغط"
+],
+"ea": "طلمبة العضلات + الرباط ← أوردة مليانة."
+},
+{
+"q": "Was ist eine sekundäre Varikose?",
+"o": [
+"Krampfadern durch ein Abflusshindernis (z. B. nach tiefer Venenthrombose)",
+"Krampfadern durch angeborene Venenwandschwäche",
+"Erweiterte Arterien",
+"Besenreiser bei Kindern",
+"Erweiterte Lymphgefäße"
+],
+"a": 0,
+"e": "Primär = Venenwandschwäche; sekundär = Abflusshindernis.",
+"qa": "إيه الدوالي الثانوية؟",
+"oa": [
+"دوالي من عائق في التصريف (زي بعد جلطة عميقة)",
+"دوالي من ضعف جدار الوريد",
+"شرايين واسعة",
+"Besenreiser عند الأطفال",
+"أوعية ليمف واسعة"
+],
+"ea": "أولية = ضعف الجدار؛ ثانوية = عائق."
+},
+{
+"q": "Welches Gefäß führt beim Fetus sauerstoffreiches Blut von der Plazenta?",
+"o": [
+"V. umbilicalis",
+"Aa. umbilicales",
+"Truncus pulmonalis",
+"V. cava superior",
+"Aorta abdominalis"
+],
+"a": 0,
+"e": "Vene (zum Herzen hin) mit O₂-reichem Blut – wieder: Richtung definiert Arterie/Vene.",
+"qa": "أنهي وعا عند الجنين بيجيب دم مليان أكسجين من المشيمة؟",
+"oa": [
+"V. umbilicalis",
+"Aa. umbilicales",
+"Truncus pulmonalis",
+"V. cava superior",
+"Aorta abdominalis"
+],
+"ea": "وريد دمه مليان أكسجين – الاتجاه هو اللي بيحدد."
+}
+]
