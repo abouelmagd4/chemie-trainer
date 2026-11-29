@@ -139,6 +139,27 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 .muted{color:var(--mute);font-size:14px}
 .foot{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 40px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Karteikarten */
+.kk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-bottom:18px}
+.kk .lbl{width:100%}
+.fc{border:2px solid var(--line);border-radius:22px;background:var(--card);min-height:min(56vh,420px);display:flex;flex-direction:column;padding:clamp(16px,3vw,28px);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .25s}
+.fc.flip{border-color:var(--blue)}
+.fc .side{font:700 12px Inter,sans-serif;letter-spacing:.2em;color:var(--flame);text-align:center;margin:10px 0 6px}
+.fc .mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}
+.fc .fq{font:700 clamp(21px,3.4vw,30px)/1.3 Sora,Inter,sans-serif}
+.fc .fa{font:800 clamp(24px,4vw,36px)/1.25 Sora,Inter,sans-serif;color:var(--blue)}
+.fc .fx{font:400 19px/1.6 Amiri,'Noto Naskh Arabic',serif;direction:rtl;color:var(--mute);max-width:560px}
+.fc .tap{font-size:13px;color:var(--mute);text-align:right}
+.fbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.fbtn button{border-radius:16px;min-height:58px;font:700 17px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
+.fbtn .nl{background:var(--bg);border:2px solid var(--flame);color:var(--flame)}
+.fbtn .wi{background:var(--ok);border:2px solid var(--ok);color:#fff}
+.fbtn .show{grid-column:1/-1;background:var(--blue);border:0;color:#fff}
+.fbtn i{font-style:normal;background:rgba(0,0,0,.12);border-radius:999px;padding:2px 10px;font-size:14px}
+.ftools{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--mute);flex-wrap:wrap;gap:8px}
+.ftools button{background:none;border:0;color:var(--mute);font:600 14px Inter,sans-serif;padding:6px}
+.kbd{border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px}
 </style>
 </head>
 <body>
@@ -147,6 +168,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 <script src="data2.js"></script>
 <script src="ana/data.js"></script>
 <script src="bio/data.js"></script>
+<script src="cards.js"></script>
 <script>
 {
 const FA=[
@@ -203,7 +225,7 @@ function home(){
   const tiles = S.map(s=>{
     const k='s'+s.n, qs=pool(k), b=best(k), n=att(k).length;
     if(s.soon||!qs.length) return `<div class="tile soon" aria-disabled="true"><span class="no">${F.unit} ${s.n}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">kommt bald</span></div>`;
-    return `<button class="tile" data-k="${k}"><span class="no">${F.unit} ${s.n}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">${qs.length} Fragen · <span class="star">★</span> ${qs.filter(q=>q.alt).length}${n?` · Bestes ${b} %`:''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
+    return `<button class="tile" data-k="${k}"><span class="no">${F.unit} ${s.n}</span><span class="sym">${esc(s.sym)}</span><span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.sub)}</span><span class="meta">${qs.length} Fragen · <span class="star">★</span> ${qs.filter(q=>q.alt).length}${cardsOf(s.n).length?' · 🃏 '+cardsOf(s.n).length:''}${n?` · Bestes ${b} %`:''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
   }).join('');
   const recent = fh().slice(-8).reverse();
   const ready = S.filter(s=>!s.soon&&pool('s'+s.n).length).length;
@@ -283,7 +305,7 @@ function setup(k){
   <header class="band top"><div class="wrap"><button class="ghost" id="back" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Übersicht</button>
     <h1 style="margin-top:14px">${esc(keyName(k))}${k[0]==='s'?' – '+esc(S.find(s=>'s'+s.n===k).name):''}</h1>
     <p>${qs.length} Fragen · ${qs.filter(q=>q.alt).length} Altfragen ★ · ${qs.filter(q=>!q.alt).length} neue Varianten</p></div></header>
-  <section class="band"><div class="wrap">${skriptBox(k)}</div><div class="wrap setup">
+  <section class="band"><div class="wrap">${skriptBox(k)}${cardBox(k)}</div><div class="wrap setup">
     <div class="panel">
       <div class="lbl">Modus</div>
       <div class="seg" data-o="m"><button data-v="pruef">Prüfung – Lösung am Ende</button><button data-v="lern">Lernen – Lösung sofort</button></div>
@@ -301,6 +323,7 @@ function setup(k){
   app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const o=b.parentNode.dataset.o;opt[o]=o==='sh'?b.dataset.v==='1':b.dataset.v;sync()});
   sync();
   document.getElementById('back').onclick=k.startsWith('c:')?picker:home;
+  if(/^s\d+$/.test(k)) bindCardBox(k);
   document.getElementById('go').onclick=()=>{
     let list = qs.filter(q=>opt.f==='alle'||(opt.f==='alt'?q.alt:!q.alt));
     if(!list.length){list=qs}
@@ -386,7 +409,87 @@ function result(h){
   window.scrollTo(0,0);
 }
 
-function render(){ if(!st) (F?home():faecher()); }
+/* ---------- Karteikarten ---------- */
+const CARDS = window.CARDS||{};
+const IV=[0,1,3,7,16,35];
+const cardsOf = n => (((CARDS[F.id]||{})[n])||[]).map((c,i)=>Object.assign({id:F.id+'_'+n+'_'+i,s:n},c));
+let box={}; try{box=JSON.parse(localStorage.getItem('cardBox')||'{}')}catch(e){}
+const saveBox=()=>{try{localStorage.setItem('cardBox',JSON.stringify(box))}catch(e){}};
+const isDue = c => !box[c.id] || box[c.id].d<=Date.now();
+const known = c => box[c.id]&&box[c.id].b>=3;
+function cardBox(k){
+  if(!/^s\d+$/.test(k)) return '';
+  const n=+k.slice(1), cs=cardsOf(n); if(!cs.length) return '';
+  const due=cs.filter(isDue).length, kn=cs.filter(known).length;
+  return `<div class="panel kk"><div class="lbl">🃏 Karteikarten zu ${F.unit} ${n} · <span class="arw">كروت المراجعة</span></div>
+    <span class="muted" style="font-size:15px">${cs.length} Karten · ${due} fällig · ${kn} sicher gewusst</span>
+    <button class="big" id="fcDue" style="min-height:44px;padding:10px 18px" ${due?'':'disabled style="opacity:.45"'}>Fällige lernen (${due})</button>
+    <button class="ghost" id="fcAll" style="min-height:44px">Alle ${cs.length} Karten</button></div>`;
+}
+function bindCardBox(k){
+  const n=+k.slice(1);
+  const a=document.getElementById('fcDue'); if(a) a.onclick=()=>flashStart(n,true,k);
+  const b=document.getElementById('fcAll'); if(b) b.onclick=()=>flashStart(n,false,k);
+}
+let fs=null;
+function flashStart(n,dueOnly,k){
+  let cs=cardsOf(n); if(dueOnly) cs=cs.filter(isDue);
+  fs={n,k,total:cs.length,queue:shuffle(cs),flip:false,know:0,learn:0,seen:new Set(),undo:[]};
+  flash();
+}
+function flash(){
+  if(!fs) return;
+  if(!fs.queue.length) return flashEnd();
+  const c=fs.queue[0], done=fs.total-new Set(fs.queue.map(x=>x.id)).size;
+  app.innerHTML = `
+  <div class="qtop"><div class="row"><button class="ghost" id="fx" style="min-height:40px;padding:6px 12px">✕</button><div class="prog"><i style="width:${done/fs.total*100}%"></i></div><b style="white-space:nowrap">${Math.min(done+1,fs.total)} / ${fs.total}</b></div></div>
+  <section class="band" style="padding-top:10px"><div class="qwrap">
+    <div class="fc ${fs.flip?'flip':''}" id="card" role="button" tabindex="0" aria-label="Karte umdrehen">
+      <div>${c.alt?`<span class="badge a">★ Altfrage · ${esc(c.alt)}</span> `:''}<span class="badge">${F.name} · ${F.unit} ${c.s}</span></div>
+      <div class="side">${fs.flip?'ANTWORT':'FRAGE'}</div>
+      <div class="mid">${fs.flip?`<div class="fq" style="font-size:17px;font-weight:600;color:var(--mute)">${esc(c.q)}</div><div class="fa">${esc(c.a)}</div>${c.x?`<div class="fx">${esc(c.x)}</div>`:''}`:`<div class="fq">${esc(c.q)}</div>`}</div>
+      <div class="tap">↻ ${fs.flip?'Tippen = Frage wieder zeigen':'Tippen oder Leertaste = umdrehen'}</div>
+    </div>
+    <div class="fbtn">${fs.flip?`<button class="nl" id="nl">↻ Noch lernen <i>${fs.learn}</i></button><button class="wi" id="wi">✓ Weiß ich <i>${fs.know}</i></button>`:`<button class="show" id="sh">Antwort zeigen</button>`}</div>
+    <div class="ftools"><button id="un" ${fs.undo.length?'':'disabled style="opacity:.4"'}>↶ Rückgängig</button>
+      <span><span class="kbd">Leertaste</span> umdrehen · <span class="kbd">←</span> noch lernen · <span class="kbd">→</span> weiß ich</span></div>
+  </div></section>`;
+  const flip=()=>{fs.flip=!fs.flip;flash()};
+  document.getElementById('card').onclick=flip;
+  const sh=document.getElementById('sh'); if(sh) sh.onclick=flip;
+  const nl=document.getElementById('nl'); if(nl) nl.onclick=()=>rate(false);
+  const wi=document.getElementById('wi'); if(wi) wi.onclick=()=>rate(true);
+  document.getElementById('un').onclick=()=>{const u=fs.undo.pop(); if(!u) return; fs.queue=u.queue;fs.know=u.know;fs.learn=u.learn; if(u.b) box[u.id]=u.b; else delete box[u.id]; saveBox(); fs.flip=true; flash();};
+  document.getElementById('fx').onclick=()=>{const k=fs.k;fs=null;setup(k)};
+}
+function rate(ok){
+  const c=fs.queue[0];
+  fs.undo.push({queue:fs.queue.slice(),know:fs.know,learn:fs.learn,id:c.id,b:box[c.id]?Object.assign({},box[c.id]):null});
+  if(fs.undo.length>30) fs.undo.shift();
+  fs.queue.shift();
+  if(ok){ const b=Math.min(((box[c.id]||{}).b||0)+1,5); box[c.id]={b,d:Date.now()+IV[b]*864e5-36e5}; fs.know++; }
+  else { box[c.id]={b:1,d:Date.now()}; fs.learn++; fs.queue.splice(Math.min(3,fs.queue.length),0,c); }
+  saveBox(); fs.flip=false; flash();
+}
+function flashEnd(){
+  const cs=cardsOf(fs.n), k=fs.k;
+  app.innerHTML = `<section class="band"><div class="qwrap" style="text-align:center">
+    <div style="font-size:54px">🎉</div><h2>Runde geschafft!</h2>
+    <p class="muted" style="font-size:16px">${fs.total} Karten · ${fs.know} gewusst · ${fs.learn}× noch lernen<br>Sicher gewusst insgesamt: ${cs.filter(known).length} / ${cs.length}</p>
+    <p class="arw" style="font-size:18px">الكروت اللي عرفتها هترجعلك بعد 1، 3، 7، 16 يوم – واللي لسه بتتعلمها بترجع بدري.</p>
+    <div class="nav" style="justify-content:center;gap:12px;margin-top:18px"><button class="ghost" id="bk">Zurück</button><button class="big" id="ag">Alle Karten nochmal</button></div>
+  </div></section>`;
+  document.getElementById('bk').onclick=()=>{fs=null;setup(k)};
+  document.getElementById('ag').onclick=()=>flashStart(fs.n,false,k);
+}
+document.addEventListener('keydown',e=>{
+  if(!fs||!document.getElementById('card')) return;
+  if(e.code==='Space'){e.preventDefault();fs.flip=!fs.flip;flash()}
+  else if(fs.flip&&e.key==='ArrowLeft') rate(false);
+  else if(fs.flip&&e.key==='ArrowRight') rate(true);
+});
+
+function render(){ if(!st&&!fs) (F?home():faecher()); }
 /* ---------- Fächer ---------- */
 function faecher(){
   F=null; window.scrollTo(0,0);
