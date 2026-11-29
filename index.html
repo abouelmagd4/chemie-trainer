@@ -300,6 +300,10 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .qvbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:0;background:#1b2a6b;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}.qvbtn span{font-family:Amiri,serif;color:#f2b544;font-weight:400}
 .qvmod{position:fixed;inset:0;background:rgba(10,16,45,.72);z-index:1000;display:flex;align-items:center;justify-content:center;padding:14px}
 .qvin{background:var(--card,#fff);border-radius:16px;padding:12px;width:min(900px,100%)}.qvhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}.qvin video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block}
+.tile.altx{border-color:#f2b544}.tile.altx .sym{color:#c9a227}
+.afil{margin-bottom:6px}.achips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.achips button{border:1px solid var(--line);background:var(--card,#fff);color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}.achips button[aria-pressed=true]{background:#1b2a6b;color:#fff;border-color:#1b2a6b}
+.acard{margin-bottom:12px}.atag{font-size:12px;font-weight:700;color:#9a6b0c;margin-bottom:6px}.aq{font-weight:700;font-size:16px}.aqa{font-family:Amiri,serif;direction:rtl;color:var(--mute);font-size:17px;margin-top:2px}
+.aopts{margin:10px 0;padding-left:22px}.aopts li{padding:4px 6px;border-radius:8px;margin:2px 0}.aopts li.ok{background:#e3f4ea;color:#1f6b44;font-weight:600}
 </style>
 </head>
 <body>
@@ -396,7 +400,7 @@ function home(){
       <button class="tile mix" data-k="mix"><span class="no">Gemischt</span><span class="sym">∑</span><span class="nm">Alle ${F.units}</span><span class="sb">Klausur-Simulation</span><span class="meta">${Q.length} Fragen${best('mix')!==null?' · Bestes '+best('mix')+' %':''}</span></button>
       <button class="tile pick" id="pick"><span class="no">Eigene Auswahl</span><span class="sym">+</span><span class="nm">Mehrere ${F.units}</span><span class="sb">z. B. 3 + 5 + 6</span><span class="meta">selbst zusammenstellen</span></button>
       ${nAlt?`<button class="tile alt" data-k="alt"><span class="no">Nur Klausur</span><span class="sym">★</span><span class="nm">Nur Altfragen</span><span class="sb">alle ${F.units}</span><span class="meta">${nAlt} Fragen${best('alt')!==null?' · Bestes '+best('alt')+' %':''}</span></button>`:''}
-      ${allVids().length?`<button class="tile vidt" id="vidt"><span class="no">Erklärvideos</span><span class="sym">▶</span><span class="nm">${allVids().length} Video${allVids().length>1?'s':''}</span><span class="sb">nach ${F.units} sortiert</span></button>`:''}
+      ${allVids().length?`<button class="tile vidt" id="vidt"><span class="no">Themen</span><span class="sym">▶</span><span class="nm">Erklärvideos</span><span class="sb">${allVids().length} Video${allVids().length>1?'s':''} · nach Thema</span></button>`:''}${nAlt?`<button class="tile altx" id="altx"><span class="no">Zum Lernen</span><span class="sym">★</span><span class="nm">Altfragen erklärt</span><span class="sb">${nAlt} Fragen mit Lösung${QVID.some(v=>v.f===F.id)?' · 🎬':''}</span></button>`:''}
       ${markTiles()}
       ${tiles}
     </div>
@@ -409,7 +413,7 @@ function home(){
   document.getElementById('backF').onclick=faecher;
   bindDhikr();
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setup(b.dataset.k));
-  const vt=document.getElementById('vidt'); if(vt) vt.onclick=videosPage;
+  const vt=document.getElementById('vidt'); if(vt) vt.onclick=videosPage; const ax=document.getElementById('altx'); if(ax) ax.onclick=()=>altPage();
   document.getElementById('pick').onclick=()=>picker();
   window.scrollTo(0,0);
 }
@@ -451,7 +455,7 @@ let opt = {m:'pruef', f:'alle', sh:true, n:0};
 /* ---------- Erklärvideos ---------- */
 const VIDEOS={anatomie:{7:[{p:3,t:'Das Sarkomer',ar:'الساركومير',src:'src/video/ana07-3.mp4',poster:'src/video/ana07-3.jpg',d:'1:45'}]}};
 /* Videos zu einzelnen Altfragen: Schlüssel = Anfang des Fragetexts */
-const QVID=[{f:'anatomie',n:7,m:'Glanzstreifen',src:'src/video/alt-ana07-glanz.mp4',poster:'src/video/alt-ana07-glanz.jpg',t:'Glanzstreifen – Altfrage erklärt',d:'1:21'},
+const QVID=[{f:'anatomie',n:7,m:'Glanzstreifen (Disci intercalares) ist richtig',src:'src/video/alt-ana07-glanz.mp4',poster:'src/video/alt-ana07-glanz.jpg',t:'Glanzstreifen – Altfrage erklärt',d:'1:21'},
   {f:'anatomie',n:7,m:'Welche Aussage zu den Muskeln ist falsch?',src:'src/video/alt-ana07-hzone.mp4',poster:'src/video/alt-ana07-hzone.jpg',t:'H-Zone bei Kontraktion – Altfrage erklärt',d:'0:59'}];
 const qVid=q=>QVID.find(v=>(!F||v.f===F.id)&&q&&q.q&&q.q.includes(v.m));
 const qVidBtn=q=>{ const v=qVid(q); return v?`<button class="qvbtn" data-qv="${QVID.indexOf(v)}">🎬 Video-Erklärung <span>شرح بالفيديو</span></button>`:''; };
@@ -460,7 +464,7 @@ function openQVid(i){ const v=QVID[i]; if(!v) return; const w=document.createEle
   document.body.appendChild(w); const close=()=>{ const vd=w.querySelector('video'); try{vd.pause()}catch(e){} w.remove(); };
   w.querySelector('#qvx').onclick=close; w.onclick=e=>{ if(e.target===w) close(); }; }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-qv]'); if(b){ e.preventDefault(); e.stopPropagation(); openQVid(+b.dataset.qv); } },true);
-const vidsOf=(n)=>((VIDEOS[F.id]&&VIDEOS[F.id][n])||[]).concat(QVID.filter(v=>v.f===F.id&&v.n===n).map(v=>({alt:1,t:v.t.replace(' – Altfrage erklärt',''),src:v.src,poster:v.poster,d:v.d||''})));
+const vidsOf=(n)=>(VIDEOS[F.id]&&VIDEOS[F.id][n])||[];
 let vSel={};
 const allVids=()=>{ const out=[]; (S||[]).forEach(x=>vidsOf(x.n).forEach(v=>out.push(Object.assign({n:x.n,ln:x.name},v)))); return out; };
 const vSeen=()=>{ try{return JSON.parse(localStorage.getItem('vseen')||'{}')}catch(e){return {}} };
@@ -475,10 +479,35 @@ function videoBox(k){
     ${parts.length?`<div class="vgrp"><div class="vgh">📘 Erklärvideos <span>شرح المحاضرة</span></div><div class="vlist">${parts.map(([x,j])=>vRow(x,j,j===i,seen)).join('')}</div></div>`:''}
     ${alts.length?`<div class="vgrp"><div class="vgh">★ Altfragen erklärt <span>شرح الأسئلة القديمة</span></div><div class="vlist">${alts.map(([x,j])=>vRow(x,j,j===i,seen)).join('')}</div></div>`:''}</div>`;
 }
+let altF={n:0,v:false,q:''};
+function altPage(){
+  const all=Q.filter(q=>q.alt), lecs=[...new Set(all.map(q=>q.s))].sort((a,b)=>a-b);
+  const nm=n=>{ const x=S.find(s=>s.n===n); return x?x.name:''; };
+  const okIdx=q=>Array.isArray(q.a)?q.a:[q.a];
+  const list=all.filter(q=>(!altF.n||q.s===altF.n)&&(!altF.v||qVid(q))&&(!altF.q||(q.q+' '+(q.qa||'')+' '+(q.o||[]).join(' ')).toLowerCase().includes(altF.q.toLowerCase())));
+  const by={}; list.forEach(q=>(by[q.s]=by[q.s]||[]).push(q));
+  app.innerHTML=`<header class="band top"><div class="wrap"><button class="ghost" id="aback" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← ${esc(F.name)}</button>
+    <h1 style="margin-top:14px">★ Altfragen erklärt</h1><p>Alle Altfragen mit richtiger Antwort und Erklärung${QVID.some(v=>v.f===F.id)?' – teilweise mit Video 🎬':''}. <span style="font-family:Amiri,serif">كل الأسئلة القديمة بالإجابة والشرح</span></p></div></header>
+  <section class="band"><div class="wrap">
+    <div class="panel afil"><input class="inp" id="aq" placeholder="Suchen … z. B. Desmosom" value="${esc(altF.q)}">
+      <div class="achips"><button data-an="0" aria-pressed="${!altF.n}">Alle (${all.length})</button>${lecs.map(n=>`<button data-an="${n}" aria-pressed="${altF.n===n}">${F.unit==='Vorlesung'?'VL':F.unit} ${n} (${all.filter(q=>q.s===n).length})</button>`).join('')}
+      ${QVID.some(v=>v.f===F.id)?`<button data-av="1" aria-pressed="${altF.v}">🎬 nur mit Video</button>`:''}</div></div>
+    ${Object.keys(by).length?Object.keys(by).map(n=>`<div class="sec"><h2>${F.unit} ${n} · ${esc(nm(+n))}</h2></div>`+by[n].map(q=>{ const ok=okIdx(q);
+      return `<div class="panel acard"><div class="atag">★ ${esc(q.alt)}</div><div class="aq">${esc(q.q)}</div>${q.qa?`<div class="aqa">${esc(q.qa)}</div>`:''}
+        <ol class="aopts">${(q.o||[]).map((o,i)=>`<li class="${ok.includes(i)?'ok':''}">${esc(o)}${ok.includes(i)?' <b>✓</b>':''}</li>`).join('')}</ol>
+        <div class="expl">${esc(q.e||'')}${q.ea?`<div class="arx">${esc(q.ea)}</div>`:''}${qVidBtn(q)}</div></div>`; }).join('')).join('')
+      :`<p class="muted" style="text-align:center">Keine Altfragen gefunden.</p>`}
+  </div></section>`;
+  document.getElementById('aback').onclick=home;
+  app.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{ altF.n=+b.dataset.an; altPage(); });
+  const av=app.querySelector('[data-av]'); if(av) av.onclick=()=>{ altF.v=!altF.v; altPage(); };
+  const aq=document.getElementById('aq'); aq.onchange=()=>{ altF.q=aq.value.trim(); altPage(); };
+  window.scrollTo(0,0);
+}
 function videosPage(){
   const V=allVids(), seen=vSeen(), by={}; V.forEach(v=>{ (by[v.n]=by[v.n]||[]).push(v); });
   app.innerHTML=`<header class="band top"><div class="wrap"><button class="ghost" id="vback" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← ${esc(F.name)}</button>
-    <h1 style="margin-top:14px">🎬 Erklärvideos</h1><p>${V.length} Videos · ${V.filter(v=>seen[v.src]).length} gesehen ✓</p></div></header>
+    <h1 style="margin-top:14px">▶ Erklärvideos</h1><p style="opacity:.85">Erklärungen zu den Themen, sortiert nach ${F.units}. Die Altfragen findest du unter „★ Altfragen erklärt“.</p><p>${V.length} Videos · ${V.filter(v=>seen[v.src]).length} gesehen ✓</p></div></header>
   <section class="band"><div class="wrap">${Object.keys(by).map(n=>{ const L=by[n], parts=L.filter(v=>!v.alt), alts=L.filter(v=>v.alt);
     return `<div class="panel vlec"><div class="vlh"><b>${F.unit} ${n} · ${esc(L[0].ln)}</b><button class="ghost" data-open="${n}">Öffnen →</button></div>
       ${parts.length?`<div class="vgh">📘 Erklärvideos</div><div class="vlist">${parts.map(v=>`<button class="vit" data-go="${n}" data-src="${v.src}"><span>${seen[v.src]?'✓':'▶'}</span>Teil ${v.p} · ${esc(v.t)}<small>${v.d||''}</small></button>`).join('')}</div>`:''}
@@ -949,7 +978,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:10</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:20</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
