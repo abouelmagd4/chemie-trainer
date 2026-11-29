@@ -271,6 +271,20 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 #pvpages .pvload{color:#fff;text-align:center;padding:40px}
 .thb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;min-height:36px;padding:4px 12px;font-size:14px}
 .pdfbtn.bi{background:var(--gold);color:#2a1d02;border-color:var(--gold)}.pdfbtn.bi small{font-size:11px;background:#2a1d02;color:var(--gold);border-radius:999px;padding:1px 6px}
+
+.tile.hsnt{background:#1b2a6b;border-color:#1b2a6b;color:#fff;text-align:right;direction:rtl}
+.tile.hsnt .no,.tile.hsnt .sb{color:#f2b544;font-family:Amiri,serif;font-size:15px}.tile.hsnt .sym{color:#fff;font:700 38px/1.1 Amiri,serif}.tile.hsnt .nm{font-family:Amiri,serif;font-size:17px}
+.hsnh{text-align:center}.hay{font:400 21px Amiri,serif;color:#f2b544;margin:2px 0 12px}.hseg{justify-content:center;margin:0 auto;max-width:420px}.hseg{background:rgba(255,255,255,.12)!important;border:0!important}.hseg button{font:700 17px Amiri,serif;color:#fff!important;background:transparent!important}.hseg button[aria-pressed=true]{background:#f2b544!important;color:#1b2a6b!important}
+.htimes{font-size:12.5px;opacity:.8;margin-top:10px;direction:rtl}.hbar{height:8px;border-radius:9px;background:rgba(255,255,255,.18);max-width:420px;margin:12px auto 4px;overflow:hidden}.hbar i{display:block;height:100%;background:#f2b544;border-radius:9px;transition:width .4s}.hprog{font-weight:600}
+.hwrap{max-width:720px;display:flex;flex-direction:column;gap:12px}
+.hcard{all:unset;cursor:pointer;display:block;position:relative;direction:rtl;text-align:right;background:var(--card,#fff);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px 14px 72px;transition:transform .12s,opacity .35s,max-height .35s;max-height:2000px;-webkit-tap-highlight-color:transparent}
+.hcard:active{transform:scale(.985)}.hcard.tap .hc{animation:hpop .25s}.hcard.gone{opacity:0;transform:scale(.96);max-height:0;padding-top:0;padding-bottom:0;border-width:0;overflow:hidden}
+.hc{position:absolute;left:14px;top:14px;width:46px;height:46px;border-radius:50%;background:#1b2a6b;color:#f2b544;display:flex;align-items:center;justify-content:center;font:700 18px Inter,sans-serif}
+.ht{display:block;font:400 22px/1.9 Amiri,serif;color:var(--ink)}.hs{display:block;margin-top:8px;font:400 14px Amiri,serif;color:var(--mute)}.hf{display:block;margin-top:6px;font:400 15px/1.6 Amiri,serif;color:#9a6b0c;background:color-mix(in srgb,#f2b544 14%,transparent);border-radius:10px;padding:6px 10px}
+@keyframes hpop{50%{transform:scale(1.18)}}
+.hdone{text-align:center;padding:40px 10px;direction:rtl}.hdone b{display:block;font:700 30px Amiri,serif;color:var(--blue)}.hdone span{font:400 18px Amiri,serif;color:var(--mute)}
+.hnudge{position:fixed;inset:0;background:rgba(10,16,45,.55);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
+.hnb{background:var(--card,#fff);border-radius:20px;padding:22px;max-width:340px;width:100%;text-align:center;direction:rtl;font-family:Amiri,serif;color:var(--ink)}.hnb b{display:block;font-size:26px}.hnb p{font-size:19px;margin:6px 0 16px;color:var(--mute)}.hnb .big{width:100%}
 </style>
 </head>
 <body>
@@ -282,6 +296,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 <script src="ana/data.js"></script>
 <script src="bio/data.js"></script>
 <script src="cards.js"></script>
+<script src="hisn.js"></script>
 <script>
 {
 const FA=[
@@ -688,7 +703,9 @@ function faecher(){
       <div class="stat"><b>${hist.length}</b><span>Tests gemacht</span></div>
     </div>
   </div></header>
-  <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
+  <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${hisnTile()}${tiles}</div></div></section>`;
+  const ht=app.querySelector('[data-hsn]'); if(ht) ht.onclick=()=>hisnView(hPeriod()||'m');
+  setTimeout(hisnNudge,600);
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
   const lo=document.getElementById('lo'); if(lo) lo.onclick=logout; bindTheme();
   bindDhikr();
@@ -719,7 +736,7 @@ async function rest(path,opt){
   return r.status===204?null:r.json().catch(()=>null);
 }
 let pushT=null, syncOk=false;
-function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{})},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null)},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
@@ -729,10 +746,74 @@ async function cloudLoad(){
       Object.entries(d.box||{}).forEach(([k,v])=>{ if(!box[k]||v.d>box[k].d) box[k]=v });
       marks=Object.assign({},marks,d.marks||{});
       if(d.dhC&&typeof dhC!=='undefined'){ Object.entries(d.dhC).forEach(([k,v])=>{ if(!dhC[k]||v>dhC[k]) dhC[k]=v }); try{localStorage.setItem('dhC',JSON.stringify(dhC))}catch(e){} }
+      if(d.hsn&&typeof hsn!=='undefined'&&d.hsn.d===hsn.d){ ['m','e'].forEach(p=>Object.entries(d.hsn[p]||{}).forEach(([k,v])=>{ if(hsn[p][k]==null||v<hsn[p][k]) hsn[p][k]=v })); try{localStorage.setItem('hsn',JSON.stringify(hsn))}catch(e){} }
       saveLocal(); saveBox(); try{localStorage.setItem('marks',JSON.stringify(marks))}catch(e){}
     }
     cloudSave();
   }catch(e){syncOk=false}
+}
+/* ---------- حصنك: Adhkar + Gebetszeiten (Bochum) ---------- */
+const PT=(()=>{const R=Math.PI/180,s=x=>Math.sin(x*R),c=x=>Math.cos(x*R),t=x=>Math.tan(x*R),as=x=>Math.asin(x)/R,ac=x=>Math.acos(x)/R,at2=(y,x)=>Math.atan2(y,x)/R,fa=a=>((a%360)+360)%360,fh=h=>((h%24)+24)%24;
+  const LAT=51.4818,LNG=7.2162;
+  function sun(jd){const D=jd-2451545,g=fa(357.529+.98560028*D),q=fa(280.459+.98564736*D),L=fa(q+1.915*s(g)+.02*s(2*g)),e=23.439-.00000036*D,RA=fh(at2(c(e)*s(L),c(L))/15);return{d:as(s(e)*s(L)),eq:q/15-RA}}
+  return function(date){
+    const y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate(),Y=m<=2?y-1:y,M=m<=2?m+12:m,A=Math.floor(Y/100),B=2-A+Math.floor(A/4);
+    const jd=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+d+B-1524.5-LNG/(15*24);
+    const mid=f=>fh(12-sun(jd+f).eq);
+    const ang=(a,f,ccw)=>{const p=sun(jd+f),n=mid(f),T=ac((-s(a)-s(p.d)*s(LAT))/(c(p.d)*c(LAT)))/15;return n+(ccw?-T:T)};
+    const asr=f=>{const p=sun(jd+f);return ang(-at2(1,1+t(Math.abs(LAT-p.d))),f)};
+    const tz=-date.getTimezoneOffset()/60, adj=h=>h+tz-LNG/15;
+    const sr=adj(ang(.833,6/24,true));let fj=adj(ang(18,5/24,true)); if(!isFinite(fj)) fj=sr-1.5;
+    return{fajr:fj,sunrise:sr,dhuhr:adj(mid(.5)),asr:adj(asr(13/24)),maghrib:adj(ang(.833,18/24))};
+  };
+})();
+const hm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let hsn={d:dayKey(),m:{},e:{}}; try{const x=JSON.parse(localStorage.getItem('hsn')||'null'); if(x&&x.d===dayKey()) hsn=x;}catch(e){}
+function hsnFix(){ if(hsn.d!==dayKey()) hsn={d:dayKey(),m:{},e:{}}; }
+function hsnSave(){ try{localStorage.setItem('hsn',JSON.stringify(hsn))}catch(e){} cloudSave(); }
+const hList=p=>(window.HISN||[]).filter(x=>p==='m'?!x.e:!x.m);
+const hLeft=(p,x)=>{const v=hsn[p][x.n];return v==null?x.c:v};
+const hDone=p=>hList(p).filter(x=>hLeft(p,x)<=0).length;
+function hPeriod(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60, P=PT(now); if(h>=P.fajr&&h<P.dhuhr) return 'm'; if(h>=P.asr) return 'e'; return null; }
+let hsnP=null;
+function hisnTile(){ hsnFix(); const p=hPeriod()||'m', L=hList(p), d=hDone(p);
+  return `<button class="tile hsnt" data-hsn="1"><span class="no">${p==='m'?'أذكار الصباح':'أذكار المساء'}</span><span class="sym">حصنك</span><span class="nm">أذكار الصباح والمساء</span><span class="sb">${d===L.length?'تقبّل الله ✓':'خلصت '+d+' من '+L.length}</span></button>`; }
+function hisnView(p){
+  hsnFix(); F=null; st=null; fs=null; hsnP=p||hsnP||hPeriod()||'m'; p=hsnP;
+  const P=PT(new Date()), L=hList(p), left=L.filter(x=>hLeft(p,x)>0), d=L.length-left.length, pct=Math.round(100*d/L.length);
+  const txt=x=>p==='e'&&x.te?x.te:x.t;
+  app.innerHTML=`<header class="band top hsnh"><div class="wrap">
+    <button class="ghost" id="hb" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Fächer</button>
+    <h1 style="margin-top:12px;font-family:Amiri,serif;font-size:40px">حصنك</h1>
+    <p class="hay">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+    <div class="seg hseg"><button data-p="m" aria-pressed="${p==='m'}">☀️ أذكار الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 أذكار المساء</button></div>
+    <p class="htimes">Bochum · الفجر ${hm(P.fajr)} · الشروق ${hm(P.sunrise)} · الظهر ${hm(P.dhuhr)} · العصر ${hm(P.asr)} · المغرب ${hm(P.maghrib)}</p>
+    <div class="hbar"><i style="width:${pct}%"></i></div><p class="hprog" dir="rtl">${d} من ${L.length}</p>
+  </div></header>
+  <section class="band"><div class="wrap hwrap">
+    ${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}</button>`).join('')
+      :`<div class="hdone"><b>تقبّل الله منك ✓</b><span>خلصت ${p==='m'?'أذكار الصباح':'أذكار المساء'} النهارده</span></div>`}
+    ${d?`<p style="text-align:center;margin-top:18px"><button class="ghost" id="hr">↺ أعد من الأول</button></p>`:''}
+  </div></section>`;
+  document.getElementById('hb').onclick=faecher;
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>hisnView(b.dataset.p));
+  const hr=document.getElementById('hr'); if(hr) hr.onclick=()=>{hsn[p]={};hsnSave();hisnView(p)};
+  app.querySelectorAll('.hcard').forEach(b=>b.onclick=()=>{ const n=+b.dataset.n, x=L.find(y=>y.n===n); let v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hsnSave();
+    try{navigator.vibrate&&navigator.vibrate(v<=0?[20,40,20]:8)}catch(e){}
+    if(v>0){ b.querySelector('.hc').textContent=v; b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap'); }
+    else { b.classList.add('gone'); setTimeout(()=>{ const y=window.scrollY; hisnView(p); window.scrollTo(0,y); },380); } });
+  window.scrollTo(0,0);
+}
+function hisnNudge(){
+  hsnFix(); const p=hPeriod(); if(!p) return; const L=hList(p); if(hDone(p)>=L.length) return;
+  const k=dayKey()+p; try{ if(localStorage.getItem('hsnN')===k) return; localStorage.setItem('hsnN',k);}catch(e){return}
+  const w=document.createElement('div'); w.className='hnudge';
+  w.innerHTML=`<div class="hnb"><div style="font-size:34px">${p==='m'?'☀️':'🌙'}</div><b>${p==='m'?'صباح الخير':'مساء الخير'}${sess&&sess.name?'، '+esc(sess.name.split(' ')[0]):''}</b>
+    <p>${p==='m'?'قول أذكار الصباح الأول، وبعدين ابدأ مذاكرة':'متنساش أذكار المساء قبل ما تكمّل'}</p>
+    <button class="big" id="hgo">يلا نبدأ</button><button class="ghost" id="hno" style="margin-top:8px;width:100%">بعدين</button></div>`;
+  document.body.appendChild(w);
+  w.querySelector('#hgo').onclick=()=>{w.remove();hisnView(p)}; w.querySelector('#hno').onclick=()=>w.remove();
 }
 function startApp(){
   setAuthCookie();
@@ -783,7 +864,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 22:00</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 22:30</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
