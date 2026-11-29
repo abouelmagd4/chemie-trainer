@@ -598,7 +598,7 @@ const MOTI=[
  ['«مَن سلك طريقًا يلتمس فيه علمًا، سهّل الله له به طريقًا إلى الجنة»','رواه مسلم'],
  ['«لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا»','البقرة ٢٨٦'],
  ['مش لازم تبقى مثالي، لازم بس تكمّل.','']];
-const DHIKR=['أستغفر الله العظيم وأتوب إليه','لا حول ولا قوة إلا بالله','لا إله إلا الله وحده لا شريك له','اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ','سبحان الله وبحمده، سبحان الله العظيم','الحمد لله رب العالمين','الله أكبر','حسبي الله لا إله إلا هو، عليه توكلت','رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا'];
+const DHIKR=['أستغفر الله العظيم وأتوب إليه','لا حول ولا قوة إلا بالله','لا إله إلا الله وحده لا شريك له','اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ','سبحان الله وبحمده، سبحان الله العظيم','سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته','الحمد لله رب العالمين','الله أكبر','حسبي الله لا إله إلا هو، عليه توكلت','رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا'];
 let dhI=0, dhC={}; try{dhI=+(localStorage.getItem('dhI')||0)%DHIKR.length; dhC=JSON.parse(localStorage.getItem('dhC')||'{}')}catch(e){}
 const dhSave=()=>{try{localStorage.setItem('dhI',dhI);localStorage.setItem('dhC',JSON.stringify(dhC))}catch(e){}};
 const dhikrHTML=()=>`<div class="dhikr" id="dhikr"><button class="dtap" id="dtap" aria-label="Zählen"><span class="dt">${DHIKR[dhI]}</span><span class="dc" id="dc">${dhC[dhI]||0}</span></button><div class="dbtns"><button id="dnext" aria-label="Nächster Dhikr" title="الذكر اللي بعده">‹</button><button id="dreset" aria-label="Zurücksetzen" title="تصفير العداد">↺</button></div></div>`;
@@ -701,7 +701,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 05:25</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 05:30</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
