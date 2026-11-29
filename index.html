@@ -767,6 +767,14 @@ const PT=(()=>{const R=Math.PI/180,s=x=>Math.sin(x*R),c=x=>Math.cos(x*R),t=x=>Ma
     return{fajr:fj,sunrise:sr,dhuhr:adj(mid(.5)),asr:adj(asr(13/24)),maghrib:adj(ang(.833,18/24))};
   };
 })();
+let gebet=null; try{gebet=JSON.parse(localStorage.getItem('gebet')||'null')}catch(e){}
+const toH=x=>{const m=String(x||'').match(/(\d{1,2}):(\d{2})/);return m?+m[1]+(+m[2])/60:NaN};
+function prayerToday(d){ d=d||new Date(); const g=gebet;
+  try{ if(g&&g.calendar){ const e=g.calendar[d.getMonth()]&&g.calendar[d.getMonth()][String(d.getDate())]; if(e&&e.length>=6){ const v=e.map(toH); if(v.every(isFinite)) return {fajr:v[0],sunrise:v[1],dhuhr:v[2],asr:v[3],maghrib:v[4],isha:v[5],src:'m'}; } }
+    if(g&&g.times&&g.fetched===dayKey()){ const v=g.times.map(toH); if(v.length>=5&&v.every(isFinite)) return {fajr:v[0],sunrise:toH(g.shuruq),dhuhr:v[1],asr:v[2],maghrib:v[3],isha:v[4],src:'m'}; } }catch(e){}
+  return Object.assign(PT(d),{src:'c'});
+}
+async function gebetLoad(){ if(gebet&&gebet.fetched===dayKey()) return; try{ const r=await fetch('/api/gebet',{cache:'no-store'}); const j=await r.json(); if(j&&j.ok){ j.fetched=dayKey(); gebet=j; localStorage.setItem('gebet',JSON.stringify(j)); if(hsnP!==null&&document.querySelector('.hsnh')) hisnView(hsnP); } }catch(e){} }
 const hm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let hsn={d:dayKey(),m:{},e:{}}; try{const x=JSON.parse(localStorage.getItem('hsn')||'null'); if(x&&x.d===dayKey()) hsn=x;}catch(e){}
@@ -775,20 +783,20 @@ function hsnSave(){ try{localStorage.setItem('hsn',JSON.stringify(hsn))}catch(e)
 const hList=p=>(window.HISN||[]).filter(x=>p==='m'?!x.e:!x.m);
 const hLeft=(p,x)=>{const v=hsn[p][x.n];return v==null?x.c:v};
 const hDone=p=>hList(p).filter(x=>hLeft(p,x)<=0).length;
-function hPeriod(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60, P=PT(now); if(h>=P.fajr&&h<P.dhuhr) return 'm'; if(h>=P.asr) return 'e'; return null; }
+function hPeriod(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60, P=prayerToday(now); if(h>=P.fajr&&h<P.dhuhr) return 'm'; if(h>=P.asr) return 'e'; return null; }
 let hsnP=null;
 function hisnTile(){ hsnFix(); const p=hPeriod()||'m', L=hList(p), d=hDone(p);
   return `<button class="tile hsnt" data-hsn="1"><span class="no">${p==='m'?'أذكار الصباح':'أذكار المساء'}</span><span class="sym">حصنك</span><span class="nm">أذكار الصباح والمساء</span><span class="sb">${d===L.length?'تقبّل الله ✓':'خلصت '+d+' من '+L.length}</span></button>`; }
 function hisnView(p){
   hsnFix(); F=null; st=null; fs=null; hsnP=p||hsnP||hPeriod()||'m'; p=hsnP;
-  const P=PT(new Date()), L=hList(p), left=L.filter(x=>hLeft(p,x)>0), d=L.length-left.length, pct=Math.round(100*d/L.length);
+  const P=prayerToday(), L=hList(p), left=L.filter(x=>hLeft(p,x)>0), d=L.length-left.length, pct=Math.round(100*d/L.length);
   const txt=x=>p==='e'&&x.te?x.te:x.t;
   app.innerHTML=`<header class="band top hsnh"><div class="wrap">
     <button class="ghost" id="hb" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Fächer</button>
     <h1 style="margin-top:12px;font-family:Amiri,serif;font-size:40px">حصنك</h1>
     <p class="hay">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
     <div class="seg hseg"><button data-p="m" aria-pressed="${p==='m'}">☀️ أذكار الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 أذكار المساء</button></div>
-    <p class="htimes">Bochum · الفجر ${hm(P.fajr)} · الشروق ${hm(P.sunrise)} · الظهر ${hm(P.dhuhr)} · العصر ${hm(P.asr)} · المغرب ${hm(P.maghrib)}</p>
+    <p class="htimes">${P.src==='m'?'🕌 مسجد عمر بن الخطاب – Witten':'Bochum (محسوب)'}<br>الفجر ${hm(P.fajr)} · الشروق ${hm(P.sunrise)} · الظهر ${hm(P.dhuhr)} · العصر ${hm(P.asr)} · المغرب ${hm(P.maghrib)}${P.isha!=null?' · العشاء '+hm(P.isha):''}</p>
     <div class="hbar"><i style="width:${pct}%"></i></div><p class="hprog" dir="rtl">${d} من ${L.length}</p>
   </div></header>
   <section class="band"><div class="wrap hwrap">
@@ -816,7 +824,7 @@ function hisnNudge(){
   w.querySelector('#hgo').onclick=()=>{w.remove();hisnView(p)}; w.querySelector('#hno').onclick=()=>w.remove();
 }
 function startApp(){
-  setAuthCookie();
+  setAuthCookie(); gebetLoad();
   setTimeout(()=>typeof pDraw==='function'&&pDraw(),0);
   if(!sess){ return loginView(); }
   if(!sess.name){ return ensureName(); }
@@ -864,7 +872,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 22:30</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 23:00</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
