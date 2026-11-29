@@ -693,7 +693,7 @@ function faecher(){
   const tiles = FA.map(f=>{
     if(f.soon) return `<div class="tile soon" aria-disabled="true"><span class="no">${f.no}</span><span class="sym">${f.sym}</span><span class="nm">${esc(f.name)}</span><span class="meta">kommt bald</span></div>`;
     const h=hist.filter(x=>fOf(x)===f.id), b=h.length?Math.max(...h.map(x=>x.p)):null, last=h.slice(-1)[0];
-    return `<button class="tile" data-f="${f.id}"><span class="no">${f.no} · Klausur ${f.exam}</span><span class="sym">${f.sym}</span><span class="nm">${esc(f.name)}</span><span class="sb">${f.Q.length} Fragen · ★ ${f.Q.filter(q=>q.alt).length}</span><span class="meta">${h.length} Tests${last?' · zuletzt '+last.p+' %':''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
+    return `<button class="tile" data-f="${f.id}"><span class="no">${f.no} · Klausur ${f.exam}</span><span class="sym">${f.sym}</span><span class="nm">${esc(f.name)}</span><span class="sb">${f.Q.length} Fragen · ★ ${f.Q.filter(q=>q.alt).length}</span><span class="meta">${last?'Zuletzt '+last.p+' %':''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
   }).join('');
   app.innerHTML = `
   <header class="band top"><div class="wrap">
@@ -704,7 +704,6 @@ function faecher(){
     <div class="stats">
       <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
       <div class="stat"><b>${FA.reduce((a,f)=>a+(f.Q?f.Q.length:0),0)}</b><span>Fragen</span></div>
-      <div class="stat"><b>${hist.length}</b><span>Tests gemacht</span></div>
     </div>
   </div></header>
   <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${hisnTile()}${tiles}</div></div></section>`;
@@ -887,7 +886,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 23:15</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 23:20</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
