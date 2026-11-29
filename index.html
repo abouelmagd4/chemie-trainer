@@ -269,6 +269,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 #pvpages canvas{display:block;margin:0 auto 12px;max-width:100%;height:auto;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #pvpages .pvload{color:#fff;text-align:center;padding:40px}
 .thb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;min-height:36px;padding:4px 12px;font-size:14px}
+.pdfbtn.bi{background:var(--gold);color:#2a1d02;border-color:var(--gold)}.pdfbtn.bi small{font-size:11px;background:#2a1d02;color:var(--gold);border-radius:999px;padding:1px 6px}
 </style>
 </head>
 <body>
@@ -285,7 +286,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 const FA=[
  {id:'chemie',name:'Chemie',sym:'Ch',no:'Fach 1',unit:'Stunde',units:'Stunden',exam:'4.2.2027',S:window.STUNDEN,Q:window.FRAGEN,pdf:n=>n<=12?'pdf/s'+n+'_':null,k0:true,info:'Alle Altfragen (★) aus den Klausuren seit 2014, sortiert nach Vorlesungsstunde, plus neue Varianten im gleichen Stil.',src:'Quellen: Altklausuren WS 2013/14 – WS 2025/26 und Vorlesungsfolien. Fragen ohne ★ sind neue Übungsvarianten.'},
  {id:'anatomie',name:'Anatomie I',sym:'An',no:'Fach 2',unit:'Vorlesung',units:'Vorlesungen',exam:'3.2.2027',S:window.ANA.stunden,Q:window.ANA.fragen,pdf:n=>n<=14?'pdf/ana/v'+n+'_':null,info:'Fragen zu jeder Vorlesung im Klausurstil (40 MC-Fragen, 60 %). Altfragen (★) aus den Klausuren 2014–2025 plus neue Varianten.',src:'Quellen: Vorlesungsfolien Anatomie I, WS 2026/27. Altklausuren WS 2014/15 – WS 2024/25. Fragen ohne ★ sind neue Übungsfragen.'},
- {id:'bio',name:'Biologie',sym:'Bi',no:'Fach 3',unit:'Vorlesung',units:'Vorlesungen',exam:'(Termin folgt)',S:window.BIO.stunden,Q:window.BIO.fragen,pdf:n=>(n>=8&&n<=11)?'pdf/bio/v'+n+'_':null,info:'Reihenfolge wie im Vorlesungsplan. Zellbiologie (Napirei) ist fertig, mit Altfragen (★) aus Bio- und Anatomie-Klausuren plus neuen Varianten.',src:'Quellen: Vorlesungsfolien Biologie für Mediziner WS 2026/27, Bio-Klausur WS 22/23, Anatomie-Klausuren 2014–2021. Fragen ohne ★ sind neue Übungsfragen.'},{id:'physik',name:'Physik',sym:'Ph',no:'Fach 4',soon:true},
+ {id:'bio',name:'Biologie',sym:'Bi',no:'Fach 3',unit:'Vorlesung',units:'Vorlesungen',exam:'(Termin folgt)',S:window.BIO.stunden,Q:window.BIO.fragen,pdf:n=>(n>=8&&n<=11)?'pdf/bio/v'+n+'_':null,bi:n=>n===9,info:'Reihenfolge wie im Vorlesungsplan. Zellbiologie (Napirei) ist fertig, mit Altfragen (★) aus Bio- und Anatomie-Klausuren plus neuen Varianten.',src:'Quellen: Vorlesungsfolien Biologie für Mediziner WS 2026/27, Bio-Klausur WS 22/23, Anatomie-Klausuren 2014–2021. Fragen ohne ★ sind neue Übungsfragen.'},{id:'physik',name:'Physik',sym:'Ph',no:'Fach 4',soon:true},
  {id:'termi',name:'Terminologie',sym:'Te',no:'Fach 5',soon:true},{id:'psycho',name:'Psychologie',sym:'Ps',no:'Fach 6',soon:true}];
 const hsh=t=>{let h=5381;for(const ch of String(t))h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36)};
 FA.forEach(f=>f.Q&&f.Q.forEach((q,i)=>{q.id=f.id+i;q.mk='q'+f.id+'_'+hsh(q.q)}));
@@ -419,7 +420,7 @@ function skriptBox(k){
   const n=+k.slice(1), base=F.pdf&&F.pdf(n); if(!base) return '';
   return `<div class="panel skript"><div class="lbl">📘 Skript zu ${F.unit} ${n}</div>
     <a class="pdfbtn" href="${base}de.pdf" target="_blank" rel="noopener">📄 Deutsch</a>
-    <a class="pdfbtn pa" href="${base}ar.pdf" target="_blank" rel="noopener">📄 بالمصري</a>
+    <a class="pdfbtn pa" href="${base}ar.pdf" target="_blank" rel="noopener">📄 بالمصري</a>${F.bi&&F.bi(n)?`<a class="pdfbtn bi" href="${base}bi.pdf" target="_blank" rel="noopener">📄 Deutsch + <span style="font-family:Amiri,serif">مصري</span> <small>neu</small></a>`:''}
     ${F.k0?`<div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالمصري</a></div>`:''}</div>`;
 }
 function setup(k){
@@ -738,7 +739,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 06:00</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 06:15</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
