@@ -225,6 +225,11 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .cdsmall{margin:10px 0 0!important}.cdsmall b{color:var(--gold);font-size:20px}
 .moti{display:block;direction:rtl;text-align:right;background:none;border:0;border-right:3px solid var(--gold);border-radius:0;padding:4px 14px 4px 0;margin:14px 0 6px;color:#fff;max-width:560px;width:100%}
 .moti .mt{display:block;font:400 21px/1.6 Amiri,serif}.moti .mr{display:block;font:400 14px Amiri,serif;color:var(--gold);margin-top:2px}
+.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 18px;max-width:900px;margin:14px 0 6px;direction:rtl}
+.mrow .moti{margin:0}
+.dhikr{direction:rtl;text-align:right;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px 14px;color:#fff;display:flex;align-items:center;gap:10px}
+.dhikr .dl{flex:none;font:400 13px Amiri,serif;color:#1a1406;background:var(--gold);border-radius:999px;padding:2px 10px}
+.dhikr .dt{font:400 20px/1.6 Amiri,serif}
 </style>
 </head>
 <body>
@@ -588,6 +593,9 @@ const MOTI=[
  ['«مَن سلك طريقًا يلتمس فيه علمًا، سهّل الله له به طريقًا إلى الجنة»','رواه مسلم'],
  ['«لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا»','البقرة ٢٨٦'],
  ['مش لازم تبقى مثالي، لازم بس تكمّل.','']];
+const DHIKR=['أستغفر الله العظيم وأتوب إليه','لا حول ولا قوة إلا بالله','لا إله إلا الله وحده لا شريك له','اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ','سبحان الله وبحمده، سبحان الله العظيم','الحمد لله رب العالمين','الله أكبر','حسبي الله لا إله إلا هو، عليه توكلت','رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا'];
+let dhI=Math.floor(Math.random()*DHIKR.length);
+const dhikrHTML=()=>`<button class="dhikr" id="dhikr" title="Nächster Dhikr"><span class="dl">ذِكْر</span><span class="dt">${DHIKR[dhI]}</span></button>`;
 let motiI=Math.floor(Date.now()/864e5)%MOTI.length;
 const motiHTML=()=>{const [t,r]=MOTI[motiI];return `<button class="moti" id="moti" title="Nächster Spruch"><span class="mt">${t}</span>${r?`<span class="mr">${r}</span>`:''}</button>`};
 /* ---------- Fächer ---------- */
@@ -603,7 +611,7 @@ function faecher(){
     <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&sess.email||'')} ${syncOk?'· ☁️ synchronisiert':''}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer</h1>
     ${countdown()}
-    ${motiHTML()}
+    <div class="mrow">${motiHTML()}${dhikrHTML()}</div>
     <p>Ruhr-Universität Bochum, WS 2026/27. Wähle ein Fach. Alle Klausuren: Anfang Februar 2027, bestanden ab 60 %.</p>
     <div class="stats">
       <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
@@ -614,6 +622,7 @@ function faecher(){
   <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
   const lo=document.getElementById('lo'); if(lo) lo.onclick=logout;
+  const dh=document.getElementById('dhikr'); if(dh) dh.onclick=function f(){dhI=(dhI+1)%DHIKR.length; const o=document.getElementById('dhikr'); o.outerHTML=dhikrHTML(); document.getElementById('dhikr').onclick=f;};
   const mo=document.getElementById('moti'); if(mo) mo.onclick=()=>{motiI=(motiI+1)%MOTI.length; mo.outerHTML=motiHTML(); const n=document.getElementById('moti'); n.onclick=mo.onclick;};
 }
 
