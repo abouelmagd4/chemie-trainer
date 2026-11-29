@@ -227,9 +227,15 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .moti .mt{display:block;font:400 21px/1.6 Amiri,serif}.moti .mr{display:block;font:400 14px Amiri,serif;color:var(--gold);margin-top:2px}
 .mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 18px;max-width:900px;margin:14px 0 6px;direction:rtl}
 .mrow .moti{margin:0}
-.dhikr{direction:rtl;text-align:right;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px 14px;color:#fff;display:flex;align-items:center;gap:10px}
-.dhikr .dl{flex:none;font:400 13px Amiri,serif;color:#1a1406;background:var(--gold);border-radius:999px;padding:2px 10px}
-.dhikr .dt{font:400 20px/1.6 Amiri,serif}
+.dhikr{direction:rtl;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:6px 8px 6px 6px;color:#fff;display:flex;align-items:center;gap:6px}
+.dtap{flex:1;display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;text-align:right;padding:4px 8px;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.dtap:active{background:rgba(255,255,255,.08)}
+.dhikr .dt{flex:1;font:400 20px/1.6 Amiri,serif}
+.dhikr .dc{flex:none;min-width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1a1406;display:grid;place-items:center;font:700 18px 'Playfair Display',Georgia,serif;padding:0 6px}
+.dhikr .dc.pop{animation:pop .18s}
+@keyframes pop{50%{transform:scale(1.18)}}
+.dbtns{display:flex;flex-direction:column;gap:4px}
+.dbtns button{width:32px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:16px;line-height:1;padding:0}
 </style>
 </head>
 <body>
@@ -593,8 +599,15 @@ const MOTI=[
  ['«لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا»','البقرة ٢٨٦'],
  ['مش لازم تبقى مثالي، لازم بس تكمّل.','']];
 const DHIKR=['أستغفر الله العظيم وأتوب إليه','لا حول ولا قوة إلا بالله','لا إله إلا الله وحده لا شريك له','اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ','سبحان الله وبحمده، سبحان الله العظيم','الحمد لله رب العالمين','الله أكبر','حسبي الله لا إله إلا هو، عليه توكلت','رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا'];
-let dhI=Math.floor(Math.random()*DHIKR.length);
-const dhikrHTML=()=>`<button class="dhikr" id="dhikr" title="Nächster Dhikr"><span class="dl">ذِكْر</span><span class="dt">${DHIKR[dhI]}</span></button>`;
+let dhI=0, dhC={}; try{dhI=+(localStorage.getItem('dhI')||0)%DHIKR.length; dhC=JSON.parse(localStorage.getItem('dhC')||'{}')}catch(e){}
+const dhSave=()=>{try{localStorage.setItem('dhI',dhI);localStorage.setItem('dhC',JSON.stringify(dhC))}catch(e){}};
+const dhikrHTML=()=>`<div class="dhikr" id="dhikr"><button class="dtap" id="dtap" aria-label="Zählen"><span class="dt">${DHIKR[dhI]}</span><span class="dc" id="dc">${dhC[dhI]||0}</span></button><div class="dbtns"><button id="dnext" aria-label="Nächster Dhikr" title="الذكر اللي بعده">‹</button><button id="dreset" aria-label="Zurücksetzen" title="تصفير العداد">↺</button></div></div>`;
+function bindDhikr(){
+  const t=document.getElementById('dtap'); if(!t) return;
+  t.onclick=()=>{dhC[dhI]=(dhC[dhI]||0)+1; dhSave(); const c=document.getElementById('dc'); c.textContent=dhC[dhI]; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if(navigator.vibrate) navigator.vibrate(10);};
+  document.getElementById('dnext').onclick=()=>{dhI=(dhI+1)%DHIKR.length; dhSave(); document.getElementById('dhikr').outerHTML=dhikrHTML(); bindDhikr();};
+  document.getElementById('dreset').onclick=()=>{dhC[dhI]=0; dhSave(); document.getElementById('dc').textContent=0;};
+}
 let motiI=Math.floor(Date.now()/864e5)%MOTI.length;
 const motiHTML=()=>{const [t,r]=MOTI[motiI];return `<button class="moti" id="moti" title="Nächster Spruch"><span class="mt">${t}</span>${r?`<span class="mr">${r}</span>`:''}</button>`};
 /* ---------- Fächer ---------- */
@@ -621,7 +634,7 @@ function faecher(){
   <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
   const lo=document.getElementById('lo'); if(lo) lo.onclick=logout;
-  const dh=document.getElementById('dhikr'); if(dh) dh.onclick=function f(){dhI=(dhI+1)%DHIKR.length; const o=document.getElementById('dhikr'); o.outerHTML=dhikrHTML(); document.getElementById('dhikr').onclick=f;};
+  bindDhikr();
   const mo=document.getElementById('moti'); if(mo) mo.onclick=()=>{motiI=(motiI+1)%MOTI.length; mo.outerHTML=motiHTML(); const n=document.getElementById('moti'); n.onclick=mo.onclick;};
 }
 
