@@ -678,7 +678,8 @@ function faecher(){
 /* ---------- Konto (Supabase, ohne Bibliothek) ---------- */
 const SB_URL='https://mmkvomucayfplpdldaza.supabase.co', SB_KEY='sb_publishable__uuqgosaiZxJvBaGf5YgqA_AY9OD4dt';
 let sess=null; try{sess=JSON.parse(localStorage.getItem('sb_sess')||'null')}catch(e){}
-const saveSess=()=>{try{sess?localStorage.setItem('sb_sess',JSON.stringify(sess)):localStorage.removeItem('sb_sess')}catch(e){}};
+const saveSess=()=>{try{sess?localStorage.setItem('sb_sess',JSON.stringify(sess)):localStorage.removeItem('sb_sess')}catch(e){} setAuthCookie();};
+function setAuthCookie(){ try{ document.cookie=sess&&sess.at?`sb_at=${encodeURIComponent(sess.at)}; Path=/; Max-Age=${Math.max(60,Math.round((sess.exp-Date.now())/1000))}; SameSite=Lax${location.protocol==='https:'?'; Secure':''}`:'sb_at=; Path=/; Max-Age=0; SameSite=Lax'; }catch(e){} }
 async function sbAuth(path,body,method,token){
   const r=await fetch(SB_URL+'/auth/v1/'+path,{method:method||'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json',...(token?{'Authorization':'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});
   let j={}; try{j=await r.json()}catch(e){}
@@ -714,6 +715,7 @@ async function cloudLoad(){
   }catch(e){syncOk=false}
 }
 function startApp(){
+  setAuthCookie();
   setTimeout(()=>typeof pDraw==='function'&&pDraw(),0);
   if(!sess){ return loginView(); }
   try{ const ou=localStorage.getItem('sb_uid'); if(ou&&ou!==sess.uid){ hist=[];box={};marks={}; localStorage.setItem('chemHist','[]');localStorage.setItem('cardBox','{}');localStorage.setItem('marks','{}'); localStorage.setItem('dhC','{}'); if(typeof dhC!=='undefined'){for(const k in dhC) delete dhC[k];}} localStorage.setItem('sb_uid',sess.uid); }catch(e){}
@@ -740,7 +742,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 16:10</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 18:00</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
@@ -841,6 +843,7 @@ function loadPdfLib(){ if(pdfLib) return pdfLib; pdfLib=new Promise((res,rej)=>{
 const pv=document.getElementById('pdfv'), pvp=document.getElementById('pvpages');
 let pvJob=0;
 async function openPdf(url,title){
+  try{ await token(); setAuthCookie(); }catch(e){}
   pv.hidden=false; document.body.style.overflow='hidden';
   document.getElementById('pvt').textContent=title||'Skript'; document.getElementById('pvo').href=url;
   pvp.innerHTML='<div class="pvload">Skript wird geladen …</div>'; const job=++pvJob;
