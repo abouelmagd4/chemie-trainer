@@ -10,9 +10,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Medizin">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#1846d1">
+<meta name="theme-color" content="#1b2a6b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
 <style>
 /* VOICE everyday study tool, calm and confident
    IDEA the periodic table: every Stunde is an element tile; a quiz card is a lab card
@@ -165,6 +165,60 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 .mk:hover{background:var(--card)}.mk.on{color:var(--flame)}
 .inp{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);margin-top:6px}
 .inp:focus{outline:none;border-color:var(--blue)}
+
+/* ===== Stil C · Royal blau ===== */
+:root{--bg:light-dark(#f3f5fb,#0b1024);--card:light-dark(#ffffff,#141b36);--line:light-dark(#dfe4f3,#26305a);--ink:light-dark(#121a3a,#e8ecfa);--mute:light-dark(#5d6688,#9ba5c9);--blue:light-dark(#1b2a6b,#8fa2ff);--blue2:light-dark(#101b4d,#1f2c66);--flame:light-dark(#b97a06,#f2b544);--gold:#f2b544;--royal:#1b2a6b}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;font-weight:700}
+.top{background:var(--royal)}
+.top h1{font-size:clamp(30px,4.6vw,46px)}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
+.stat b{color:var(--gold);font-family:'Playfair Display',Georgia,serif}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(16,27,77,.06)}
+.tile:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,27,77,.10)}
+.tile .sym{font:700 38px/1 'Playfair Display',Georgia,serif;color:var(--blue)}
+.tile .bar{height:5px;background:var(--line)}
+.tile .bar i{background:var(--gold)}.tile .bar i.low{background:var(--bad)}
+.tile.mix{background:var(--royal);border-color:var(--royal)}
+.tile.alt{background:var(--gold);border-color:var(--gold);color:#2a1d02}
+.tile.alt .sym,.tile.alt .no,.tile.alt .sb,.tile.alt .meta{color:#2a1d02}
+.tile.pick{background:var(--card);border:1.5px solid var(--blue);color:var(--ink)}
+.tile.pick .sym{color:var(--blue)}.tile.pick .no,.tile.pick .sb,.tile.pick .meta{color:var(--mute)}
+.panel,.card{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,27,77,.05)}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b1024)}
+.big{background:var(--gold);color:#2a1d02;border-radius:999px;font-weight:600;box-shadow:0 4px 14px rgba(242,181,68,.35)}
+.big:active{transform:scale(.98)}
+.ghost{border:1.5px solid var(--line);background:var(--card);border-radius:999px}
+.opt{background:var(--card);border:1.5px solid var(--line);border-radius:18px}
+.opt .L{border-radius:50%;background:var(--bg)}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--card))}
+.prog i{background:var(--gold)}
+.dots button{border-radius:50%;border:1.5px solid var(--line);background:var(--card)}
+.dots button.done{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b1024)}
+.dots button.cur{border-color:var(--gold);border-width:2.5px}
+.badge.a{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--flame)}
+.pdfbtn{background:var(--card);border-width:1.5px}
+.pdfbtn.pa{background:var(--blue);color:light-dark(#fff,#0b1024)}
+.qtop{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.inp{border:1.5px solid var(--line);border-radius:999px;padding:12px 18px;background:var(--card)}
+.inp:focus{border-color:var(--gold)}
+.fc{background:var(--card);border:1px solid var(--line);box-shadow:0 6px 24px rgba(16,27,77,.08)}
+.fc.flip{border-color:var(--gold)}
+.fc .side{color:var(--flame)}
+.fc .fq,.fc .fa{font-family:'Playfair Display',Georgia,serif}
+.fbtn button{border-radius:999px}
+.fbtn .show{background:var(--royal)}
+.mk.on{color:var(--flame)}
+.login{min-height:100vh;background:var(--royal);display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.login .lbox{width:100%;max-width:420px}
+.login .logo{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--royal);display:grid;place-items:center;margin-bottom:16px}
+.login h1{color:#fff;font-size:clamp(32px,6vw,42px)}
+.login .tag{color:#b9c3ee;margin:6px 0 22px}
+.login .panel{border:0;box-shadow:0 18px 50px rgba(0,0,0,.25);border-radius:24px}
+.login .seg{background:var(--bg);border-radius:999px;padding:4px;gap:4px;display:grid;grid-template-columns:1fr 1fr}
+.login .seg button{border:0;background:transparent}
+.login .seg button[aria-pressed=true]{background:var(--blue)}
+.login .foot{color:#9aa6d6;padding:18px 0 0}
 </style>
 </head>
 <body>
@@ -581,8 +635,9 @@ let lv={t:'in',msg:'',err:false,busy:false};
 function loginView(){
   F=null;
   const T=lv.t;
-  app.innerHTML=`<header class="band top"><div class="wrap"><h1>Medizin-Trainer</h1><p>Ruhr-Universität Bochum · Bitte melde dich an. <span class="arw">سجّل دخول عشان تكمل</span></p></div></header>
-  <section class="band"><div class="wrap" style="max-width:520px">
+  app.innerHTML=`<div class="login"><div class="lbox">
+    <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H5a2 2 0 0 0-2 2v3.5a5.5 5.5 0 0 0 11 0V6a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></div>
+    <h1>Medizin-Trainer</h1><p class="tag">Wissen, das bleibt. <span class="arw" style="font-family:Amiri,serif">· سجّل دخول عشان تكمل</span></p>
     <div class="panel">
       ${T==='new'?'':`<div class="seg" style="margin-bottom:14px"><button data-t="in" aria-pressed="${T==='in'}">Anmelden</button><button data-t="up" aria-pressed="${T==='up'}">Registrieren</button></div>`}
       <form id="lf" autocomplete="on">
@@ -592,10 +647,11 @@ function loginView(){
         <button class="big" style="width:100%;margin-top:16px" >${T==='in'?'Anmelden':T==='up'?'Konto erstellen':T==='fg'?'Link zum Zurücksetzen senden':'Passwort speichern'}</button>
       </form>
       ${lv.msg?`<p style="margin-top:14px;color:${lv.err?'var(--bad)':'var(--ok)'};font-weight:600">${esc(lv.msg)}</p>`:''}
-      ${T==='in'?`<p style="margin-top:14px"><button class="ghost" id="fg" style="min-height:40px">Passwort vergessen?</button></p>`:''}
+      ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-  </div></section>`;
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik</p>
+  </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
   const bk=document.getElementById('bk'); if(bk) bk.onclick=()=>{lv={t:'in',msg:''};loginView()};
