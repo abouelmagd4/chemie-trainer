@@ -294,6 +294,9 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .vdone{font-size:13px;padding:6px 12px}.vdone.on{background:#e3f4ea;border-color:#2f8a5b;color:#1f6b44}
 .vlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.vit{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line)}.vit.on{border-color:var(--gold,#f2b544);background:rgba(242,181,68,.15);font-weight:600}.vit small{margin-left:auto;color:var(--mute)}
 .vbadge{background:#f2b544;color:#1b2a6b;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:6px}
+.qvbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:0;background:#1b2a6b;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}.qvbtn span{font-family:Amiri,serif;color:#f2b544;font-weight:400}
+.qvmod{position:fixed;inset:0;background:rgba(10,16,45,.72);z-index:1000;display:flex;align-items:center;justify-content:center;padding:14px}
+.qvin{background:var(--card,#fff);border-radius:16px;padding:12px;width:min(900px,100%)}.qvhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}.qvin video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block}
 </style>
 </head>
 <body>
@@ -442,6 +445,15 @@ const rowH = h => `<tr><td>${fmtD(h.d)}</td><td>${esc(keyName(h.k))}</td><td>${h
 let opt = {m:'pruef', f:'alle', sh:true, n:0};
 /* ---------- Erklärvideos ---------- */
 const VIDEOS={anatomie:{7:[{p:3,t:'Das Sarkomer',ar:'الساركومير',src:'src/video/ana07-3.mp4',poster:'src/video/ana07-3.jpg',d:'1:45'}]}};
+/* Videos zu einzelnen Altfragen: Schlüssel = Anfang des Fragetexts */
+const QVID=[{f:'anatomie',m:'Glanzstreifen',src:'src/video/alt-ana07-glanz.mp4',poster:'src/video/alt-ana07-glanz.jpg',t:'Glanzstreifen – Altfrage erklärt'}];
+const qVid=q=>QVID.find(v=>(!F||v.f===F.id)&&q&&q.q&&q.q.includes(v.m));
+const qVidBtn=q=>{ const v=qVid(q); return v?`<button class="qvbtn" data-qv="${QVID.indexOf(v)}">🎬 Video-Erklärung <span>شرح بالفيديو</span></button>`:''; };
+function openQVid(i){ const v=QVID[i]; if(!v) return; const w=document.createElement('div'); w.className='qvmod';
+  w.innerHTML=`<div class="qvin"><div class="qvhd"><b>${esc(v.t)}</b><button class="ghost" id="qvx">✕</button></div><video controls autoplay playsinline webkit-playsinline poster="${v.poster||''}" src="${v.src}"></video></div>`;
+  document.body.appendChild(w); const close=()=>{ const vd=w.querySelector('video'); try{vd.pause()}catch(e){} w.remove(); };
+  w.querySelector('#qvx').onclick=close; w.onclick=e=>{ if(e.target===w) close(); }; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-qv]'); if(b){ e.preventDefault(); e.stopPropagation(); openQVid(+b.dataset.qv); } },true);
 const vidsOf=(n)=>(VIDEOS[F.id]&&VIDEOS[F.id][n])||[];
 let vSel={};
 function videoBox(k){
@@ -540,7 +552,7 @@ function quiz(){
     return `<button class="opt ${c}" data-oi="${oi}" ${locked?'disabled':''}><span class="L">${L[pos]}</span><span>${esc(q.o[oi])}</span></button>`;
   }).join('');
   const arB = it.ar ? `<div class="ar"><p>${esc(q.qa||'')}</p><ul>${it.ord.map((oi,pos)=>`<li><b>${L[pos]}</b> ${esc((q.oa||[])[oi]||q.o[oi])}</li>`).join('')}</ul></div>` : '';
-  const ex = locked ? `<div class="expl"><b style="color:${isOk(q,it.ans)?'var(--ok)':'var(--bad)'}">${isOk(q,it.ans)?'Richtig!':'Leider falsch.'}</b>${esc(q.e)}${q.ea?`<div class="arx">${esc(q.ea)}</div>`:''}</div>` : '';
+  const ex = locked ? `<div class="expl"><b style="color:${isOk(q,it.ans)?'var(--ok)':'var(--bad)'}">${isOk(q,it.ans)?'Richtig!':'Leider falsch.'}</b>${esc(q.e)}${q.ea?`<div class="arx">${esc(q.ea)}</div>`:''}${qVidBtn(q)}</div>` : '';
   app.innerHTML = `
   <div class="qtop"><div class="row"><button class="ghost" id="x" style="min-height:40px;padding:6px 12px">✕</button><div class="prog"><i style="width:${done/n*100}%"></i></div><b style="white-space:nowrap">${st.i+1} / ${n}</b></div></div>
   <section class="band" style="padding-top:8px"><div class="qwrap">
@@ -594,7 +606,7 @@ function result(h){
       <div class="q">${esc(x.q.q)}</div>
       ${!g&&x.ans!==null?`<div class="you" style="color:var(--bad)">Deine Antwort: ${esc(x.q.o[x.ans])}</div>`:''}
       <div class="you" style="color:var(--ok)">Richtig: ${corr(x.q).map(i=>esc(x.q.o[i])).join(' / ')}</div>
-      <div class="expl">${esc(x.q.e)}${x.q.ea?`<div class="arx">${esc(x.q.ea)}</div>`:''}</div></div>`}).join('')}
+      <div class="expl">${esc(x.q.e)}${x.q.ea?`<div class="arx">${esc(x.q.ea)}</div>`:''}${qVidBtn(x.q)}</div></div>`}).join('')}
   </div></section>`;
   document.getElementById('home').onclick=home;
   document.getElementById('again').onclick=()=>start(h.k, st.items.map(x=>x.q));
@@ -914,7 +926,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 00:15</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 00:35</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
