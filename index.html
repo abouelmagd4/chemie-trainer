@@ -313,7 +313,8 @@ function home(){
   const ready = S.filter(s=>!s.soon&&pool('s'+s.n).length).length;
   app.innerHTML = `
   <header class="band top"><div class="wrap"><button class="ghost" id="backF" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Alle Fächer</button>
-    <h1 style="margin-top:14px">${esc(F.name)} – Klausur am ${F.exam}</h1>${daysTo(exD(F))>=0?`<p class="cdsmall">⏳ Noch <b>${daysTo(exD(F))}</b> Tage bis zu dieser Klausur</p>`:''}
+    <h1 style="margin-top:14px">${esc(F.name)} – Klausur am ${F.exam}</h1>${exD(F)&&daysTo(exD(F))>=0?`<p class="cdsmall">⏳ Noch <b>${daysTo(exD(F))}</b> Tage bis zu dieser Klausur</p>`:''}
+    <div class="mrow" style="grid-template-columns:minmax(0,1fr)">${dhikrHTML()}</div>
     <p>${esc(F.info)} Bestanden ab 60 %.</p>
     <div class="stats">
       <div class="stat"><b>${Q.length}</b><span>Fragen bisher</span></div>
@@ -338,6 +339,7 @@ function home(){
   </div></section>
   <p class="foot">${esc(F.src)}</p>`;
   document.getElementById('backF').onclick=faecher;
+  bindDhikr();
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setup(b.dataset.k));
   document.getElementById('pick').onclick=()=>picker();
   window.scrollTo(0,0);
@@ -700,7 +702,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 05:35</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 29.11. 05:40</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
