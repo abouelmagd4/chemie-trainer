@@ -226,7 +226,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .tile.prw{background:#1b2a6b;border-color:#1b2a6b;color:#fff;direction:rtl;text-align:right;padding:14px 16px;position:relative}
 .prw>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.prw>summary::-webkit-details-marker{display:none}
 .prw .no,.prw .sb{color:#f2b544;font-family:Amiri,serif;font-size:15px}.prw .pr-nm{font:700 30px/1.2 Amiri,serif}
-.prw .pr-n{font:800 26px/1.1 system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;direction:ltr}
+.prw .pr-n{font:800 24px/1.2 system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;direction:rtl;unicode-bidi:isolate}
 .pr-l{margin-top:8px}.pr-r{display:flex;justify-content:space-between;padding:5px 4px;border-top:1px solid rgba(255,255,255,.15);font:16px Amiri,serif}.pr-r b{font:600 14px system-ui,sans-serif}
 .pr-r.nx{background:rgba(242,181,68,.2);border-radius:8px;color:#f2b544}
 .toprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 18px;align-items:start;margin:16px 0 4px}
@@ -889,7 +889,7 @@ function prNext(){ const now=new Date(); let t=prTimes(now), i=t.findIndex((x,k)
   if(i<0){ const tm=new Date(now.getTime()+864e5); t=prTimes(tm); i=0; return {i,t,at:t[0],tom:true}; }
   return {i,t,at:t[i]}; }
 const prHM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-function prLeft(ms){ const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); }
+function prLeft(ms){ const s=Math.max(0,Math.floor(ms/1000)); if(s<300) return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); const t=Math.ceil(s/60),h=Math.floor(t/60),m=t%60; return h?`${h} س ${m} د`:`${m} دقيقة`; }
 function prayerBox(){ const p=prNext(), n=PR_N[p.i], tt=p.tom?prTimes(new Date()):p.t;
   const rows=PR_N.map((r,k)=>`<div class="pr-r${k===p.i&&!p.tom?' nx':''}"><span>${r[1]}</span><b>${prHM(tt[k])}</b></div>`).join('');
   return `<details class="tile prw" id="prw"><summary><span class="no">الصلاة الجاية</span><span class="pr-nm" id="prt">${n[1]}</span><span class="pr-n" id="prn">${prLeft(p.at-Date.now())}</span><span class="sb" id="prs">${prHM(p.at)}${p.tom?' · بكرة':''} · المواعيد ▾</span></summary><div class="pr-l">${rows}</div></details>`; }
@@ -986,7 +986,7 @@ function faecher(){
       <div class="stat"><b>${FA.reduce((a,f)=>a+(f.Q?f.Q.length:0),0)}</b><span>Fragen</span></div>
     </div>
   </div></header>
-  <section class="band"><div class="wrap"><div class="grid hsnrow">${hisnTile()}${prayerBox()}</div><div class="sec" style="margin-top:22px"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
+  <section class="band"><div class="wrap"><div class="grid hsnrow">${prayerBox()}${hisnTile()}</div><div class="sec" style="margin-top:22px"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
   const ht=app.querySelector('[data-hsn]'); if(ht) ht.onclick=()=>hisnView(hPeriod()||'m');
   setTimeout(hisnNudge,600);
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
@@ -1171,7 +1171,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:40</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:45</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
