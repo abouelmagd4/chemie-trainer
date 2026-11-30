@@ -796,12 +796,13 @@ const exD = f => { const m=/(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(f&&f.exam||''); 
 const daysTo = d => { if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/864e5); };
 const PROOM={psycho:'HMA 10 / HMA 20',anatomie:'HMA 10 / HMA 20',chemie:'HMA 10 / HMA 20',bio:'HMA 10 / HMA 20',termi:'HMA 10 / HMA 20',physik:'HMA 10'};
 const PNAME={psycho:'Med. Psychologie & Soziologie'};
+const PQN={anatomie:40,bio:40};
 function countdown(){
   const all=FA.filter(f=>exD(f)).sort((a,b)=>exD(a)-exD(b));
   const ex=all.filter(f=>daysTo(exD(f))>=0); if(!ex.length) return '';
   const f=ex[0], n=daysTo(exD(f)), WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
   const rows=all.map(x=>{const d=exD(x),t=daysTo(d),tm=(x.exam.split('·')[1]||'').trim(),past=t<0,nx=x===f;
-    return `<div class="pp-r${past?' past':''}${nx?' next':''}"><div class="pp-d"><b>${WD[d.getDay()]}</b>${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.</div><div class="pp-i" style="--tc:${FCOL[x.id]||'#1b2a6b'}"><b>${esc(PNAME[x.id]||x.name)}</b><span>${tm||''}${PROOM[x.id]?' · '+PROOM[x.id]:''}</span></div><div class="pp-t">${past?'✓':t===0?'heute':t+' T.'}</div></div>`}).join('');
+    return `<div class="pp-r${past?' past':''}${nx?' next':''}"><div class="pp-d"><b>${WD[d.getDay()]}</b>${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.</div><div class="pp-i" style="--tc:${FCOL[x.id]||'#1b2a6b'}"><b>${esc(PNAME[x.id]||x.name)}</b><span>${tm||''}${PQN[x.id]?' · '+PQN[x.id]+' Fragen':''}${PROOM[x.id]?' · '+PROOM[x.id]:''}</span></div><div class="pp-t">${past?'✓':t===0?'heute':t+' T.'}</div></div>`}).join('');
   return `<details class="cdw"><summary class="cd"><div class="cdn">${n}</div><div><b>${n===1?'Tag':'Tage'} bis zur ersten Klausur</b><span>${n?esc(PNAME[f.id]||f.name)+' · '+exD(f).getDate()+'.'+(exD(f).getMonth()+1)+'.':'Heute! Viel Erfolg 🍀'}</span><span class="pp-h">📅 Prüfungsplan anzeigen ▾</span></div></summary><div class="pp">${rows}<div class="pp-n">PC-Prüfung vor Ort in 2 Gruppen · Treffpunkt im Hörsaal (HMA 10/20) · Prüfung im Computersaal MABF 01/556 und SR 3 · 8.2. ist Rosenmontag</div></div></details>`;
 }
 
@@ -1049,7 +1050,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:00</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:10</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
