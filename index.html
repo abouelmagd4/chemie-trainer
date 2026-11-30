@@ -907,12 +907,11 @@ function hisnView(p){
   <section class="band"><div class="wrap hwrap">
     ${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}</button>`).join('')
       :`<div class="hdone">${hNew?`<div class="fbig">🔥</div><b>${hStreak()} ${hStreak()===1?'يوم':'أيام'} ورا بعض!</b><span>خلصت أذكار الصباح والمساء النهارده. كمّل بكره علشان الشعلة تفضل منورة</span>`:`<b>تقبّل الله منك ✓</b><span>خلصت ${p==='m'?'أذكار الصباح':'أذكار المساء'} النهارده${hFull()?'':` – فاضل ${p==='m'?'أذكار المساء':'أذكار الصباح'} علشان الشعلة 🔥`}</span>`}</div>`}
-    ${d?`<p style="text-align:center;margin-top:18px"><button class="ghost" id="hr">↺ أعد من الأول</button></p>`:''}
   </div></section>`;
   hNew=false;
   document.getElementById('hb').onclick=faecher;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>hisnView(b.dataset.p));
-  const hr=document.getElementById('hr'); if(hr) hr.onclick=()=>{hsn[p]={};hsnSave();hisnView(p)};
+  
   app.querySelectorAll('.hcard').forEach(b=>b.onclick=()=>{ const n=+b.dataset.n, x=L.find(y=>y.n===n); let v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hsnSave();
     try{navigator.vibrate&&navigator.vibrate(v<=0?[20,40,20]:8)}catch(e){}
     if(v>0){ b.querySelector('.hc').textContent=v; b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap'); }
@@ -978,7 +977,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:20</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:25</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
