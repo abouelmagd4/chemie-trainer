@@ -796,7 +796,7 @@ const exD = f => { const m=/(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(f&&f.exam||''); 
 const daysTo = d => { if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/864e5); };
 const PROOM={psycho:'HMA 10 / HMA 20',anatomie:'HMA 10 / HMA 20',chemie:'HMA 10 / HMA 20',bio:'HMA 10 / HMA 20',termi:'HMA 10 / HMA 20',physik:'HMA 10'};
 const PNAME={psycho:'Med. Psychologie & Soziologie'};
-const PQN={anatomie:40,bio:40};
+const PQN={anatomie:40,bio:40,chemie:40,physik:20,psycho:20};
 function countdown(){
   const all=FA.filter(f=>exD(f)).sort((a,b)=>exD(a)-exD(b));
   const ex=all.filter(f=>daysTo(exD(f))>=0); if(!ex.length) return '';
@@ -1050,7 +1050,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:10</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:20</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
