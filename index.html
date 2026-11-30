@@ -221,6 +221,12 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .login .seg button{border:0;background:transparent}
 .login .seg button[aria-pressed=true]{background:var(--blue)}
 .login .foot{color:#9aa6d6;padding:18px 0 0}
+.prw{max-width:none;margin:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 14px}
+.prw>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px}.prw>summary::-webkit-details-marker{display:none}
+.prw .pr-n{font-size:26px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;min-width:96px}
+.prw summary b{display:block;font-size:15px}.prw summary span{font-size:12.5px;opacity:.75}
+.pr-l{margin-top:8px}.pr-r{display:flex;justify-content:space-between;padding:6px 4px;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.pr-r.nx{background:rgba(242,181,68,.14);border-radius:10px;font-weight:700}.pr-r i{font-style:normal;opacity:.7}
 .toprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 18px;align-items:start;margin:16px 0 4px}
 .toprow .cd,.toprow .cdw,.toprow .plw{max-width:none;margin:0}
 .plw{max-width:560px;margin:8px 0 4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 14px}
@@ -873,6 +879,38 @@ const daysTo = d => { if(!d) return null; const t=new Date(); t.setHours(0,0,0,0
 const PROOM={psycho:'HMA 10 / HMA 20',anatomie:'HMA 10 / HMA 20',chemie:'HMA 10 / HMA 20',bio:'HMA 10 / HMA 20',termi:'HMA 10 / HMA 20',physik:'HMA 10'};
 const PNAME={psycho:'Med. Psychologie & Soziologie'};
 const PQN={anatomie:40,bio:40,chemie:40,physik:20,psycho:20,termi:20};
+/* Gebetszeiten – lokal berechnet (Bochum, MWL 18°/17°, Asr Schafi'i, Höhenkorrektur nach Winkelmethode) */
+const PR_LAT=51.4818,PR_LNG=7.2162,PR_N=[['fajr','الفجر','Fajr'],['sunrise','الشروق','Sonnenaufgang'],['dhuhr','الظهر','Dhuhr'],['asr','العصر','Asr'],['maghrib','المغرب','Maghrib'],['isha','العشاء','Isha']];
+function prTimes(d){
+  const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI,fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+  const y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();
+  const jd=367*y-Math.floor(7*(y+Math.floor((m+9)/12))/4)+Math.floor(275*m/9)+dd-730531.5;
+  const g=fix(357.529+0.98560028*jd,360),q=fix(280.459+0.98564736*jd,360),L=fix(q+1.915*Math.sin(rad(g))+0.020*Math.sin(rad(2*g)),360);
+  const e=23.439-0.00000036*jd,RA=fix(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,24);
+  const D=deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),EqT=q/15-RA;
+  const tz=-d.getTimezoneOffset()/60,noon=fix(12-EqT,24)-PR_LNG/15+tz;
+  const T=a=>{const v=(-Math.sin(rad(a))-Math.sin(rad(D))*Math.sin(rad(PR_LAT)))/(Math.cos(rad(D))*Math.cos(rad(PR_LAT)));return Math.abs(v)>1?NaN:deg(Math.acos(v))/15};
+  const sr=noon-T(0.833),ss=noon+T(0.833),night=24-(ss-sr);
+  let fa=noon-T(18),is=noon+T(17);
+  if(!(sr-fa<=night*18/60)) fa=sr-night*18/60;   // Höhenkorrektur
+  if(!(is-ss<=night*17/60)) is=ss+night*17/60;
+  const asA=deg(Math.atan(1/(1+Math.tan(rad(Math.abs(PR_LAT-D))))));
+  const asr=noon+(()=>{const v=(Math.sin(rad(asA))-Math.sin(rad(D))*Math.sin(rad(PR_LAT)))/(Math.cos(rad(D))*Math.cos(rad(PR_LAT)));return deg(Math.acos(v))/15})();
+  const h=[fa,sr,noon+1/60,asr,ss+1/60,is], b=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  return h.map(x=>new Date(b.getTime()+Math.round(x*60)*60000));
+}
+function prNext(){ const now=new Date(); let t=prTimes(now), i=t.findIndex((x,k)=>k!==1&&x>now);
+  if(i<0){ const tm=new Date(now.getTime()+864e5); t=prTimes(tm); i=0; return {i,t,at:t[0],tom:true}; }
+  return {i,t,at:t[i]}; }
+const prHM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function prLeft(ms){ const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); }
+function prayerBox(){ const p=prNext(), n=PR_N[p.i];
+  const rows=PR_N.map((r,k)=>`<div class="pr-r${k===p.i&&!p.tom?' nx':''}"><span>${r[1]} <i>· ${r[2]}</i></span><b>${prHM(p.tom?prTimes(new Date())[k]:p.t[k])}</b></div>`).join('');
+  return `<details class="prw" id="prw"><summary><div class="pr-n" id="prn">${prLeft(p.at-Date.now())}</div><div><b id="prt">حتى ${n[1]} · ${n[2]}</b><span id="prs">${prHM(p.at)} Uhr${p.tom?' (morgen)':''} · Bochum · alle Zeiten ▾</span></div></summary><div class="pr-l">${rows}<div class="pp-n" style="font-size:12px;opacity:.7;margin-top:6px">Berechnet (MWL 18°/17°) – kann von der Moschee um wenige Minuten abweichen.</div></div></details>`; }
+let prLast=-1;
+setInterval(()=>{ const el=document.getElementById('prn'); if(!el) return; const p=prNext(); el.textContent=prLeft(p.at-Date.now());
+  const k=p.i+(p.tom?10:0); if(prLast!==-1&&prLast!==k){ const w=document.getElementById('prw'); if(w){ const o=w.open; w.outerHTML=prayerBox(); if(o) document.getElementById('prw').open=true; } } prLast=k; },1000);
+
 function countdown(){
   const all=FA.filter(f=>exD(f)).sort((a,b)=>exD(a)-exD(b));
   const ex=all.filter(f=>daysTo(exD(f))>=0); if(!ex.length) return '';
@@ -955,7 +993,7 @@ function faecher(){
   <header class="band top"><div class="wrap">
     <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&(sess.name||sess.email)||'')} ${syncOk?'· ☁️ synchronisiert':''}${themeBtn()}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer</h1>
-    <div class="toprow">${countdown()}${planBox()}</div>
+    <div class="toprow">${prayerBox()}${countdown()}${planBox()}</div>
     <div class="mrow">${motiHTML()}${dhikrHTML()}</div>
     <div class="stats">
       <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
@@ -1147,7 +1185,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 08:10</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:45</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
