@@ -24,16 +24,17 @@ AR={
 34:f'الـ {F("Glykokalyx")} هي كل السكر اللي على سطح الخلية. وظايفها: حماية، وتعرّف (زي فصايل الدم AB0)، ومكان بيرتبط فيه الفيروس.<br>فيروس الإنفلونزا بيرتبط بالخلية بالـ {F("Hämagglutinin")} على الـ {F("Sialinsäure")}، وبعدين بيفك نفسه ويخرج بالـ {F("Neuraminidase")}. عشان كده دوا زي {F("Tamiflu")} بيوقف الـ Neuraminidase، فالفيروسات الجديدة ما تقدرش تخرج من الخلية.',
 36:f'الميالين غشاء ملفوف حوالين المحور العصبي عشان يعزله كهربياً. في الجهاز الطرفي بتعمله خلايا {F("Schwann")}، وفي المخ والنخاع خلايا {F("Oligodendrozyten")}. فيه دهون كتير جداً، حوالي <b>80٪ دهون و20٪ بروتين</b>، وده عكس الغشاء العادي اللي أغلبه بروتين.',
 }
-SL={10:[(34,'Auflösung: Auge 0,1 mm · LM 0,2 µm · EM 0,2 nm','التحليل: العين ← الضوئي ← الإلكتروني'),(44,'NA = n · sin α – Öl erhöht n','الزيت بيزوّد n فالتحليل يتحسن')],
- 12:[(48,'Phasenkontrast: ungefärbte, lebende Zellen','للخلايا الحية من غير صبغ')],
- 15:[(53,'Direkt (DAPI) vs. indirekt (Phalloidin, Annexin V)','صبغ مباشر وغير مباشر'),(56,'GFP-Fusion im Leserahmen','دمج الـ GFP في نفس إطار القراءة')],
- 17:[(68,'TEM (Schnitt) vs. REM (Oberfläche)','TEM قطاع · REM سطح'),(67,'Gefrierbruch: Bruch durch die Membranmitte','الكسر من نص الغشاء')],
- 21:[(77,'Aufbau eines Prokaryonten','تركيب البكتيريا'),(79,'Formen: Kokken, Stäbchen, Spirillen','الأشكال')],
- 23:[(97,'Eukaryontische Zelle','الخلية الحيوانية')],
- 26:[(104,'Trilamellär im TEM, ~5 nm','٣ طبقات في الإلكتروني'),(121,'Fluid-Mosaik-Modell','نموذج الفسيفساء')],
- 28:[(107,'Phosphoglycerolipid: Kopf + 2 Fettsäuren','راس وديلين'),(111,'Sphingolipide: Sphingosin-Grundgerüst','أساسها Sphingosin')],
- 30:[(117,'Lateral frei – Flip-Flop selten','حركة جانبية سهلة'),(119,'Asymmetrie der Membran','الغشاء مش متماثل')],
- 34:[(125,'Glykokalyx (Lymphozyt, EM)','السكر على السطح')],36:[(131,'Myelinscheide','غلاف الميالين')]}
+SL={10:[(34,'Auflösung: Auge 0,1 mm · LM 0,2 µm · EM 0,2 nm','<b>الهدف:</b> تقارن كل أداة تقدر تشوف لحد فين.<br><b>لازم تعرف:</b> العين ٠٫١ مم، والضوئي ٠٫٢ ميكرو (يشوف الخلية والنواة)، والإلكتروني ٠٫٢ نانو (يشوف الريبوسوم والغشاء).'),(44,'NA = n · sin α – Öl erhöht n','<b>الهدف:</b> توريك ليه الزيت بيحسّن الصورة.<br><b>لازم تعرف:</b> الشمال من غير زيت، والضوء بيتكسر ويضيع. اليمين بالزيت (n حوالي ١٫٥)، والضوء بيدخل العدسة أكتر، فالـ NA بتكبر والتحليل بيتحسن.')],
+ 12:[(48,'Phasenkontrast: ungefärbte, lebende Zellen','<b>الهدف:</b> إزاي نشوف خلية شفافة من غير صبغة.<br><b>لازم تعرف:</b> الخلية بتأخّر موجة الضوء شوية (فرق في الطور)، والميكروسكوب بيحوّل التأخير ده لفرق في الإضاءة، فتبان. وده بيتعمل للخلايا الحية في المزرعة.')],
+ 15:[(53,'Direkt (DAPI) vs. indirekt (Phalloidin, Annexin V)','<b>الهدف:</b> أمثلة لصبغات الفلورسنت.<br><b>لازم تعرف:</b> الأزرق = DAPI ← النواة (الـ DNA). الأخضر = Annexin V ← الـ Phosphatidylserin (خلية بتموت). الأحمر = Phalloidin ← الأكتين.'),(56,'GFP-Fusion im Leserahmen','<b>الهدف:</b> إزاي نلزق الـ GFP في بروتين.<br><b>لازم تعرف:</b> جين البروتين (الأحمر) وجين الـ GFP (الأخضر) ورا بعض في Plasmid فيه Promotor. والاتنين لازم في نفس إطار القراءة، ومن غير Stoppcodon في النص.')],
+ 17:[(68,'TEM (Schnitt) vs. REM (Oberfläche)','<b>الهدف:</b> الفرق في شكل الصورة بين الاتنين.<br><b>لازم تعرف:</b> الـ TEM بيوريك قطاع من جوه (أبيض وأسود ومسطح). الـ REM بيوريك السطح من برّه، وشكله 3D زي الصورة اللي على الشمال.'),(67,'Gefrierbruch: Bruch durch die Membranmitte','<b>الهدف:</b> إزاي نشوف البروتينات اللي جوه الغشاء.<br><b>لازم تعرف:</b> بنجمّد العينة ونكسرها، والكسر بيمشي في <b>نص</b> الطبقتين، فالبروتينات بتبان حبيبات على السطح.')],
+ 21:[(77,'Aufbau eines Prokaryonten','<b>الهدف:</b> تعرف أجزاء البكتيريا.<br><b>لازم تعرف:</b> مافيهاش نواة (الـ DNA في الـ Nukleoid)، وعندها Plasmid، وريبوسومات 70S، وجدار خلية، وكبسولة، وسوط (Flagellum).'),(79,'Formen: Kokken, Stäbchen, Spirillen','<b>الهدف:</b> أشكال البكتيريا.<br><b>لازم تعرف:</b> الكروية Kokken، والعصوية Stäbchen أو Bazillen، والحلزونية Spirillen، واللي شكلها فاصلة Vibrionen. سؤال ٢٣/٢٤: الـ Bazillen مش كروية.')],
+ 23:[(97,'Eukaryontische Zelle','<b>الهدف:</b> صورة كاملة للخلية الحيوانية.<br><b>لازم تعرف:</b> فيها نواة وعضيات بغشاء (ER، Golgi، ميتوكوندريا…)، وليها ناحية فوق (apikal) وناحية تحت (basal) لما تكون خلية طلائية.')],
+ 26:[(104,'Trilamellär im TEM, ~5 nm','<b>الهدف:</b> شكل الغشاء في الميكروسكوب الإلكتروني.<br><b>لازم تعرف:</b> بيبان ٣ طبقات: غامق، فاتح، غامق (الغامق هو الرؤوس). وسمكه حوالي ٥ نانو.'),(121,'Fluid-Mosaik-Modell','<b>الهدف:</b> النموذج المشهور للغشاء.<br><b>لازم تعرف:</b> البروتينات عايمة في طبقتين دهون زي الفسيفساء، والسكر (الأخضر) على الناحية اللي برّه بس.')],
+ 28:[(107,'Phosphoglycerolipid: Kopf + 2 Fettsäuren','<b>الهدف:</b> تركيب أشهر دهن في الغشاء.<br><b>لازم تعرف:</b> راس بتحب المية (فوسفات + Cholin مثلاً)، وديلين بيكرهوا المية (أحماض دهنية). لو Phosphatid + Cholin يبقى Lecithin.'),(111,'Sphingolipide: Sphingosin-Grundgerüst','<b>الهدف:</b> الفرق بين الـ Sphingolipide والـ Glycerolipide.<br><b>لازم تعرف:</b> الأساس هنا Sphingosin مش جلسرول. لو ضفت حمض دهني يبقى Ceramid، ولو ضفت سكر يبقى Glykosphingolipid.')],
+ 30:[(117,'Lateral frei – Flip-Flop selten','<b>الهدف:</b> إزاي الدهون بتتحرك في الغشاء.<br><b>لازم تعرف:</b> بتتحرك جنب بعض بسهولة، وبتلف حوالين نفسها. أما إنها تقلب للوش التاني (Flip-Flop) فنادر، ومحتاج إنزيمات اسمها Translokasen.'),(119,'Asymmetrie der Membran','<b>الهدف:</b> الوشين بتوع الغشاء مختلفين.<br><b>لازم تعرف:</b> السكر برّه بس، و PC وSphingomyelin برّه، و PS وPE جوّه.')],
+ 34:[(125,'Glykokalyx (Lymphozyt, EM)','<b>الهدف:</b> شكل طبقة السكر على سطح الخلية.<br><b>لازم تعرف:</b> الطبقة الفاتحة المنفوشة اللي برّه الغشاء هي الـ Glykokalyx، ومنها جليكوليبيدات وجليكوبروتينات.')],
+ 36:[(131,'Myelinscheide','<b>الهدف:</b> إزاي الميالين بيتلف حوالين العصب.<br><b>لازم تعرف:</b> خلية Schwann (في الجهاز الطرفي) بتلف غشاها لفات كتير حوالين المحور العصبي. وبين كل خلية والتانية فتحة صغيرة اسمها Ranvier-Schnürring.')]}
 def img(p):
     f=f'/tmp/L/bio8/s-{p:03d}.jpg'
     if not os.path.exists(f): subprocess.run(['pdftoppm','-r','150','-jpeg','-f',str(p),'-l',str(p),'-singlefile',PDF,f[:-4]],check=True)
@@ -71,7 +72,7 @@ a{color:#9fb4ff}
 figure.slide{display:flex;gap:4mm;margin:2mm 0 6mm;break-inside:avoid}figure.slide .sc{flex:1 1 0;min-width:0;background:#151d45;border:1px solid #33407a;border-radius:3mm;padding:2.5mm}
 figure.slide.one{width:78%;margin-left:auto;margin-right:auto}
 figure.slide img{width:100%;border-radius:2mm;display:block}
-.cde{font-size:9pt;color:#e8ecff;margin-top:2mm;line-height:1.35}.cde span{color:#9aa6d6}.car{font-family:Amiri,serif;font-size:11pt;color:#f2c96a;text-align:right;line-height:1.5}
+.cde{font-size:9pt;color:#e8ecff;margin-top:2mm;line-height:1.35}.cde span{color:#9aa6d6}.car{font-family:Amiri,serif;font-size:11.5pt;color:#f6e7bd;text-align:right;line-height:1.65;background:#231f1a;border-right:3px solid #f2b544;border-radius:2mm;padding:1.5mm 3mm;margin-top:1.5mm}.car b{color:#f2b544}
 .dua{page-break-after:always;height:257mm;display:flex;align-items:center;justify-content:center}
 .dbox{text-align:center;direction:rtl;font-family:Amiri,serif;width:100%}
 .dbox .ay{font-size:23pt;color:#f2c96a;line-height:2;margin-top:6mm}.dbox .src{font-size:12pt;color:#9aa6d6;margin-bottom:6mm}
