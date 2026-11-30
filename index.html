@@ -312,6 +312,8 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .tile.soon.subj{opacity:.55}.tile.soon.subj .ficon{filter:grayscale(.4);opacity:.85}
 .tile:hover .ficon{transform:rotate(-4deg) scale(1.05)}.tile.soon .ficon{filter:grayscale(.85);opacity:.6}
 @media (prefers-color-scheme:dark){.ficon{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}}
+.grid>.tile.hsnt{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:1fr auto;grid-template-areas:"no fl" "sym fl" "nm sb";align-items:center;column-gap:12px;row-gap:2px;padding:16px 20px}
+.tile.hsnt .no{grid-area:no}.tile.hsnt .sym{grid-area:sym;font-size:44px!important}.tile.hsnt .nm{grid-area:nm}.tile.hsnt .sb{grid-area:sb;text-align:left}.tile.hsnt .tfl{grid-area:fl;position:static!important;align-self:start}
 </style>
 </head>
 <body>
@@ -996,7 +998,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:40</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:45</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
