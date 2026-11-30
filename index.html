@@ -243,6 +243,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .simb i{position:absolute;top:8px;right:10px;font-style:normal;font-size:12px;font-weight:700}.simb i.ok{color:var(--ok)}.simb i.bad{color:var(--bad)}
 .tmr{white-space:nowrap;font-variant-numeric:tabular-nums}.tmr.low{color:var(--bad)}
 .tile.xs .sym{font-size:30px}.tile.xnew{border:2px solid var(--gold,#f2b544)}.xbadge{display:inline-block;font:700 10px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--gold,#f2b544);color:#1b2a6b;border-radius:999px;padding:2px 7px;vertical-align:middle;margin-left:4px}
+.qimg{display:block;max-width:100%;max-height:340px;margin:10px auto 4px;border-radius:10px;background:#fff;border:1px solid var(--line);padding:4px}
 .notes{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.notes summary{cursor:pointer;font-weight:600}.notes summary small{font-weight:400;opacity:.7}
 .notes textarea{width:100%;margin-top:8px;font:15px/1.5 Inter,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;resize:vertical;box-sizing:border-box}
 .notes .nst{font-size:12px;opacity:.65;margin-top:4px;min-height:1em}
@@ -589,7 +590,7 @@ function altPage(){
       <div class="achips"><button data-an="0" aria-pressed="${!altF.n}">Alle (${all.length})</button>${lecs.map(n=>`<button data-an="${n}" aria-pressed="${altF.n===n}">${F.unit==='Vorlesung'?'VL':F.unit} ${n} (${all.filter(q=>q.s===n).length})</button>`).join('')}
       ${QVID.some(v=>v.f===F.id)?`<button data-av="1" aria-pressed="${altF.v}">🎬 nur mit Video</button>`:''}</div></div>
     ${Object.keys(by).length?Object.keys(by).map(n=>`<div class="sec"><h2>${F.unit} ${n} · ${esc(nm(+n))}</h2></div>`+by[n].map(q=>{ const ok=okIdx(q);
-      return `<div class="panel acard"><div class="atag">★ ${esc(q.alt)}</div><div class="aq">${esc(q.q)}</div>${q.qa?`<div class="aqa">${esc(q.qa)}</div>`:''}
+      return `<div class="panel acard"><div class="atag">★ ${esc(q.alt)}</div><div class="aq">${esc(q.q)}</div>${q.img?`<img class="qimg" src="${q.img}" alt="">`:''}${q.qa?`<div class="aqa">${esc(q.qa)}</div>`:''}
         <ol class="aopts">${(q.o||[]).map((o,i)=>`<li class="${ok.includes(i)?'ok':''}">${esc(o)}${ok.includes(i)?' <b>✓</b>':''}</li>`).join('')}</ol>
         <div class="expl">${esc(q.e||'')}${q.ea?`<div class="arx">${esc(q.ea)}</div>`:''}${qVidBtn(q)}</div></div>`; }).join('')).join('')
       :`<p class="muted" style="text-align:center">Keine Altfragen gefunden.</p>`}
@@ -709,7 +710,7 @@ function quiz(){
     <div class="dots">${st.items.map((x,j)=>{let c=x.ans!==null?'done':'';if(lern&&x.ans!==null)c=isOk(x.q,x.ans)?'rok':'rbad';return `<button data-j="${j}" class="${c} ${j===st.i?'cur':''} ${x.q.alt?'st':''}" aria-label="Frage ${j+1}">${j+1}</button>`}).join('')}</div>
     <article class="card">
       ${st.m==='sim'?`<span class="badge">Frage ${st.i+1}</span>`:`${q.alt?`<span class="badge a">${altLbl(q.alt)}</span>`:`<span class="badge">Neue Variante</span>`} ${q.s?`<span class="badge">${F.unit} ${q.s}</span>`:''}`}${mkBtns(q.mk,'qm')}
-      <div class="qt">${esc(q.q)}</div>
+      <div class="qt">${esc(q.q)}</div>${q.img?`<img class="qimg" src="${q.img}" alt="Abbildung zur Frage">`:''}
       <div class="opts">${opts}</div>
       <button class="tr" id="tr">${it.ar?'Arabisch ausblenden':'Auf Arabisch übersetzen · <span class="arw">ترجم للعربي</span>'}</button>
       ${arB}${ex}
@@ -754,7 +755,7 @@ function result(h){
       <button class="big" id="again">Nochmal</button></div>
     <h3 style="font-size:22px;margin:10px 0 4px">Auswertung</h3>
     ${st.items.map((x,j)=>{const g=x.ans!==null&&isOk(x.q,x.ans);return `<div class="rv"><span class="pill ${g?'ok':'bad'}">${j+1} · ${g?'richtig':x.ans===null?'offen':'falsch'}</span> ${x.q.alt?`<span class="badge a">★ ${esc(x.q.alt)}</span>`:''}
-      <div class="q">${esc(x.q.q)}</div>
+      <div class="q">${esc(x.q.q)}</div>${x.q.img?`<img class="qimg" src="${x.q.img}" alt="">`:''}
       ${!g&&x.ans!==null?`<div class="you" style="color:var(--bad)">Deine Antwort: ${esc(x.q.o[x.ans])}</div>`:''}
       <div class="you" style="color:var(--ok)">Richtig: ${corr(x.q).map(i=>esc(x.q.o[i])).join(' / ')}</div>
       <div class="expl">${esc(x.q.e)}${x.q.ea?`<div class="arx">${esc(x.q.ea)}</div>`:''}${qVidBtn(x.q)}</div></div>`}).join('')}
@@ -1144,7 +1145,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 07:00</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 07:15</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
