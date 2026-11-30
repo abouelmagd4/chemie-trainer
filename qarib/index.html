@@ -139,6 +139,37 @@ body.reading{padding-bottom:0;overflow:hidden;height:100dvh;background:#0e1330}b
 .cntrow input{width:120px;text-align:center;font:700 28px Inter,sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:8px;background:var(--bg);color:var(--ink)}
 .cntrow .cm{width:46px;height:46px;border-radius:50%;border:0;background:var(--royal);color:#fff;font:700 24px Inter,sans-serif}
 .cnted .chips button{font-family:Inter,sans-serif;font-size:15px}
+/* ===== Prayer card ===== */
+.pcard{position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,#1b2a6b 0%,#24357f 50%,#33479c 100%);border:1px solid rgba(242,181,68,.5);border-radius:24px;box-shadow:0 18px 40px -20px rgba(27,42,107,.9)}
+.pcard::before{content:'';position:absolute;top:-70px;left:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,68,.28),transparent 70%)}
+.pcard>*{position:relative}
+.pcard .lbl{color:#f2b544;letter-spacing:.02em}
+.pcard .next b{font-family:Amiri,serif;font-size:28px!important;font-weight:700}
+.pcard .next b .num{font-family:Inter;font-size:24px}
+.pcard .cd{color:#1b2a6b!important;background:linear-gradient(180deg,#f7c766,#f2b544);font-size:20px!important;padding:6px 14px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(242,181,68,.9)}
+.pcard .times div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(4px)}
+.pcard .times div b{color:#fff}.pcard .times div span{color:rgba(255,255,255,.7)}
+.pcard .times div.nx{background:linear-gradient(180deg,#f7c766,#f2b544);border-color:transparent;box-shadow:0 8px 18px -8px rgba(242,181,68,.95);transform:scale(1.04)}
+.pcard .times div.nx b,.pcard .times div.nx span{color:#1b2a6b}
+.pcard .muted{color:rgba(255,255,255,.65)}
+/* ===== Adhkar tiles ===== */
+.grid2 .tile{position:relative;overflow:hidden;color:#fff;border:1px solid rgba(242,181,68,.4);border-radius:22px;padding:16px}
+.grid2 .tile:first-child{background:linear-gradient(150deg,#3a4ea8 0%,#24357f 60%,#1b2a6b 100%)}
+.grid2 .tile:last-child{background:linear-gradient(150deg,#1b2a6b 0%,#141f55 60%,#0f184a 100%)}
+.grid2 .tile::after{content:'';position:absolute;bottom:-50px;left:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,68,.25),transparent 70%)}
+.grid2 .tile b{color:#fff;font-size:21px}.grid2 .tile span{color:rgba(255,255,255,.75)}
+.grid2 .tile .bar{background:rgba(255,255,255,.14)}.grid2 .tile .bar i{background:linear-gradient(90deg,#f2b544,#ffd98a);box-shadow:0 0 10px rgba(242,181,68,.8)}
+/* ===== Hadith card ===== */
+.hdcard{position:relative;border-radius:24px;border:1px solid rgba(242,181,68,.35);box-shadow:inset -4px 0 0 #f2b544}
+.hdcard .lbl{color:#c48a12;font-weight:700}
+.hdcard .src{display:inline-block;background:rgba(242,181,68,.14);border-radius:999px;padding:3px 12px;color:#9a6b0c}
+@media (prefers-color-scheme:dark){.hdcard .lbl{color:#f2b544}.hdcard .src{color:#f7d58f}}
+/* ===== Adhkar cards (calm) ===== */
+.hcard{border-radius:20px;border:1px solid var(--line);box-shadow:inset -4px 0 0 #f2b544}
+.hc{background:linear-gradient(180deg,#f7c766,#f2b544)!important;color:#1b2a6b!important;box-shadow:0 0 0 4px rgba(242,181,68,.18),0 6px 14px -6px rgba(242,181,68,.9)}
+.hf{background:transparent!important;border:1px dashed rgba(242,181,68,.6);color:#9a6b0c}
+@media (prefers-color-scheme:dark){.hf{color:#f7d58f!important}}
+.hedit{background:rgba(242,181,68,.18)}
 </style>
 </head>
 <body>
@@ -243,14 +274,14 @@ function vHome(){
   const H=HAD_CUR&&HAD_CUR.key===hadNo()&&!HAD_CUR.err?HAD_CUR:null; if(!H) loadHadith();
   app.innerHTML=`<header class="top hero"><p style="margin:0;opacity:.85">${greet()}</p><svg class="moon" viewBox="63 36 61 63" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg><h1>قريب</h1><p class="ay">﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾</p><div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
   <div class="wrap">${instCard()}
-    <div class="card"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
+    <div class="card pcard"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
       <div class="times">${PN.map(([k,n])=>`<div class="${k===N.k?'nx':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div>
       <p class="muted" style="margin:8px 0 0">🕌 ${esc(T.src)}</p></div>
     <div class="grid2">
       <button class="tile" data-go="m"><b>☀️ أذكار الصباح</b><span>${pm>=Lm?'تقبّل الله ✓':ar(pm)+' من '+ar(Lm)}</span><div class="bar"><i style="width:${100*pm/Lm}%"></i></div></button>
       <button class="tile" data-go="e"><b>🌙 أذكار المساء</b><span>${pe>=Le?'تقبّل الله ✓':ar(pe)+' من '+ar(Le)}</span><div class="bar"><i style="width:${100*pe/Le}%"></i></div></button>
     </div>
-    <div class="card" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
+    <div class="card hdcard" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
     <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة ${VER}</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
@@ -499,7 +530,7 @@ async function doInstall(){ if(!instEv) return; const e=instEv; instEv=null; e.p
 function instX(){ LS.set('instx',1); if(tab==='home') vHome(); }
 
 /* ---------- Auto-Update ---------- */
-const VER='30.11 – 17:30';
+const VER='30.11 – 17:45';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
