@@ -987,16 +987,16 @@ function getLPD(){try{return JSON.parse(localStorage.getItem(lpdK())||'{}')}catc
 function setLPD(p){try{localStorage.setItem(lpdK(),JSON.stringify(p))}catch(e){}}
 function lpHash(){ try{ if(location.hash==='#lernplan'){ sessionStorage.setItem('pendingLP','1'); history.replaceState(null,'',location.pathname+location.search); if(typeof sess!=='undefined'&&sess) importLP(); } }catch(e){} }
 lpHash(); window.addEventListener('hashchange',lpHash);
-const LPVER=2;
+const LPVER=3;
 async function lpUpdate(){ const P=getLP(); if(!P||(P.ver||1)>=LPVER||!sess) return; try{ const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); const p=await r.json(); if(p&&p.days&&(p.ver||1)>=LPVER){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); } }catch(e){} }
 async function importLP(){ let f=null; try{f=sessionStorage.getItem('pendingLP')}catch(e){} if(!f||!sess) return; try{sessionStorage.removeItem('pendingLP')}catch(e){}
   try{ const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); const p=await r.json(); if(p&&p.days){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); setTimeout(()=>alert('📚 Dein Lernplan ist jetzt in deinem Konto – nur du siehst ihn.'),300); } }catch(e){ alert('Lernplan konnte nicht geladen werden.'); } }
 const lpDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const LPC={an:'anatomie',ch:'chemie',bi:'bio',ph:'physik',ps:'psycho',te:'termi'};
+const LPC={an:'anatomie',ch:'chemie',bi:'bio',ph:'physik',ps:'psycho',te:'termi',rv:'chemie'};
 function lpBox(){ const P=getLP(); if(!P) return ''; const D=getLPD(), now=new Date(), today=lpDay(now), tom=lpDay(new Date(now.getTime()+864e5));
   const isD=k=>(D[k]||0)>0, WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
   const td=P.days.find(x=>x.d===today), tm=P.days.find(x=>x.d===tom);
-  const back=[]; P.days.forEach(x=>{ if(x.d<today) x.t.forEach((t,i)=>{ if(t[0]!=='buf'&&t[0]!=='te'&&!isD(x.d+':'+i)) back.push([x,t,i]) }) });
+  const back=[]; P.days.forEach(x=>{ if(x.d<today) x.t.forEach((t,i)=>{ if(t[0]!=='buf'&&t[0]!=='te'&&t[0]!=='rv'&&!isD(x.d+':'+i)) back.push([x,t,i]) }) });
   const row=(x,t,i,lab)=>{const k=x.d+':'+i, c=t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888'); return `<button class="lp-r${isD(k)?' ok':''}" data-lp="${k}"><span class="lp-c">${isD(k)?'✓':''}</span><span class="lp-dot" style="background:${c}"></span><span class="lp-t"><b>${esc(t[0]==='buf'?'Puffer':P.N[t[0]]||'')}</b> ${esc(t[1])}${t[2]?' <i>· '+esc(t[2])+'</i>':''}${lab?' <i>· '+lab+'</i>':''}</span></button>`};
   const dl=x=>{const d=new Date(x.d+'T12:00');return WD[d.getDay()]+' '+x.d.slice(8,10)+'.'+x.d.slice(5,7)+'.'};
   const nT=td?td.t.length:0, nD=td?td.t.filter((t,i)=>isD(today+':'+i)).length:0;
@@ -1230,7 +1230,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 10:45</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 13:00</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
