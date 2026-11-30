@@ -239,6 +239,8 @@ html.dk .hf{color:#f7d58f!important}
 .rkh{text-align:center;color:var(--gold);font-size:18px;margin:0 0 10px}
 .rk{font-size:26px;line-height:1;min-width:32px;text-align:center}.rkn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);font:700 14px Inter,sans-serif;align-items:center;justify-content:center;color:#fff}
 .fmc.top1{border-color:#f2b544;background:linear-gradient(140deg,#3a3a1b 0%,#24357f 45%,#2f4396)}
+.badn{display:block;font-size:12.5px;color:#ffb4a8;font-weight:400}.fmc:has(.badn){opacity:.7}
+.fok{border:0;background:rgba(63,207,134,.18);color:#3fcf86;border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -657,7 +659,15 @@ let FAMS=lsArr('fams','fam'), FAMAS=lsArr('famadmins','famadmin'), famT=null, fa
 const famApi=b=>fetch('/api/fam',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({ok:false}));
 function famSoon(){ if(!FAMS.length) return; clearTimeout(famT); famT=setTimeout(famPush,3000); }
 async function famPush(){ if(!FAMS.length) return; fix(); const d={day:today(),am:hDone('m')>=hList('m').length,ae:hDone('e')>=hList('e').length,pm:hDone('m'),pe:hDone('e'),lm:hList('m').length,le:hList('e').length,st:streak(),tb:tb.day===today()?tb.tot:0};
-  for(const F of [...FAMS]){ const r=await famApi({op:'push',g:F.g,m:F.m,k:F.k,d}); if(r&&r.err==='auth'){ FAMS=FAMS.filter(x=>x!==F); LS.set('fams',FAMS); } } }
+  for(const F of [...FAMS]){ const r=await famApi({op:'push',g:F.g,m:F.m,k:F.k,d}); if(r&&r.err==='auth'){ FAMS=FAMS.filter(x=>x!==F); LS.set('fams',FAMS); } else if(r&&r.rename) famRename(F,r); } }
+function famRename(F,r){ if(document.querySelector('.famren')) return;
+  const w=famSheet(`<div style="font-size:40px">✍️</div><b>محتاجين اسمك الحقيقي</b><p>في جروب «${esc(r.t)}» لازم ${r.full?'اسمك الأول واسم العيلة':'اسمك الحقيقي'}، علشان الكل يعرف مين مين. الاسم الحالي «${esc(r.n)}» مش هينفع.</p>
+    <input class="inp" id="rn" maxlength="30" placeholder="${r.full?'اسمك الأول واسم العيلة':'اكتب اسمك'}" style="text-align:center"><p id="re" class="muted" style="margin:6px 0 0"></p>
+    <button class="big" id="rs" style="width:100%;margin-top:12px">حفظ</button>`); w.classList.add('famren');
+  const inp=w.querySelector('#rn'); setTimeout(()=>inp.focus(),200);
+  w.querySelector('#rs').onclick=async()=>{ const n=inp.value.trim().replace(/\s+/g,' '), ne=nameErr(n,r.full); if(ne){ w.querySelector('#re').textContent=ne; inp.focus(); return; }
+    const q=await famApi({op:'rename',g:F.g,m:F.m,k:F.k,name:n}); if(!q.ok){ w.querySelector('#re').textContent=q.err==='name'?q.msg:'مقدرتش أوصل للسيرفر. جرّب تاني.'; return; }
+    F.n=n; LS.set('fams',FAMS); w.querySelector('.famj').innerHTML=`<div style="font-size:40px">🤍</div><b>شكرًا يا ${esc(n)}</b><p>${isFem(n)?'نوّرتي الجروب ✨':'نوّرت الجروب ✨'}</p><button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`; }; }
 function famSheet(html){ const w=document.createElement('div'); w.className='nudge'; w.innerHTML=`<div class="cnted famj">${html}</div>`; document.body.appendChild(w); return w; }
 async function famJoin(g){
   const info=await famApi({op:'info',g}); if(!info.ok){ const w=famSheet(`<div style="font-size:40px">🔗</div><b>اللينك ده مش شغال</b><p>اتأكد إنك فتحت اللينك اللي اتبعتلك بالظبط.</p><button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`); return; }
@@ -719,12 +729,13 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
     const cb=w.querySelector('#gpub'); cb.checked=!!r.p; cb.onchange=async()=>{ await famApi({op:'view',g:G.g,a:G.a,pub:cb.checked}); }; }
   if(!r.members.length){ L.innerHTML='<p class="muted" style="text-align:center;margin-top:30px">لسه محدش انضم.<br>ابعت لينك الدعوة 👇</p>'; return; }
   const T=today(), ok=x=>x?'<i class="y">✓</i>':'<i class="n">–</i>';
-  const dd=x=>x.d&&x.d.day===T?x.d:null, sc=x=>{const d=dd(x);return d?[d.pm+d.pe,x.d.st||0,d.tb]:[0,x.d?x.d.st||0:0,0]};
+  const dd=x=>x.d&&x.d.day===T?x.d:null, sc=x=>{ if(x.bad) return [-1,-1,-1]; const d=dd(x);return d?[d.pm+d.pe,x.d.st||0,d.tb]:[0,x.d?x.d.st||0:0,0]};
   const rank=!!r.p, arr=rank?r.members.sort((a,b)=>{const A=sc(a),B=sc(b);return B[0]-A[0]||B[1]-A[1]||B[2]-A[2]}):r.members.sort((a,b)=>(b.t||0)-(a.t||0));
   let pos=0,prev=null; const P=arr.map((x,i)=>{const k=sc(x).join(',');if(k!==prev){pos=i+1;prev=k}return pos});
-  L.innerHTML=(rank?'<p class="rkh">🏆 ترتيب النهارده</p>':'')+arr.map((x,i)=>{ const d=dd(x), me=!adm&&x.id===G.m, p=P[i], med=rank?(p===1?'🥇':p===2?'🥈':p===3?'🥉':`<span class="rkn">${ar(p)}</span>`):'';
-    return `<div class="fmc${me?' me':''}${rank&&p<=3&&sc(x)[0]?' top'+p:''}"><div class="fmt">${rank?`<span class="rk">${med}</span>`:''}<b>${esc(x.n)}${me?' <small class="meb">(إنت)</small>':''}</b><small>${ago(x.t)}</small>${adm?`<button class="fdel" data-d="${x.id}" aria-label="شيل">✕</button>`:''}</div>
+  L.innerHTML=(rank?'<p class="rkh">🏆 ترتيب النهارده</p>':'')+arr.map((x,i)=>{ const d=dd(x), me=!adm&&x.id===G.m, p=P[i], med=rank?(x.bad?'⚠️':p===1?'🥇':p===2?'🥈':p===3?'🥉':`<span class="rkn">${ar(p)}</span>`):'';
+    return `<div class="fmc${me?' me':''}${rank&&p<=3&&sc(x)[0]?' top'+p:''}"><div class="fmt">${rank?`<span class="rk">${med}</span>`:''}<b>${esc(x.n)}${me?' <small class="meb">(إنت)</small>':''}${x.bad?' <small class="badn">مستني اسمه الحقيقي</small>':''}</b>${adm&&x.bad?`<button class="fok" data-ok="${x.id}">✓ سيبه</button>`:''}<small>${ago(x.t)}</small>${adm?`<button class="fdel" data-d="${x.id}" aria-label="شيل">✕</button>`:''}</div>
       <div class="fms"><div>☀️ الصباح ${d&&d.am?ok(1):`<span class="num">${d?d.pm:0}/${d?d.lm:'–'}</span>`}</div><div>🌙 المساء ${d&&d.ae?ok(1):`<span class="num">${d?d.pe:0}/${d?d.le:'–'}</span>`}</div><div>🔥 <span class="num">${x.d?x.d.st:0}</span></div><div>📿 <span class="num">${d?d.tb:0}</span></div></div></div>`; }).join('');
+  L.querySelectorAll('.fok').forEach(b=>b.onclick=async()=>{ b.disabled=true; await famApi({op:'view',g:G.g,a:G.a,okm:b.dataset.ok}); famView(); });
   L.querySelectorAll('.fdel').forEach(b=>b.onclick=async()=>{ if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='متأكد؟'; return; } await famApi({op:'view',g:G.g,a:G.a,del:b.dataset.d}); famView(); });
 }
 async function famRoute(){ const q=new URLSearchParams(location.search); let hit=false;
@@ -736,7 +747,7 @@ const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='30.11 – 21:05';
+const VER='30.11 – 21:25';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);

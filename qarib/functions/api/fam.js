@@ -7,7 +7,8 @@ const rnd = n => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; const b = crypto
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
 const clean = (s, n) => String(s || '').replace(/[<>]/g, '').trim().slice(0, n);
 const pubOf = G => G.pub != null ? !!G.pub : /في الله|كلاوستال|clausthal/i.test(G.t || '');
-const list = G => Object.entries(G.m).map(([id, x]) => ({ id, n: x.n, t: x.t, d: x.d }));
+const isFull = G => !/عيل/.test(G.t || 'العيلة');
+const list = G => Object.entries(G.m).map(([id, x]) => ({ id, n: x.n, t: x.t, d: x.d, bad: !x.ok && !!nameErr(x.n, isFull(G)) }));
 const BADN=/^(عمك|عمكم|عمكو|عمكوا|ابوك|أبوك|ابوكم|أبوكم|خالك|جدك|الزعيم|الباشا|باشا|البرنس|برنس|الملك|الكبير|كبيركم|المعلم|معلمك|حبيبك|حبيبكم|اسطورة|أسطورة|الاسطورة|الأسطورة|مجهول|مش مهم|مش هقول|اي حاجة|أي حاجة|اي حاجه|أي حاجه|اي اسم|أي اسم|انا|أنا|انت|أنت|هو|حد|ولا حد|محدش|لا احد|لا أحد|تست|تجربة|تجربه|اسم|الاسم|ههه+|هههه+|لول|test|testing|admin|user|name|anonymous|anon|unknown|nobody|asdf|qwerty|lol|xxx|abc)$/i;
 function nameErr(n,full){ const x=String(n||'').trim().replace(/\s+/g,' ');
   if(x.length<2) return 'اكتب اسمك الحقيقي.';
@@ -45,13 +46,14 @@ export async function onRequestPost(ctx) {
   }
 
   const mem = G.m[String(b.m || '')];
-  if (op === 'push' || op === 'leave' || op === 'mview') {
+  if (op === 'push' || op === 'leave' || op === 'mview' || op === 'rename') {
     if (!mem || mem.k !== await sha(String(b.k || ''))) return J({ ok: false, err: 'auth' }, 403);
     if (op === 'leave') { delete G.m[b.m]; await save(); return J({ ok: true }); }
+    if (op === 'rename') { const name = clean(b.name, 30).replace(/\s+/g, ' '); const ne = nameErr(name, isFull(G)); if (ne) return J({ ok: false, err: 'name', msg: ne }, 400); mem.n = name; await save(); return J({ ok: true, n: name }); }
     if (op === 'mview') { if (!pubOf(G)) return J({ ok: false, err: 'private' }, 403); return J({ ok: true, t: G.t || 'العيلة', p: true, me: b.m, members: list(G) }); }
     const d = b.d || {};
     mem.d = { day: clean(d.day, 12), am: !!d.am, ae: !!d.ae, pm: num(d.pm, 99), pe: num(d.pe, 99), lm: num(d.lm, 99), le: num(d.le, 99), st: num(d.st, 9999), tb: num(d.tb, 1e6) };
-    mem.t = Date.now(); await save(); return J({ ok: true });
+    mem.t = Date.now(); await save(); const ne = !mem.ok && nameErr(mem.n, isFull(G)); return J(ne ? { ok: true, rename: ne, t: G.t || 'العيلة', full: isFull(G), n: mem.n } : { ok: true });
   }
 
   if (op === 'view') {
@@ -59,6 +61,7 @@ export async function onRequestPost(ctx) {
     if (b.del && G.m[b.del]) { delete G.m[b.del]; await save(); }
     if (b.t) { G.t = clean(b.t, 30) || G.t; await save(); }
     if (typeof b.pub === 'boolean') { G.pub = b.pub; await save(); }
+    if (b.okm && G.m[b.okm]) { G.m[b.okm].ok = true; await save(); }
     return J({ ok: true, t: G.t || 'العيلة', p: pubOf(G), members: list(G) });
   }
   return J({ ok: false }, 400);
