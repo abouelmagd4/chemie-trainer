@@ -229,6 +229,12 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .prw .pr-n{font:800 24px/1.2 system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;direction:rtl;unicode-bidi:isolate}
 .pr-l{margin-top:8px}.pr-r{display:flex;justify-content:space-between;padding:5px 4px;border-top:1px solid rgba(255,255,255,.15);font:16px Amiri,serif}.pr-r b{font:600 14px system-ui,sans-serif}
 .pr-r.nx{background:rgba(242,181,68,.2);border-radius:8px;color:#f2b544}
+.lpw .pl-nx{font-size:14px}.lp-bk{color:#ff9b8a;font-weight:700}.lp{margin-top:8px}
+.lp-h{font-size:12.5px;color:var(--gold);font-weight:700;margin:10px 2px 4px}.lp-n{font-size:13px;opacity:.85;margin:4px 2px}
+.lp-r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 10px;margin:5px 0;color:#fff;font-size:14px;min-height:0;cursor:pointer}
+.lp-r.ok{opacity:.55}.lp-r.ok .lp-t{text-decoration:line-through}.lp-c{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-weight:800;color:#1b2a6b}
+.lp-r.ok .lp-c{background:#f2b544;border-color:#f2b544}.lp-dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.lp-r .lp-dot{margin:0}.lp-t i{opacity:.7;font-style:normal;font-size:12.5px}
+.lp-pv div{font-size:13.5px;opacity:.85;padding:3px 2px}.lp-bkl>summary,.lp-all>summary{cursor:pointer;font-size:13px;padding:8px 2px;opacity:.9}.lp-bkl>summary{color:#ff9b8a}
 .toprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 18px;align-items:start;margin:16px 0 4px}
 .toprow .cd,.toprow .cdw,.toprow .plw{max-width:none;margin:0}
 .plw{max-width:560px;margin:8px 0 4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 14px}
@@ -957,6 +963,38 @@ function importPlan(){ let raw=null; try{raw=sessionStorage.getItem('pendingPlan
   try{ const b=atob(raw.replace(/-/g,'+').replace(/_/g,'/')); const txt=decodeURIComponent(Array.from(b,c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0')).join(''));
     const items=JSON.parse(txt); if(Array.isArray(items)){ setPlan({v:Date.now(),items}); if(typeof cloudSave==='function') cloudSave(); setTimeout(()=>alert('📅 '+items.length+' Termine wurden in dein Konto übernommen – nur du siehst sie.'),300); } }catch(e){}
   try{sessionStorage.removeItem('pendingPlan')}catch(e){} }
+/* Lernplan (privat, per Link #lernplan aktiviert) */
+const lpK=()=>'lp_'+((typeof sess!=='undefined'&&sess&&sess.uid)||'x'), lpdK=()=>'lpd_'+((typeof sess!=='undefined'&&sess&&sess.uid)||'x');
+function getLP(){try{return JSON.parse(localStorage.getItem(lpK())||'null')}catch(e){return null}}
+function setLP(p){try{localStorage.setItem(lpK(),JSON.stringify(p))}catch(e){}}
+function getLPD(){try{return JSON.parse(localStorage.getItem(lpdK())||'{}')}catch(e){return {}}}
+function setLPD(p){try{localStorage.setItem(lpdK(),JSON.stringify(p))}catch(e){}}
+try{ if(location.hash==='#lernplan'){ sessionStorage.setItem('pendingLP','1'); history.replaceState(null,'',location.pathname+location.search); } }catch(e){}
+async function importLP(){ let f=null; try{f=sessionStorage.getItem('pendingLP')}catch(e){} if(!f||!sess) return; try{sessionStorage.removeItem('pendingLP')}catch(e){}
+  try{ const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); const p=await r.json(); if(p&&p.days){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); setTimeout(()=>alert('📚 Dein Lernplan ist jetzt in deinem Konto – nur du siehst ihn.'),300); } }catch(e){ alert('Lernplan konnte nicht geladen werden.'); } }
+const lpDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const LPC={an:'anatomie',ch:'chemie',bi:'bio',ph:'physik',ps:'psycho',te:'termi'};
+function lpBox(){ const P=getLP(); if(!P) return ''; const D=getLPD(), now=new Date(), today=lpDay(now), tom=lpDay(new Date(now.getTime()+864e5));
+  const isD=k=>(D[k]||0)>0, WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const td=P.days.find(x=>x.d===today), tm=P.days.find(x=>x.d===tom);
+  const back=[]; P.days.forEach(x=>{ if(x.d<today) x.t.forEach((t,i)=>{ if(t[0]!=='buf'&&t[0]!=='te'&&!isD(x.d+':'+i)) back.push([x,t,i]) }) });
+  const row=(x,t,i,lab)=>{const k=x.d+':'+i, c=t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888'); return `<button class="lp-r${isD(k)?' ok':''}" data-lp="${k}"><span class="lp-c">${isD(k)?'✓':''}</span><span class="lp-dot" style="background:${c}"></span><span class="lp-t"><b>${esc(t[0]==='buf'?'Puffer':P.N[t[0]]||'')}</b> ${esc(t[1])}${t[2]?' <i>· '+esc(t[2])+'</i>':''}${lab?' <i>· '+lab+'</i>':''}</span></button>`};
+  const dl=x=>{const d=new Date(x.d+'T12:00');return WD[d.getDay()]+' '+x.d.slice(8,10)+'.'+x.d.slice(5,7)+'.'};
+  const nT=td?td.t.length:0, nD=td?td.t.filter((t,i)=>isD(today+':'+i)).length:0;
+  // Wochenfortschritt (Mo–So)
+  const m=new Date(now); m.setDate(m.getDate()-((m.getDay()+6)%7)); const ws=lpDay(m), we=lpDay(new Date(m.getTime()+6*864e5));
+  let wt=0,wd=0; P.days.forEach(x=>{ if(x.d>=ws&&x.d<=we) x.t.forEach((t,i)=>{ wt++; if(isD(x.d+':'+i)) wd++; }) });
+  const head=!td?(P.days[0].d>today?'Start am '+dl(P.days[0]):'Plan beendet 🎉'):td.t.length?`Heute ${nD} / ${nT} erledigt${nD===nT?' ✓':''}`:'Heute: '+(td.n||'frei');
+  const sub=`Woche ${wd}/${wt}${back.length?' · <span class="lp-bk">Rückstand '+back.length+'</span>':''} · nur für dich ▾`;
+  return `<details class="plw lpw" id="lpw"><summary><b>📚 Lernplan</b><span class="pl-nx">${head}</span><span>${sub}</span></summary><div class="lp">
+   ${td&&td.n?`<div class="lp-n">📌 ${esc(td.n)}</div>`:''}
+   ${td&&td.t.length?`<div class="lp-h">Heute</div>`+td.t.map((t,i)=>row(td,t,i)).join(''):''}
+   ${back.length?`<details class="lp-bkl"><summary>⚠️ Rückstand (${back.length}) – im Puffer nachholen</summary>${back.slice(0,30).map(([x,t,i])=>row(x,t,i,dl(x))).join('')}</details>`:''}
+   ${tm?`<div class="lp-h">Morgen · ${dl(tm)}${tm.n?' · '+esc(tm.n):''}</div><div class="lp-pv">${tm.t.map(t=>`<div><span class="lp-dot" style="background:${t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888')}"></span>${esc(t[0]==='buf'?'Puffer':P.N[t[0]])} ${esc(t[1])}</div>`).join('')||'frei'}</div>`:''}
+   <details class="lp-all"><summary>Ganzer Plan anzeigen</summary>${P.days.filter(x=>x.d>=today).map(x=>`<div class="lp-h">${dl(x)}${x.n?' · '+esc(x.n):''}</div>`+x.t.map((t,i)=>row(x,t,i)).join('')).join('')}</details>
+  </div></details>`; }
+function bindLP(){ document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=e=>{ e.preventDefault(); const k=b.dataset.lp, D=getLPD(); D[k]=(D[k]||0)>0?-Date.now():Date.now(); setLPD(D); cloudSave();
+  const w=document.getElementById('lpw'), o=w&&w.open, opened=[...(w?w.querySelectorAll('details[open]'):[])].map(x=>x.className); if(w){ w.outerHTML=lpBox(); const n=document.getElementById('lpw'); n.open=o; opened.forEach(c=>{const x=n.querySelector('details.'+c.split(' ')[0]); if(x)x.open=true}); bindLP(); } }); }
 function planBox(){
   const P=getPlan(); if(!P||!P.items||!P.items.length) return '';
   const now=new Date(), ld=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'), today=ld(now), WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -969,7 +1007,7 @@ function planBox(){
 }
 
 function faecher(){
-  F=null; window.scrollTo(0,0); importPlan();
+  F=null; window.scrollTo(0,0); importPlan(); importLP();
   const tiles = FA.map(f=>{
     if(f.soon) return `<div class="tile soon subj" style="--tc:${FCOL[f.id]||'#1b2a6b'}" aria-disabled="true"><span class="no">${f.no}${f.exam?' · Klausur '+f.exam:''}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="meta">kommt bald</span></div>`;
     const h=hist.filter(x=>fOf(x)===f.id), b=h.length?Math.max(...h.map(x=>x.p)):null, last=h.slice(-1)[0];
@@ -979,7 +1017,7 @@ function faecher(){
   <header class="band top"><div class="wrap">
     <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&(sess.name||sess.email)||'')} ${syncOk?'· ☁️ synchronisiert':''}${themeBtn()}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer</h1>
-    <div class="toprow">${countdown()}${planBox()}</div>
+    <div class="toprow">${lpBox()}${countdown()}${planBox()}</div>
     <div class="mrow">${motiHTML()}${dhikrHTML()}</div>
     <div class="stats">
       <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
@@ -989,7 +1027,7 @@ function faecher(){
   <section class="band"><div class="wrap"><div class="grid hsnrow">${prayerBox()}${hisnTile()}</div><div class="sec" style="margin-top:22px"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
   const ht=app.querySelector('[data-hsn]'); if(ht) ht.onclick=()=>hisnView(hPeriod()||'m');
   setTimeout(hisnNudge,600);
-  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()}); bindLP();
   const lo=document.getElementById('lo'); if(lo) lo.onclick=logout; bindTheme();
   bindDhikr();
   const bindMoti=()=>{const mo=document.getElementById('moti'); if(mo) mo.onclick=()=>{motiI=(motiI+1)%MOTI.length; mo.outerHTML=motiHTML(); bindMoti();};}; bindMoti();
@@ -1019,7 +1057,7 @@ async function rest(path,opt){
   return r.status===204?null:r.json().catch(()=>null);
 }
 let pushT=null, syncOk=false;
-function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),plan:getPlan()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),plan:getPlan(),lp:getLP(),lpd:getLPD()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
@@ -1029,6 +1067,8 @@ async function cloudLoad(){
       Object.entries(d.box||{}).forEach(([k,v])=>{ if(!box[k]||v.d>box[k].d) box[k]=v });
       marks=Object.assign({},marks,d.marks||{});
       if(d.plan&&d.plan.v&&(!getPlan()||d.plan.v>getPlan().v)) setPlan(d.plan);
+      if(d.lp&&d.lp.v&&(!getLP()||d.lp.v>getLP().v)) setLP(d.lp);
+      if(d.lpd){ const L=getLPD(); Object.entries(d.lpd).forEach(([k,v])=>{ if(L[k]==null||Math.abs(v)>Math.abs(L[k])) L[k]=v }); setLPD(L); }
       if(d.notes){ const n=getNotes(); Object.entries(d.notes).forEach(([k,v])=>{ if(!n[k]||(v&&v.d>n[k].d)) n[k]=v }); setNotes(n); }
       if(d.dhC&&typeof dhC!=='undefined'){ Object.entries(d.dhC).forEach(([k,v])=>{ if(!dhC[k]||v>dhC[k]) dhC[k]=v }); try{localStorage.setItem('dhC',JSON.stringify(dhC))}catch(e){} }
       if(d.hsn&&typeof hsn!=='undefined'&&d.hsn.d===hsn.d){ ['m','e'].forEach(p=>Object.entries(d.hsn[p]||{}).forEach(([k,v])=>{ if(hsn[p][k]==null||v<hsn[p][k]) hsn[p][k]=v })); try{localStorage.setItem('hsn',JSON.stringify(hsn))}catch(e){} }
@@ -1171,7 +1211,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:50</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 06:10</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
