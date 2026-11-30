@@ -995,7 +995,7 @@ async function importLP(){ let f=null; try{f=sessionStorage.getItem('pendingLP')
 const lpDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const LPC={an:'anatomie',ch:'chemie',bi:'bio',ph:'physik',ps:'psycho',te:'termi',rv:'chemie'};
 function lpList(ref){ const f=FA.find(x=>x.id===ref.f); if(!f) return []; let out=[];
-  ref.r.forEach(([u,g])=>{ const L=f.Q.filter(q=>q.s===u); out=out.concat(g?L.filter((q,i)=>i%4===g-1):L); }); return out; }
+  ref.r.forEach(([u,g])=>{ const L=f.Q.filter(q=>q.s===u), A=L.filter(q=>q.alt), R=A.length?L.filter(q=>!q.alt):L; out=out.concat(g?R.filter((q,i)=>i%4===g-1):(A.length?A:L)); }); return out; }
 function lpGo(t){ const ref=t[3]; if(!ref) return ''; const n=lpList(ref).length; if(!n) return ''; return `<span class="lp-go" data-lq='${esc(JSON.stringify(ref))}'>▶ ${n}</span>`; }
 function lpBox(){ const P=getLP(); if(!P) return ''; const D=getLPD(), now=new Date(), today=lpDay(now), tom=lpDay(new Date(now.getTime()+864e5));
   const isD=k=>(D[k]||0)>0, WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -1235,7 +1235,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 13:20</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 13:30</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
