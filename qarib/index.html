@@ -170,6 +170,37 @@ html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
 .hf{background:transparent!important;border:1px dashed rgba(242,181,68,.6);color:#9a6b0c}
 html.dk .hf{color:#f7d58f!important}
 .hedit{background:rgba(242,181,68,.18)}
+.tbh{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:14px}.tbh h1{font-size:30px;margin:0}
+.tstat2{display:flex;gap:10px;justify-content:center;margin-top:8px}.tstat2>*{flex:0 1 150px;background:rgba(255,255,255,.1);border:1px solid rgba(242,181,68,.3);border-radius:16px;padding:8px 10px;color:#fff;display:flex;flex-direction:column;align-items:center}
+.tstat2 span{font-size:14px;color:var(--gold)}.tstat2 b{font:700 26px Inter,sans-serif}
+.tstat2 button[aria-expanded=true]{background:rgba(242,181,68,.18)}
+.tbw{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px}
+.tsel{display:flex;gap:8px;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none;scroll-snap-type:x proximity}.tsel::-webkit-scrollbar{display:none}
+.tsel button{flex:none;scroll-snap-align:center;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:17px;white-space:nowrap}
+.tsel button small{font:600 12px Inter,sans-serif;opacity:.6}
+.tsel button[aria-pressed=true]{background:linear-gradient(180deg,#f7c766,#f2b544);color:#1b2a6b;border-color:transparent;font-weight:700;box-shadow:0 6px 16px -8px rgba(242,181,68,.9)}
+.tsel button[aria-pressed=true] small{opacity:.8}
+.seq{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}.seq span{padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.seq span.on{color:#1b2a6b;background:var(--gold);border-color:var(--gold);font-weight:700}.seq span.ok{color:var(--gold);border-color:rgba(242,181,68,.5)}.seq i{font-style:normal;opacity:.5}.seq b{font-family:Inter;font-size:12px}
+.seqh{margin:-6px 0 0;font-size:13px;color:var(--mute)}
+.beadw{position:relative;width:min(78vw,300px,40vh);aspect-ratio:1;margin:6px 0 2px;border-radius:50%;box-shadow:0 0 40px -12px rgba(242,181,68,.35)}
+.beadw svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.beadw .rb{fill:none;stroke:rgba(255,255,255,.08);stroke-width:4}
+.beadw .rp{fill:none;stroke:url(#tg);stroke-width:4;stroke-linecap:round}
+.bead2{position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(242,181,68,.35);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:radial-gradient(circle at 35% 25%,#3a4ea8 0%,#24357f 45%,#141f55 100%);box-shadow:inset 0 -12px 30px rgba(0,0,0,.35),inset 0 10px 24px rgba(255,255,255,.08),0 20px 40px -18px rgba(0,0,0,.8);transition:transform .08s;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.bead2:active{transform:scale(.965)}
+.bead2 b{font:700 clamp(56px,18vw,76px)/1 Inter,sans-serif;color:var(--gold);text-shadow:0 0 24px rgba(242,181,68,.35)}
+.bead2 span{font-family:'Amiri Quran',Amiri,serif;font-size:clamp(19px,5.6vw,24px);line-height:1.6;padding:0 14%;text-align:center}
+.bead2 small{font-size:14px;color:rgba(255,255,255,.65)}
+@keyframes tbpop{40%{transform:scale(.955)}100%{transform:scale(1)}}.bead2.tap{animation:tbpop .18s}
+@keyframes tbglow{0%,100%{filter:none}40%{filter:drop-shadow(0 0 22px rgba(242,181,68,.9))}}.beadw.done{animation:tbglow .9s}
+.tbtn{display:flex;gap:10px}.tbtn .ghost{font-size:16px;padding:8px 18px}
+.tbstats{width:100%}.wk{display:flex;align-items:flex-end;gap:6px;height:110px;margin:10px 0 14px}
+.wk div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%}
+.wk i{width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:#3b4f9e}.wk i.on{background:linear-gradient(180deg,#ffd98a,#f2b544)}
+.wk span{font:600 10px Inter,sans-serif;color:var(--mute);min-height:12px}.wk small{font-size:13px;color:var(--mute)}
+.pr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0}.pr .bar{grid-column:1/3;height:6px}.pr b{font-size:16px}
 </style>
 </head>
 <body>
@@ -453,26 +484,51 @@ let tb=LS.get('tb',{i:0,c:0,day:today(),tot:0});
 if(tb.all==null){tb.all=tb.tot||0;tb.per={};tb.since=today();tb.hist={}}
 let tbShow=false;
 function vTasbih(){
-  if(tb.day!==today()){tb.day=today();tb.tot=0}
-  const [w,g]=TS[tb.i];
-  const days=Object.keys(tb.hist||{}).length;
-  app.innerHTML=`<header class="top"><h1>المسبحة</h1>
-    <div class="tstat"><div><span>النهارده</span><b class="num" id="tt">${tb.tot}</b></div><button id="tall"><span>📊 الإجمالي</span><b class="num" id="ta">${tbShow?tb.all:'اضغط'}</b></button></div></header>
-  <div class="wrap sb">${tbShow?`<div class="card" style="width:100%;box-sizing:border-box"><div class="lbl">من أول ما بدأت (${esc(tb.since)}) · ${ar(days||1)} يوم</div>
-      <p style="margin:4px 0 8px;font-size:22px"><b class="num">${tb.all}</b> تسبيحة إجمالًا 🤍</p>
-      ${TS.filter(t=>(tb.per||{})[t[0]]).map(t=>`<div class="mq"><span>${t[0]}</span><b class="num">${tb.per[t[0]]}</b></div>`).join('')}</div>`:''}
-    <div class="chips">${TS.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===tb.i}">${t[0]}</button>`).join('')}</div>
-    <button class="bead" id="bead"><b class="num" id="bc">${tb.c}</b><span>${w}</span><small class="num" style="opacity:.75">/ ${g}</small></button>
-    <button class="ghost" id="tr">↺ صفّر العداد</button></div>`;
+  if(tb.day!==today()){tb.day=today();tb.tot=0;tb.c=0}
+  tb.goal=tb.goal||{}; tb.per=tb.per||{}; tb.hist=tb.hist||{};
+  const [w]=TS[tb.i], g=tbGoal(tb.i), seq=tb.i<3;
+  const days=Math.max(1,Object.keys(tb.hist).length), last7=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return {k:dk(d),n:tb.hist[dk(d)]||0,l:['ح','ن','ث','ر','خ','ج','س'][d.getDay()]}}), mx=Math.max(1,...last7.map(x=>x.n));
+  app.innerHTML=`<header class="top tbh"><h1>المسبحة</h1>
+    <div class="tstat2"><div><span>النهارده</span><b class="num" id="tt">${tb.tot}</b></div><button id="tall" aria-expanded="${tbShow}"><span>📊 الإجمالي</span><b class="num" id="ta">${tb.all}</b></button></div></header>
+  <div class="wrap tbw">
+    ${tbShow?`<div class="card tbstats"><div class="lbl">من ${esc(String(tb.since).split('-').reverse().slice(0,2).join('/'))} · ${ar(days)} ${days===1?'يوم':'أيام'} · متوسط <span class="num">${Math.round(tb.all/days)}</span> في اليوم</div>
+      <div class="wk">${last7.map(x=>`<div><i style="height:${Math.max(4,70*x.n/mx)}px" class="${x.k===today()?'on':''}"></i><span class="num">${x.n||''}</span><small>${x.l}</small></div>`).join('')}</div>
+      ${TS.filter(t=>tb.per[t[0]]).sort((x,y)=>tb.per[y[0]]-tb.per[x[0]]).map(t=>`<div class="pr"><span>${t[0]}</span><b class="num">${tb.per[t[0]]}</b><div class="bar"><i style="width:${100*tb.per[t[0]]/Math.max(...Object.values(tb.per))}%"></i></div></div>`).join('')||'<p class="muted">لسه مفيش تسبيحات.</p>'}</div>`:''}
+    <div class="tsel" id="tsel">${TS.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===tb.i}">${t[0]}<small class="num">×${tbGoal(i)}</small></button>`).join('')}</div>
+    ${seq?`<div class="seq" title="تسبيح بعد الصلاة">${[0,1,2].map(k=>`<span class="${k<tb.i?'ok':k===tb.i?'on':''}">${['سبحان الله','الحمد لله','الله أكبر'][k]} <b class="num">${tbGoal(k)}</b></span>`).join('<i>←</i>')}</div>`:''}
+    <div class="beadw" id="bw"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2b544"/></linearGradient></defs><circle cx="50" cy="50" r="46" class="rb"/><circle cx="50" cy="50" r="46" class="rp" id="rp" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+      <button class="bead2" id="bead"><b class="num" id="bc">${tb.c}</b><span>${w}</span><small id="bg">${tbRound()}</small></button></div>
+    <div class="tbtn"><button class="ghost" id="tr">↺ صفّر</button><button class="ghost" id="tgo">🎯 العدد: <span class="num">${g}</span></button></div>
+  </div>`;
+  tbRing(false);
+  const sel=document.querySelector('#tsel [aria-pressed=true]'); if(sel) sel.scrollIntoView({inline:'center',block:'nearest'});
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{tb.i=+b.dataset.i;tb.c=0;LS.set('tb',tb);vTasbih()});
   document.getElementById('tr').onclick=()=>{tb.c=0;LS.set('tb',tb);vTasbih()};
   document.getElementById('tall').onclick=()=>{tbShow=!tbShow;vTasbih()};
-  document.getElementById('bead').onclick=()=>{ if(tb.day!==today()){tb.day=today();tb.tot=0}
+  document.getElementById('tgo').onclick=()=>goalEdit(tb.i);
+  const bead=document.getElementById('bead');
+  bead.onclick=()=>{ if(tb.day!==today()){tb.day=today();tb.tot=0}
     tb.c++; tb.tot++; tb.all++; tb.per[w]=(tb.per[w]||0)+1; tb.hist[today()]=(tb.hist[today()]||0)+1; LS.set('tb',tb);
-    vib(tb.c===g?[30,60,30]:8);
-    document.getElementById('bc').textContent=tb.c; document.getElementById('tt').textContent=tb.tot; if(tbShow) document.getElementById('ta').textContent=tb.all;
-    if(tb.c>=g&&tb.i<2){ setTimeout(()=>{tb.i++;tb.c=0;LS.set('tb',tb);vTasbih()},500); } };
+    const hit=tb.c%g===0; vib(hit?[30,60,30]:8);
+    document.getElementById('bc').textContent=tb.c; document.getElementById('tt').textContent=tb.tot; document.getElementById('ta').textContent=tb.all; document.getElementById('bg').textContent=tbRound();
+    bead.classList.remove('tap'); void bead.offsetWidth; bead.classList.add('tap'); tbRing(true);
+    if(hit){ const bw=document.getElementById('bw'); bw.classList.add('done'); setTimeout(()=>bw.classList.remove('done'),900); }
+    if(hit&&seq){ setTimeout(()=>{ if(tb.i<2){tb.i++;tb.c=0;LS.set('tb',tb);vTasbih()} },600); } };
 }
+function tbGoal(i){ return (tb.goal&&tb.goal[i])||TS[i][1]; }
+function tbRound(){ const g=tbGoal(tb.i), r=Math.floor(tb.c/g); return r?`✓ ${ar(r)} ${r===1?'مرة':'مرات'} × ${ar(g)}`:`من ${ar(g)}`; }
+function tbRing(anim){ const g=tbGoal(tb.i), rp=document.getElementById('rp'); if(!rp) return; const f=tb.c&&tb.c%g===0?1:(tb.c%g)/g; rp.style.transition=anim?'stroke-dashoffset .25s ease':'none'; rp.setAttribute('stroke-dashoffset',String(100-100*f)); rp.style.opacity=f?1:0; if(f===1&&anim) setTimeout(()=>{ if(document.getElementById('rp')){rp.style.transition='none';rp.setAttribute('stroke-dashoffset','100');rp.style.opacity=0} },700); }
+function goalEdit(i){ const cur=tbGoal(i), w=document.createElement('div'); w.className='nudge';
+  w.innerHTML=`<div class="cnted"><b>${TS[i][0]}</b><p>كام مرة؟ الأصل ${ar(TS[i][1])}.</p>
+    <div class="cntrow"><button class="cm" data-d="-1">−</button><input id="cv" type="number" inputmode="numeric" min="1" max="10000" value="${cur}"><button class="cm" data-d="1">+</button></div>
+    <div class="chips">${[33,34,99,100,500,1000].map(n=>`<button data-v="${n}" aria-pressed="${n===cur}">${n}</button>`).join('')}</div>
+    <button class="big" id="cs" style="width:100%;margin-top:14px">حفظ</button>${cur!==TS[i][1]?`<button class="ghost" id="cr" style="width:100%;margin-top:8px">رجّعه ${ar(TS[i][1])}</button>`:''}<button class="ghost" id="cc" style="width:100%;margin-top:8px">إلغاء</button></div>`;
+  document.body.appendChild(w); const inp=w.querySelector('#cv'), mark=()=>w.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+inp.value)));
+  w.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.v;mark()});
+  w.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{inp.value=Math.max(1,Math.min(10000,(+inp.value||0)+ +b.dataset.d));mark()}); inp.oninput=mark;
+  const save=v=>{ v=Math.round(+v); if(!(v>=1&&v<=10000)){inp.focus();return} tb.goal=tb.goal||{}; if(v===TS[i][1]) delete tb.goal[i]; else tb.goal[i]=v; LS.set('tb',tb); w.remove(); vTasbih(); };
+  w.querySelector('#cs').onclick=()=>save(inp.value); const cr=w.querySelector('#cr'); if(cr) cr.onclick=()=>save(TS[i][1]);
+  w.querySelector('#cc').onclick=()=>w.remove(); w.onclick=e=>{ if(e.target===w) w.remove(); }; }
 
 /* ---------- Moschee ---------- */
 let near=null, nearMsg='';
@@ -530,7 +586,7 @@ async function doInstall(){ if(!instEv) return; const e=instEv; instEv=null; e.p
 function instX(){ LS.set('instx',1); if(tab==='home') vHome(); }
 
 /* ---------- Auto-Update ---------- */
-const VER='30.11 – 18:00';
+const VER='30.11 – 18:20';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
