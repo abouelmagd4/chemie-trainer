@@ -8,6 +8,14 @@ const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', 
 const clean = (s, n) => String(s || '').replace(/[<>]/g, '').trim().slice(0, n);
 const pubOf = G => G.pub != null ? !!G.pub : /في الله|كلاوستال|clausthal/i.test(G.t || '');
 const list = G => Object.entries(G.m).map(([id, x]) => ({ id, n: x.n, t: x.t, d: x.d }));
+const BADN=/^(عمك|عمكم|عمكو|عمكوا|ابوك|أبوك|ابوكم|أبوكم|خالك|جدك|الزعيم|الباشا|باشا|البرنس|برنس|الملك|الكبير|كبيركم|المعلم|معلمك|حبيبك|حبيبكم|اسطورة|أسطورة|الاسطورة|الأسطورة|مجهول|مش مهم|مش هقول|اي حاجة|أي حاجة|اي حاجه|أي حاجه|اي اسم|أي اسم|انا|أنا|انت|أنت|هو|حد|ولا حد|محدش|لا احد|لا أحد|تست|تجربة|تجربه|اسم|الاسم|ههه+|هههه+|لول|test|testing|admin|user|name|anonymous|anon|unknown|nobody|asdf|qwerty|lol|xxx|abc)$/i;
+function nameErr(n,full){ const x=String(n||'').trim().replace(/\s+/g,' ');
+  if(x.length<2) return 'اكتب اسمك الحقيقي.';
+  if(!/^[ء-ي٠-٩ً-ْٰa-zA-ZÀ-ſ' -]+$/.test(x)||/[0-9٠-٩]/.test(x)) return 'الاسم لازم يبقى حروف بس، من غير أرقام أو رموز.';
+  if(/(.)\1\1/.test(x.replace(/ /g,''))) return 'اكتب اسمك الحقيقي.';
+  if(BADN.test(x)||x.split(' ').some(w=>BADN.test(w)&&x.split(' ').length<3)) return 'اكتب اسمك الحقيقي، مش لقب أو هزار 🙂';
+  if(full&&(x.split(' ').length<2||x.split(' ').some(w=>w.length<2))) return 'اكتب اسمك الأول واسم العيلة، زي «أحمد أبو المجد».';
+  return ''; }
 const num = (x, max) => Math.max(0, Math.min(max, Math.floor(+x || 0)));
 
 export async function onRequestPost(ctx) {
@@ -30,7 +38,7 @@ export async function onRequestPost(ctx) {
 
   if (op === 'join') {
     if (Object.keys(G.m).length >= 40) return J({ ok: false, err: 'full' }, 400);
-    const name = clean(b.name, 30); if (!name) return J({ ok: false }, 400);
+    const name = clean(b.name, 30).replace(/\s+/g, ' '); const ne = nameErr(name, !/عيل/.test(G.t || 'العيلة')); if (ne) return J({ ok: false, err: 'name', msg: ne }, 400);
     const m = rnd(8), k = rnd(20);
     G.m[m] = { n: name, k: await sha(k), j: Date.now(), t: 0, d: null };
     await save(); return J({ ok: true, m, k, p: pubOf(G) });
