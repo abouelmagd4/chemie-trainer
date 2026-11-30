@@ -220,6 +220,15 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .login .seg button{border:0;background:transparent}
 .login .seg button[aria-pressed=true]{background:var(--blue)}
 .login .foot{color:#9aa6d6;padding:18px 0 0}
+.cdw{max-width:560px}.cdw>summary{list-style:none;cursor:pointer}.cdw>summary::-webkit-details-marker{display:none}
+.cdw .pp-h{font-size:13px!important;color:var(--gold);opacity:1!important;margin-top:3px}.cdw[open] .pp-h{display:none!important}
+.pp{background:rgba(255,255,255,.08);border:1px solid rgba(242,181,68,.3);border-radius:16px;padding:6px 10px;margin:6px 0 4px}
+.pp-r{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.1)}.pp-r:last-of-type{border-bottom:0}
+.pp-d{min-width:54px;text-align:center;font-size:13px;line-height:1.2}.pp-d b{display:block;font-size:11px;opacity:.7;font-weight:600}
+.pp-i{flex:1;border-left:3px solid var(--gold);padding-left:10px}.pp-i b{display:block;font-size:15px}.pp-i span{font-size:12.5px;opacity:.8}
+.pp-t{font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+.pp-r.past{opacity:.4}.pp-r.next{background:rgba(242,181,68,.12);border-radius:10px}
+.pp-n{font-size:12px;opacity:.7;padding:6px 4px 2px}
 .cd{display:flex;align-items:center;gap:16px;margin:16px 0 4px;background:rgba(255,255,255,.08);border:1px solid rgba(242,181,68,.45);border-radius:20px;padding:12px 18px;max-width:560px}
 .cd .cdn{font:700 clamp(44px,8vw,60px)/1 'Playfair Display',Georgia,serif;color:var(--gold);min-width:2ch;text-align:center}
 .cd b{display:block;font-size:17px}.cd span{display:block;font-size:14px;opacity:.85}.cd .arw{font-family:Amiri,serif;font-size:17px;opacity:.9}
@@ -331,8 +340,8 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 <script>
 {
 const FA=[
- {id:'chemie',name:'Chemie',sym:'Ch',no:'Fach 1',unit:'Stunde',units:'Stunden',exam:'4.2.2027',S:window.STUNDEN,Q:window.FRAGEN,pdf:n=>n<=12?'pdf/s'+n+'_':null,k0:true,info:'Alle Altfragen (★) aus den Klausuren seit 2014, sortiert nach Vorlesungsstunde, plus neue Varianten im gleichen Stil.',src:'Quellen: Altklausuren WS 2013/14 – WS 2025/26 und Vorlesungsfolien. Fragen ohne ★ sind neue Übungsvarianten.'},
- {id:'anatomie',name:'Anatomie I',sym:'An',no:'Fach 2',unit:'Vorlesung',units:'Vorlesungen',exam:'3.2.2027',S:window.ANA.stunden,Q:window.ANA.fragen,pdf:n=>n<=14?'pdf/ana/v'+n+'_':null,bi:n=>n===3,info:'Fragen zu jeder Vorlesung im Klausurstil (40 MC-Fragen, 60 %). Altfragen (★) aus den Klausuren 2014–2025 plus neue Varianten.',src:'Quellen: Vorlesungsfolien Anatomie I, WS 2026/27. Altklausuren WS 2014/15 – WS 2024/25. Fragen ohne ★ sind neue Übungsfragen.'},
+ {id:'chemie',name:'Chemie',sym:'Ch',no:'Fach 1',unit:'Stunde',units:'Stunden',exam:'4.2.2027 · 10–12 Uhr',S:window.STUNDEN,Q:window.FRAGEN,pdf:n=>n<=12?'pdf/s'+n+'_':null,k0:true,info:'Alle Altfragen (★) aus den Klausuren seit 2014, sortiert nach Vorlesungsstunde, plus neue Varianten im gleichen Stil.',src:'Quellen: Altklausuren WS 2013/14 – WS 2025/26 und Vorlesungsfolien. Fragen ohne ★ sind neue Übungsvarianten.'},
+ {id:'anatomie',name:'Anatomie I',sym:'An',no:'Fach 2',unit:'Vorlesung',units:'Vorlesungen',exam:'3.2.2027 · 14–16 Uhr',S:window.ANA.stunden,Q:window.ANA.fragen,pdf:n=>n<=14?'pdf/ana/v'+n+'_':null,bi:n=>n===3,info:'Fragen zu jeder Vorlesung im Klausurstil (40 MC-Fragen, 60 %). Altfragen (★) aus den Klausuren 2014–2025 plus neue Varianten.',src:'Quellen: Vorlesungsfolien Anatomie I, WS 2026/27. Altklausuren WS 2014/15 – WS 2024/25. Fragen ohne ★ sind neue Übungsfragen.'},
  {id:'bio',name:'Biologie',sym:'Bi',no:'Fach 3',unit:'Vorlesung',units:'Vorlesungen',exam:'5.2.2027 · 10–12 Uhr',S:window.BIO.stunden,Q:window.BIO.fragen,pdf:n=>(n>=8&&n<=11)?'pdf/bio/v'+n+'_':null,bi:n=>n===9,info:'Reihenfolge wie im Vorlesungsplan. Zellbiologie (Napirei) ist fertig, mit Altfragen (★) aus Bio- und Anatomie-Klausuren plus neuen Varianten.',src:'Quellen: Vorlesungsfolien Biologie für Mediziner WS 2026/27, Bio-Klausur WS 22/23, Anatomie-Klausuren 2014–2021. Fragen ohne ★ sind neue Übungsfragen.'},{id:'physik',name:'Physik',sym:'Ph',no:'Fach 4',exam:'9.2.2027 · 14–17 Uhr',soon:true},
  {id:'termi',name:'Terminologie',sym:'Te',no:'Fach 5',exam:'8.2.2027 · 10–12 Uhr',soon:true},{id:'psycho',name:'Psychologie',sym:'Ps',no:'Fach 6',exam:'2.2.2027 · 10–12 Uhr',soon:true}];
 const hsh=t=>{let h=5381;for(const ch of String(t))h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36)};
@@ -764,10 +773,15 @@ function render(){ if(!sess) return loginView(); if(!st&&!fs) (F?home():faecher(
 
 const exD = f => { const m=/(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(f&&f.exam||''); return m?new Date(+m[3],+m[2]-1,+m[1]):null; };
 const daysTo = d => { if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/864e5); };
+const PROOM={psycho:'HMA 10 / HMA 20',anatomie:'HMA 10 / HMA 20',chemie:'HMA 10 / HMA 20',bio:'HMA 10 / HMA 20',termi:'HMA 10 / HMA 20',physik:'HMA 10'};
+const PNAME={psycho:'Med. Psychologie & Soziologie'};
 function countdown(){
-  const ex=FA.filter(f=>exD(f)&&daysTo(exD(f))>=0).sort((a,b)=>exD(a)-exD(b)); if(!ex.length) return '';
-  const f=ex[0], n=daysTo(exD(f));
-  return `<div class="cd"><div class="cdn">${n}</div><div><b>${n===1?'Tag':'Tage'} bis zur ersten Klausur</b>${n?'':'<span>Heute! Viel Erfolg 🍀</span>'}</div></div>`;
+  const all=FA.filter(f=>exD(f)).sort((a,b)=>exD(a)-exD(b));
+  const ex=all.filter(f=>daysTo(exD(f))>=0); if(!ex.length) return '';
+  const f=ex[0], n=daysTo(exD(f)), WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const rows=all.map(x=>{const d=exD(x),t=daysTo(d),tm=(x.exam.split('·')[1]||'').trim(),past=t<0,nx=x===f;
+    return `<div class="pp-r${past?' past':''}${nx?' next':''}"><div class="pp-d"><b>${WD[d.getDay()]}</b>${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.</div><div class="pp-i" style="--tc:${FCOL[x.id]||'#1b2a6b'}"><b>${esc(PNAME[x.id]||x.name)}</b><span>${tm||''}${PROOM[x.id]?' · '+PROOM[x.id]:''}</span></div><div class="pp-t">${past?'✓':t===0?'heute':t+' T.'}</div></div>`}).join('');
+  return `<details class="cdw"><summary class="cd"><div class="cdn">${n}</div><div><b>${n===1?'Tag':'Tage'} bis zur ersten Klausur</b><span>${n?esc(PNAME[f.id]||f.name)+' · '+exD(f).getDate()+'.'+(exD(f).getMonth()+1)+'.':'Heute! Viel Erfolg 🍀'}</span><span class="pp-h">📅 Prüfungsplan anzeigen ▾</span></div></summary><div class="pp">${rows}<div class="pp-n">PC-Prüfung in Präsenz · Auftakt im HMA 10 · 8.2. ist Rosenmontag</div></div></details>`;
 }
 
 const MOTI=[
@@ -1013,7 +1027,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 04:10</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 04:20</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
