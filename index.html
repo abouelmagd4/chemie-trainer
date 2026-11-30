@@ -544,7 +544,7 @@ function skriptBox(k){
   const n=+k.slice(1), base=F.pdf&&F.pdf(n); if(!base) return '';
   return `<div class="panel skript"><div class="lbl">📘 Skript zu ${F.unit} ${n}</div>
     <a class="pdfbtn" href="${base}de.pdf" target="_blank" rel="noopener">📄 Deutsch</a>
-    <a class="pdfbtn pa" href="${base}ar.pdf" target="_blank" rel="noopener">📄 بالعربي</a>${F.bi&&F.bi(n)?`<a class="pdfbtn bi" href="${base}bi.pdf" target="_blank" rel="noopener">📄 Deutsch + <span style="font-family:Amiri,serif">عربي</span> <small>neu</small></a>`:''}
+    ${F.bi&&F.bi(n)?'':`<a class="pdfbtn pa" href="${base}ar.pdf" target="_blank" rel="noopener">📄 بالعربي</a>`}${F.bi&&F.bi(n)?`<a class="pdfbtn bi" href="${base}bi.pdf" target="_blank" rel="noopener">📄 Deutsch + <span style="font-family:Amiri,serif">عربي</span> <small>neu</small></a>`:''}
     ${F.k0?`<div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالعربي</a></div>`:''}</div>`;
 }
 function setup(k){
@@ -1013,7 +1013,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 03:30</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 03:50</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
