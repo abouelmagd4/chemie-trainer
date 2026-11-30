@@ -150,6 +150,7 @@ const app=document.getElementById('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem('ad_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ad_'+k,JSON.stringify(v))}catch(e){}}};
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); const today=()=>dk(new Date());
+const aDate=()=>{ const d=new Date(); try{ if(d.getHours()+d.getMinutes()/60<times(d).fajr) d.setDate(d.getDate()-1); }catch(e){} return d; }; const aday=()=>dk(aDate());
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
@@ -190,20 +191,21 @@ function nextPrayer(){ const now=new Date(), h=now.getHours()+now.getMinutes()/6
   for(const [k,n] of PN){ if(k!=='sunrise'&&T[k]>h) return {k,n,at:T[k],left:T[k]-h}; }
   const t2=new Date(now); t2.setDate(now.getDate()+1); const T2=times(t2); return {k:'fajr',n:'الفجر',at:T2.fajr,left:24-h+T2.fajr};
 }
-function period(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60, T=times(now); if(h>=T.fajr&&h<T.dhuhr) return 'm'; if(h>=T.asr) return 'e'; return null; }
+function period(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60, T=times(now); if(h>=T.fajr&&h<T.asr) return 'm'; return 'e'; }
+function nudgeP(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60, T=times(now); if(h>=T.fajr&&h<T.dhuhr) return 'm'; if(h>=T.asr) return 'e'; return null; }
 
 /* ---------- Adhkar + Serie ---------- */
-let hsn=LS.get('hsn',null); if(!hsn||hsn.d!==today()) hsn={d:today(),m:{},e:{}};
+let hsn=null;
 let days=LS.get('days',[]);
-const fix=()=>{ if(hsn.d!==today()) hsn={d:today(),m:{},e:{}} };
+const fix=()=>{ if(!hsn){ hsn=LS.get('hsn',null); } if(!hsn||hsn.d!==aday()) hsn={d:aday(),m:{},e:{}} };
 const hList=p=>(window.HISN||[]).filter(x=>p==='m'?!x.e:!x.m);
 const hLeft=(p,x)=>{const v=hsn[p][x.n];return v==null?x.c:v};
 const hDone=p=>hList(p).filter(x=>hLeft(p,x)<=0).length;
 const hFull=()=>['m','e'].every(p=>hDone(p)>=hList(p).length);
-function streak(){ const set=new Set(days); const d=new Date(); if(!set.has(dk(d))) d.setDate(d.getDate()-1); let n=0; while(set.has(dk(d))){n++; d.setDate(d.getDate()-1)} return n; }
+function streak(){ const set=new Set(days); const d=aDate(); if(!set.has(dk(d))) d.setDate(d.getDate()-1); let n=0; while(set.has(dk(d))){n++; d.setDate(d.getDate()-1)} return n; }
 let celebrate=false;
 function hSave(){ if(hFull()&&!days.includes(hsn.d)){days.push(hsn.d);days=days.slice(-500);LS.set('days',days);celebrate=true} LS.set('hsn',hsn); }
-const flame=big=>`<span class="flame${days.includes(today())?'':' cold'}${big?' big':''}">🔥 <span class="num">${streak()}</span></span>`;
+const flame=big=>`<span class="flame${days.includes(aday())?'':' cold'}${big?' big':''}">🔥 <span class="num">${streak()}</span></span>`;
 
 /* ---------- Hadith des Tages: nur Sahih al-Bukhari ---------- */
 const BUK_N=7563;
@@ -529,7 +531,7 @@ function qInfo(){ if(!QB) return; const q=qiblaDir(loc.lat,loc.lng), km=dist(loc
 }
 
 /* ---------- Erinnerung ---------- */
-function nudge(){ fix(); if(document.body.classList.contains('reading')||QB) return; const p=period(); if(!p||hDone(p)>=hList(p).length) return; const k=today()+p; if(LS.get('nudge','')===k) return; LS.set('nudge',k);
+function nudge(){ fix(); if(document.body.classList.contains('reading')||QB) return; const p=nudgeP(); if(!p||hDone(p)>=hList(p).length) return; const k=aday()+p; if(LS.get('nudge','')===k) return; LS.set('nudge',k);
   const w=document.createElement('div'); w.className='nudge';
   w.innerHTML=`<div><div style="font-size:36px">${p==='m'?'☀️':'🌙'}</div><b>${p==='m'?'صباح الخير':'مساء الخير'}</b><p>${p==='m'?'ابدأ يومك بأذكار الصباح':'متنساش أذكار المساء'}</p><button class="big" id="ng">يلا نبدأ</button><button class="ghost" id="nl" style="margin-top:8px;width:100%">بعدين</button></div>`;
   document.body.appendChild(w); w.querySelector('#ng').onclick=()=>{w.remove();adP=p;setTab('adhkar')}; w.querySelector('#nl').onclick=()=>w.remove(); }

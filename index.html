@@ -896,21 +896,24 @@ function prayerToday(d){ d=d||new Date(); const g=gebet;
 async function gebetLoad(){ if(gebet&&gebet.fetched===dayKey()) return; try{ const r=await fetch('/api/gebet',{cache:'no-store'}); const j=await r.json(); if(j&&j.ok){ j.fetched=dayKey(); gebet=j; localStorage.setItem('gebet',JSON.stringify(j)); if(hsnP!==null&&document.querySelector('.hsnh')) hisnView(hsnP); } }catch(e){} }
 const hm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-let hsn={d:dayKey(),m:{},e:{}}; try{const x=JSON.parse(localStorage.getItem('hsn')||'null'); if(x&&x.d===dayKey()) hsn=x;}catch(e){}
-function hsnFix(){ if(hsn.d!==dayKey()) hsn={d:dayKey(),m:{},e:{}}; }
+/* Adhkar-Tag beginnt mit dem Fajr: nach Mitternacht bis zum Fajr zählt noch der Vortag (Abend-Adhkar) */
+const hsnDate=()=>{ const d=new Date(); try{ const P=prayerToday(d); if(d.getHours()+d.getMinutes()/60<P.fajr) d.setDate(d.getDate()-1); }catch(e){} return d; };
+const hsnKey=()=>{ const d=hsnDate(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
+let hsn={d:hsnKey(),m:{},e:{}}; try{const x=JSON.parse(localStorage.getItem('hsn')||'null'); if(x&&x.d===hsnKey()) hsn=x;}catch(e){}
+function hsnFix(){ if(hsn.d!==hsnKey()) hsn={d:hsnKey(),m:{},e:{}}; }
 let hsnDays=[]; try{hsnDays=JSON.parse(localStorage.getItem('hsnDays')||'[]')}catch(e){}
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-function hStreak(){ const set=new Set(hsnDays); const d=new Date(); if(!set.has(dk(d))) d.setDate(d.getDate()-1); let n=0; while(set.has(dk(d))){n++; d.setDate(d.getDate()-1);} return n; }
+function hStreak(){ const set=new Set(hsnDays); const d=hsnDate(); if(!set.has(dk(d))) d.setDate(d.getDate()-1); let n=0; while(set.has(dk(d))){n++; d.setDate(d.getDate()-1);} return n; }
 const hFull=()=>['m','e'].every(p=>hDone(p)>=hList(p).length);
 let hNew=false;
 function hsnSave(){ if(hFull()&&!hsnDays.includes(hsn.d)){ hsnDays.push(hsn.d); hsnDays=hsnDays.slice(-400); hNew=true; try{localStorage.setItem('hsnDays',JSON.stringify(hsnDays))}catch(e){} }
   try{localStorage.setItem('hsn',JSON.stringify(hsn))}catch(e){} cloudSave(); }
-function flameHTML(big){ const n=hStreak(), today=hsnDays.includes(dayKey());
+function flameHTML(big){ const n=hStreak(), today=hsnDays.includes(hsnKey());
   return `<span class="flame${today?'':' cold'}${big?' big':''}" title="أيام ورا بعض خلصت فيها أذكار الصباح والمساء">🔥 ${n}</span>`; }
 const hList=p=>(window.HISN||[]).filter(x=>p==='m'?!x.e:!x.m);
 const hLeft=(p,x)=>{const v=hsn[p][x.n];return v==null?x.c:v};
 const hDone=p=>hList(p).filter(x=>hLeft(p,x)<=0).length;
-function hPeriod(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60, P=prayerToday(now); if(h>=P.fajr&&h<P.dhuhr) return 'm'; if(h>=P.asr) return 'e'; return null; }
+function hPeriod(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60, P=prayerToday(now); if(h>=P.fajr&&h<P.asr) return 'm'; return 'e'; }
 let hsnP=null;
 function hisnTile(){ hsnFix(); const p=hPeriod()||'m', L=hList(p), d=hDone(p);
   return `<button class="tile hsnt" data-hsn="1"><span class="no">${p==='m'?'أذكار الصباح':'أذكار المساء'}</span><span class="sym">حصنك</span><span class="tfl">${flameHTML()}</span><span class="nm">أذكار الصباح والمساء</span><span class="sb">${d===L.length?'تقبّل الله ✓':'خلصت '+d+' من '+L.length}</span></button>`; }
@@ -922,7 +925,7 @@ function hisnView(p){
     <button class="ghost" id="hb" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Fächer</button>
     <h1 style="margin-top:12px;font-family:Amiri,serif;font-size:40px">حصنك</h1>
     <p class="hay">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
-    <div class="hstreak">${flameHTML(true)}<span>${hStreak()?(hStreak()===1?'يوم':'أيام')+' ورا بعض':'خلّص الصباح والمساء النهارده وابدأ السلسلة'}</span>${hsnDays.includes(dayKey())?'':`<small>☀️ ${hDone('m')>=hList('m').length?'✓':'…'} · 🌙 ${hDone('e')>=hList('e').length?'✓':'…'}</small>`}</div>
+    <div class="hstreak">${flameHTML(true)}<span>${hStreak()?(hStreak()===1?'يوم':'أيام')+' ورا بعض':'خلّص الصباح والمساء النهارده وابدأ السلسلة'}</span>${hsnDays.includes(hsnKey())?'':`<small>☀️ ${hDone('m')>=hList('m').length?'✓':'…'} · 🌙 ${hDone('e')>=hList('e').length?'✓':'…'}</small>`}</div>
     <div class="seg hseg"><button data-p="m" aria-pressed="${p==='m'}">☀️ أذكار الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 أذكار المساء</button></div>
     <p class="htimes">${P.src==='m'?'🕌 مسجد عمر بن الخطاب – Witten':'Bochum (محسوب)'}<br>الفجر ${hm(P.fajr)} · الشروق ${hm(P.sunrise)} · الظهر ${hm(P.dhuhr)} · العصر ${hm(P.asr)} · المغرب ${hm(P.maghrib)}${P.isha!=null?' · العشاء '+hm(P.isha):''}</p>
     <div class="hbar"><i style="width:${pct}%"></i></div><p class="hprog" dir="rtl">${d} من ${L.length}${d?` <button class="hrs" id="hrs" title="ابدأ الأذكار من الأول" aria-label="ابدأ من الأول"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>`:''}</p>
@@ -943,8 +946,8 @@ function hisnView(p){
   window.scrollTo(0,0);
 }
 function hisnNudge(){
-  hsnFix(); const p=hPeriod(); if(!p) return; const L=hList(p); if(hDone(p)>=L.length) return;
-  const k=dayKey()+p; try{ if(localStorage.getItem('hsnN')===k) return; localStorage.setItem('hsnN',k);}catch(e){return}
+  hsnFix(); const _n=new Date(), _h=_n.getHours()+_n.getMinutes()/60, _P=prayerToday(_n); const p=(_h>=_P.fajr&&_h<_P.dhuhr)?'m':(_h>=_P.asr)?'e':null; if(!p) return; const L=hList(p); if(hDone(p)>=L.length) return;
+  const k=hsnKey()+p; try{ if(localStorage.getItem('hsnN')===k) return; localStorage.setItem('hsnN',k);}catch(e){return}
   const w=document.createElement('div'); w.className='hnudge';
   w.innerHTML=`<div class="hnb"><div style="font-size:34px">${p==='m'?'☀️':'🌙'}</div><b>${p==='m'?'صباح الخير':'مساء الخير'}${sess&&sess.name?'، '+esc(sess.name.split(' ')[0]):''}</b>
     <p>${p==='m'?'قول أذكار الصباح الأول، وبعدين ابدأ مذاكرة':'متنساش أذكار المساء قبل ما تكمّل'}</p>
@@ -1001,7 +1004,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 02:20</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 02:30</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
