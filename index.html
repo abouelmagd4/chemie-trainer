@@ -311,7 +311,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .tile.hsnt{background:#1b2a6b;border-color:#1b2a6b;color:#fff;text-align:right;direction:rtl}
 .tile.hsnt .no,.tile.hsnt .sb{color:#f2b544;font-family:Amiri,serif;font-size:15px}.tile.hsnt .sym{color:#fff;font:700 38px/1.1 Amiri,serif}.tile.hsnt .nm{font-family:Amiri,serif;font-size:17px}
 .hsnh{text-align:center}.top .hay{font:400 21px Amiri,serif;color:#f2b544;margin:6px auto 14px;max-width:none;opacity:1;text-align:center;unicode-bidi:isolate}.hseg{justify-content:center;margin:0 auto;max-width:420px}.hseg{background:rgba(255,255,255,.12)!important;border:0!important}.hseg button{font:700 17px Amiri,serif;color:#fff!important;background:transparent!important}.hseg button[aria-pressed=true]{background:#f2b544!important;color:#1b2a6b!important}
-.htimes{font-size:12.5px;opacity:.8;margin-top:10px;direction:rtl}.hbar{height:8px;border-radius:9px;background:rgba(255,255,255,.18);max-width:420px;margin:12px auto 4px;overflow:hidden}.hbar i{display:block;height:100%;background:#f2b544;border-radius:9px;transition:width .4s}.hprog{font-weight:600}
+.htimes{font-size:12.5px;opacity:.8;margin:10px auto 0!important;direction:rtl;text-align:center!important;max-width:none!important;line-height:1.8}.hbar{height:8px;border-radius:9px;background:rgba(255,255,255,.18);max-width:420px;margin:12px auto 4px;overflow:hidden}.hbar i{display:block;height:100%;background:#f2b544;border-radius:9px;transition:width .4s}.hprog{font-weight:600}
 .hwrap{max-width:720px;display:flex;flex-direction:column;gap:12px}
 .hcard{all:unset;cursor:pointer;display:block;position:relative;direction:rtl;text-align:right;background:var(--card,#fff);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px 14px 72px;transition:transform .12s,opacity .35s,max-height .35s;max-height:2000px;-webkit-tap-highlight-color:transparent}
 .hcard:active{transform:scale(.985)}.hcard.tap .hc{animation:hpop .25s}.hcard.gone{opacity:0;transform:scale(.96);max-height:0;padding-top:0;padding-bottom:0;border-width:0;overflow:hidden}
@@ -1094,7 +1094,7 @@ function hisnView(p){
     <p class="hay" dir="rtl">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>
     <div class="hstreak">${flameHTML(true)}<span>${hStreak()?(hStreak()===1?'يوم':'أيام')+' ورا بعض':'خلّص الصباح والمساء النهارده وابدأ السلسلة'}</span>${hsnDays.includes(hsnKey())?'':`<small>☀️ ${hDone('m')>=hList('m').length?'✓':'…'} · 🌙 ${hDone('e')>=hList('e').length?'✓':'…'}</small>`}</div>
     <div class="seg hseg"><button data-p="m" aria-pressed="${p==='m'}">☀️ أذكار الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 أذكار المساء</button></div>
-    <p class="htimes">${P.src==='m'?'🕌 مسجد عمر بن الخطاب – Witten':'Bochum (محسوب)'}<br>الفجر ${hm(P.fajr)} · الشروق ${hm(P.sunrise)} · الظهر ${hm(P.dhuhr)} · العصر ${hm(P.asr)} · المغرب ${hm(P.maghrib)}${P.isha!=null?' · العشاء '+hm(P.isha):''}</p>
+    <p class="htimes">${P.src==='m'?'🕌 مسجد عمر بن الخطاب – <bdi>Witten</bdi>':'Bochum (محسوب)'}<br>الفجر ${hm(P.fajr)} · الشروق ${hm(P.sunrise)} · الظهر ${hm(P.dhuhr)} · العصر ${hm(P.asr)} · المغرب ${hm(P.maghrib)}${P.isha!=null?' · العشاء '+hm(P.isha):''}</p>
     <div class="hbar"><i style="width:${pct}%"></i></div><p class="hprog" dir="rtl">${d} من ${L.length}${d?` <button class="hrs" id="hrs" title="ابدأ الأذكار من الأول" aria-label="ابدأ من الأول"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>`:''}</p>
   </div></header>
   <section class="band"><div class="wrap hwrap">
@@ -1171,7 +1171,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:45</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:50</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
