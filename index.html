@@ -834,7 +834,7 @@ function faecher(){
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
   const lo=document.getElementById('lo'); if(lo) lo.onclick=logout; bindTheme();
   bindDhikr();
-  const mo=document.getElementById('moti'); if(mo) mo.onclick=()=>{motiI=(motiI+1)%MOTI.length; mo.outerHTML=motiHTML(); const n=document.getElementById('moti'); n.onclick=mo.onclick;};
+  const bindMoti=()=>{const mo=document.getElementById('moti'); if(mo) mo.onclick=()=>{motiI=(motiI+1)%MOTI.length; mo.outerHTML=motiHTML(); bindMoti();};}; bindMoti();
 }
 
 /* ---------- Konto (Supabase, ohne Bibliothek) ---------- */
@@ -1011,7 +1011,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 03:10</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 03:20</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
