@@ -118,7 +118,7 @@ body.reading{padding-bottom:0;overflow:hidden;height:100dvh;background:#0e1330}b
 @media (prefers-color-scheme:dark){.leaf.mov .fr{background:#171d42}.leaf.mov .bk{background:linear-gradient(to right,#121738,#1d2452 60%,#151b44)}}
 .leaf.mov .shd{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.45),rgba(0,0,0,.05) 60%,rgba(255,255,255,.15));opacity:0;border-radius:inherit}
 .leaf.cur{z-index:2}
-.inst{display:flex;align-items:center;gap:10px;position:relative;padding-left:36px;border-color:var(--gold)}.inst>div{flex:1}.inst b{font-size:19px}
+.inst{display:flex;align-items:center;gap:10px;position:relative;padding-left:36px;border-color:var(--gold)}.inst>div{flex:1}.inst>div>b{font-size:19px}
 .inst .ix{position:absolute;top:8px;left:10px;border:0;background:none;color:var(--mute);font-size:17px;padding:2px}
 </style>
 </head>
@@ -231,7 +231,7 @@ function vHome(){
     </div>
     <div class="card" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 30.11 – 16:40</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 30.11 – 16:45</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
   </div>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{adP=b.dataset.go;setTab('adhkar')});
