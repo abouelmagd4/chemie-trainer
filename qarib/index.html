@@ -118,20 +118,6 @@ body.reading{padding-bottom:0;overflow:hidden;height:100dvh;background:#0e1330}b
 @media (prefers-color-scheme:dark){.leaf.mov .fr{background:#171d42}.leaf.mov .bk{background:linear-gradient(to right,#121738,#1d2452 60%,#151b44)}}
 .leaf.mov .shd{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.45),rgba(0,0,0,.05) 60%,rgba(255,255,255,.15));opacity:0;border-radius:inherit}
 .leaf.cur{z-index:2}
-.qib{position:fixed;inset:0;z-index:90;background:var(--royal);color:#fff;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));text-align:center}
-.qhd{display:flex;justify-content:space-between;align-items:center;font-size:24px;max-width:460px;margin:0 auto}
-.qhd button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:42px;height:42px;font-size:20px}
-.qdw{position:relative;width:min(76vw,320px);aspect-ratio:1;margin:30px auto 8px}
-.qdw svg{width:100%;height:100%;transition:filter .3s;will-change:transform}
-.qptr{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:20px solid #fff}
-.qdw.ok .qptr{border-bottom-color:var(--gold)}.qdw.ok svg{filter:drop-shadow(0 0 16px rgba(242,181,68,.95))}
-.qctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.qctr b{font:700 42px Inter,sans-serif;color:var(--gold);line-height:1.1}.qctr span{font-size:19px}
-.qbox{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;margin:10px auto;max-width:460px;text-align:right;font-size:16px;line-height:1.75}
-.qbox .big{width:100%;margin-top:8px}.qbox .ghost{border-color:rgba(255,255,255,.35);color:#fff;margin-top:8px;width:100%}
-.qwarn{color:#ffd27a}.qib a{color:var(--gold)}
-.qcard b.num{font-size:26px;color:var(--royal)}
-@media (prefers-color-scheme:dark){.qcard b.num{color:var(--gold)}}
 </style>
 </head>
 <body>
@@ -243,7 +229,7 @@ function vHome(){
     </div>
     <div class="card" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 30.11 – 00:15</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 30.11 – 16:25</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
   </div>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{adP=b.dataset.go;setTab('adhkar')});
@@ -432,8 +418,6 @@ function vMasjid(){
   <div class="wrap">
     <div class="card"><div class="lbl">المواقيت دلوقتي من</div><b>🕌 ${esc(T.src)}</b>
       <div class="times">${PN.map(([k,n])=>`<div><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div></div>
-    <div class="card qcard"><div class="lbl">🕋 اتجاه القبلة</div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b class="num">${qiblaDir(loc.lat,loc.lng).toFixed(1)}°</b> من الشمال<br><small class="muted">محسوب لـ ${esc(loc.name)}</small></div><button class="big" id="qo">🧭 البوصلة</button></div></div>
     <div class="card"><div class="lbl">📍 أقرب مساجد ليك</div>
       <button class="big" id="fn" style="width:100%;margin:6px 0">حدد موقعي</button>
       ${nearMsg?`<p class="muted">${esc(nearMsg)}</p>`:''}
@@ -445,7 +429,7 @@ function vMasjid(){
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="big" id="ms">ربط</button><button class="ghost" id="md">مسجد عمر – Witten</button>${mosque?'<button class="ghost" id="mx">من غير مسجد (حساب)</button>':''}</div>
       <p class="muted" id="mm" style="margin:8px 0 0"></p></div>
   </div>`;
-  document.getElementById('fn').onclick=findNear; document.getElementById('qo').onclick=openQibla;
+  document.getElementById('fn').onclick=findNear;
   document.getElementById('ms').onclick=async()=>{ const v=document.getElementById('ml').value.trim(); const m=v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?(?:m\/)?([a-z0-9-]+)/i)||v.match(/^([a-z0-9-]{2,})$/i);
     const mm=document.getElementById('mm'); if(!m){mm.textContent='اللينك مش واضح. لازم يبقى من mawaqit.net';return}
     mosque={slug:m[1].toLowerCase(),name:m[1].toLowerCase()}; LS.set('mosque',mosque); mm.textContent='بيتحمّل…'; mdata=null; await loadMosque(true); if(!mdata) document.getElementById('mm')&&(document.getElementById('mm').textContent='مقدرتش أجيب مواقيت المسجد ده. اتأكد من اللينك.'); };
@@ -453,85 +437,8 @@ function vMasjid(){
   const mx=document.getElementById('mx'); if(mx) mx.onclick=()=>{mosque=null;LS.set('mosque',null);vMasjid()};
 }
 
-/* ---------- Qibla ---------- */
-const KAABA=[21.4224779,39.8262136], RD=Math.PI/180;
-const n360=a=>((a%360)+360)%360, d180=a=>{a=n360(a);return a>180?a-360:a};
-function qiblaDir(lat,lng){const p1=lat*RD,p2=KAABA[0]*RD,dl=(KAABA[1]-lng)*RD;
-  return n360(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/RD)}
-function sunPos(lat,lng,date){const n=(date||new Date()).getTime()/864e5+2440587.5-2451545;
-  const L=n360(280.460+.9856474*n),g=n360(357.528+.9856003*n)*RD,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*RD,eps=(23.439-4e-7*n)*RD;
-  const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam));
-  const H=n360(280.46061837+360.98564736629*n+lng)*RD-ra, la=lat*RD;
-  const alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H));
-  const az=Math.atan2(-Math.sin(H),Math.tan(dec)*Math.cos(la)-Math.sin(la)*Math.cos(H));
-  return{alt:alt/RD,az:n360(az/RD)}}
-let QB=null;
-function qDial(q){ let t='';
-  for(let i=0;i<360;i+=5){const L=i%90===0?14:i%30===0?10:5,w=i%30===0?2:1;t+=`<line x1="0" y1="-100" x2="0" y2="${-100+L}" stroke="rgba(255,255,255,${i%30===0?.9:.45})" stroke-width="${w}" transform="rotate(${i})"/>`}
-  [['ش',0],['ق',90],['ج',180],['غ',270]].forEach(([l,a])=>t+=`<text x="0" y="-74" transform="rotate(${a})" text-anchor="middle" dominant-baseline="middle" font-size="16" font-family="Amiri" fill="${a===0?'#f2b544':'#fff'}" font-weight="700">${l}</text>`);
-  return `<svg viewBox="-112 -112 224 224" id="qdl"><circle r="104" fill="rgba(255,255,255,.06)" stroke="#f2b544" stroke-width="2.5"/>${t}
-    <g transform="rotate(${q})"><line x1="0" y1="-50" x2="0" y2="-70" stroke="#f2b544" stroke-width="4" stroke-linecap="round"/><text x="0" y="-86" font-size="22" text-anchor="middle" dominant-baseline="middle">🕋</text></g></svg>`; }
-function openQibla(){
-  const DOE=window.DeviceOrientationEvent; let perm=Promise.resolve('granted');
-  if(DOE&&typeof DOE.requestPermission==='function') perm=DOE.requestPermission().catch(()=>'denied');
-  QB={sx:0,sy:0,n:0,acc:null,tilt:false,disp:0,ok:false,off:LS.get('qoff',null),gps:null,msg:'',raf:0,t0:Date.now()};
-  const w=document.createElement('div'); w.className='qib'; w.id='qib';
-  w.innerHTML=`<div class="qhd"><span style="width:42px"></span><b>اتجاه القبلة</b><button id="qx" aria-label="قفل">✕</button></div>
-    <div class="qdw" id="qdw"><div class="qptr"></div><div id="qdr">${qDial(0)}</div><div class="qctr"><b id="qbig">–</b><span id="qsm"></span></div></div>
-    <p id="qtip" style="margin:4px 0 0;font-size:17px">حط الموبايل نايم على كفّك، وخليه بعيد عن الحديد والمغناطيس.</p>
-    <div class="qbox" id="qinf"></div><div class="qbox" id="qsun"></div>
-    <div class="qbox" style="font-size:15px">للمقارنة: <a href="https://qiblafinder.withgoogle.com/intl/ar/" target="_blank" rel="noopener">Qibla Finder من جوجل</a></div>`;
-  document.body.appendChild(w); document.body.style.overflow='hidden';
-  document.getElementById('qx').onclick=closeQibla;
-  perm.then(s=>{ if(!QB) return; if(s!=='granted'){QB.msg='البوصلة محتاجة إذن. اقفل الصفحة دي وافتحها تاني، ودوس «Allow» أو «سماح».';return}
-    window.addEventListener('deviceorientationabsolute',qOri); window.addEventListener('deviceorientation',qOri); });
-  if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>{ if(!QB) return; loc={lat:p.coords.latitude,lng:p.coords.longitude,name:'موقعك'}; LS.set('loc',loc); QB.gps=p.coords.accuracy; qInfo(); if(tab==='masjid') vMasjid(); },
-    ()=>{ if(QB){QB.gpsErr=1;qInfo()} },{enableHighAccuracy:true,timeout:20000,maximumAge:30000});
-  qInfo(); qLoop(); QB.it=setInterval(qInfo,1000);
-}
-function closeQibla(){ if(!QB) return; cancelAnimationFrame(QB.raf); clearInterval(QB.it); window.removeEventListener('deviceorientationabsolute',qOri); window.removeEventListener('deviceorientation',qOri); QB=null; const w=document.getElementById('qib'); w&&w.remove(); document.body.style.overflow=''; }
-function qOri(e){ if(!QB) return; let h=null,acc=null;
-  if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading)){h=e.webkitCompassHeading;acc=e.webkitCompassAccuracy}
-  else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null){h=360-e.alpha}
-  if(h==null) return;
-  const so=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0); h=n360(h+so);
-  const k=QB.n<5?.5:.15; QB.sx=QB.sx*(1-k)+Math.cos(h*RD)*k; QB.sy=QB.sy*(1-k)+Math.sin(h*RD)*k; QB.n++;
-  QB.acc=acc; QB.tilt=e.beta!=null&&so===0&&(Math.abs(e.beta)>40||Math.abs(e.gamma)>40); }
-const qRaw=()=>n360(Math.atan2(QB.sy,QB.sx)/RD);
-function qLoop(){ if(!QB) return; QB.raf=requestAnimationFrame(qLoop);
-  const q=qiblaDir(loc.lat,loc.lng), big=document.getElementById('qbig'), sm=document.getElementById('qsm'), dw=document.getElementById('qdw'), dr=document.getElementById('qdr');
-  if(dr.dataset.q!==q.toFixed(2)){dr.innerHTML=qDial(q);dr.dataset.q=q.toFixed(2)}
-  const svg=document.getElementById('qdl');
-  if(!QB.n){ big.textContent=q.toFixed(1)+'°'; sm.textContent='من الشمال'; return }
-  const hd=n360(qRaw()+(QB.off?QB.off.v:0)); QB.disp+=d180(-hd-QB.disp); svg.style.transform=`rotate(${QB.disp}deg)`;
-  const df=d180(q-hd), ok=Math.abs(df)<=2;
-  if(ok!==QB.ok){QB.ok=ok;dw.classList.toggle('ok',ok);if(ok)vib([40,40,40])}
-  const t1=ok?'✓':Math.round(Math.abs(df))+'°', t2=ok?'إنت في اتجاه القبلة':(df>0?'لف يمين ⟳':'لف شمال ⟲');
-  if(big.textContent!==t1) big.textContent=t1; if(sm.textContent!==t2) sm.textContent=t2;
-  const tip=document.getElementById('qtip'), tt=QB.tilt?'⚠️ خلي الموبايل نايم (مش واقف) علشان القراءة تبقى صح.':'حط الموبايل نايم على كفّك، وخليه بعيد عن الحديد والمغناطيس.'; if(tip.textContent!==tt) tip.textContent=tt; }
-function qInfo(){ if(!QB) return; const q=qiblaDir(loc.lat,loc.lng), km=dist(loc.lat,loc.lng,KAABA[0],KAABA[1]);
-  let a=`🕋 القبلة: <b class="num">${q.toFixed(1)}°</b> من الشمال (مع عقارب الساعة)<br>🕌 المسافة لمكة: <b class="num">${Math.round(km).toLocaleString('en')}</b> كم<br>`;
-  a+=QB.gps!=null?`📍 موقعك متحدد بدقة <span class="num">±${Math.round(QB.gps)}</span> م`:QB.gpsErr?`<span class="qwarn">📍 مقدرتش أجيب موقعك، فالحساب على «${esc(loc.name)}». اسمح بالموقع علشان الدقة.</span>`:'📍 بدوّر على موقعك…';
-  if(QB.msg) a+=`<br><span class="qwarn">${QB.msg}</span>`;
-  else if(!QB.n&&Date.now()-QB.t0>2500) a+=`<br><span class="qwarn">🧭 الجهاز ده مش باعت بوصلة. استخدم طريقة الشمس تحت.</span>`;
-  else if(QB.acc!=null&&QB.acc>=0) a+=`<br>🧭 دقة البوصلة <span class="num">±${Math.round(QB.acc)}°</span>${QB.acc>15?' <span class="qwarn">– حرّك الموبايل على شكل ∞ كذا مرة</span>':''}`;
-  else if(QB.acc!=null&&QB.acc<0) a+=`<br><span class="qwarn">🧭 البوصلة محتاجة معايرة: حرّك الموبايل على شكل ∞ كذا مرة.</span>`;
-  a+=QB.off?`<br>✅ البوصلة متظبطة بالشمس (تصحيح <span class="num">${QB.off.v>0?'+':''}${QB.off.v.toFixed(1)}°</span>)`:QB.n?`<br><span class="qwarn">البوصلة ممكن تغلط كام درجة. للدقة الكاملة ظبّطها بالشمس مرة واحدة.</span>`:'';
-  const inf=document.getElementById('qinf'); if(inf.innerHTML!==a) inf.innerHTML=a;
-  const s=sunPos(loc.lat,loc.lng), d=d180(q-s.az); let b;
-  if(s.alt>2){ b=`☀️ <b>طريقة الشمس</b> (دقيقة ومن غير بوصلة)<br>الشمس دلوقتي على <b class="num">${s.az.toFixed(0)}°</b>. لو وشّك للشمس، القبلة ${Math.abs(d)<2?'<b>قدامك بالظبط</b>':`على <b>${d>0?'يمينك':'شمالك'}</b> بـ <b class="num">${Math.abs(d).toFixed(0)}°</b>`}.`;
-    if(QB.n&&s.alt<70) b+=`<br><br><b>ظبّط البوصلة بالشمس:</b> حط الموبايل نايم في الشمس، واوقف قلم على نص الحرف اللي تحت. لف الموبايل لحد ما ضل القلم يمشي في نص الشاشة ناحية فوق بالظبط، وبعدين دوس الزرار.<button class="big" id="qcal">ظبّط دلوقتي</button>`;
-  } else b=`🌙 الشمس مش طالعة دلوقتي، فطريقة الشمس والضبط بيها متاحين بالنهار بس.`;
-  if(QB.off) b+=`<button class="ghost" id="qrs">امسح الضبط</button>`;
-  const sb=document.getElementById('qsun'); if(sb.dataset.h!==b){sb.innerHTML=b;sb.dataset.h=b;
-    const c=document.getElementById('qcal'); if(c) c.onclick=()=>{ const s2=sunPos(loc.lat,loc.lng), v=d180(s2.az+180-qRaw());
-      if(Math.abs(v)>25){QB.msg='الفرق كبير قوي ('+Math.round(v)+'°). غالبًا فيه حديد جنبك. ابعد عنه وجرّب تاني.';qInfo();return}
-      QB.msg=''; QB.off={v,d:today()}; LS.set('qoff',QB.off); vib(60); qInfo(); };
-    const r=document.getElementById('qrs'); if(r) r.onclick=()=>{QB.off=null;LS.set('qoff',null);qInfo()}; }
-}
-
 /* ---------- Erinnerung ---------- */
-function nudge(){ fix(); if(document.body.classList.contains('reading')||QB) return; const p=nudgeP(); if(!p||hDone(p)>=hList(p).length) return; const k=aday()+p; if(LS.get('nudge','')===k) return; LS.set('nudge',k);
+function nudge(){ fix(); if(document.body.classList.contains('reading')) return; const p=nudgeP(); if(!p||hDone(p)>=hList(p).length) return; const k=aday()+p; if(LS.get('nudge','')===k) return; LS.set('nudge',k);
   const w=document.createElement('div'); w.className='nudge';
   w.innerHTML=`<div><div style="font-size:36px">${p==='m'?'☀️':'🌙'}</div><b>${p==='m'?'صباح الخير':'مساء الخير'}</b><p>${p==='m'?'ابدأ يومك بأذكار الصباح':'متنساش أذكار المساء'}</p><button class="big" id="ng">يلا نبدأ</button><button class="ghost" id="nl" style="margin-top:8px;width:100%">بعدين</button></div>`;
   document.body.appendChild(w); w.querySelector('#ng').onclick=()=>{w.remove();adP=p;setTab('adhkar')}; w.querySelector('#nl').onclick=()=>w.remove(); }
