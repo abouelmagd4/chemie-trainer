@@ -821,7 +821,7 @@ function faecher(){
       <div class="stat"><b>${FA.reduce((a,f)=>a+(f.Q?f.Q.length:0),0)}</b><span>Fragen</span></div>
     </div>
   </div></header>
-  <section class="band"><div class="wrap"><div class="sec"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${hisnTile()}${tiles}</div></div></section>`;
+  <section class="band"><div class="wrap"><div class="grid hsnrow">${hisnTile()}</div><div class="sec" style="margin-top:22px"><h2>Deine Fächer</h2><p>Tippe auf ein Fach.</p></div><div class="grid">${tiles}</div></div></section>`;
   const ht=app.querySelector('[data-hsn]'); if(ht) ht.onclick=()=>hisnView(hPeriod()||'m');
   setTimeout(hisnNudge,600);
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{useF(b.dataset.f);home()});
@@ -1001,7 +1001,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 02:15</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 02:20</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
