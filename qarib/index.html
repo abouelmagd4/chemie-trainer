@@ -229,6 +229,10 @@ html.dk .hf{color:#f7d58f!important}
 .fms{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.fms div{background:rgba(255,255,255,.07);border-radius:12px;padding:6px 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
 .fms i{font-style:normal;font-weight:700}.fms i.y{color:#3fcf86}.fms i.n{color:rgba(255,255,255,.4)}.fms .num{font-weight:700;color:var(--gold)}
 .famf{max-width:560px;margin:18px auto 0;display:flex;flex-direction:column;gap:8px}.famf .ghost{color:#fff;border-color:rgba(255,255,255,.25)}
+.gtabs{display:flex;gap:8px;overflow-x:auto;max-width:560px;margin:0 auto 14px;scrollbar-width:none}.gtabs::-webkit-scrollbar{display:none}
+.gtabs button{flex:none;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:6px 14px;font-size:16px}
+.gtabs button[aria-pressed=true]{background:linear-gradient(180deg,#f7c766,#f2b544);color:#1b2a6b;border-color:transparent;font-weight:700}
+.gtabs .gadd{color:var(--gold);border-style:dashed;border-color:rgba(242,181,68,.6)}
 </style>
 </head>
 <body>
@@ -331,7 +335,7 @@ let cdT=null;
 function vHome(){
   const T=times(), N=nextPrayer(), pm=hDone('m'), pe=hDone('e'), Lm=hList('m').length, Le=hList('e').length;
   const H=HAD_CUR&&HAD_CUR.key===hadNo()&&!HAD_CUR.err?HAD_CUR:null; if(!H) loadHadith();
-  app.innerHTML=`<header class="top hero">${FAMA?'<button class="famb" onclick="famView()" aria-label="العيلة">👨‍👩‍👧</button>':''}<p style="margin:0;opacity:.85">${greet()}</p><svg class="moon" viewBox="63 36 61 63" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg><h1>قريب</h1><p class="ay">﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾</p><div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
+  app.innerHTML=`<header class="top hero">${FAMAS.length?'<button class="famb" onclick="famView()" aria-label="الجروبات">👨‍👩‍👧</button>':''}<p style="margin:0;opacity:.85">${greet()}</p><svg class="moon" viewBox="63 36 61 63" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg><h1>قريب</h1><p class="ay">﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾</p><div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
   <div class="wrap">${instCard()}
     <div class="card pcard"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
       <div class="times">${PN.map(([k,n])=>`<div class="${k===N.k?'nx':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div>
@@ -641,55 +645,74 @@ function instCard(){ if(isStandalone()||LS.get('instx',0)) return '';
 async function doInstall(){ if(!instEv) return; const e=instEv; instEv=null; e.prompt(); try{await e.userChoice}catch(x){} if(tab==='home') vHome(); }
 function instX(){ LS.set('instx',1); if(tab==='home') vHome(); }
 
-/* ---------- Familie (versteckt: nur per Einladungs-/Admin-Link) ---------- */
-let FAM=LS.get('fam',null), FAMA=LS.get('famadmin',null), famT=null;
+/* ---------- Gruppen (versteckt: nur per Einladungs-/Admin-Link) ---------- */
+const lsArr=(k,old)=>{ let v=LS.get(k,null); if(v==null){ const o=LS.get(old,null); v=o?[o]:[]; LS.set(k,v); } return Array.isArray(v)?v:[]; };
+let FAMS=lsArr('fams','fam'), FAMAS=lsArr('famadmins','famadmin'), famT=null, famCur=0;
 const famApi=b=>fetch('/api/fam',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({ok:false}));
-function famSoon(){ if(!FAM) return; clearTimeout(famT); famT=setTimeout(famPush,3000); }
-async function famPush(){ if(!FAM) return; fix(); const r=await famApi({op:'push',g:FAM.g,m:FAM.m,k:FAM.k,d:{day:today(),am:hDone('m')>=hList('m').length,ae:hDone('e')>=hList('e').length,pm:hDone('m'),pe:hDone('e'),lm:hList('m').length,le:hList('e').length,st:streak(),tb:tb.day===today()?tb.tot:0}});
-  if(r&&r.err==='auth'){FAM=null;LS.set('fam',null)} }
+function famSoon(){ if(!FAMS.length) return; clearTimeout(famT); famT=setTimeout(famPush,3000); }
+async function famPush(){ if(!FAMS.length) return; fix(); const d={day:today(),am:hDone('m')>=hList('m').length,ae:hDone('e')>=hList('e').length,pm:hDone('m'),pe:hDone('e'),lm:hList('m').length,le:hList('e').length,st:streak(),tb:tb.day===today()?tb.tot:0};
+  for(const F of [...FAMS]){ const r=await famApi({op:'push',g:F.g,m:F.m,k:F.k,d}); if(r&&r.err==='auth'){ FAMS=FAMS.filter(x=>x!==F); LS.set('fams',FAMS); } } }
 function famSheet(html){ const w=document.createElement('div'); w.className='nudge'; w.innerHTML=`<div class="cnted famj">${html}</div>`; document.body.appendChild(w); return w; }
-function famJoin(g){
-  if(FAM&&FAM.g===g){ const w=famSheet(`<div style="font-size:40px">👨‍👩‍👧</div><b>إنت في جروب العيلة</b><p>باسم «${esc(FAM.n)}». تقدّمك في الأذكار بيتشارك مع صاحب الجروب بس.</p><button class="big" id="fo" style="width:100%">تمام</button><button class="ghost" id="fl" style="width:100%;margin-top:8px">اخرج من الجروب</button>`);
-    w.querySelector('#fo').onclick=()=>w.remove(); w.querySelector('#fl').onclick=async()=>{ await famApi({op:'leave',g:FAM.g,m:FAM.m,k:FAM.k}); FAM=null; LS.set('fam',null); w.remove(); }; return; }
-  const w=famSheet(`<div style="font-size:40px">👨‍👩‍👧</div><b>انضم لجروب العيلة</b>
+async function famJoin(g){
+  const info=await famApi({op:'info',g}); if(!info.ok){ const w=famSheet(`<div style="font-size:40px">🔗</div><b>اللينك ده مش شغال</b><p>اتأكد إنك فتحت اللينك اللي اتبعتلك بالظبط.</p><button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`); return; }
+  const T=info.t, me=FAMS.find(x=>x.g===g);
+  if(me){ const w=famSheet(`<div style="font-size:40px">🤍</div><b>إنت في جروب «${esc(T)}»</b><p>باسم «${esc(me.n)}». تقدّمك في الأذكار بيتشارك مع صاحب الجروب بس.</p><button class="big" id="fo" style="width:100%">تمام</button><button class="ghost" id="fl" style="width:100%;margin-top:8px">اخرج من الجروب</button>`);
+    w.querySelector('#fo').onclick=()=>w.remove(); w.querySelector('#fl').onclick=async()=>{ await famApi({op:'leave',g,m:me.m,k:me.k}); FAMS=FAMS.filter(x=>x.g!==g); LS.set('fams',FAMS); w.remove(); }; return; }
+  const w=famSheet(`<div style="font-size:40px">🤍</div><b>انضم لجروب «${esc(T)}»</b>
     <p>صاحب الجروب هيقدر يشوف: خلصت أذكار الصباح والمساء ولا لأ، والشعلة 🔥، وعدد تسبيحاتك النهارده. <b>محدش تاني هيشوفهم</b>، ومفيش أي حاجة تانية بتتبعت.</p>
-    <input class="inp" id="fn2" maxlength="30" placeholder="اكتب اسمك (زي: ماما، أحمد…)" style="text-align:center"><p id="fe" class="muted" style="margin:6px 0 0"></p>
+    <input class="inp" id="fn2" maxlength="30" placeholder="اكتب اسمك" style="text-align:center"><p id="fe" class="muted" style="margin:6px 0 0"></p>
     <button class="big" id="fj" style="width:100%;margin-top:12px">انضم</button><button class="ghost" id="fx" style="width:100%;margin-top:8px">لأ، شكرًا</button>`);
   const inp=w.querySelector('#fn2'); setTimeout(()=>inp.focus(),200);
   w.querySelector('#fx').onclick=()=>w.remove();
   w.querySelector('#fj').onclick=async()=>{ const n=inp.value.trim(); if(!n){inp.focus();return} const b=w.querySelector('#fj'); b.disabled=true; b.textContent='لحظة…';
-    const r=await famApi({op:'join',g,name:n}); if(!r.ok){ b.disabled=false; b.textContent='انضم'; w.querySelector('#fe').textContent=r.err==='nogroup'?'اللينك ده مش شغال.':'مقدرتش أوصل للسيرفر. جرّب تاني.'; return; }
-    FAM={g,m:r.m,k:r.k,n}; LS.set('fam',FAM); famPush(); w.querySelector('.famj').innerHTML=`<div style="font-size:40px">🤍</div><b>أهلًا ${esc(n)}</b><p>كده إنت في الجروب. استخدم الموقع عادي خالص.</p><button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`; }; }
+    const r=await famApi({op:'join',g,name:n}); if(!r.ok){ b.disabled=false; b.textContent='انضم'; w.querySelector('#fe').textContent='مقدرتش أوصل للسيرفر. جرّب تاني.'; return; }
+    FAMS.push({g,m:r.m,k:r.k,n,t:T}); LS.set('fams',FAMS); famPush(); w.querySelector('.famj').innerHTML=`<div style="font-size:40px">🤍</div><b>أهلًا ${esc(n)}</b><p>كده إنت في جروب «${esc(T)}». استخدم الموقع عادي خالص.</p><button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`; }; }
 const ago=t=>{ if(!t) return 'لسه'; const m=Math.round((Date.now()-t)/6e4); return m<2?'دلوقتي':m<60?`من ${ar(m)} دقيقة`:m<1440?`من ${ar(Math.round(m/60))} ساعة`:`من ${ar(Math.round(m/1440))} يوم`; };
-async function famView(){ if(!FAMA) return; document.querySelectorAll('.fam').forEach(x=>x.remove());
-  const w=document.createElement('div'); w.className='fam'; w.innerHTML=`<div class="famh"><button id="fcl" aria-label="قفل">✕</button><b>👨‍👩‍👧 العيلة</b><button id="frf" aria-label="تحديث">↻</button></div><div id="fls"><p class="muted" style="text-align:center">بيحمّل…</p></div>
-    <div class="famf"><button class="big" id="finv">🔗 ابعت لينك الدعوة</button><button class="ghost" id="fadm">🔑 لينكي أنا (لأجهزتي التانية)</button><p class="muted" id="fmsg"></p></div>`;
+const FAM_NAMES=['العيلة','المتحابون في الله'];
+async function famCreate(t){ const r=await famApi({op:'create',t}); if(!r.ok) return r; FAMAS.push({g:r.g,a:r.a,t:r.t}); LS.set('famadmins',FAMAS); famCur=FAMAS.length-1; return r; }
+function famNew(){ const used=FAMAS.map(x=>x.t), sug=FAM_NAMES.filter(x=>!used.includes(x));
+  const w=famSheet(`<div style="font-size:36px">➕</div><b>جروب جديد</b><p>اختار اسم، أو اكتب اسم من عندك.</p>
+    <div class="chips" style="margin-bottom:10px">${sug.map(x=>`<button data-n="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <input class="inp" id="gn" maxlength="30" placeholder="اسم الجروب" value="${esc(sug[0]||'')}" style="text-align:center"><p id="ge" class="muted" style="margin:6px 0 0"></p>
+    <button class="big" id="gc" style="width:100%;margin-top:12px">اعمل الجروب</button><button class="ghost" id="gx" style="width:100%;margin-top:8px">إلغاء</button>`);
+  w.style.zIndex=120; const inp=w.querySelector('#gn');
+  w.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.n});
+  w.querySelector('#gx').onclick=()=>w.remove();
+  w.querySelector('#gc').onclick=async()=>{ const t=inp.value.trim(); if(!t){inp.focus();return} const r=await famCreate(t); if(!r.ok){ w.querySelector('#ge').textContent=r.err==='nokv'?'مخزن البيانات لسه مش متوصل في Cloudflare.':'مقدرتش أعمل الجروب. جرّب تاني.'; return; } w.remove(); render(); famView(); }; }
+async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove()); if(!FAMAS.length){ famNew(); return; }
+  famCur=Math.min(famCur,FAMAS.length-1); const G=FAMAS[famCur];
+  const w=document.createElement('div'); w.className='fam'; w.innerHTML=`<div class="famh"><button id="fcl" aria-label="قفل">✕</button><b>${esc(G.t||'العيلة')}</b><button id="frf" aria-label="تحديث">↻</button></div>
+    <div class="gtabs">${FAMAS.map((x,i)=>`<button data-gi="${i}" aria-pressed="${i===famCur}">${esc(x.t||'العيلة')}</button>`).join('')}<button id="gnew" class="gadd">＋ جروب</button></div>
+    <div id="fls"><p class="muted" style="text-align:center">بيحمّل…</p></div>
+    <div class="famf"><button class="big" id="finv">🔗 ابعت لينك الدعوة لـ «${esc(G.t||'العيلة')}»</button><button class="ghost" id="fadm">🔑 لينكي أنا (لأجهزتي التانية)</button><p class="muted" id="fmsg"></p></div>`;
   document.body.appendChild(w); document.body.style.overflow='hidden';
-  const base=location.origin+location.pathname, inv=`${base}?j=${FAMA.g}`, adm=`${base}?fa=${FAMA.g}.${FAMA.a}`;
+  const base=location.origin+location.pathname, inv=`${base}?j=${G.g}`, adm=`${base}?fa=${FAMAS.map(x=>x.g+'.'+x.a).join('~')}`;
   const share=async(u,t)=>{ try{ if(navigator.share){ await navigator.share({title:'قريب',text:t,url:u}); return; } }catch(e){ return; } try{ await navigator.clipboard.writeText(u); w.querySelector('#fmsg').textContent='✓ اتنسخ'; }catch(e){ w.querySelector('#fmsg').textContent=u; } };
   w.querySelector('#fcl').onclick=()=>{ w.remove(); document.body.style.overflow=''; };
-  w.querySelector('#frf').onclick=famView;
+  w.querySelector('#frf').onclick=famView; w.querySelector('#gnew').onclick=famNew;
+  w.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{famCur=+b.dataset.gi;famView()});
   w.querySelector('#finv').onclick=()=>share(inv,'تعالى نذكّر بعض بالأذكار على «قريب» 🤍');
-  w.querySelector('#fadm').onclick=()=>{ w.querySelector('#fmsg').innerHTML='⚠️ اللينك ده بيفتح صفحة العيلة. ماتبعتهوش لحد، استخدمه على أجهزتك بس.'; share(adm,'قريب – صفحة العيلة'); };
-  const r=await famApi({op:'view',g:FAMA.g,a:FAMA.a}); const L=w.querySelector('#fls');
-  if(!r.ok){ L.innerHTML=`<p class="muted" style="text-align:center">${r.err==='nokv'?'مخزن البيانات لسه مش متوصل في Cloudflare.':r.err==='auth'||r.err==='nogroup'?'اللينك ده مش شغال.':'مقدرتش أوصل للسيرفر.'}</p>`; return; }
-  if(!r.members.length){ L.innerHTML='<p class="muted" style="text-align:center;margin-top:30px">لسه محدش انضم.<br>ابعت لينك الدعوة لعيلتك 👇</p>'; return; }
+  w.querySelector('#fadm').onclick=()=>{ w.querySelector('#fmsg').innerHTML='⚠️ اللينك ده بيفتح كل جروباتك. ماتبعتهوش لحد، استخدمه على أجهزتك بس.'; share(adm,'قريب – جروباتي'); };
+  const r=await famApi({op:'view',g:G.g,a:G.a}); const L=w.querySelector('#fls'); if(!L) return;
+  if(!r.ok){ L.innerHTML=`<p class="muted" style="text-align:center">${r.err==='nokv'?'مخزن البيانات لسه مش متوصل في Cloudflare.':r.err==='auth'||r.err==='nogroup'?'الجروب ده مش موجود.':'مقدرتش أوصل للسيرفر.'}</p>`; return; }
+  if(r.t&&r.t!==G.t){ G.t=r.t; LS.set('famadmins',FAMAS); }
+  if(!r.members.length){ L.innerHTML='<p class="muted" style="text-align:center;margin-top:30px">لسه محدش انضم.<br>ابعت لينك الدعوة 👇</p>'; return; }
   const T=today(), ok=x=>x?'<i class="y">✓</i>':'<i class="n">–</i>';
   L.innerHTML=r.members.sort((a,b)=>(b.t||0)-(a.t||0)).map(x=>{ const d=x.d&&x.d.day===T?x.d:null;
     return `<div class="fmc"><div class="fmt"><b>${esc(x.n)}</b><small>${ago(x.t)}</small><button class="fdel" data-d="${x.id}" aria-label="شيل">✕</button></div>
       <div class="fms"><div>☀️ الصباح ${d&&d.am?ok(1):`<span class="num">${d?d.pm:0}/${d?d.lm:'–'}</span>`}</div><div>🌙 المساء ${d&&d.ae?ok(1):`<span class="num">${d?d.pe:0}/${d?d.le:'–'}</span>`}</div><div>🔥 <span class="num">${x.d?x.d.st:0}</span></div><div>📿 <span class="num">${d?d.tb:0}</span></div></div></div>`; }).join('');
-  L.querySelectorAll('.fdel').forEach(b=>b.onclick=async()=>{ if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='متأكد؟'; return; } await famApi({op:'view',g:FAMA.g,a:FAMA.a,del:b.dataset.d}); famView(); });
+  L.querySelectorAll('.fdel').forEach(b=>b.onclick=async()=>{ if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='متأكد؟'; return; } await famApi({op:'view',g:G.g,a:G.a,del:b.dataset.d}); famView(); });
 }
 async function famRoute(){ const q=new URLSearchParams(location.search); let hit=false;
   if(q.has('j')){ hit=true; const g=q.get('j'); if(/^[a-z0-9]{10}$/.test(g)) setTimeout(()=>famJoin(g),300); }
-  if(q.has('fa')){ hit=true; const [g,a]=String(q.get('fa')).split('.'); if(g&&a){ FAMA={g,a}; LS.set('famadmin',FAMA); render(); setTimeout(famView,300); } }
-  if(q.has('famnew')){ hit=true; if(!FAMA){ const r=await famApi({op:'create'}); if(r.ok){ FAMA={g:r.g,a:r.a}; LS.set('famadmin',FAMA); } else { alert(r.err==='nokv'?'مخزن البيانات (KV) لسه مش متوصل في Cloudflare.':'مقدرتش أعمل الجروب.'); } } if(FAMA){ render(); setTimeout(famView,300); } }
+  if(q.has('fa')){ hit=true; String(q.get('fa')).split('~').forEach(p=>{ const [g,a]=p.split('.'); if(g&&a&&!FAMAS.some(x=>x.g===g)) FAMAS.push({g,a,t:''}); }); LS.set('famadmins',FAMAS); render(); setTimeout(famView,300); }
+  if(q.has('famnew')){ hit=true; if(!FAMAS.length){ const r=await famCreate('العيلة'); if(!r.ok){ alert(r.err==='nokv'?'مخزن البيانات (KV) لسه مش متوصل في Cloudflare.':'مقدرتش أعمل الجروب.'); } } if(FAMAS.length){ render(); setTimeout(famView,300); } }
   if(hit) history.replaceState(null,'',location.pathname); }
 const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='30.11 – 19:30';
+const VER='30.11 – 19:45';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);

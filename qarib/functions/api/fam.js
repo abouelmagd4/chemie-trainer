@@ -15,14 +15,16 @@ export async function onRequestPost(ctx) {
   const op = b.op, g = String(b.g || '');
 
   if (op === 'create') {
-    const id = rnd(10), a = rnd(24);
-    await KV.put('grp:' + id, JSON.stringify({ a: await sha(a), c: Date.now(), m: {} }));
-    return J({ ok: true, g: id, a });
+    const id = rnd(10), a = rnd(24), t = clean(b.t, 30) || 'العيلة';
+    await KV.put('grp:' + id, JSON.stringify({ a: await sha(a), c: Date.now(), t, m: {} }));
+    return J({ ok: true, g: id, a, t });
   }
 
   if (!/^[a-z0-9]{10}$/.test(g)) return J({ ok: false }, 400);
   const raw = await KV.get('grp:' + g); if (!raw) return J({ ok: false, err: 'nogroup' }, 404);
   const G = JSON.parse(raw), save = () => KV.put('grp:' + g, JSON.stringify(G));
+
+  if (op === 'info') return J({ ok: true, t: G.t || 'العيلة' });
 
   if (op === 'join') {
     if (Object.keys(G.m).length >= 40) return J({ ok: false, err: 'full' }, 400);
@@ -44,7 +46,8 @@ export async function onRequestPost(ctx) {
   if (op === 'view') {
     if (G.a !== await sha(String(b.a || ''))) return J({ ok: false, err: 'auth' }, 403);
     if (b.del && G.m[b.del]) { delete G.m[b.del]; await save(); }
-    return J({ ok: true, members: Object.entries(G.m).map(([id, x]) => ({ id, n: x.n, t: x.t, d: x.d })) });
+    if (b.t) { G.t = clean(b.t, 30) || G.t; await save(); }
+    return J({ ok: true, t: G.t || 'العيلة', members: Object.entries(G.m).map(([id, x]) => ({ id, n: x.n, t: x.t, d: x.d })) });
   }
   return J({ ok: false }, 400);
 }
