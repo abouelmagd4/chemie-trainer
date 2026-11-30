@@ -229,6 +229,9 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .pp-t{font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
 .pp-r.past{opacity:.4}.pp-r.next{background:rgba(242,181,68,.12);border-radius:10px}
 .pp-n{font-size:12px;opacity:.7;padding:6px 4px 2px}
+.notes{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.notes summary{cursor:pointer;font-weight:600}.notes summary small{font-weight:400;opacity:.7}
+.notes textarea{width:100%;margin-top:8px;font:15px/1.5 Inter,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;resize:vertical;box-sizing:border-box}
+.notes .nst{font-size:12px;opacity:.65;margin-top:4px;min-height:1em}
 .cd{display:flex;align-items:center;gap:16px;margin:16px 0 4px;background:rgba(255,255,255,.08);border:1px solid rgba(242,181,68,.45);border-radius:20px;padding:12px 18px;max-width:560px}
 .cd .cdn{font:700 clamp(44px,8vw,60px)/1 'Playfair Display',Georgia,serif;color:var(--gold);min-width:2ch;text-align:center}
 .cd b{display:block;font-size:17px}.cd span{display:block;font-size:14px;opacity:.85}.cd .arw{font-family:Amiri,serif;font-size:17px;opacity:.9}
@@ -554,7 +557,7 @@ function skriptBox(k){
   return `<div class="panel skript"><div class="lbl">📘 Skript zu ${F.unit} ${n}</div>
     <a class="pdfbtn" href="${base}de.pdf" target="_blank" rel="noopener">📄 Deutsch</a>
     ${F.bi&&F.bi(n)?'':`<a class="pdfbtn pa" href="${base}ar.pdf" target="_blank" rel="noopener">📄 بالعربي</a>`}${F.bi&&F.bi(n)?`<a class="pdfbtn bi" href="${base}bi.pdf" target="_blank" rel="noopener">📄 Deutsch + <span style="font-family:Amiri,serif">عربي</span> <small>neu</small></a>`:''}
-    ${F.k0?`<div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالعربي</a></div>`:''}</div>`;
+    ${F.k0?`<div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالعربي</a></div>`:''}${noteBox(k)}</div>`;
 }
 function setup(k){
   const qs = pool(k), a = att(k);
@@ -694,6 +697,16 @@ const cardsOf = n => (((CARDS[F.id]||{})[n])||[]).map(c=>Object.assign({id:F.id+
 const allCards = () => Object.keys(CARDS[F.id]||{}).flatMap(n=>cardsOf(+n));
 const cardsFor = k => /^s\d+$/.test(k)?cardsOf(+k.slice(1)):(k==='bm'||k==='fl')?allCards().filter(c=>isM(c.id,k[0])):[];
 let box={}; try{box=JSON.parse(localStorage.getItem('cardBox')||'{}')}catch(e){}
+const nKey=()=>'notes_'+((typeof sess!=='undefined'&&sess&&sess.uid)||'x');
+function getNotes(){try{return JSON.parse(localStorage.getItem(nKey())||'{}')}catch(e){return {}}}
+function setNotes(n){try{localStorage.setItem(nKey(),JSON.stringify(n))}catch(e){}}
+let noteT=null;
+function noteBox(k){
+  const id=(F&&F.id||'')+':'+k, n=getNotes()[id], t=n&&n.t||'';
+  return `<details class="notes"${t?' open':''}><summary>📝 Meine Notizen <small>· nur für dich sichtbar</small></summary><textarea id="ntx" data-id="${id}" rows="5" placeholder="z. B. S. 5: Kinesin → Plus-Ende, Dynein → Minus-Ende">${esc(t)}</textarea><div class="nst" id="nst">${n&&n.d?'Gespeichert · '+new Date(n.d).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</div></details>`;
+}
+document.addEventListener('input',e=>{ if(e.target.id!=='ntx') return; const ta=e.target, st=document.getElementById('nst'); if(st) st.textContent='…';
+  clearTimeout(noteT); noteT=setTimeout(()=>{ const n=getNotes(); n[ta.dataset.id]={t:ta.value,d:Date.now()}; if(!ta.value.trim()) delete n[ta.dataset.id]; setNotes(n); if(st) st.textContent='Gespeichert ✓'; if(typeof cloudSave==='function') cloudSave(); },700); });
 const saveBox=()=>{try{localStorage.setItem('cardBox',JSON.stringify(box))}catch(e){} cloudSave();};
 const isDue = c => !box[c.id] || box[c.id].d<=Date.now();
 const known = c => box[c.id]&&box[c.id].b>=3;
@@ -877,7 +890,7 @@ async function rest(path,opt){
   return r.status===204?null:r.json().catch(()=>null);
 }
 let pushT=null, syncOk=false;
-function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[])},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
@@ -886,6 +899,7 @@ async function cloudLoad(){
       const ids=new Set(hist.map(h=>h.id)); (d.hist||[]).forEach(h=>{if(!ids.has(h.id))hist.push(h)}); hist.sort((a,b)=>a.d<b.d?-1:1);
       Object.entries(d.box||{}).forEach(([k,v])=>{ if(!box[k]||v.d>box[k].d) box[k]=v });
       marks=Object.assign({},marks,d.marks||{});
+      if(d.notes){ const n=getNotes(); Object.entries(d.notes).forEach(([k,v])=>{ if(!n[k]||(v&&v.d>n[k].d)) n[k]=v }); setNotes(n); }
       if(d.dhC&&typeof dhC!=='undefined'){ Object.entries(d.dhC).forEach(([k,v])=>{ if(!dhC[k]||v>dhC[k]) dhC[k]=v }); try{localStorage.setItem('dhC',JSON.stringify(dhC))}catch(e){} }
       if(d.hsn&&typeof hsn!=='undefined'&&d.hsn.d===hsn.d){ ['m','e'].forEach(p=>Object.entries(d.hsn[p]||{}).forEach(([k,v])=>{ if(hsn[p][k]==null||v<hsn[p][k]) hsn[p][k]=v })); try{localStorage.setItem('hsn',JSON.stringify(hsn))}catch(e){} }
       if(Array.isArray(d.hsnDays)&&typeof hsnDays!=='undefined'){ d.hsnDays.forEach(x=>{if(!hsnDays.includes(x))hsnDays.push(x)}); try{localStorage.setItem('hsnDays',JSON.stringify(hsnDays))}catch(e){} }
@@ -1027,7 +1041,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 04:40</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 04:50</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
