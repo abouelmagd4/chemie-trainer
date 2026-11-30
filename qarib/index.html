@@ -201,6 +201,21 @@ html.dk .hf{color:#f7d58f!important}
 .wk i{width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:#3b4f9e}.wk i.on{background:linear-gradient(180deg,#ffd98a,#f2b544)}
 .wk span{font:600 10px Inter,sans-serif;color:var(--mute);min-height:12px}.wk small{font-size:13px;color:var(--mute)}
 .pr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0}.pr .bar{grid-column:1/3;height:6px}.pr b{font-size:16px}
+.tbtn .tmode{border-color:rgba(242,181,68,.5);color:var(--gold)}
+.msb{position:relative;width:100%;height:min(41vh,380px);display:flex;align-items:stretch;gap:8px;border-radius:26px;overflow:hidden;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;
+  background:radial-gradient(circle at 80% 15%,rgba(58,78,168,.55),transparent 60%),linear-gradient(160deg,#1b2a6b,#141f55 60%,#0f184a);border:1px solid rgba(242,181,68,.35);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.msb.done{animation:tbglow .9s}
+.msc{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0 6px 0 0;color:#fff;text-align:center}
+.msc b{font:700 clamp(52px,16vw,72px)/1 Inter,sans-serif;color:var(--gold);text-shadow:0 0 24px rgba(242,181,68,.35)}
+.msc span{font-family:'Amiri Quran',Amiri,serif;font-size:clamp(19px,5.4vw,23px);line-height:1.6}
+.msc small{font-size:14px;color:rgba(255,255,255,.65)}.msc .bar{width:70%;height:6px;background:rgba(255,255,255,.12);margin-top:6px}.msc .bar i{transition:width .2s;background:linear-gradient(90deg,#f2b544,#ffd98a)}
+.msc em{font-style:normal;font-size:12.5px;color:rgba(255,255,255,.45);margin-top:8px}
+.bds{position:relative;flex:0 0 46%;height:100%}
+.bds .str{position:absolute;inset:0}.bds .str polyline{fill:none;stroke:rgba(242,181,68,.45);stroke-width:2}
+.gapm{position:absolute;left:12%;right:12%;height:0;border-top:1.5px dashed rgba(255,255,255,.18)}
+.bd{position:absolute;top:0;left:0;border-radius:50%;will-change:transform;
+  background:radial-gradient(circle at 34% 28%,#fff6d6 0%,#ffd98a 18%,#f2b544 42%,#b97a06 78%,#7a4f00 100%);box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.25)}
+@keyframes bdgo{50%{filter:brightness(1.35) drop-shadow(0 0 8px rgba(255,217,138,.9))}}.bd.go{animation:bdgo .35s}
 </style>
 </head>
 <body>
@@ -496,9 +511,10 @@ function vTasbih(){
       ${TS.filter(t=>tb.per[t[0]]).sort((x,y)=>tb.per[y[0]]-tb.per[x[0]]).map(t=>`<div class="pr"><span>${t[0]}</span><b class="num">${tb.per[t[0]]}</b><div class="bar"><i style="width:${100*tb.per[t[0]]/Math.max(...Object.values(tb.per))}%"></i></div></div>`).join('')||'<p class="muted">لسه مفيش تسبيحات.</p>'}</div>`:''}
     <div class="tsel" id="tsel">${TS.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===tb.i}">${t[0]}<small class="num">×${tbGoal(i)}</small></button>`).join('')}</div>
     ${seq?`<div class="seq" title="تسبيح بعد الصلاة">${[0,1,2].map(k=>`<span class="${k<tb.i?'ok':k===tb.i?'on':''}">${['سبحان الله','الحمد لله','الله أكبر'][k]} <b class="num">${tbGoal(k)}</b></span>`).join('<i>←</i>')}</div>`:''}
-    <div class="beadw" id="bw"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2b544"/></linearGradient></defs><circle cx="50" cy="50" r="46" class="rb"/><circle cx="50" cy="50" r="46" class="rp" id="rp" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
-      <button class="bead2" id="bead"><b class="num" id="bc">${tb.c}</b><span>${w}</span><small id="bg">${tbRound()}</small></button></div>
-    <div class="tbtn"><button class="ghost" id="tr">↺ صفّر</button><button class="ghost" id="tgo">🎯 العدد: <span class="num">${g}</span></button></div>
+    ${tb.mode==='beads'?`<div class="msb" id="msb" role="button" aria-label="سبّح"><div class="msc"><b class="num" id="bc">${tb.c}</b><span>${w}</span><small id="bg">${tbRound()}</small><div class="bar"><i id="mbar"></i></div><em>دوس أو اسحب لتحت</em></div><div class="bds" id="bds"></div></div>`
+    :`<div class="beadw" id="bw"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2b544"/></linearGradient></defs><circle cx="50" cy="50" r="46" class="rb"/><circle cx="50" cy="50" r="46" class="rp" id="rp" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+      <button class="bead2" id="bead"><b class="num" id="bc">${tb.c}</b><span>${w}</span><small id="bg">${tbRound()}</small></button></div>`}
+    <div class="tbtn"><button class="ghost" id="tr">↺ صفّر</button><button class="ghost" id="tgo">🎯 <span class="num">${g}</span></button><button class="ghost tmode" id="tmd">${tb.mode==='beads'?'⭕ الدايرة':'📿 السبحة'}</button></div>
   </div>`;
   tbRing(false);
   const sel=document.querySelector('#tsel [aria-pressed=true]'); if(sel) sel.scrollIntoView({inline:'center',block:'nearest'});
@@ -506,15 +522,42 @@ function vTasbih(){
   document.getElementById('tr').onclick=()=>{tb.c=0;LS.set('tb',tb);vTasbih()};
   document.getElementById('tall').onclick=()=>{tbShow=!tbShow;vTasbih()};
   document.getElementById('tgo').onclick=()=>goalEdit(tb.i);
-  const bead=document.getElementById('bead');
-  bead.onclick=()=>{ if(tb.day!==today()){tb.day=today();tb.tot=0}
-    tb.c++; tb.tot++; tb.all++; tb.per[w]=(tb.per[w]||0)+1; tb.hist[today()]=(tb.hist[today()]||0)+1; LS.set('tb',tb);
-    const hit=tb.c%g===0; vib(hit?[30,60,30]:8);
-    document.getElementById('bc').textContent=tb.c; document.getElementById('tt').textContent=tb.tot; document.getElementById('ta').textContent=tb.all; document.getElementById('bg').textContent=tbRound();
-    bead.classList.remove('tap'); void bead.offsetWidth; bead.classList.add('tap'); tbRing(true);
-    if(hit){ const bw=document.getElementById('bw'); bw.classList.add('done'); setTimeout(()=>bw.classList.remove('done'),900); }
-    if(hit&&seq){ setTimeout(()=>{ if(tb.i<2){tb.i++;tb.c=0;LS.set('tb',tb);vTasbih()} },600); } };
+  document.getElementById('tmd').onclick=()=>{tb.mode=tb.mode==='beads'?'ring':'beads';LS.set('tb',tb);vib(10);vTasbih()};
+  tbRing(false);
+  if(tb.mode==='beads'){ beadsInit(); const m=document.getElementById('msb'); let y0=null, sw=false;
+    m.addEventListener('pointerdown',e=>{y0=e.clientY;sw=false});
+    m.addEventListener('pointermove',e=>{ if(y0!=null&&!sw&&e.clientY-y0>22){sw=true;tbTap()} });
+    m.addEventListener('pointerup',()=>{ if(y0!=null&&!sw) tbTap(); y0=null });
+    m.addEventListener('pointercancel',()=>{y0=null}); }
+  else document.getElementById('bead').onclick=tbTap;
 }
+
+function tbTap(){ if(tb.day!==today()){tb.day=today();tb.tot=0}
+  const [w]=TS[tb.i], g=tbGoal(tb.i), seq=tb.i<3;
+  tb.c++; tb.tot++; tb.all++; tb.per[w]=(tb.per[w]||0)+1; tb.hist[today()]=(tb.hist[today()]||0)+1; LS.set('tb',tb);
+  const hit=tb.c%g===0; vib(hit?[30,60,30]:8);
+  document.getElementById('bc').textContent=tb.c; document.getElementById('tt').textContent=tb.tot; document.getElementById('ta').textContent=tb.all; document.getElementById('bg').textContent=tbRound();
+  const bead=document.getElementById('bead'); if(bead){ bead.classList.remove('tap'); void bead.offsetWidth; bead.classList.add('tap'); tbRing(true);
+    if(hit){ const bw=document.getElementById('bw'); bw.classList.add('done'); setTimeout(()=>bw.classList.remove('done'),900); } }
+  if(document.getElementById('bds')){ beadsStep(hit); }
+  if(hit&&seq){ setTimeout(()=>{ if(tb.i<2){tb.i++;tb.c=0;LS.set('tb',tb);vTasbih()} },600); } }
+/* Misbaha: Perlen an einer Schnur */
+let BD=null;
+function beadsInit(){ const box=document.getElementById('bds'); if(!box) return; const H=box.clientHeight, W=box.clientWidth;
+  const d=Math.max(24,Math.min(38,H/12)), sp=d*1.02, mid=H*.47, gT=mid-d*1.1, gB=mid+d*1.1;
+  const Kt=Math.floor(gT/sp), Kb=Math.floor((H-gB)/sp);
+  const cy=s=>s<0?gT+(s+.5)*sp:gB+(s+.5)*sp, cx=y=>W/2+W*.16*Math.sin(Math.PI*y/H*1.15+.35);
+  let pts=''; for(let y=-10;y<=H+10;y+=6) pts+=`${cx(y).toFixed(1)},${y} `;
+  box.innerHTML=`<svg class="str" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><polyline points="${pts}"/></svg><div class="gapm" style="top:${mid}px"></div>`;
+  const beads=[]; const g=tbGoal(tb.i);
+  for(let s=-Kt-1;s<=Kb+1;s++){ const e=document.createElement('i'); e.className='bd'; e.style.width=e.style.height=d+'px'; box.appendChild(e); beads.push({e,s}); }
+  BD={beads,cy,cx,Kt,Kb,d}; beads.forEach(b=>beadPos(b,false)); const mb=document.getElementById('mbar'); if(mb) mb.style.width=(100*(tb.c%g||(tb.c?g:0))/g)+'%'; }
+function beadPos(b,anim){ const y=BD.cy(b.s), x=BD.cx(y), vis=b.s>=-BD.Kt&&b.s<=BD.Kb;
+  b.e.style.transition=anim?'transform .22s cubic-bezier(.3,.7,.3,1),opacity .2s':'none';
+  b.e.style.transform=`translate(${x-BD.d/2}px,${y-BD.d/2}px)`; b.e.style.opacity=vis?1:0; }
+function beadsStep(hit){ if(!BD) return; BD.beads.forEach(b=>{ b.s++; if(b.s>BD.Kb+1){ b.s=-BD.Kt-1; beadPos(b,false);} else { beadPos(b,true); if(b.s===0){ b.e.classList.remove('go'); void b.e.offsetWidth; b.e.classList.add('go'); } } });
+  const g=tbGoal(tb.i), mb=document.getElementById('mbar'); if(mb) mb.style.width=(100*(tb.c%g||(tb.c?g:0))/g)+'%';
+  if(hit){ const m=document.getElementById('msb'); m.classList.add('done'); setTimeout(()=>m.classList.remove('done'),900); } }
 function tbGoal(i){ return (tb.goal&&tb.goal[i])||TS[i][1]; }
 function tbRound(){ const g=tbGoal(tb.i), r=Math.floor(tb.c/g); return r?`✓ ${ar(r)} ${r===1?'مرة':'مرات'} × ${ar(g)}`:`من ${ar(g)}`; }
 function tbRing(anim){ const g=tbGoal(tb.i), rp=document.getElementById('rp'); if(!rp) return; const f=tb.c&&tb.c%g===0?1:(tb.c%g)/g; rp.style.transition=anim?'stroke-dashoffset .25s ease':'none'; rp.setAttribute('stroke-dashoffset',String(100-100*f)); rp.style.opacity=f?1:0; if(f===1&&anim) setTimeout(()=>{ if(document.getElementById('rp')){rp.style.transition='none';rp.setAttribute('stroke-dashoffset','100');rp.style.opacity=0} },700); }
@@ -586,7 +629,7 @@ async function doInstall(){ if(!instEv) return; const e=instEv; instEv=null; e.p
 function instX(){ LS.set('instx',1); if(tab==='home') vHome(); }
 
 /* ---------- Auto-Update ---------- */
-const VER='30.11 – 18:20';
+const VER='30.11 – 18:40';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
