@@ -998,8 +998,8 @@ const lpDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+St
 const LPC={an:'anatomie',ch:'chemie',bi:'bio',ph:'physik',ps:'psycho',te:'termi',rv:'chemie'};
 function lpList(ref){ const f=FA.find(x=>x.id===ref.f); if(!f) return []; let out=[];
   ref.r.forEach(([u,g])=>{ const L=f.Q.filter(q=>q.s===u), A=L.filter(q=>q.alt), R=A.length?L.filter(q=>!q.alt):L; out=out.concat(g?R.filter((q,i)=>i%4===g-1):(A.length?A:L)); }); return out; }
-function lpSk(t){ const ref=t[3]; if(!ref) return ''; const f=FA.find(x=>x.id===ref.f); if(!f||!f.pdf) return '';
-  const us=[...new Set(ref.r.map(x=>x[0]))]; return us.map(u=>{ const b=f.pdf(u); if(!b) return ''; return `<a class="lp-sk" href="${b}${f.bi&&f.bi(u)?'bi':'de'}.pdf" target="_blank" rel="noopener">📄${us.length>1?' '+u:''}</a>`; }).join(''); }
+function lpSk(t){ const ref=t[3]; if(!ref) return ''; const f=FA.find(x=>x.id===ref.f); if(!f) return '';
+  const us=[...new Set(ref.r.map(x=>x[0]))]; return `<span class="lp-sk" data-sk='${esc(JSON.stringify({f:ref.f,u:us}))}'>📄 Skript</span>`; }
 function lpGo(t){ const ref=t[3]; if(!ref) return ''; const n=lpList(ref).length; if(!n) return ''; return `<span class="lp-go" data-lq='${esc(JSON.stringify(ref))}'>▶ ${n}</span>`; }
 function lpBox(){ const P=getLP(); if(!P) return ''; const D=getLPD(), now=new Date(), today=lpDay(now), tom=lpDay(new Date(now.getTime()+864e5));
   const isD=k=>(D[k]||0)>0, WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -1020,7 +1020,8 @@ function lpBox(){ const P=getLP(); if(!P) return ''; const D=getLPD(), now=new D
    ${tm?`<div class="lp-h">Morgen · ${dl(tm)}${tm.n?' · '+esc(tm.n):''}</div><div class="lp-pv">${tm.t.map(t=>`<div><span class="lp-dot" style="background:${t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888')}"></span>${esc(t[0]==='buf'?'Puffer':P.N[t[0]])} ${esc(t[1])}</div>`).join('')||'frei'}</div>`:''}
    <details class="lp-all"><summary>Ganzer Plan anzeigen</summary>${P.days.filter(x=>x.d>=today).map(x=>`<div class="lp-h">${dl(x)}${x.n?' · '+esc(x.n):''}</div>`+x.t.map((t,i)=>row(x,t,i)).join('')).join('')}</details>
   </div></details>`; }
-function bindLP(){ document.querySelectorAll('.lp-go').forEach(g=>g.onclick=e=>{ e.stopPropagation(); e.preventDefault(); const ref=JSON.parse(g.dataset.lq); useF(ref.f); const L=lpList(ref); if(!L.length) return; window.scrollTo(0,0); start('lp:'+ref.r.map(x=>x.join('.')).join(','),L); });
+function bindLP(){ document.querySelectorAll('.lp-sk').forEach(g=>g.onclick=e=>{ e.stopPropagation(); e.preventDefault(); const o=JSON.parse(g.dataset.sk); useF(o.f); window.scrollTo(0,0); if(o.u.length===1) setup('s'+o.u[0]); else home(); });
+  document.querySelectorAll('.lp-go').forEach(g=>g.onclick=e=>{ e.stopPropagation(); e.preventDefault(); const ref=JSON.parse(g.dataset.lq); useF(ref.f); const L=lpList(ref); if(!L.length) return; window.scrollTo(0,0); start('lp:'+ref.r.map(x=>x.join('.')).join(','),L); });
   document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=e=>{ if(e.target.closest('.lp-go')||e.target.closest('.lp-sk')) return; e.preventDefault(); const k=b.dataset.lp, D=getLPD(); D[k]=(D[k]||0)>0?-Date.now():Date.now(); setLPD(D); cloudSave();
   const w=document.getElementById('lpw'), o=w&&w.open, opened=[...(w?w.querySelectorAll('details[open]'):[])].map(x=>x.className); if(w){ w.outerHTML=lpBox(); const n=document.getElementById('lpw'); n.open=o; opened.forEach(c=>{const x=n.querySelector('details.'+c.split(' ')[0]); if(x)x.open=true}); bindLP(); } }); }
 function planBox(){
@@ -1239,7 +1240,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 13:40</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 13:50</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
