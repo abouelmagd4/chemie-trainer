@@ -133,6 +133,12 @@ body.reading{padding-bottom:0;overflow:hidden;height:100dvh;background:#0e1330}b
 .hero .moon{display:block;width:34px;height:34px;margin:8px auto 0}
 .hero h1{font-family:'Amiri Quran',Amiri,serif;font-weight:400;font-size:52px;line-height:1.1;margin:-6px 0 4px}
 .hero .ay{font-family:'Amiri Quran',Amiri,serif;font-size:19px}
+.hedit{display:inline-block;color:var(--royal);background:rgba(242,181,68,.22);border-radius:999px;padding:1px 10px;font-weight:700;cursor:pointer}
+@media (prefers-color-scheme:dark){.hedit{color:var(--gold)}}
+.cnted p{margin:4px 0 14px}.cntrow{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:12px}
+.cntrow input{width:120px;text-align:center;font:700 28px Inter,sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:8px;background:var(--bg);color:var(--ink)}
+.cntrow .cm{width:46px;height:46px;border-radius:50%;border:0;background:var(--royal);color:#fff;font:700 24px Inter,sans-serif}
+.cnted .chips button{font-family:Inter,sans-serif;font-size:15px}
 </style>
 </head>
 <body>
@@ -200,7 +206,9 @@ let hsn=null;
 let days=LS.get('days',[]);
 const fix=()=>{ if(!hsn){ hsn=LS.get('hsn',null); } if(!hsn||hsn.d!==aday()) hsn={d:aday(),m:{},e:{}} };
 const hList=p=>(window.HISN||[]).filter(x=>p==='m'?!x.e:!x.m);
-const hLeft=(p,x)=>{const v=hsn[p][x.n];return v==null?x.c:v};
+let CNT=LS.get('cnt',{});
+const tgt=x=>x.c===100&&CNT[x.n]?CNT[x.n]:x.c;
+const hLeft=(p,x)=>{const v=hsn[p][x.n];return v==null?tgt(x):v};
 const hDone=p=>hList(p).filter(x=>hLeft(p,x)<=0).length;
 const hFull=()=>['m','e'].every(p=>hDone(p)>=hList(p).length);
 function streak(){ const set=new Set(days); const d=aDate(); if(!set.has(dk(d))) d.setDate(d.getDate()-1); let n=0; while(set.has(dk(d))){n++; d.setDate(d.getDate()-1)} return n; }
@@ -259,15 +267,37 @@ function vAdhkar(){
   app.innerHTML=`<header class="top"><h1>${p==='m'?'أذكار الصباح':'أذكار المساء'}</h1><div>${flame()}</div>
     <div class="seg"><button data-p="m" aria-pressed="${p==='m'}">☀️ الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 المساء</button></div>
     <div class="bar"><i style="width:${100*d/L.length}%"></i></div><p style="margin:0;font-weight:700">${ar(d)} من ${ar(L.length)}</p></header>
-  <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}</button>`).join('')
+  <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c===100?`<span class="hedit" data-e="${x.n}">×${tgt(x)} ✎ غيّر العدد</span> · `:x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}</button>`).join('')
     :`<div class="done">${celebrate?`<div class="fbig">🔥</div><b>${ar(streak())} ${streak()===1?'يوم':'أيام'} ورا بعض!</b><span>خلصت أذكار الصباح والمساء النهارده. كمّل بكره علشان الشعلة تفضل منورة</span>`:`<b>تقبّل الله منك ✓</b><span>خلصت ${p==='m'?'أذكار الصباح':'أذكار المساء'}${hFull()?'':' – فاضل '+(p==='m'?'أذكار المساء':'أذكار الصباح')+' علشان الشعلة 🔥'}</span>`}</div>`}
     ${d?`<p style="text-align:center"><button class="ghost" id="rs">↺ أعد من الأول</button></p>`:''}</div>`;
   celebrate=false;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{adP=b.dataset.p;vAdhkar()});
   const rs=document.getElementById('rs'); if(rs) rs.onclick=()=>{hsn[p]={};hSave();vAdhkar()};
-  app.querySelectorAll('.hcard').forEach(b=>b.onclick=()=>{ const n=+b.dataset.n, x=L.find(y=>y.n===n), v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hSave(); vib(v<=0?[20,40,20]:8);
+  app.querySelectorAll('.hcard').forEach(b=>b.onclick=e=>{ if(e.target.closest('.hedit')){ cntEdit(L.find(y=>y.n===+b.dataset.n)); return; } const n=+b.dataset.n, x=L.find(y=>y.n===n), v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hSave(); vib(v<=0?[20,40,20]:8);
     if(v>0){b.querySelector('.hc').textContent=v;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')}
     else{b.classList.add('gone');setTimeout(()=>{const y=window.scrollY;vAdhkar();window.scrollTo(0,y)},350)} });
+}
+
+/* ---------- Anzahl für 100er-Adhkar ---------- */
+function cntEdit(x){ if(!x) return; const cur=tgt(x);
+  const w=document.createElement('div'); w.className='nudge';
+  w.innerHTML=`<div class="cnted"><b>كام مرة؟</b><p>الأصل في السنة ${ar(100)} مرة، وتقدر تختار أي عدد تاني.</p>
+    <div class="cntrow"><button class="cm" data-d="-1">−</button><input id="cv" type="number" inputmode="numeric" min="1" max="10000" value="${cur}"><button class="cm" data-d="1">+</button></div>
+    <div class="chips">${[33,100,200,300,500,1000].map(n=>`<button data-v="${n}" aria-pressed="${n===cur}">${n}</button>`).join('')}</div>
+    <button class="big" id="cs" style="width:100%;margin-top:14px">حفظ</button>
+    ${cur!==100?'<button class="ghost" id="cr" style="width:100%;margin-top:8px">رجّعه ١٠٠</button>':''}
+    <button class="ghost" id="cc" style="width:100%;margin-top:8px">إلغاء</button></div>`;
+  document.body.appendChild(w);
+  const inp=w.querySelector('#cv'), mark=()=>w.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+inp.value)));
+  w.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.v;mark()});
+  w.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{inp.value=Math.max(1,Math.min(10000,(+inp.value||0)+ +b.dataset.d));mark()});
+  inp.oninput=mark;
+  const save=v=>{ v=Math.round(+v); if(!(v>=1&&v<=10000)){inp.focus();return}
+    const old=tgt(x); ['m','e'].forEach(p=>{ const l=hsn[p][x.n]; if(l!=null){ const done=old-l; hsn[p][x.n]=Math.max(0,v-done); } });
+    if(v===100) delete CNT[x.n]; else CNT[x.n]=v; LS.set('cnt',CNT); hSave(); w.remove(); const y=window.scrollY; vAdhkar(); window.scrollTo(0,y); };
+  w.querySelector('#cs').onclick=()=>save(inp.value);
+  const cr=w.querySelector('#cr'); if(cr) cr.onclick=()=>save(100);
+  w.querySelector('#cc').onclick=()=>w.remove(); w.onclick=e=>{ if(e.target===w) w.remove(); };
 }
 
 /* ---------- Mushaf: Madinah-Layout (15 Zeilen), Schrift des King-Fahd-Komplexes (QCF V2) ---------- */
@@ -469,7 +499,7 @@ async function doInstall(){ if(!instEv) return; const e=instEv; instEv=null; e.p
 function instX(){ LS.set('instx',1); if(tab==='home') vHome(); }
 
 /* ---------- Auto-Update ---------- */
-const VER='30.11 – 17:20';
+const VER='30.11 – 17:30';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
