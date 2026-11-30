@@ -666,7 +666,7 @@ async function famJoin(g){
   w.querySelector('#fx').onclick=()=>w.remove();
   w.querySelector('#fj').onclick=async()=>{ const n=inp.value.trim(); if(!n){inp.focus();return} const b=w.querySelector('#fj'); b.disabled=true; b.textContent='لحظة…';
     const r=await famApi({op:'join',g,name:n}); if(!r.ok){ b.disabled=false; b.textContent='انضم'; w.querySelector('#fe').textContent='مقدرتش أوصل للسيرفر. جرّب تاني.'; return; }
-    FAMS.push({g,m:r.m,k:r.k,n,t:T}); LS.set('fams',FAMS); famPush(); w.querySelector('.famj').innerHTML=`<div style="font-size:40px">🤍</div><b>أهلًا ${esc(n)}</b><p>كده إنت في جروب «${esc(T)}». استخدم الموقع عادي خالص.</p><button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`; }; }
+    FAMS.push({g,m:r.m,k:r.k,n,t:T}); LS.set('fams',FAMS); famPush(); w.querySelector('.famj').innerHTML=`<div style="font-size:40px">🤍</div><b>${/العيلة|عيلة/.test(T)?'بحبك يا '+esc(n)+' 🤍':'أهلًا '+esc(n)}</b><p>كده إنت في جروب «${esc(T)}». استخدم الموقع عادي خالص.</p><button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`; }; }
 const ago=t=>{ if(!t) return 'لسه'; const m=Math.round((Date.now()-t)/6e4); return m<2?'دلوقتي':m<60?`من ${ar(m)} دقيقة`:m<1440?`من ${ar(Math.round(m/60))} ساعة`:`من ${ar(Math.round(m/1440))} يوم`; };
 const FAM_NAMES=['العيلة','المتحابون في الله'];
 async function famCreate(t){ const r=await famApi({op:'create',t}); if(!r.ok) return r; FAMAS.push({g:r.g,a:r.a,t:r.t}); LS.set('famadmins',FAMAS); famCur=FAMAS.length-1; return r; }
@@ -712,7 +712,7 @@ const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='30.11 – 19:45';
+const VER='30.11 – 19:50';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
