@@ -6,7 +6,7 @@ const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: 
 const rnd = n => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; const b = crypto.getRandomValues(new Uint8Array(n)); return [...b].map(x => a[x % a.length]).join(''); };
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
 const clean = (s, n) => String(s || '').replace(/[<>]/g, '').trim().slice(0, n);
-const pubOf = G => G.pub != null ? !!G.pub : /في الله/.test(G.t || '');
+const pubOf = G => G.pub != null ? !!G.pub : /في الله|كلاوستال|clausthal/i.test(G.t || '');
 const list = G => Object.entries(G.m).map(([id, x]) => ({ id, n: x.n, t: x.t, d: x.d }));
 const num = (x, max) => Math.max(0, Math.min(max, Math.floor(+x || 0)));
 

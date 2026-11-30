@@ -236,6 +236,9 @@ html.dk .hf{color:#f7d58f!important}
 .gpub{display:flex;align-items:center;gap:10px;max-width:560px;margin:-4px auto 12px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06);font-size:15px;color:rgba(255,255,255,.85)}
 .gpub input{width:20px;height:20px;accent-color:#f2b544}
 .fmc.me{border-color:#f2b544;box-shadow:0 0 0 1px rgba(242,181,68,.5)}.meb{font-size:13px;color:var(--gold);font-weight:400}
+.rkh{text-align:center;color:var(--gold);font-size:18px;margin:0 0 10px}
+.rk{font-size:26px;line-height:1;min-width:32px;text-align:center}.rkn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);font:700 14px Inter,sans-serif;align-items:center;justify-content:center;color:#fff}
+.fmc.top1{border-color:#f2b544;background:linear-gradient(140deg,#3a3a1b 0%,#24357f 45%,#2f4396)}
 </style>
 </head>
 <body>
@@ -669,9 +672,9 @@ async function famJoin(g){
   w.querySelector('#fx').onclick=()=>w.remove();
   w.querySelector('#fj').onclick=async()=>{ const n=inp.value.trim(); if(!n){inp.focus();return} const b=w.querySelector('#fj'); b.disabled=true; b.textContent='لحظة…';
     const r=await famApi({op:'join',g,name:n}); if(!r.ok){ b.disabled=false; b.textContent='انضم'; w.querySelector('#fe').textContent='مقدرتش أوصل للسيرفر. جرّب تاني.'; return; }
-    FAMS.push({g,m:r.m,k:r.k,n,t:T,p:!!r.p}); LS.set('fams',FAMS); render(); famPush(); w.querySelector('.famj').innerHTML=`<div style="font-size:40px">🤍</div><b>${/العيلة|عيلة/.test(T)?'بحبك يا '+esc(n)+' 🤍':/في الله/.test(T)?'أحبك في الله يا '+esc(n)+' 🤍':'أهلًا '+esc(n)}</b><p style="font-size:22px;margin:6px 0 16px">${isFem(n)?'نوّرتي الجروب ✨':'نوّرت الجروب ✨'}</p><button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`; }; }
+    FAMS.push({g,m:r.m,k:r.k,n,t:T,p:!!r.p}); LS.set('fams',FAMS); render(); famPush(); w.querySelector('.famj').innerHTML=`<div style="font-size:40px">🤍</div><b>${/العيلة|عيلة/.test(T)?'بحبك يا '+esc(n)+' 🤍':'أحبك في الله يا '+esc(n)+' 🤍'}</b><p style="font-size:22px;margin:6px 0 16px">${isFem(n)?'نوّرتي الجروب ✨':'نوّرت الجروب ✨'}</p><button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`; }; }
 const ago=t=>{ if(!t) return 'لسه'; const m=Math.round((Date.now()-t)/6e4); return m<2?'دلوقتي':m<60?`من ${ar(m)} دقيقة`:m<1440?`من ${ar(Math.round(m/60))} ساعة`:`من ${ar(Math.round(m/1440))} يوم`; };
-const FAM_NAMES=['العيلة','المتحابون في الله'];
+const FAM_NAMES=['العيلة','المتحابون في الله','أصدقاء كلاوستال'];
 const isFem=n=>{ const x=String(n).trim().replace(/^يا\s+/,''); return /^(ماما|مامي|ماما\s.*|أمي|امي|أمى|امى|تيتة|تيته|تيتا|جدتي|جدتى|ستي|ريم|أختي|اختي|أختى|اختى|خالتو|خالتي|عمتو|عمتي|بنتي|مراتي|حبيبتي)$/.test(x)||/[ةه]$/.test(x)&&!/^(طه|الله|عبدالله)$/.test(x)||/^(مريم|ريم|نور|سارة|هند|زينب|مي|ملك|جنى|سلمى|ليلى|هدى|منى|علياء|أسماء|شيماء|دعاء|آلاء|إسراء|رحاب|إيمان|ايمان|ياسمين|نسرين|شيرين|رنا|دينا|لينا|هالة|أمل|غادة)$/.test(x); };
 async function famCreate(t){ const r=await famApi({op:'create',t}); if(!r.ok) return r; FAMAS.push({g:r.g,a:r.a,t:r.t}); LS.set('famadmins',FAMAS); famCur=FAMAS.length-1; return r; }
 function famNew(){ const used=FAMAS.map(x=>x.t), sug=FAM_NAMES.filter(x=>!used.includes(x));
@@ -708,8 +711,11 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
     const cb=w.querySelector('#gpub'); cb.checked=!!r.p; cb.onchange=async()=>{ await famApi({op:'view',g:G.g,a:G.a,pub:cb.checked}); }; }
   if(!r.members.length){ L.innerHTML='<p class="muted" style="text-align:center;margin-top:30px">لسه محدش انضم.<br>ابعت لينك الدعوة 👇</p>'; return; }
   const T=today(), ok=x=>x?'<i class="y">✓</i>':'<i class="n">–</i>';
-  L.innerHTML=r.members.sort((a,b)=>(b.t||0)-(a.t||0)).map(x=>{ const d=x.d&&x.d.day===T?x.d:null, me=!adm&&x.id===G.m;
-    return `<div class="fmc${me?' me':''}"><div class="fmt"><b>${esc(x.n)}${me?' <small class="meb">(إنت)</small>':''}</b><small>${ago(x.t)}</small>${adm?`<button class="fdel" data-d="${x.id}" aria-label="شيل">✕</button>`:''}</div>
+  const dd=x=>x.d&&x.d.day===T?x.d:null, sc=x=>{const d=dd(x);return d?[d.pm+d.pe,x.d.st||0,d.tb]:[0,x.d?x.d.st||0:0,0]};
+  const rank=!!r.p, arr=rank?r.members.sort((a,b)=>{const A=sc(a),B=sc(b);return B[0]-A[0]||B[1]-A[1]||B[2]-A[2]}):r.members.sort((a,b)=>(b.t||0)-(a.t||0));
+  let pos=0,prev=null; const P=arr.map((x,i)=>{const k=sc(x).join(',');if(k!==prev){pos=i+1;prev=k}return pos});
+  L.innerHTML=(rank?'<p class="rkh">🏆 ترتيب النهارده</p>':'')+arr.map((x,i)=>{ const d=dd(x), me=!adm&&x.id===G.m, p=P[i], med=rank?(p===1?'🥇':p===2?'🥈':p===3?'🥉':`<span class="rkn">${ar(p)}</span>`):'';
+    return `<div class="fmc${me?' me':''}${rank&&p<=3&&sc(x)[0]?' top'+p:''}"><div class="fmt">${rank?`<span class="rk">${med}</span>`:''}<b>${esc(x.n)}${me?' <small class="meb">(إنت)</small>':''}</b><small>${ago(x.t)}</small>${adm?`<button class="fdel" data-d="${x.id}" aria-label="شيل">✕</button>`:''}</div>
       <div class="fms"><div>☀️ الصباح ${d&&d.am?ok(1):`<span class="num">${d?d.pm:0}/${d?d.lm:'–'}</span>`}</div><div>🌙 المساء ${d&&d.ae?ok(1):`<span class="num">${d?d.pe:0}/${d?d.le:'–'}</span>`}</div><div>🔥 <span class="num">${x.d?x.d.st:0}</span></div><div>📿 <span class="num">${d?d.tb:0}</span></div></div></div>`; }).join('');
   L.querySelectorAll('.fdel').forEach(b=>b.onclick=async()=>{ if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='متأكد؟'; return; } await famApi({op:'view',g:G.g,a:G.a,del:b.dataset.d}); famView(); });
 }
@@ -722,7 +728,7 @@ const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='30.11 – 20:20';
+const VER='30.11 – 20:35';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
