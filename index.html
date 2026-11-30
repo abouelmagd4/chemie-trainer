@@ -305,6 +305,11 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .acard{margin-bottom:12px}.atag{font-size:12px;font-weight:700;color:#9a6b0c;margin-bottom:6px}.aq{font-weight:700;font-size:16px}.aqa{font-family:Amiri,serif;direction:rtl;color:var(--mute);font-size:17px;margin-top:2px}
 .aopts{margin:10px 0;padding-left:22px}.aopts li{padding:4px 6px;border-radius:8px;margin:2px 0}.aopts li.ok{background:#e3f4ea;color:#1f6b44;font-weight:600}
 .ficon{width:68px;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:center;margin:8px 0 6px;box-shadow:inset 0 0 0 1px rgba(27,42,107,.06);transition:transform .2s}
+.tile.subj{background:var(--tc);border-color:var(--tc);color:#fff;background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.14),transparent 55%)}
+.tile.subj .nm{color:#fff}.tile.subj .no,.tile.subj .sb,.tile.subj .meta{color:rgba(255,255,255,.78)!important}
+.tile.subj .ficon{box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tile.subj .bar,.tile.subj .prog{background:rgba(255,255,255,.2)!important}.tile.subj .bar i,.tile.subj .prog i{background:#f2b544!important}
+.tile.soon.subj{opacity:.55}.tile.soon.subj .ficon{filter:grayscale(.4);opacity:.85}
 .tile:hover .ficon{transform:rotate(-4deg) scale(1.05)}.tile.soon .ficon{filter:grayscale(.85);opacity:.6}
 @media (prefers-color-scheme:dark){.ficon{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}}
 </style>
@@ -792,13 +797,14 @@ const FICON={
  termi:{bg:'#fbf1dc',svg:`<svg viewBox="0 0 64 64" width="46" height="46"><path d="M8 14c8-3 17-3 24 3v38c-7-6-16-6-24-3z" fill="#fff" stroke="#1b2a6b" stroke-width="3" stroke-linejoin="round"/><path d="M56 14c-8-3-17-3-24 3v38c7-6 16-6 24-3z" fill="#f2b544" stroke="#1b2a6b" stroke-width="3" stroke-linejoin="round"/><text x="19" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#1b2a6b" font-family="Georgia,serif">Lat</text><path d="M38 28h12M38 35h12M38 42h8" stroke="#1b2a6b" stroke-width="2.5" stroke-linecap="round"/></svg>`},
  psycho:{bg:'#f1e9fb',svg:`<svg viewBox="0 0 64 64" width="46" height="46"><path d="M32 12c-4-4-12-3-14 3-6 0-9 6-7 11-4 4-3 11 2 13 0 6 6 10 11 8 2 4 6 5 8 3z" fill="#f5b6c4" stroke="#1b2a6b" stroke-width="3" stroke-linejoin="round"/><path d="M32 12c4-4 12-3 14 3 6 0 9 6 7 11 4 4 3 11-2 13 0 6-6 10-11 8-2 4-6 5-8 3z" fill="#f8c9d3" stroke="#1b2a6b" stroke-width="3" stroke-linejoin="round"/><path d="M32 12v38M20 26c4 0 6 2 6 6M44 26c-4 0-6 2-6 6M22 40c3-2 6-1 8 1M42 40c-3-2-6-1-8 1" stroke="#1b2a6b" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="10" r="4" fill="#f2b544"/></svg>`}
 };
+const FCOL={chemie:'#0f5e63',anatomie:'#7a2336',bio:'#1f5a3c',physik:'#22457e',termi:'#7a4e14',psycho:'#55296b'};
 const fIcon=f=>{ const x=FICON[f.id]; return x?`<span class="ficon" style="background:${x.bg}">${x.svg}</span>`:`<span class="sym">${f.sym}</span>`; };
 function faecher(){
   F=null; window.scrollTo(0,0);
   const tiles = FA.map(f=>{
-    if(f.soon) return `<div class="tile soon" aria-disabled="true"><span class="no">${f.no}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="meta">kommt bald</span></div>`;
+    if(f.soon) return `<div class="tile soon subj" style="--tc:${FCOL[f.id]||'#1b2a6b'}" aria-disabled="true"><span class="no">${f.no}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="meta">kommt bald</span></div>`;
     const h=hist.filter(x=>fOf(x)===f.id), b=h.length?Math.max(...h.map(x=>x.p)):null, last=h.slice(-1)[0];
-    return `<button class="tile" data-f="${f.id}"><span class="no">${f.no} · Klausur ${f.exam}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="sb">${f.Q.length} Fragen · ★ ${f.Q.filter(q=>q.alt).length}</span><span class="meta">${last?'Zuletzt '+last.p+' %':''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
+    return `<button class="tile subj" style="--tc:${FCOL[f.id]||'#1b2a6b'}" data-f="${f.id}"><span class="no">${f.no} · Klausur ${f.exam}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="sb">${f.Q.length} Fragen · ★ ${f.Q.filter(q=>q.alt).length}</span><span class="meta">${last?'Zuletzt '+last.p+' %':''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
   }).join('');
   app.innerHTML = `
   <header class="band top"><div class="wrap">
@@ -990,7 +996,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:35</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:40</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
