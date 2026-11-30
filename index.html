@@ -229,6 +229,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .pp-t{font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
 .pp-r.past{opacity:.4}.pp-r.next{background:rgba(242,181,68,.12);border-radius:10px}
 .pp-n{font-size:12px;opacity:.7;padding:6px 4px 2px}
+.pshare{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}.pshare span{width:100%;opacity:.75}.pshare button{min-height:38px;padding:6px 14px;font-size:14px}
 .notes{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.notes summary{cursor:pointer;font-weight:600}.notes summary small{font-weight:400;opacity:.7}
 .notes textarea{width:100%;margin-top:8px;font:15px/1.5 Inter,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;resize:vertical;box-sizing:border-box}
 .notes .nst{font-size:12px;opacity:.65;margin-top:4px;min-height:1em}
@@ -557,7 +558,8 @@ function skriptBox(k){
   return `<div class="panel skript"><div class="lbl">📘 Skript zu ${F.unit} ${n}</div>
     <a class="pdfbtn" href="${base}de.pdf" target="_blank" rel="noopener">📄 Deutsch</a>
     ${F.bi&&F.bi(n)?'':`<a class="pdfbtn pa" href="${base}ar.pdf" target="_blank" rel="noopener">📄 بالعربي</a>`}${F.bi&&F.bi(n)?`<a class="pdfbtn bi" href="${base}bi.pdf" target="_blank" rel="noopener">📄 Deutsch + <span style="font-family:Amiri,serif">عربي</span> <small>neu</small></a>`:''}
-    ${F.k0?`<div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالعربي</a></div>`:''}${noteBox(k)}</div>`;
+    ${F.k0?`<div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالعربي</a></div>`:''}
+    <div class="pshare"><span>✍️ Zum Reinschreiben (GoodNotes, Notability, Dateien):</span>${[['de','Deutsch'],...(F.bi&&F.bi(n)?[['bi','Deutsch + Arabisch']]:[['ar','Arabisch']])].map(([v,l])=>`<button class="ghost" data-share="${base}${v}.pdf" data-fn="${F.name.replace(/\W+/g,'_')}_${F.unit}_${n}_${v}.pdf">⬆️ ${l}</button>`).join('')}</div>${noteBox(k)}</div>`;
 }
 function setup(k){
   const qs = pool(k), a = att(k);
@@ -705,6 +707,12 @@ function noteBox(k){
   const id=(F&&F.id||'')+':'+k, n=getNotes()[id], t=n&&n.t||'';
   return `<details class="notes"${t?' open':''}><summary>📝 Meine Notizen <small>· nur für dich sichtbar</small></summary><textarea id="ntx" data-id="${id}" rows="5" placeholder="z. B. S. 5: Kinesin → Plus-Ende, Dynein → Minus-Ende">${esc(t)}</textarea><div class="nst" id="nst">${n&&n.d?'Gespeichert · '+new Date(n.d).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</div></details>`;
 }
+document.addEventListener('click',async e=>{ const b=e.target.closest('[data-share]'); if(!b) return; const old=b.textContent; b.textContent='⏳ lädt …';
+  try{ const r=await fetch(b.dataset.share,{credentials:'same-origin'}); if(!r.ok) throw 0; const bl=await r.blob(); const f=new File([bl],b.dataset.fn,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:b.dataset.fn}); }
+    else { const u=URL.createObjectURL(bl), a=document.createElement('a'); a.href=u; a.download=b.dataset.fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); }
+  }catch(err){ if(!(err&&err.name==='AbortError')) alert('Teilen hat nicht geklappt. Öffne das PDF und tippe dort auf ⬆️.'); }
+  b.textContent=old; });
 document.addEventListener('input',e=>{ if(e.target.id!=='ntx') return; const ta=e.target, st=document.getElementById('nst'); if(st) st.textContent='…';
   clearTimeout(noteT); noteT=setTimeout(()=>{ const n=getNotes(); n[ta.dataset.id]={t:ta.value,d:Date.now()}; if(!ta.value.trim()) delete n[ta.dataset.id]; setNotes(n); if(st) st.textContent='Gespeichert ✓'; if(typeof cloudSave==='function') cloudSave(); },700); });
 const saveBox=()=>{try{localStorage.setItem('cardBox',JSON.stringify(box))}catch(e){} cloudSave();};
@@ -1041,7 +1049,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 04:50</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 05:00</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
