@@ -252,7 +252,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .moti{display:block;direction:rtl;text-align:right;background:none;border:0;border-right:3px solid var(--gold);border-radius:0;padding:4px 14px 4px 0;margin:14px 0 6px;color:#fff;max-width:560px;width:100%}
 .moti .mt{display:block;font:400 21px/1.6 Amiri,serif}.moti .mr{display:block;font:400 14px Amiri,serif;color:var(--gold);margin-top:2px}
 .mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 18px;max-width:none;margin:14px 0 6px;direction:rtl}
-.mrow .moti{margin:0}
+.mrow .moti{margin:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-right:4px solid var(--gold);border-radius:16px;padding:12px 16px;max-width:none;display:flex;flex-direction:column;justify-content:center;cursor:pointer}.mrow .moti .mt{font-size:1.08em}
 .dhikr{direction:rtl;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:6px 8px 6px 6px;color:#fff;display:flex;align-items:center;gap:6px}
 .dtap{flex:1;display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;text-align:right;padding:4px 8px;border-radius:12px;-webkit-tap-highlight-color:transparent}
 .dtap:active{background:rgba(255,255,255,.08)}
@@ -1136,7 +1136,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 06:10</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 06:20</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
