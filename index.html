@@ -235,6 +235,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .lp-r.ok{opacity:.55}.lp-r.ok .lp-t{text-decoration:line-through}.lp-c{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-weight:800;color:#1b2a6b}
 .lp-r.ok .lp-c{background:#f2b544;border-color:#f2b544}.lp-dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.lp-r .lp-dot{margin:0}.lp-t i{opacity:.7;font-style:normal;font-size:12.5px}
 .lp-pv div{font-size:13.5px;opacity:.85;padding:3px 2px}.lp-bkl>summary,.lp-all>summary{cursor:pointer;font-size:13px;padding:8px 2px;opacity:.9}.lp-bkl>summary{color:#ff9b8a}
+.tile.xprob{border:2px dashed #e0a030!important}
 .toprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 18px;align-items:start;margin:16px 0 4px}
 .toprow .cd,.toprow .cdw,.toprow .plw{max-width:none;margin:0}
 .plw{max-width:560px;margin:8px 0 4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 14px}
@@ -366,7 +367,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 <div id="pdfv" hidden><div class="pvbar"><button id="pvx" aria-label="Schließen">✕</button><span id="pvt"></span><a id="pvo" target="_blank" rel="noopener">↗ extern</a></div><div id="pvpages"></div></div>
 <script src="data.js"></script>
 <script src="data2.js"></script>
-<script src="ana/data.js"></script><script src="ana/rep.js"></script>
+<script src="ana/data.js"></script><script src="ana/rep.js"></script><script src="prob.js"></script>
 <script src="bio/data.js"></script><script src="bio/rep.js"></script>
 <script src="physik/data.js"></script>
 <script src="cards.js"></script>
@@ -382,6 +383,7 @@ const FA=[
  {id:'anatomie',name:'Anatomie I',sym:'An',no:'Fach 2',unit:'Vorlesung',units:'Vorlesungen',exam:'3.2.2027 · 14–16 Uhr',S:window.ANA.stunden,Q:window.ANA.fragen,X:[{k:'x:rep',sym:'🔁',name:'Am häufigsten wiederholt',no:'Altfragen',sub:'fast wörtlich wiederholte Fragen',qs:window.ANAREP||[]}],pdf:n=>n<=14?'pdf/ana/v'+n+'_':null,bi:n=>n===3,info:'Fragen zu jeder Vorlesung im Klausurstil (40 MC-Fragen, 60 %). Altfragen (★) aus den Klausuren 2014–2025 plus neue Varianten.',src:'Quellen: Vorlesungsfolien Anatomie I, WS 2026/27. Altklausuren WS 2014/15 – WS 2024/25. Fragen ohne ★ sind neue Übungsfragen.'},
  {id:'bio',name:'Biologie',sym:'Bi',no:'Fach 3',unit:'Vorlesung',units:'Vorlesungen',exam:'5.2.2027 · 10–12 Uhr',S:window.BIO.stunden,Q:window.BIO.fragen,X:[{k:'x:rep',sym:'🔁',name:'Am häufigsten wiederholt',no:'Altfragen',sub:'Themen aus mehreren Klausuren',qs:window.BIOREP||[]}],pdf:n=>(n>=8&&n<=11)?'pdf/bio/v'+n+'_':null,bi:n=>n===9,info:'Reihenfolge wie im Vorlesungsplan. Zellbiologie (Napirei) ist fertig, mit Altfragen (★) aus Bio- und Anatomie-Klausuren plus neuen Varianten.',src:'Quellen: Vorlesungsfolien Biologie für Mediziner WS 2026/27, Bio-Klausur WS 22/23, Anatomie-Klausuren 2014–2021. Fragen ohne ★ sind neue Übungsfragen.'},{id:'physik',name:'Physik',sym:'Ph',no:'Fach 4',unit:'Kapitel',units:'Kapitel',exam:'9.2.2027 · 14–17 Uhr',S:window.PHY.stunden,Q:window.PHY.fragen,X:window.PHY.x,pdf:n=>n===1?'pdf/phy/k1_':null,bi:n=>n===1,info:'Prüfer seit WS 25/26: Dr. Fornefeld. Fragen nach Herkunft markiert: ⭐ HK 25/26 (neuer Prüfer, wichtigste Quelle) · 📝 Quiz der Woche · 🎓 IMPP-Fragen aus den Folien.',src:'Quellen: Gesamtfoliensatz Physik für Mediziner, Lernziele WS 25/26, Hauptklausur WS 25/26, Moodle-Quizze Woche 1–5. Alte Klausuren (alter Prüfer) folgen als eigener Bereich.'},
  {id:'termi',name:'Terminologie',sym:'Te',no:'Fach 5',exam:'8.2.2027 · 10–12 Uhr',soon:true},{id:'psycho',name:'Psychologie',sym:'Ps',no:'Fach 6',exam:'2.2.2027 · 10–12 Uhr',soon:true}];
+FA.forEach(f=>{ const p=(window.PROB||{})[f.id]; if(p&&p.length){ f.X=(f.X||[]).concat([{k:'x:prob',sym:'⚠️',name:'Fragen mit Problemen',no:'Zum Nachfragen',sub:'Lösung unsicher oder angefochten',qs:p}]); } });
 const hsh=t=>{let h=5381;for(const ch of String(t))h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36)};
 FA.forEach(f=>f.Q&&f.Q.forEach((q,i)=>{q.id=f.id+i;q.mk='q'+f.id+'_'+hsh(q.q)}));
 let marks={}; try{marks=JSON.parse(localStorage.getItem('marks')||'{}')}catch(e){}
@@ -425,9 +427,9 @@ const isOk = (q,i)=> Array.isArray(q.a) ? q.a.includes(i) : q.a===i;
 const corr = q => Array.isArray(q.a) ? q.a : [q.a];
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function xSection(){ if(!F.X) return '';
-  const t=x=>{const b=best(x.k),new_=x.k==='x:y2526';return `<button class="tile xs${new_?' xnew':''}" data-k="${x.k}"><span class="no">${esc(x.no)}</span><span class="sym">${esc(x.sym)}</span><span class="nm">${esc(x.name)}${new_?' <span class="xbadge">neu</span>':''}</span><span class="sb">${esc(x.sub)}</span><span class="meta">${x.qs.length} Fragen${b!==null?' · Bestes '+b+' %':''}</span></button>`};
-  const src=F.X.filter(x=>x.k==='x:impp'||x.k==='x:quiz'), kl=F.X.filter(x=>x.k.startsWith('x:y')), rp=F.X.filter(x=>x.k==='x:rep');
-  if(!src.length&&!kl.length) return `<div class="sec" style="margin-top:6px"><h2>🔁 Am häufigsten wiederholt</h2><p>Themen, die in mehreren Altklausuren kamen – 🔁 zeigt, wie oft.</p></div><div class="grid" style="margin-bottom:22px">${rp.map(t).join('')}</div>`;
+  const t=x=>{const b=best(x.k),new_=x.k==='x:y2526';return `<button class="tile xs${new_?' xnew':''}${x.k==='x:prob'?' xprob':''}" data-k="${x.k}"><span class="no">${esc(x.no)}</span><span class="sym">${esc(x.sym)}</span><span class="nm">${esc(x.name)}${new_?' <span class="xbadge">neu</span>':''}</span><span class="sb">${esc(x.sub)}</span><span class="meta">${x.qs.length} Fragen${b!==null?' · Bestes '+b+' %':''}</span></button>`};
+  const src=F.X.filter(x=>x.k==='x:impp'||x.k==='x:quiz'), kl=F.X.filter(x=>x.k.startsWith('x:y')), rp=F.X.filter(x=>x.k==='x:rep'||x.k==='x:prob');
+  if(!src.length&&!kl.length) return `<div class="sec" style="margin-top:6px"><h2>🔁 Wiederholt & ⚠️ Probleme</h2><p>🔁 = Themen aus mehreren Altklausuren (wie oft). ⚠️ = Fragen mit unsicherer/angefochtener Lösung – beim Dozenten nachfragen.</p></div><div class="grid" style="margin-bottom:22px">${rp.map(t).join('')}</div>`;
   return `<div class="sec" style="margin-top:26px"><h2>Nach Quelle</h2><p>IMPP-Fragen und Quizze des Prüfers.</p></div><div class="grid">${src.map(t).join('')}</div>
   <div class="sec" style="margin-top:22px"><h2>Altklausuren</h2><p>Jede Klausur als eigenes Modell – die neueste zuerst.</p></div><div class="grid">${kl.map(t).join('')}${rp.map(t).join('')}</div>`; }
 const altLbl = a => /^[A-Za-zÄÖÜ]/.test(a)?'★ Altfrage · '+esc(a):esc(a);
@@ -1220,7 +1222,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 08:05</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 08:25</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
