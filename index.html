@@ -582,7 +582,7 @@ const rowH = h => `<tr><td>${fmtD(h.d)}</td><td>${esc(keyName(h.k))}</td><td>${h
 /* ---------- Test einrichten ---------- */
 let opt = {m:'pruef', f:'alle', sh:true, n:0};
 /* ---------- Erklärvideos ---------- */
-const VIDEOS={anatomie:{7:[{p:3,t:'Das Sarkomer',ar:'الساركومير',src:'src/video/ana07-3.mp4',poster:'src/video/ana07-3.jpg',d:'1:45'}]}};
+const VIDEOS={anatomie:{7:[{p:3,t:'Das Sarkomer',ar:'الساركومير',src:'src/video/ana07-3.mp4',poster:'src/video/ana07-3.jpg',d:'1:45'}],14:[{p:1,t:'Die Gastrulation',ar:'من طبقتين لتلات طبقات',src:'src/video/ana14-gastrulation.mp4',poster:'src/video/ana14-gastrulation.jpg',d:'1:54'}]},bio:{4:[{p:1,t:'Die DNA-Replikation',ar:'نسخ الـ DNA خطوة بخطوة',src:'src/video/bio04-replikation.mp4',poster:'src/video/bio04-replikation.jpg',d:'1:45'}],13:[{p:1,t:'Das Aktionspotenzial',ar:'جهد الفعل خطوة بخطوة',src:'src/video/bio13-aktionspotenzial.mp4',poster:'src/video/bio13-aktionspotenzial.jpg',d:'1:41'}]}};
 /* Videos zu einzelnen Altfragen: Schlüssel = Anfang des Fragetexts */
 const QVID=[{f:'anatomie',n:7,m:'Glanzstreifen (Disci intercalares) ist richtig',src:'src/video/alt-ana07-glanz.mp4',poster:'src/video/alt-ana07-glanz.jpg',t:'Glanzstreifen – Altfrage erklärt',d:'1:21'},
   {f:'anatomie',n:7,m:'Welche Aussage zu den Muskeln ist falsch?',src:'src/video/alt-ana07-hzone.mp4',poster:'src/video/alt-ana07-hzone.jpg',t:'H-Zone bei Kontraktion – Altfrage erklärt',d:'0:59'}];
@@ -1230,7 +1230,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 09:00</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 09:20</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
