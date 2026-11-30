@@ -314,6 +314,8 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 @media (prefers-color-scheme:dark){.ficon{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}}
 .grid>.tile.hsnt{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:1fr auto;grid-template-areas:"no fl" "sym fl" "nm sb";align-items:center;column-gap:12px;row-gap:2px;padding:16px 20px}
 .tile.hsnt .no{grid-area:no}.tile.hsnt .sym{grid-area:sym;font-size:44px!important}.tile.hsnt .nm{grid-area:nm}.tile.hsnt .sb{grid-area:sb;text-align:left}.tile.hsnt .tfl{grid-area:fl;position:static!important;align-self:start}
+.hrs{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-inline-start:8px;vertical-align:middle;border-radius:50%;border:1px solid rgba(242,181,68,.55);background:rgba(242,181,68,.12);color:#f2b544;cursor:pointer;padding:0;transition:all .2s;font:600 13px Amiri,serif}
+.hrs:hover{background:rgba(242,181,68,.25);transform:rotate(-30deg)}.hrs.arm{width:auto;padding:0 10px;border-radius:999px;background:#f2b544;color:#1b2a6b;transform:none}
 </style>
 </head>
 <body>
@@ -923,13 +925,14 @@ function hisnView(p){
     <div class="hstreak">${flameHTML(true)}<span>${hStreak()?(hStreak()===1?'يوم':'أيام')+' ورا بعض':'خلّص الصباح والمساء النهارده وابدأ السلسلة'}</span>${hsnDays.includes(dayKey())?'':`<small>☀️ ${hDone('m')>=hList('m').length?'✓':'…'} · 🌙 ${hDone('e')>=hList('e').length?'✓':'…'}</small>`}</div>
     <div class="seg hseg"><button data-p="m" aria-pressed="${p==='m'}">☀️ أذكار الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 أذكار المساء</button></div>
     <p class="htimes">${P.src==='m'?'🕌 مسجد عمر بن الخطاب – Witten':'Bochum (محسوب)'}<br>الفجر ${hm(P.fajr)} · الشروق ${hm(P.sunrise)} · الظهر ${hm(P.dhuhr)} · العصر ${hm(P.asr)} · المغرب ${hm(P.maghrib)}${P.isha!=null?' · العشاء '+hm(P.isha):''}</p>
-    <div class="hbar"><i style="width:${pct}%"></i></div><p class="hprog" dir="rtl">${d} من ${L.length}</p>
+    <div class="hbar"><i style="width:${pct}%"></i></div><p class="hprog" dir="rtl">${d} من ${L.length}${d?` <button class="hrs" id="hrs" title="ابدأ الأذكار من الأول" aria-label="ابدأ من الأول"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>`:''}</p>
   </div></header>
   <section class="band"><div class="wrap hwrap">
     ${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}</button>`).join('')
       :`<div class="hdone">${hNew?`<div class="fbig">🔥</div><b>${hStreak()} ${hStreak()===1?'يوم':'أيام'} ورا بعض!</b><span>خلصت أذكار الصباح والمساء النهارده. كمّل بكره علشان الشعلة تفضل منورة</span>`:`<b>تقبّل الله منك ✓</b><span>خلصت ${p==='m'?'أذكار الصباح':'أذكار المساء'} النهارده${hFull()?'':` – فاضل ${p==='m'?'أذكار المساء':'أذكار الصباح'} علشان الشعلة 🔥`}</span>`}</div>`}
   </div></section>`;
   hNew=false;
+  const hrs=document.getElementById('hrs'); if(hrs){ let armed=false; hrs.onclick=()=>{ if(!armed){ armed=true; hrs.classList.add('arm'); hrs.innerHTML='تأكيد؟'; setTimeout(()=>{ if(document.body.contains(hrs)){ armed=false; hrs.classList.remove('arm'); hrs.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'; } },3000); return; } hsn[p]={}; hsnSave(); hisnView(p); }; }
   document.getElementById('hb').onclick=faecher;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>hisnView(b.dataset.p));
   
@@ -998,7 +1001,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:45</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 01:50</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
