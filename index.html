@@ -366,7 +366,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 <div id="pdfv" hidden><div class="pvbar"><button id="pvx" aria-label="Schließen">✕</button><span id="pvt"></span><a id="pvo" target="_blank" rel="noopener">↗ extern</a></div><div id="pvpages"></div></div>
 <script src="data.js"></script>
 <script src="data2.js"></script>
-<script src="ana/data.js"></script>
+<script src="ana/data.js"></script><script src="ana/rep.js"></script>
 <script src="bio/data.js"></script><script src="bio/rep.js"></script>
 <script src="physik/data.js"></script>
 <script src="cards.js"></script>
@@ -379,7 +379,7 @@ function chRep(){ const Q=window.FRAGEN||[], qs=[];
   return [{k:'x:rep',sym:'🔁',name:'Am häufigsten wiederholt',no:'Altfragen',sub:'Themen aus mehreren Klausuren',qs}]; }
 const FA=[
  {id:'chemie',name:'Chemie',sym:'Ch',no:'Fach 1',unit:'Stunde',units:'Stunden',exam:'4.2.2027 · 10–12 Uhr',S:window.STUNDEN,Q:window.FRAGEN,X:chRep(),pdf:n=>n<=12?'pdf/s'+n+'_':null,k0:true,info:'Alle Altfragen (★) aus den Klausuren seit 2014, sortiert nach Vorlesungsstunde, plus neue Varianten im gleichen Stil.',src:'Quellen: Altklausuren WS 2013/14 – WS 2025/26 und Vorlesungsfolien. Fragen ohne ★ sind neue Übungsvarianten.'},
- {id:'anatomie',name:'Anatomie I',sym:'An',no:'Fach 2',unit:'Vorlesung',units:'Vorlesungen',exam:'3.2.2027 · 14–16 Uhr',S:window.ANA.stunden,Q:window.ANA.fragen,pdf:n=>n<=14?'pdf/ana/v'+n+'_':null,bi:n=>n===3,info:'Fragen zu jeder Vorlesung im Klausurstil (40 MC-Fragen, 60 %). Altfragen (★) aus den Klausuren 2014–2025 plus neue Varianten.',src:'Quellen: Vorlesungsfolien Anatomie I, WS 2026/27. Altklausuren WS 2014/15 – WS 2024/25. Fragen ohne ★ sind neue Übungsfragen.'},
+ {id:'anatomie',name:'Anatomie I',sym:'An',no:'Fach 2',unit:'Vorlesung',units:'Vorlesungen',exam:'3.2.2027 · 14–16 Uhr',S:window.ANA.stunden,Q:window.ANA.fragen,X:[{k:'x:rep',sym:'🔁',name:'Am häufigsten wiederholt',no:'Altfragen',sub:'fast wörtlich wiederholte Fragen',qs:window.ANAREP||[]}],pdf:n=>n<=14?'pdf/ana/v'+n+'_':null,bi:n=>n===3,info:'Fragen zu jeder Vorlesung im Klausurstil (40 MC-Fragen, 60 %). Altfragen (★) aus den Klausuren 2014–2025 plus neue Varianten.',src:'Quellen: Vorlesungsfolien Anatomie I, WS 2026/27. Altklausuren WS 2014/15 – WS 2024/25. Fragen ohne ★ sind neue Übungsfragen.'},
  {id:'bio',name:'Biologie',sym:'Bi',no:'Fach 3',unit:'Vorlesung',units:'Vorlesungen',exam:'5.2.2027 · 10–12 Uhr',S:window.BIO.stunden,Q:window.BIO.fragen,X:[{k:'x:rep',sym:'🔁',name:'Am häufigsten wiederholt',no:'Altfragen',sub:'Themen aus mehreren Klausuren',qs:window.BIOREP||[]}],pdf:n=>(n>=8&&n<=11)?'pdf/bio/v'+n+'_':null,bi:n=>n===9,info:'Reihenfolge wie im Vorlesungsplan. Zellbiologie (Napirei) ist fertig, mit Altfragen (★) aus Bio- und Anatomie-Klausuren plus neuen Varianten.',src:'Quellen: Vorlesungsfolien Biologie für Mediziner WS 2026/27, Bio-Klausur WS 22/23, Anatomie-Klausuren 2014–2021. Fragen ohne ★ sind neue Übungsfragen.'},{id:'physik',name:'Physik',sym:'Ph',no:'Fach 4',unit:'Kapitel',units:'Kapitel',exam:'9.2.2027 · 14–17 Uhr',S:window.PHY.stunden,Q:window.PHY.fragen,X:window.PHY.x,pdf:n=>n===1?'pdf/phy/k1_':null,bi:n=>n===1,info:'Prüfer seit WS 25/26: Dr. Fornefeld. Fragen nach Herkunft markiert: ⭐ HK 25/26 (neuer Prüfer, wichtigste Quelle) · 📝 Quiz der Woche · 🎓 IMPP-Fragen aus den Folien.',src:'Quellen: Gesamtfoliensatz Physik für Mediziner, Lernziele WS 25/26, Hauptklausur WS 25/26, Moodle-Quizze Woche 1–5. Alte Klausuren (alter Prüfer) folgen als eigener Bereich.'},
  {id:'termi',name:'Terminologie',sym:'Te',no:'Fach 5',exam:'8.2.2027 · 10–12 Uhr',soon:true},{id:'psycho',name:'Psychologie',sym:'Ps',no:'Fach 6',exam:'2.2.2027 · 10–12 Uhr',soon:true}];
 const hsh=t=>{let h=5381;for(const ch of String(t))h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36)};
@@ -1220,7 +1220,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 07:45</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 08:05</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
