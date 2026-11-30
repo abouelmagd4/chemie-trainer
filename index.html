@@ -234,6 +234,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .lp-r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 10px;margin:5px 0;color:#fff;font-size:14px;min-height:0;cursor:pointer}
 .lp-r.ok{opacity:.55}.lp-r.ok .lp-t{text-decoration:line-through}.lp-c{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-weight:800;color:#1b2a6b}
 .lp-r.ok .lp-c{background:#f2b544;border-color:#f2b544}.lp-dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.lp-r .lp-dot{margin:0}.lp-t i{opacity:.7;font-style:normal;font-size:12.5px}
+.lp-go{flex:none;margin-left:auto;background:#f2b544;color:#1b2a6b;font-weight:800;font-size:13px;border-radius:999px;padding:5px 11px}
 .lp-pv div{font-size:13.5px;opacity:.85;padding:3px 2px}.lp-bkl>summary,.lp-all>summary{cursor:pointer;font-size:13px;padding:8px 2px;opacity:.9}.lp-bkl>summary{color:#ff9b8a}
 .tile.xprob{border:2px dashed #e0a030!important}
 .toprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 18px;align-items:start;margin:16px 0 4px}
@@ -432,7 +433,7 @@ function xSection(){ if(!F.X) return '';
   const src=F.X.filter(x=>x.k==='x:impp'||x.k==='x:quiz'), kl=F.X.filter(x=>x.k.startsWith('x:y'));
   return (src.length?`<div class="sec" style="margin-top:22px"><h2>Nach Quelle</h2><p>IMPP-Fragen und Quizze des Prüfers.</p></div><div class="grid">${src.map(t).join('')}</div>`:'')+(kl.length?`<div class="sec" style="margin-top:22px"><h2>Altklausuren</h2><p>Jede Klausur als eigenes Modell – die neueste zuerst.</p></div><div class="grid">${kl.map(t).join('')}</div>`:''); }
 const altLbl = a => /^[A-Za-zÄÖÜ]/.test(a)?'★ Altfrage · '+esc(a):esc(a);
-const keyName = k => k.startsWith('x:')?(((F.X||[]).find(x=>x.k===k)||{}).name||k):k.startsWith('sim:')?simName(k):k==='bm'?'🔖 Gespeichert':k==='fl'?'🚩 Markiert':k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
+const keyName = k => k.startsWith('lp:')?'📚 Lernplan-Fragen':k.startsWith('x:')?(((F.X||[]).find(x=>x.k===k)||{}).name||k):k.startsWith('sim:')?simName(k):k==='bm'?'🔖 Gespeichert':k==='fl'?'🚩 Markiert':k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
 const fh = () => hist.filter(h=>fOf(h)===F.id);
 const att = k => fh().filter(h=>h.k===k);
 const best = k => {const a=att(k);return a.length?Math.max(...a.map(h=>h.p)):null};
@@ -987,17 +988,20 @@ function getLPD(){try{return JSON.parse(localStorage.getItem(lpdK())||'{}')}catc
 function setLPD(p){try{localStorage.setItem(lpdK(),JSON.stringify(p))}catch(e){}}
 function lpHash(){ try{ if(location.hash==='#lernplan'){ sessionStorage.setItem('pendingLP','1'); history.replaceState(null,'',location.pathname+location.search); if(typeof sess!=='undefined'&&sess) importLP(); } }catch(e){} }
 lpHash(); window.addEventListener('hashchange',lpHash);
-const LPVER=3;
+const LPVER=4;
 async function lpUpdate(){ const P=getLP(); if(!P||(P.ver||1)>=LPVER||!sess) return; try{ const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); const p=await r.json(); if(p&&p.days&&(p.ver||1)>=LPVER){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); } }catch(e){} }
 async function importLP(){ let f=null; try{f=sessionStorage.getItem('pendingLP')}catch(e){} if(!f||!sess) return; try{sessionStorage.removeItem('pendingLP')}catch(e){}
   try{ const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); const p=await r.json(); if(p&&p.days){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); setTimeout(()=>alert('📚 Dein Lernplan ist jetzt in deinem Konto – nur du siehst ihn.'),300); } }catch(e){ alert('Lernplan konnte nicht geladen werden.'); } }
 const lpDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const LPC={an:'anatomie',ch:'chemie',bi:'bio',ph:'physik',ps:'psycho',te:'termi',rv:'chemie'};
+function lpList(ref){ const f=FA.find(x=>x.id===ref.f); if(!f) return []; let out=[];
+  ref.r.forEach(([u,g])=>{ const L=f.Q.filter(q=>q.s===u); out=out.concat(g?L.filter((q,i)=>i%4===g-1):L); }); return out; }
+function lpGo(t){ const ref=t[3]; if(!ref) return ''; const n=lpList(ref).length; if(!n) return ''; return `<span class="lp-go" data-lq='${esc(JSON.stringify(ref))}'>▶ ${n}</span>`; }
 function lpBox(){ const P=getLP(); if(!P) return ''; const D=getLPD(), now=new Date(), today=lpDay(now), tom=lpDay(new Date(now.getTime()+864e5));
   const isD=k=>(D[k]||0)>0, WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
   const td=P.days.find(x=>x.d===today), tm=P.days.find(x=>x.d===tom);
   const back=[]; P.days.forEach(x=>{ if(x.d<today) x.t.forEach((t,i)=>{ if(t[0]!=='buf'&&t[0]!=='te'&&t[0]!=='rv'&&!isD(x.d+':'+i)) back.push([x,t,i]) }) });
-  const row=(x,t,i,lab)=>{const k=x.d+':'+i, c=t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888'); return `<button class="lp-r${isD(k)?' ok':''}" data-lp="${k}"><span class="lp-c">${isD(k)?'✓':''}</span><span class="lp-dot" style="background:${c}"></span><span class="lp-t"><b>${esc(t[0]==='buf'?'Puffer':P.N[t[0]]||'')}</b> ${esc(t[1])}${t[2]?' <i>· '+esc(t[2])+'</i>':''}${lab?' <i>· '+lab+'</i>':''}</span></button>`};
+  const row=(x,t,i,lab)=>{const k=x.d+':'+i, c=t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888'); return `<button class="lp-r${isD(k)?' ok':''}" data-lp="${k}"><span class="lp-c">${isD(k)?'✓':''}</span><span class="lp-dot" style="background:${c}"></span><span class="lp-t"><b>${esc(t[0]==='buf'?'Puffer':P.N[t[0]]||'')}</b> ${esc(t[1])}${t[2]?' <i>· '+esc(t[2])+'</i>':''}${lab?' <i>· '+lab+'</i>':''}</span>${lpGo(t)}</button>`};
   const dl=x=>{const d=new Date(x.d+'T12:00');return WD[d.getDay()]+' '+x.d.slice(8,10)+'.'+x.d.slice(5,7)+'.'};
   const nT=td?td.t.length:0, nD=td?td.t.filter((t,i)=>isD(today+':'+i)).length:0;
   // Wochenfortschritt (Mo–So)
@@ -1012,7 +1016,8 @@ function lpBox(){ const P=getLP(); if(!P) return ''; const D=getLPD(), now=new D
    ${tm?`<div class="lp-h">Morgen · ${dl(tm)}${tm.n?' · '+esc(tm.n):''}</div><div class="lp-pv">${tm.t.map(t=>`<div><span class="lp-dot" style="background:${t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888')}"></span>${esc(t[0]==='buf'?'Puffer':P.N[t[0]])} ${esc(t[1])}</div>`).join('')||'frei'}</div>`:''}
    <details class="lp-all"><summary>Ganzer Plan anzeigen</summary>${P.days.filter(x=>x.d>=today).map(x=>`<div class="lp-h">${dl(x)}${x.n?' · '+esc(x.n):''}</div>`+x.t.map((t,i)=>row(x,t,i)).join('')).join('')}</details>
   </div></details>`; }
-function bindLP(){ document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=e=>{ e.preventDefault(); const k=b.dataset.lp, D=getLPD(); D[k]=(D[k]||0)>0?-Date.now():Date.now(); setLPD(D); cloudSave();
+function bindLP(){ document.querySelectorAll('.lp-go').forEach(g=>g.onclick=e=>{ e.stopPropagation(); e.preventDefault(); const ref=JSON.parse(g.dataset.lq); useF(ref.f); const L=lpList(ref); if(!L.length) return; window.scrollTo(0,0); start('lp:'+ref.r.map(x=>x.join('.')).join(','),L); });
+  document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=e=>{ if(e.target.closest('.lp-go')) return; e.preventDefault(); const k=b.dataset.lp, D=getLPD(); D[k]=(D[k]||0)>0?-Date.now():Date.now(); setLPD(D); cloudSave();
   const w=document.getElementById('lpw'), o=w&&w.open, opened=[...(w?w.querySelectorAll('details[open]'):[])].map(x=>x.className); if(w){ w.outerHTML=lpBox(); const n=document.getElementById('lpw'); n.open=o; opened.forEach(c=>{const x=n.querySelector('details.'+c.split(' ')[0]); if(x)x.open=true}); bindLP(); } }); }
 function planBox(){
   const P=getPlan(); if(!P||!P.items||!P.items.length) return '';
@@ -1230,7 +1235,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 13:00</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 13:20</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
