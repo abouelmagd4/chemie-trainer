@@ -782,6 +782,8 @@ const MOTI=[
  ['«سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا ۖ إِنَّكَ أَنتَ الْعَلِيمُ الْحَكِيمُ»','البقرة ٣٢'],
  ['«رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي»','طه ٢٥–٢٦'],
  ['«وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ»','النجم ٣٩'],
+ ['«أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ»','العلق ١٤'],
+ ['«وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ»','التوبة ١٠٥'],
  ['«وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا»','المائدة ٣٢'],
  ['«مَن سلك طريقًا يلتمس فيه علمًا، سهّل الله له به طريقًا إلى الجنة»','رواه مسلم'],
  ['«لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا»','البقرة ٢٨٦'],
@@ -1011,7 +1013,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 03:20</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 03:30</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
