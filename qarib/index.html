@@ -118,6 +118,8 @@ body.reading{padding-bottom:0;overflow:hidden;height:100dvh;background:#0e1330}b
 @media (prefers-color-scheme:dark){.leaf.mov .fr{background:#171d42}.leaf.mov .bk{background:linear-gradient(to right,#121738,#1d2452 60%,#151b44)}}
 .leaf.mov .shd{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.45),rgba(0,0,0,.05) 60%,rgba(255,255,255,.15));opacity:0;border-radius:inherit}
 .leaf.cur{z-index:2}
+.inst{display:flex;align-items:center;gap:10px;position:relative;padding-left:36px;border-color:var(--gold)}.inst>div{flex:1}.inst b{font-size:19px}
+.inst .ix{position:absolute;top:8px;left:10px;border:0;background:none;color:var(--mute);font-size:17px;padding:2px}
 </style>
 </head>
 <body>
@@ -219,7 +221,7 @@ function vHome(){
   const T=times(), N=nextPrayer(), pm=hDone('m'), pe=hDone('e'), Lm=hList('m').length, Le=hList('e').length;
   const H=HAD_CUR&&HAD_CUR.key===hadNo()&&!HAD_CUR.err?HAD_CUR:null; if(!H) loadHadith();
   app.innerHTML=`<header class="top"><p style="margin:0;opacity:.85">${greet()}</p><h1>قريب</h1><p class="ay">﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾</p><div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
-  <div class="wrap">
+  <div class="wrap">${instCard()}
     <div class="card"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
       <div class="times">${PN.map(([k,n])=>`<div class="${k===N.k?'nx':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div>
       <p class="muted" style="margin:8px 0 0">🕌 ${esc(T.src)}</p></div>
@@ -229,7 +231,7 @@ function vHome(){
     </div>
     <div class="card" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 30.11 – 16:25</p>
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة 30.11 – 16:40</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
   </div>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{adP=b.dataset.go;setTab('adhkar')});
@@ -436,6 +438,19 @@ function vMasjid(){
   document.getElementById('md').onclick=async()=>{mosque=DEF_MOSQUE;LS.set('mosque',mosque);mdata=null;await loadMosque(true);vMasjid()};
   const mx=document.getElementById('mx'); if(mx) mx.onclick=()=>{mosque=null;LS.set('mosque',null);vMasjid()};
 }
+
+/* ---------- Installieren ---------- */
+let instEv=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(tab==='home')vHome()});
+window.addEventListener('appinstalled',()=>{instEv=null;if(tab==='home')vHome()});
+function instCard(){ if(isStandalone()||LS.get('instx',0)) return '';
+  if(instEv) return `<div class="card inst"><div><b>📲 نزّل قريب على موبايلك</b><br><small class="muted">هيفتح زي أي تطبيق، ومن غير متصفح.</small></div><button class="big" onclick="doInstall()">نزّل</button><button class="ix" onclick="instX()" aria-label="اقفل">✕</button></div>`;
+  if(isIOS()) return `<div class="card inst"><div><b>📲 حط قريب على الشاشة الرئيسية</b><br><small class="muted">من Safari: دوس <b>مشاركة</b> ⬆️، وبعدين <b>«إضافة إلى الشاشة الرئيسية»</b>.</small></div><button class="ix" onclick="instX()" aria-label="اقفل">✕</button></div>`;
+  return ''; }
+async function doInstall(){ if(!instEv) return; const e=instEv; instEv=null; e.prompt(); try{await e.userChoice}catch(x){} if(tab==='home') vHome(); }
+function instX(){ LS.set('instx',1); if(tab==='home') vHome(); }
 
 /* ---------- Erinnerung ---------- */
 function nudge(){ fix(); if(document.body.classList.contains('reading')) return; const p=nudgeP(); if(!p||hDone(p)>=hList(p).length) return; const k=aday()+p; if(LS.get('nudge','')===k) return; LS.set('nudge',k);
