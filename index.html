@@ -426,12 +426,11 @@ async function pushDb(){ if(!dbRef) return; try{await dbRef.set({attempts:hist.s
 const isOk = (q,i)=> Array.isArray(q.a) ? q.a.includes(i) : q.a===i;
 const corr = q => Array.isArray(q.a) ? q.a : [q.a];
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function repTiles(){ if(!F.X) return ''; const t=x=>{const b=best(x.k);return `<button class="tile xs${x.k==='x:prob'?' xprob':''}" data-k="${x.k}"><span class="no">${esc(x.no)}</span><span class="sym">${esc(x.sym)}</span><span class="nm">${esc(x.name)}</span><span class="sb">${esc(x.sub)}</span><span class="meta">${x.qs.length} Fragen${b!==null?' · Bestes '+b+' %':''}</span></button>`}; return F.X.filter(x=>x.k==='x:rep'||x.k==='x:prob').map(t).join(''); }
 function xSection(){ if(!F.X) return '';
-  const t=x=>{const b=best(x.k),new_=x.k==='x:y2526';return `<button class="tile xs${new_?' xnew':''}${x.k==='x:prob'?' xprob':''}" data-k="${x.k}"><span class="no">${esc(x.no)}</span><span class="sym">${esc(x.sym)}</span><span class="nm">${esc(x.name)}${new_?' <span class="xbadge">neu</span>':''}</span><span class="sb">${esc(x.sub)}</span><span class="meta">${x.qs.length} Fragen${b!==null?' · Bestes '+b+' %':''}</span></button>`};
-  const src=F.X.filter(x=>x.k==='x:impp'||x.k==='x:quiz'), kl=F.X.filter(x=>x.k.startsWith('x:y')), rp=F.X.filter(x=>x.k==='x:rep'||x.k==='x:prob');
-  if(!src.length&&!kl.length) return `<div class="sec" style="margin-top:6px"><h2>🔁 Wiederholt & ⚠️ Probleme</h2><p>🔁 = Themen aus mehreren Altklausuren (wie oft). ⚠️ = Fragen mit unsicherer/angefochtener Lösung – beim Dozenten nachfragen.</p></div><div class="grid" style="margin-bottom:22px">${rp.map(t).join('')}</div>`;
-  return `<div class="sec" style="margin-top:26px"><h2>Nach Quelle</h2><p>IMPP-Fragen und Quizze des Prüfers.</p></div><div class="grid">${src.map(t).join('')}</div>
-  <div class="sec" style="margin-top:22px"><h2>Altklausuren</h2><p>Jede Klausur als eigenes Modell – die neueste zuerst.</p></div><div class="grid">${kl.map(t).join('')}${rp.map(t).join('')}</div>`; }
+  const t=x=>{const b=best(x.k),new_=x.k==='x:y2526';return `<button class="tile xs${new_?' xnew':''}" data-k="${x.k}"><span class="no">${esc(x.no)}</span><span class="sym">${esc(x.sym)}</span><span class="nm">${esc(x.name)}${new_?' <span class="xbadge">neu</span>':''}</span><span class="sb">${esc(x.sub)}</span><span class="meta">${x.qs.length} Fragen${b!==null?' · Bestes '+b+' %':''}</span></button>`};
+  const src=F.X.filter(x=>x.k==='x:impp'||x.k==='x:quiz'), kl=F.X.filter(x=>x.k.startsWith('x:y'));
+  return (src.length?`<div class="sec" style="margin-top:22px"><h2>Nach Quelle</h2><p>IMPP-Fragen und Quizze des Prüfers.</p></div><div class="grid">${src.map(t).join('')}</div>`:'')+(kl.length?`<div class="sec" style="margin-top:22px"><h2>Altklausuren</h2><p>Jede Klausur als eigenes Modell – die neueste zuerst.</p></div><div class="grid">${kl.map(t).join('')}</div>`:''); }
 const altLbl = a => /^[A-Za-zÄÖÜ]/.test(a)?'★ Altfrage · '+esc(a):esc(a);
 const keyName = k => k.startsWith('x:')?(((F.X||[]).find(x=>x.k===k)||{}).name||k):k.startsWith('sim:')?simName(k):k==='bm'?'🔖 Gespeichert':k==='fl'?'🚩 Markiert':k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
 const fh = () => hist.filter(h=>fOf(h)===F.id);
@@ -464,17 +463,26 @@ function home(){
     </div>
   </div></header>
   <section class="band"><div class="wrap">
-    ${['chemie','bio','anatomie'].includes(F.id)?xSection():''}
-    <div class="sec"><h2>Wähle ${F.unit==='Kapitel'?'ein':'eine'} ${F.unit}</h2><p>${ready} von ${S.length} ${F.units} sind fertig. Die anderen folgen.</p></div>
+    <div class="sec"><h2>🎓 Prüfung & Altfragen</h2><p>Simulation, Altfragen, Wiederholungen und Problemfragen.</p></div>
     <div class="grid">
       <button class="tile alt" id="simt" style="border-color:var(--gold,#f2b544)"><span class="no">Wie in der Klausur</span><span class="sym">🎓</span><span class="nm">Klausur-Simulation</span><span class="sb">${simN()} Fragen · ${simMin()} Min · ab ${SIMPASS} %</span><span class="meta">${simForms().length} Modelle · zufällig · nach Jahr</span></button>
+      ${nAlt?`<button class="tile alt" data-k="alt"><span class="no">Nur Klausur</span><span class="sym">★</span><span class="nm">Nur Altfragen</span><span class="sb">alle ${F.units}</span><span class="meta">${nAlt} Fragen${best('alt')!==null?' · Bestes '+best('alt')+' %':''}</span></button>`:''}
+      ${nAlt?`<button class="tile altx" id="altx"><span class="no">Zum Lernen</span><span class="sym">★</span><span class="nm">Altfragen erklärt</span><span class="sb">${nAlt} Fragen mit Lösung${QVID.some(v=>v.f===F.id)?' · 🎬':''}</span></button>`:''}
+      ${repTiles()}
+    </div>
+    ${xSection()}
+    <div class="sec" style="margin-top:22px"><h2>Üben</h2><p>Alles gemischt oder eigene Auswahl.</p></div>
+    <div class="grid">
       <button class="tile mix" data-k="mix"><span class="no">Gemischt</span><span class="sym">∑</span><span class="nm">Alle ${F.units}</span><span class="sb">alle Fragen üben</span><span class="meta">${Q.length} Fragen${best('mix')!==null?' · Bestes '+best('mix')+' %':''}</span></button>
       <button class="tile pick" id="pick"><span class="no">Eigene Auswahl</span><span class="sym">+</span><span class="nm">Mehrere ${F.units}</span><span class="sb">z. B. 3 + 5 + 6</span><span class="meta">selbst zusammenstellen</span></button>
-      ${nAlt?`<button class="tile alt" data-k="alt"><span class="no">Nur Klausur</span><span class="sym">★</span><span class="nm">Nur Altfragen</span><span class="sb">alle ${F.units}</span><span class="meta">${nAlt} Fragen${best('alt')!==null?' · Bestes '+best('alt')+' %':''}</span></button>`:''}
-      ${allVids().length?`<button class="tile vidt" id="vidt"><span class="no">Themen</span><span class="sym">▶</span><span class="nm">Erklärvideos</span><span class="sb">${allVids().length} Video${allVids().length>1?'s':''} · nach Thema</span></button>`:''}${nAlt?`<button class="tile altx" id="altx"><span class="no">Zum Lernen</span><span class="sym">★</span><span class="nm">Altfragen erklärt</span><span class="sb">${nAlt} Fragen mit Lösung${QVID.some(v=>v.f===F.id)?' · 🎬':''}</span></button>`:''}
       ${markTiles()}
+    </div>
+    <div class="sec" style="margin-top:22px"><h2>${F.units}</h2><p>${ready} von ${S.length} ${F.units} sind fertig. Die anderen folgen.</p></div>
+    <div class="grid">
       ${tiles}
-    </div>${['chemie','bio','anatomie'].includes(F.id)?'':xSection()}
+    </div>
+    ${allVids().length?`<div class="sec" style="margin-top:22px"><h2>▶ Erklärvideos</h2><p>Kurze Videos zu einzelnen Themen.</p></div><div class="grid">${allVids().length?`<button class="tile vidt" id="vidt"><span class="no">Themen</span><span class="sym">▶</span><span class="nm">Erklärvideos</span><span class="sb">${allVids().length} Video${allVids().length>1?'s':''} · nach Thema</span></button>`:''}</div>`:''}
+  
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap panel">
     <div class="sec"><h2>Dein Verlauf</h2><p>${dbRef?'Gespeichert in deinem Konto – auf allen Geräten.':'Gespeichert in diesem Browser.'}</p></div>
@@ -1222,7 +1230,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 08:25</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 30.11. 09:00</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
