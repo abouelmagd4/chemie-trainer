@@ -413,6 +413,7 @@ function vHome(){
     </div>
     <div class="card hdcard" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
+    ${FAMAS.length?`<p class="muted" id="nacc" style="text-align:center;margin:18px 0 0;font-size:14px">${LS.get('nacc',null)?accTxt(LS.get('nacc',null).n):''}</p>`:''}
     <p style="text-align:center;margin-top:18px"><button class="ghost sylink" onclick="syView()">${SY&&SY.u?'👤 '+esc(SY.u)+' ✓':'👤 حسابي'}</button></p>
     <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة ${VER}</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
@@ -818,6 +819,8 @@ let FAMS=lsArr('fams','fam'), FAMAS=lsArr('famadmins','famadmin'), famT=null, fa
 const famApi=b=>fetch('/api/fam',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({ok:false}));
 function kvWarn(u){ if(!FAMAS.length) return; const W=LS.get('kvwarn',null); if(W&&W.day===today()&&W.u>=u) return; LS.set('kvwarn',{day:today(),u}); if(tab==='home') vHome(); }
 function kvBanner(){ const W=LS.get('kvwarn',null); if(!FAMAS.length||!W||W.day!==today()) return ''; return `<div class="card kvw">⚠️ <b>الجروبات وصلت ${ar(W.u)}٪ من الحد المجاني النهارده.</b><br>التطبيق خفّف الحفظ لوحده علشان مانوصلش للحد، ومحدش هيدفع حاجة. ابعت لـClaude «الجروبات وصلت ${ar(W.u)}٪» يحلّها.</div>`; }
+const accTxt=n=>'👤 '+(n===2?'حسابين متسجّلين':ar(n)+' '+(n>=3&&n<=10?'حسابات متسجّلين':'حساب متسجّل'))+' في قريب';
+async function accStat(){ if(!FAMAS.length) return; const C=LS.get('nacc',null); if(C&&Date.now()-C.t<600000) return; const A=FAMAS[0]; const r=await famApi({op:'astat',g:A.g,a:A.a}); if(r.ok&&r.na!=null){ LS.set('nacc',{n:r.na,t:Date.now()}); const e=document.getElementById('nacc'); if(e) e.textContent=accTxt(r.na); } }
 const FAMLAST={};
 function famSoon(ms){ if(!FAMS.length) return; clearTimeout(famT); famT=setTimeout(famPush,ms||8000); }
 async function famPush(){ if(!FAMS.length) return; fix(); const d={day:today(),am:hDone('m')>=hList('m').length,ae:hDone('e')>=hList('e').length,pm:hDone('m'),pe:hDone('e'),lm:hList('m').length,le:hList('e').length,st:streak(),tb:tb.day===today()?tb.tot:0};
@@ -877,7 +880,7 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
   famCur=Math.min(famCur,GL.length-1); const G=GL[famCur], adm=!!G.adm;
   const w=document.createElement('div'); w.className='fam'; w.innerHTML=`<div class="famh"><button id="fcl" aria-label="قفل">✕</button><b>${esc(G.t||'العيلة')}</b><button id="frf" aria-label="تحديث">↻</button></div>
     ${GL.length>1||FAMAS.length?`<div class="gtabs">${GL.map((x,i)=>`<button data-gi="${i}" aria-pressed="${i===famCur}">${esc(x.t||'العيلة')}</button>`).join('')}${FAMAS.length?'<button id="gnew" class="gadd">＋ جروب</button>':''}</div>`:''}
-    ${adm?`<label class="gpub"><input type="checkbox" id="gpub"><span>👁 الأعضاء يشوفوا نتايج بعض</span></label>`:''}${adm?`<p class="muted nacc" id="nacc" style="text-align:center;margin:6px 0 0;font-size:14px"></p>`:''}
+    ${adm?`<label class="gpub"><input type="checkbox" id="gpub"><span>👁 الأعضاء يشوفوا نتايج بعض</span></label>`:''}
     <div id="fls"><p class="muted" style="text-align:center">بيحمّل…</p></div>
     ${adm?`<div class="famf"><button class="big" id="finv">🔗 ابعت لينك الدعوة لـ «${esc(G.t||'العيلة')}»</button><button class="ghost" id="fadm">🔑 لينكي أنا (لأجهزتي التانية)</button><p class="muted" id="fmsg"></p></div>`:''}`;
   document.body.appendChild(w); document.body.style.overflow='hidden';
@@ -892,7 +895,6 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
   const r=adm?await famApi({op:'view',g:G.g,a:G.a}):await famApi({op:'mview',g:G.g,m:G.m,k:G.k}); const L=w.querySelector('#fls'); if(!L) return;
   if(!r.ok){ if(!adm&&r.err==='private'){ G.p=false; LS.set('fams',FAMS); } L.innerHTML=`<p class="muted" style="text-align:center">${r.err==='nokv'?'مخزن البيانات لسه مش متوصل في Cloudflare.':r.err==='private'?'صاحب الجروب قفل عرض النتايج.':r.err==='auth'||r.err==='nogroup'?'الجروب ده مش موجود.':'مقدرتش أوصل للسيرفر.'}</p>`; return; }
   if(adm&&r.u>=70) kvWarn(r.u);
-  if(adm&&r.na!=null){ const e=w.querySelector('#nacc'); if(e) e.textContent='👤 '+ar(r.na)+' '+(r.na===1?'حساب':r.na>=3&&r.na<=10?'حسابات':'حساب')+' متسجّل في قريب'; }
   if(adm){ if(r.t&&r.t!==G.t){ const A=FAMAS.find(x=>x.g===G.g); if(A){A.t=r.t;LS.set('famadmins',FAMAS)} }
     const cb=w.querySelector('#gpub'); cb.checked=!!r.p; cb.onchange=async()=>{ await famApi({op:'view',g:G.g,a:G.a,pub:cb.checked}); }; }
   if(!r.members.length){ L.innerHTML='<p class="muted" style="text-align:center;margin-top:30px">لسه محدش انضم.<br>ابعت لينك الدعوة 👇</p>'; return; }
@@ -998,7 +1000,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 12:30';
+const VER='01.12 – 12:40';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
@@ -1013,7 +1015,7 @@ function nudge(){ fix(); if(document.body.classList.contains('reading')||documen
 
 render(); loadMosque(); setTimeout(nudge,700);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(syT) syPush(); return; } if(!document.hidden){ syPull(); checkUpdate(); famSoon(); fix(); loadMosque(); if(tab==='home') render(); setTimeout(nudge,400);} });
-window.addEventListener('pageshow',e=>{ if(e.persisted) checkUpdate(true); }); famRoute(); setTimeout(famSoon,1500); setTimeout(()=>syPull(true),1200); setTimeout(famRefresh,2500); setTimeout(()=>checkUpdate(true),3000);
+window.addEventListener('pageshow',e=>{ if(e.persisted) checkUpdate(true); }); famRoute(); setTimeout(famSoon,1500); setTimeout(accStat,2000); setTimeout(()=>syPull(true),1200); setTimeout(famRefresh,2500); setTimeout(()=>checkUpdate(true),3000);
 if(EMB){ document.documentElement.classList.add('emb'); const t=new URLSearchParams(location.search).get('t'); if(t&&['adhkar','quran','tasbih','masjid'].includes(t)) setTab(t); }
 if(!EMB&&'serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

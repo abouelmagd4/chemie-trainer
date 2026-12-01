@@ -119,6 +119,7 @@ export async function onRequestPost(ctx) {
     if (keep) { mem.d = nd; mem.t = Date.now(); await save(); } const ne = !mem.ok && nameErr(mem.n, isFull(G)); return J(Object.assign(ne ? { ok: true, rename: ne, t: G.t || 'العيلة', full: isFull(G), n: mem.n } : { ok: true }, pct() >= 70 ? { u: pct() } : {}));
   }
 
+  if (op === 'astat') { if (G.a !== await sha(String(b.a || ''))) return J({ ok: false, err: 'auth' }, 403); let na = null; try { na = await acctCount(KV0); } catch (e) {} return J({ ok: true, na }); }
   if (op === 'view') {
     if (G.a !== await sha(String(b.a || ''))) return J({ ok: false, err: 'auth' }, 403);
     if (b.del && G.m[b.del]) { delete G.m[b.del]; await save(); }
