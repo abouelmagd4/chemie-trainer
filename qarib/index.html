@@ -262,6 +262,7 @@ html.dk .hf{color:#f7d58f!important}
 .fcr{display:flex;gap:8px}.fch{margin-top:auto;font-size:13px;color:rgba(255,255,255,.4)}
 .tbfoc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tbfoc .hfb{font-family:inherit;cursor:pointer}
 .fretry{margin-top:10px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font:inherit}
+.ayr{cursor:pointer;transition:opacity .18s;-webkit-tap-highlight-color:transparent;line-height:1.7}.ayr small{display:block;font-family:inherit;font-size:12px;opacity:.6;margin-top:2px;color:var(--gold)}.tby{font-size:17px!important;margin:4px 0 10px!important}.hero .ayr{margin-top:10px!important}
 </style>
 </head>
 <body>
@@ -363,12 +364,23 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.data
 function render(){ fix(); if(tab==='quran'&&qPage&&document.getElementById('stage2')) return; document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.t===tab)));
   ({home:vHome,adhkar:vAdhkar,quran:vQuran,tasbih:vTasbih,masjid:vMasjid})[tab](); }
 
+const AYAT={
+ home:[['وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ','البقرة ١٨٦'],['قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ','الأنعام ١٦٢'],['وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ','الذاريات ٥٦']],
+ adhkar:[['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد ٢٨'],['فَسُبْحَانَ اللَّهِ حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ','الروم ١٧'],['وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا','طه ١٣٠']],
+ quran:[['كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ','ص ٢٩'],['إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ','الإسراء ٩'],['وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا','المزمل ٤']],
+ tasbih:[['فَاذْكُرُونِي أَذْكُرْكُمْ','البقرة ١٥٢'],['وَاذْكُرُوا اللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ','الجمعة ١٠'],['وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُم مَّغْفِرَةً وَأَجْرًا عَظِيمًا','الأحزاب ٣٥']],
+ masjid:[['إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا','النساء ١٠٣'],['إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ','التوبة ١٨'],['حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ','البقرة ٢٣٨']]};
+const AYI={};
+function ayDay(){ const d=new Date(); return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5); }
+function ayIdx(k){ const L=AYAT[k].length, d=ayDay(); if(!AYI[k]||AYI[k].d!==d) AYI[k]={d,i:d%L}; return AYI[k].i; }
+function ayHTML(k,cls){ const [t,r]=AYAT[k][ayIdx(k)]; return `<p class="ay ayr${cls?' '+cls:''}" data-k="${k}" onclick="ayNext(this)" role="button" aria-label="آية تانية">﴿ ${t} ﴾<small>${r}</small></p>`; }
+function ayNext(el){ const k=el.dataset.k; ayIdx(k); AYI[k].i=(AYI[k].i+1)%AYAT[k].length; el.style.opacity=0; setTimeout(()=>{ const n=document.createElement('div'); n.innerHTML=ayHTML(k); const ne=n.firstChild; ne.style.opacity=0; el.replaceWith(ne); requestAnimationFrame(()=>ne.style.opacity=1); },180); }
 function greet(){ const h=new Date().getHours(); return h<12?'صباح الخير ☀️':h<17?'مساء النور 🌤':'مساء الخير 🌙'; }
 let cdT=null;
 function vHome(){
   const T=times(), N=nextPrayer(), pm=hDone('m'), pe=hDone('e'), Lm=hList('m').length, Le=hList('e').length;
   const H=HAD_CUR&&HAD_CUR.key===hadNo()&&!HAD_CUR.err?HAD_CUR:null; if(!H) loadHadith();
-  app.innerHTML=`<header class="top hero">${famShow()?`<button class="famb" onclick="famView()" aria-label="الجروبات">${FAMAS.length?'👨‍👩‍👧':'🤝'}</button>`:''}<p style="margin:0;opacity:.85">${greet()}</p><svg class="moon" viewBox="63 36 61 63" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg><h1>قريب</h1><p class="ay">﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾</p><div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
+  app.innerHTML=`<header class="top hero">${famShow()?`<button class="famb" onclick="famView()" aria-label="الجروبات">${FAMAS.length?'👨‍👩‍👧':'🤝'}</button>`:''}<p style="margin:0;opacity:.85">${greet()}</p><svg class="moon" viewBox="63 36 61 63" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg><h1>قريب</h1>${ayHTML('home')}<div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
   <div class="wrap">${instCard()}
     <div class="card pcard"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
       <div class="times">${PN.map(([k,n])=>`<div class="${k===N.k?'nx':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div>
@@ -391,7 +403,7 @@ function vHome(){
 function vAdhkar(){
   const p=adP||period()||'m'; adP=p; const L=hList(p), left=L.filter(x=>hLeft(p,x)>0), d=L.length-left.length;
   const txt=x=>p==='e'&&x.te?x.te:x.t;
-  app.innerHTML=`<header class="top"><h1>${p==='m'?'أذكار الصباح':'أذكار المساء'}</h1><div>${flame()}</div>
+  app.innerHTML=`<header class="top"><h1>${p==='m'?'أذكار الصباح':'أذكار المساء'}</h1>${ayHTML('adhkar')}<div>${flame()}</div>
     <div class="seg"><button data-p="m" aria-pressed="${p==='m'}">☀️ الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 المساء</button></div>
     <div class="bar"><i style="width:${100*d/L.length}%"></i></div><p style="margin:0;font-weight:700">${ar(d)} من ${ar(L.length)}</p></header>
   <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c===100?`<span class="hedit" data-e="${x.n}">×${tgt(x)} ✎ غيّر العدد</span> · `:x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}${hLeft(p,x)>1?`<span class="hfoc"><span class="hfb" data-fm="v">🎙️ عدّ بصوتي</span><span class="hfb" data-fm="t">👆 اضغط في أي مكان</span></span>`:''}</button>`).join('')
@@ -602,7 +614,7 @@ function vQuran(){
   if(qPage&&document.getElementById('stage2')) return;
   document.body.classList.remove('reading');
   loadSurahs(); const q=LS.get('qpos',null), bm=LS.get('qbm',null);
-  app.innerHTML=`<header class="top"><h1>المصحف</h1><p class="ay">﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾</p></header>
+  app.innerHTML=`<header class="top"><h1>المصحف</h1>${ayHTML('quran')}</header>
   <div class="wrap">${q&&q.p?`<button class="tile" id="qc" style="width:100%;box-sizing:border-box;margin-bottom:10px"><b>📖 كمّل من حيث وقفت</b><span>سورة ${esc(q.name)} – صفحة ${ar(q.p)}</span></button>`:''}
   ${bm?`<button class="tile" id="qbm" style="width:100%;box-sizing:border-box;margin-bottom:10px"><b>🔖 العلامة</b><span>سورة ${esc(bm.name)} – صفحة ${ar(bm.p)}</span></button>`:''}
   <div style="display:flex;gap:8px;margin-bottom:12px"><input class="inp" id="qs" placeholder="دوّر على سورة…"><input class="inp num" id="qpg" type="number" min="1" max="604" placeholder="صفحة" style="width:110px"></div>
@@ -623,7 +635,7 @@ function vTasbih(){
   tb.goal=tb.goal||{}; tb.per=tb.per||{}; tb.hist=tb.hist||{};
   const [w]=TS[tb.i], g=tbGoal(tb.i), seq=tb.i<3;
   const days=Math.max(1,Object.keys(tb.hist).length), last7=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return {k:dk(d),n:tb.hist[dk(d)]||0,l:['ح','ن','ث','ر','خ','ج','س'][d.getDay()]}}), mx=Math.max(1,...last7.map(x=>x.n));
-  app.innerHTML=`<header class="top tbh"><h1>المسبحة</h1>
+  app.innerHTML=`<header class="top tbh"><h1>المسبحة</h1>${ayHTML('tasbih','tby')}
     <div class="tstat2"><div><span>النهارده</span><b class="num" id="tt">${tb.tot}</b></div><button id="tall" aria-expanded="${tbShow}"><span>📊 الإجمالي</span><b class="num" id="ta">${tb.all}</b></button></div></header>
   <div class="wrap tbw">
     ${tbShow?`<div class="card tbstats"><div class="lbl">من ${esc(String(tb.since).split('-').reverse().slice(0,2).join('/'))} · ${ar(days)} ${days===1?'يوم':'أيام'} · متوسط <span class="num">${Math.round(tb.all/days)}</span> في اليوم</div>
@@ -726,7 +738,7 @@ async function pickNear(m){ if(!m) return; vib(10); nearMsg=`بدوّر على �
 
 function vMasjid(){
   const T=times();
-  app.innerHTML=`<header class="top"><h1>المسجد</h1><p class="ay">«صلاة الجماعة تفضل صلاة الفذ بسبع وعشرين درجة» – متفق عليه</p></header>
+  app.innerHTML=`<header class="top"><h1>المسجد</h1>${ayHTML('masjid')}</header>
   <div class="wrap">
     <div class="card"><div class="lbl">المواقيت دلوقتي من</div><b>🕌 ${esc(T.src)}</b>
       <div class="times">${PN.map(([k,n])=>`<div><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div></div>
@@ -894,7 +906,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 10:10';
+const VER='01.12 – 10:20';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
