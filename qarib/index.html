@@ -275,6 +275,9 @@ html.dk .hf{color:#f7d58f!important}
 .dts i{position:absolute;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);transform:translate(-50%,-50%) scale(.85);transition:background .25s,box-shadow .25s,transform .25s}
 .dts i.on{background:radial-gradient(circle at 35% 30%,#ffe3a3,#e9a63a);box-shadow:0 0 8px rgba(242,181,68,.55);transform:translate(-50%,-50%) scale(1.1)}
 .beadw.done .dts i.on{box-shadow:0 0 14px rgba(242,181,68,.9)}
+.undob{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 18px;border-radius:999px;border:1px solid rgba(242,181,68,.35);background:rgba(16,22,58,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--gold);font:inherit;font-size:15px;box-shadow:0 10px 30px -10px rgba(0,0,0,.8);animation:undoin .25s ease}
+@keyframes undoin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.hcard.back{animation:hback 1.2s ease}@keyframes hback{0%{box-shadow:0 0 0 0 rgba(242,181,68,.7)}100%{box-shadow:0 0 0 14px rgba(242,181,68,0)}}
 </style>
 </head>
 <body>
@@ -412,6 +415,9 @@ function vHome(){
   clearInterval(cdT); const tick=()=>{const e=document.getElementById('cd'); if(!e){clearInterval(cdT);return} const n=nextPrayer(); const s=Math.max(0,Math.round(n.left*3600)); e.textContent=`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}; tick(); cdT=setInterval(tick,1000);
 }
 
+const UNDO={m:[],e:[]};
+function undoPush(p,n){ const U=UNDO[p]; const i=U.indexOf(n); if(i>=0) U.splice(i,1); U.push(n); if(U.length>4) U.shift(); }
+function undoName(p){ const n=UNDO[p][UNDO[p].length-1], x=hList(p).find(y=>y.n===n); if(!x) return 'الذكر اللي فات'; const t=arN(p==='e'&&x.te?x.te:x.t).replace(/^بسم الله الرحمن الرحيم /,'').split(' ').slice(0,3).join(' '); return t+'…'; }
 function vAdhkar(){
   const p=adP||period()||'m'; adP=p; const L=hList(p), left=L.filter(x=>hLeft(p,x)>0), d=L.length-left.length;
   const txt=x=>p==='e'&&x.te?x.te:x.t;
@@ -420,11 +426,11 @@ function vAdhkar(){
     <div class="bar"><i style="width:${100*d/L.length}%"></i></div><p style="margin:0;font-weight:700">${ar(d)} من ${ar(L.length)}</p></header>
   <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c===100?`<span class="hedit" data-e="${x.n}">×${tgt(x)} ✎ غيّر العدد</span> · `:x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}${hLeft(p,x)>1?`<span class="hfoc"><span class="hfb" data-fm="v">🎙️ عدّ بصوتي</span><span class="hfb" data-fm="t">👆 اضغط في أي مكان</span></span>`:''}</button>`).join('')
     :`<div class="done">${celebrate?`<div class="fbig">🔥</div><b>${ar(streak())} ${streak()===1?'يوم':'أيام'} ورا بعض!</b><span>خلصت أذكار الصباح والمساء النهارده. كمّل بكره علشان الشعلة تفضل منورة</span>`:`<b>تقبّل الله منك ✓</b><span>خلصت ${p==='m'?'أذكار الصباح':'أذكار المساء'}${hFull()?'':' – فاضل '+(p==='m'?'أذكار المساء':'أذكار الصباح')+' علشان الشعلة 🔥'}</span>`}</div>`}
-    ${d?`<p style="text-align:center"><button class="ghost" id="rs">↺ أعد من الأول</button></p>`:''}</div>`;
+    </div>${(UNDO[p]||[]).length?`<button class="undob" id="undo">↩ رجّع «${esc(undoName(p))}»</button>`:''}`;
   celebrate=false;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{adP=b.dataset.p;vAdhkar()});
-  const rs=document.getElementById('rs'); if(rs) rs.onclick=()=>{hsn[p]={};hSave();vAdhkar()};
-  app.querySelectorAll('.hcard').forEach(b=>b.onclick=e=>{ if(e.target.closest('.hedit')){ cntEdit(L.find(y=>y.n===+b.dataset.n)); return; } const fb=e.target.closest('[data-fm]'); if(fb){ focusOpen(p,L.find(y=>y.n===+b.dataset.n),fb.dataset.fm); return; } const n=+b.dataset.n, x=L.find(y=>y.n===n), v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hSave(); if(v<=0) vib([20,40,20]);
+  const ub=document.getElementById('undo'); if(ub) ub.onclick=()=>{ const n=UNDO[p].pop(); if(n!=null){ hsn[p][n]=1; hSave(); } const y=window.scrollY; vAdhkar(); window.scrollTo(0,y); const c=app.querySelector(`.hcard[data-n="${n}"]`); if(c){ c.scrollIntoView({block:'center',behavior:'smooth'}); c.classList.add('back'); } };
+  app.querySelectorAll('.hcard').forEach(b=>b.onclick=e=>{ if(e.target.closest('.hedit')){ cntEdit(L.find(y=>y.n===+b.dataset.n)); return; } const fb=e.target.closest('[data-fm]'); if(fb){ focusOpen(p,L.find(y=>y.n===+b.dataset.n),fb.dataset.fm); return; } const n=+b.dataset.n, x=L.find(y=>y.n===n), v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hSave(); if(v<=0){ vib([20,40,20]); undoPush(p,n); }
     if(v>0){b.querySelector('.hc').textContent=v;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')}
     else{b.classList.add('gone');setTimeout(()=>{const y=window.scrollY;vAdhkar();window.scrollTo(0,y)},350)} });
 }
@@ -460,7 +466,7 @@ function focusOpen(p,x,mode){ if(!x) return; focusClose(true);
 function focusDec(k){ if(!FOC) return; if(FOC.kind==='tb'){ for(let i=0;i<k;i++) tbTap(); tbFocusSync(true); return; } const {p,x,w}=FOC; let v=hLeft(p,x);
   for(let i=0;i<k&&v>0;i++) v--; hsn[p][x.n]=v; hSave();
   const n=w.querySelector('#fcn'); n.textContent=v; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
-  if(v<=0){ vib([60,80,60,80,200]); n.textContent='✓'; w.querySelector('#fcs').textContent='تقبّل الله منك 🤍'; FOC.on=false; try{FOC.rec&&FOC.rec.stop()}catch(e){} setTimeout(()=>{ focusClose(); },1600); }
+  if(v<=0){ undoPush(p,x.n); vib([60,80,60,80,200]); n.textContent='✓'; w.querySelector('#fcs').textContent='تقبّل الله منك 🤍'; FOC.on=false; try{FOC.rec&&FOC.rec.stop()}catch(e){} setTimeout(()=>{ focusClose(); },1600); }
   }
 function micDenied(F,st,retry){
   const ios=isIOS(), app=isStandalone();
@@ -923,7 +929,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 10:40';
+const VER='01.12 – 10:50';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
