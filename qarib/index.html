@@ -877,7 +877,7 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
   famCur=Math.min(famCur,GL.length-1); const G=GL[famCur], adm=!!G.adm;
   const w=document.createElement('div'); w.className='fam'; w.innerHTML=`<div class="famh"><button id="fcl" aria-label="قفل">✕</button><b>${esc(G.t||'العيلة')}</b><button id="frf" aria-label="تحديث">↻</button></div>
     ${GL.length>1||FAMAS.length?`<div class="gtabs">${GL.map((x,i)=>`<button data-gi="${i}" aria-pressed="${i===famCur}">${esc(x.t||'العيلة')}</button>`).join('')}${FAMAS.length?'<button id="gnew" class="gadd">＋ جروب</button>':''}</div>`:''}
-    ${adm?`<label class="gpub"><input type="checkbox" id="gpub"><span>👁 الأعضاء يشوفوا نتايج بعض</span></label>`:''}
+    ${adm?`<label class="gpub"><input type="checkbox" id="gpub"><span>👁 الأعضاء يشوفوا نتايج بعض</span></label>`:''}${adm?`<p class="muted nacc" id="nacc" style="text-align:center;margin:6px 0 0;font-size:14px"></p>`:''}
     <div id="fls"><p class="muted" style="text-align:center">بيحمّل…</p></div>
     ${adm?`<div class="famf"><button class="big" id="finv">🔗 ابعت لينك الدعوة لـ «${esc(G.t||'العيلة')}»</button><button class="ghost" id="fadm">🔑 لينكي أنا (لأجهزتي التانية)</button><p class="muted" id="fmsg"></p></div>`:''}`;
   document.body.appendChild(w); document.body.style.overflow='hidden';
@@ -892,6 +892,7 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
   const r=adm?await famApi({op:'view',g:G.g,a:G.a}):await famApi({op:'mview',g:G.g,m:G.m,k:G.k}); const L=w.querySelector('#fls'); if(!L) return;
   if(!r.ok){ if(!adm&&r.err==='private'){ G.p=false; LS.set('fams',FAMS); } L.innerHTML=`<p class="muted" style="text-align:center">${r.err==='nokv'?'مخزن البيانات لسه مش متوصل في Cloudflare.':r.err==='private'?'صاحب الجروب قفل عرض النتايج.':r.err==='auth'||r.err==='nogroup'?'الجروب ده مش موجود.':'مقدرتش أوصل للسيرفر.'}</p>`; return; }
   if(adm&&r.u>=70) kvWarn(r.u);
+  if(adm&&r.na!=null){ const e=w.querySelector('#nacc'); if(e) e.textContent='👤 '+ar(r.na)+' '+(r.na===1?'حساب':r.na>=3&&r.na<=10?'حسابات':'حساب')+' متسجّل في قريب'; }
   if(adm){ if(r.t&&r.t!==G.t){ const A=FAMAS.find(x=>x.g===G.g); if(A){A.t=r.t;LS.set('famadmins',FAMAS)} }
     const cb=w.querySelector('#gpub'); cb.checked=!!r.p; cb.onchange=async()=>{ await famApi({op:'view',g:G.g,a:G.a,pub:cb.checked}); }; }
   if(!r.members.length){ L.innerHTML='<p class="muted" style="text-align:center;margin-top:30px">لسه محدش انضم.<br>ابعت لينك الدعوة 👇</p>'; return; }
@@ -997,7 +998,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 12:20';
+const VER='01.12 – 12:30';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);

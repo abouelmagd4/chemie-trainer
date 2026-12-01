@@ -26,6 +26,8 @@ async function used() { try { const r = await caches.default.match(cKey()); retu
 async function bump(n) { try { await caches.default.put(cKey(), new Response(String(n), { headers: { 'Cache-Control': 'max-age=172800' } })); } catch (e) {} }
 const num = (x, max) => Math.max(0, Math.min(max, Math.floor(+x || 0)));
 
+// Anzahl Konten: Zähler in stat:acct (beim ersten Mal einmalig per list() ermittelt)
+async function acctCount(KV0) { const v = await KV0.get('stat:acct'); if (v != null) return +v || 0; let n = 0, cur; do { const r = await KV0.list({ prefix: 'acct:', cursor: cur }); n += r.keys.length; cur = r.list_complete ? null : r.cursor; } while (cur); return n; }
 export async function onRequestPost(ctx) {
   const KV0 = ctx.env.FAM;
   if (!KV0) return J({ ok: false, err: 'nokv' }, 503);
@@ -66,7 +68,8 @@ export async function onRequestPost(ctx) {
       let id = String(b.id || ''), k = String(b.k || '');
       if (id) { const raw = await KV.get('sy:' + id); if (!raw || JSON.parse(raw).k !== await sha(k)) return J({ ok: false, err: 'auth' }, 403); }
       else { const d = String(b.d || ''); if (d.length > 200000) return J({ ok: false }, 400); id = rnd(10); k = rnd(20); await KV.put('sy:' + id, JSON.stringify({ k: await sha(k), d, t: Date.now() })); }
-      const s = rnd(16); await KV.put(key, JSON.stringify({ s, h: await hash(pw, s), id, k, c: Date.now() }));
+      let n0 = null; try { n0 = await acctCount(KV0); } catch (e) {} const s = rnd(16); await KV.put(key, JSON.stringify({ s, h: await hash(pw, s), id, k, c: Date.now() }));
+      if (n0 != null) await KV.put('stat:acct', String(n0 + 1));
       return J({ ok: true, id, k, u });
     }
     const raw = await KV.get(key);
@@ -122,7 +125,8 @@ export async function onRequestPost(ctx) {
     if (b.t) { G.t = clean(b.t, 30) || G.t; await save(); }
     if (typeof b.pub === 'boolean') { G.pub = b.pub; await save(); }
     if (b.okm && G.m[b.okm]) { G.m[b.okm].ok = true; await save(); }
-    return J({ ok: true, t: G.t || 'العيلة', p: pubOf(G), members: list(G), u: pct() });
+    let na = null; try { na = await acctCount(KV0); } catch (e) {}
+    return J({ ok: true, t: G.t || 'العيلة', p: pubOf(G), members: list(G), u: pct(), na });
   }
   return J({ ok: false }, 400);
 }
