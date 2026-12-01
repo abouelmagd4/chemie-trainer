@@ -31,6 +31,8 @@ export async function onRequestPost(ctx) {
     return J({ ok: true, g: id, a, t });
   }
 
+  if (op === 'xput') { const d = String(b.d || ''); if (!d || d.length > 8000) return J({ ok: false }, 400); const code = rnd(10); await KV.put('xf:' + code, d, { expirationTtl: 3 * 86400 }); return J({ ok: true, code }); }
+  if (op === 'xget') { const c = String(b.code || ''); if (!/^[a-z0-9]{10}$/.test(c)) return J({ ok: false }, 400); const d = await KV.get('xf:' + c); return d ? J({ ok: true, d }) : J({ ok: false, err: 'gone' }, 404); }
   if (!/^[a-z0-9]{10}$/.test(g)) return J({ ok: false }, 400);
   const raw = await KV.get('grp:' + g); if (!raw) return J({ ok: false, err: 'nogroup' }, 404);
   const G = JSON.parse(raw), save = () => KV.put('grp:' + g, JSON.stringify(G));

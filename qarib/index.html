@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>قريب – أذكار ومصحف ومواقيت</title>
 <meta name="theme-color" content="#0f184a">
-<link rel="manifest" href="manifest.json">
+<script>(function(){var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!ios){var l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);}})()</script>
+<meta name="apple-mobile-web-app-title" content="قريب">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -817,6 +818,7 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
   L.querySelectorAll('.fdel').forEach(b=>b.onclick=async()=>{ if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='متأكد؟'; return; } await famApi({op:'view',g:G.g,a:G.a,del:b.dataset.d}); famView(); });
 }
 async function famRoute(){ const q=new URLSearchParams(location.search); let hit=false;
+  if(q.has('r')&&isStandalone()){ hit=true; const c=q.get('r'); if(/^[a-z0-9]{10}$/.test(c)){ xferRestore(c).then(ch=>{ if(ch){ render(); setTimeout(famSoon,800); } }); } }
   if(q.has('restore')){ hit=true; if(restoreFrom(q.get('restore'))){ render(); setTimeout(famSoon,800); } }
   if(q.has('mosque')){ hit=true; const c=CAL_MOSQUES[q.get('mosque')]; if(c){ mosque={slug:c.slug,name:c.name}; LS.set('mosque',mosque); mdata=null; loadMosque(true).then(()=>{ msqSave(mosque); render(); }); } }
   if(q.has('j')){ hit=true; const g=q.get('j'); if(/^[a-z0-9]{10}$/.test(g)) setTimeout(()=>famJoin(g),300); }
@@ -828,8 +830,16 @@ const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- iPhone: Daten in die installierte App mitnehmen ---------- */
 const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
-function updManifest(){ try{ const d={}; if(FAMS.length) d.f=FAMS; if(FAMAS.length) d.a=FAMAS; if(MSQ.length>1||(MSQ[0]&&MSQ[0].slug!==DEF_MOSQUE.slug)) d.ms=MSQ; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) d.m=mosque;
+function updManifest(){ setTimeout(iosInstallPrep,0); try{ const d={}; if(FAMS.length) d.f=FAMS; if(FAMAS.length) d.a=FAMAS; if(MSQ.length>1||(MSQ[0]&&MSQ[0].slug!==DEF_MOSQUE.slug)) d.ms=MSQ; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) d.m=mosque;
   const l=document.querySelector('link[rel=manifest]'); if(!l) return; l.href=Object.keys(d).length?'/api/manifest?s='+b64u.enc(JSON.stringify(d)):'manifest.json'; }catch(e){} }
+function xferPayload(){ const d={}; if(FAMS.length) d.f=FAMS; if(FAMAS.length) d.a=FAMAS; if(MSQ.length>1||(MSQ[0]&&MSQ[0].slug!==DEF_MOSQUE.slug)) d.ms=MSQ; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) d.m=mosque; return Object.keys(d).length?JSON.stringify(d):''; }
+let xferBusy=false;
+async function iosInstallPrep(){ if(!isIOS()||isStandalone()||xferBusy) return; const pl=xferPayload();
+  if(!pl){ if(/[?&]r=/.test(location.search)) history.replaceState(null,'',location.pathname); return; }
+  let X=LS.get('xfer',null); const h=pl.length+':'+[...pl].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,0);
+  if(!X||X.h!==h||Date.now()-X.t>2*86400000){ xferBusy=true; const r=await famApi({op:'xput',d:pl}); xferBusy=false; if(!r.ok) return; X={h,code:r.code,t:Date.now()}; LS.set('xfer',X); }
+  const want='?r='+X.code; if(location.search!==want) history.replaceState(null,'',location.pathname+want); }
+async function xferRestore(code){ const r=await famApi({op:'xget',code}); if(!r.ok) return false; return restoreFrom(b64u.enc(r.d)); }
 function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d=JSON.parse(b64u.dec(tok)); let ch=false;
   (d.f||[]).forEach(x=>{ if(x&&x.g&&x.m&&x.k&&!FAMS.some(y=>y.g===x.g)){ FAMS.push(x); ch=true; } }); LS.set('fams',FAMS);
   (d.a||[]).forEach(x=>{ if(x&&x.g&&x.a&&!FAMAS.some(y=>y.g===x.g)){ FAMAS.push(x); ch=true; } }); LS.set('famadmins',FAMAS);
@@ -838,7 +848,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 11:10';
+const VER='01.12 – 11:40';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
