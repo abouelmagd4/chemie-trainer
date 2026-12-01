@@ -287,6 +287,7 @@ const PT=(lat,lng,date)=>{const R=Math.PI/180,s=x=>Math.sin(x*R),c=x=>Math.cos(x
 const toH=x=>{const m=String(x||'').match(/(\d{1,2}):(\d{2})/);return m?+m[1]+(+m[2])/60:NaN};
 const hm=h=>{if(!isFinite(h))return '–';const m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const DEF_MOSQUE={slug:'omar-witten',name:'مسجد عمر بن الخطاب – Witten'};
+const CAL_MOSQUES={'aachen-bilal':{slug:'cal:aachen-bilal',name:'Bilal Moschee Aachen',re:/izaachen|bilal.*aachen|aachen.*bilal/i}};
 let loc=LS.get('loc',{lat:51.4818,lng:7.2162,name:'Bochum'});
 let mosque=LS.get('mosque',DEF_MOSQUE);
 let MSQ=LS.get('mosques',null); if(!Array.isArray(MSQ)){ MSQ=[DEF_MOSQUE]; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) MSQ.push({slug:mosque.slug,name:mosque.name}); LS.set('mosques',MSQ); }
@@ -295,12 +296,13 @@ let mdata=LS.get('mdata',null);
 async function loadMosque(force){
   if(!mosque){mdata=null;return}
   if(!force&&mdata&&mdata.slug===mosque.slug&&mdata.fetched===today()) return;
-  try{const r=await fetch('/api/mawaqit?slug='+encodeURIComponent(mosque.slug),{cache:'no-store'});const j=await r.json();
+  try{const r=await fetch(mosque.slug.startsWith('cal:')?'/cal/'+mosque.slug.slice(4)+'.json':'/api/mawaqit?slug='+encodeURIComponent(mosque.slug),{cache:'no-store'});const j=await r.json();
     if(j&&j.ok){j.slug=mosque.slug;j.fetched=today();mdata=j;LS.set('mdata',j);if(j.name&&mosque.name===mosque.slug){mosque.name=j.name;LS.set('mosque',mosque)}msqSave(mosque);render()}}catch(e){}
 }
+function berlinSummer(d){ try{ return /GMT\+2|CEST|MESZ/.test(d.toLocaleString('en-US',{timeZone:'Europe/Berlin',timeZoneName:'short'})); }catch(e){ const m=d.getMonth(); return m>3&&m<9; } }
 function times(d){ d=d||new Date();
   if(mosque&&mdata&&mdata.slug===mosque.slug){
-    try{ if(mdata.calendar){const e=mdata.calendar[d.getMonth()]&&mdata.calendar[d.getMonth()][String(d.getDate())]; if(e&&e.length>=6){const v=e.map(toH); if(v.every(isFinite)) return {fajr:v[0],sunrise:v[1],dhuhr:v[2],asr:v[3],maghrib:v[4],isha:v[5],src:mosque.name}}}
+    try{ if(mdata.calendar){const e=mdata.calendar[d.getMonth()]&&mdata.calendar[d.getMonth()][String(d.getDate())]; if(e&&e.length>=6){const sh=mdata.dst==='eu'&&berlinSummer(d)?1:0, v=e.map(x=>toH(x)+sh); if(v.every(isFinite)) return {fajr:v[0],sunrise:v[1],dhuhr:v[2],asr:v[3],maghrib:v[4],isha:v[5],src:mosque.name}}}
       if(mdata.times&&mdata.fetched===dk(d)){const v=mdata.times.map(toH); if(v.length>=5&&v.every(isFinite)) return {fajr:v[0],sunrise:toH(mdata.shuruq),dhuhr:v[1],asr:v[2],maghrib:v[3],isha:v[4],src:mosque.name}} }catch(e){}
   }
   return Object.assign(PT(loc.lat,loc.lng,d),{src:'محسوب لـ '+loc.name});
@@ -658,7 +660,8 @@ function vMasjid(){
   document.getElementById('fn').onclick=findNear;
   app.querySelectorAll('[data-pick]').forEach(el=>el.onclick=e=>{ if(e.target.closest('a')) return; pickNear(near[+el.dataset.pick]); });
   document.getElementById('ms').onclick=async()=>{ const v=document.getElementById('ml').value.trim(); const mi=v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?id\/(\d{1,8})/i), m=mi?[null,'id/'+mi[1]]:(v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?(?:m\/)?([a-z0-9-]+)/i)||v.match(/^([a-z0-9-]{2,})$/i));
-    const mm=document.getElementById('mm'); if(!m){mm.textContent='اللينك مش واضح. لازم يبقى من mawaqit.net';return}
+    const mm=document.getElementById('mm'); const cm=Object.values(CAL_MOSQUES).find(c=>c.re.test(v)); if(cm){ mosque={slug:cm.slug,name:cm.name}; LS.set('mosque',mosque); mm.textContent='بيتحمّل…'; mdata=null; await loadMosque(true); vMasjid(); return; }
+    if(!m){mm.textContent='اللينك مش واضح. لازم يبقى من mawaqit.net أو مسجد عندنا جدوله.';return}
     mosque={slug:m[1].toLowerCase(),name:m[1].toLowerCase()}; LS.set('mosque',mosque); mm.textContent='بيتحمّل…'; mdata=null; await loadMosque(true); if(!mdata) document.getElementById('mm')&&(document.getElementById('mm').textContent='مقدرتش أجيب مواقيت المسجد ده. اتأكد من اللينك.'); };
   app.querySelectorAll('[data-ms]').forEach(el=>el.onclick=async e=>{ if(e.target.closest('.msqx')) return; const x=MSQ[+el.dataset.ms]; if(!x||(mosque&&mosque.slug===x.slug)) return; vib(10); mosque={slug:x.slug,name:x.name}; LS.set('mosque',mosque); mdata=null; nearMsg=''; document.getElementById('mm').textContent='بيتحمّل…'; await loadMosque(true); vMasjid(); if(!mdata) document.getElementById('mm').textContent='مقدرتش أجيب مواقيت المسجد ده دلوقتي.'; });
   app.querySelectorAll('.msqx').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const i=+b.dataset.mx, x=MSQ[i]; if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='احذف؟'; b.classList.add('sure'); return; } MSQ.splice(i,1); LS.set('mosques',MSQ); if(mosque&&x&&mosque.slug===x.slug){ mosque=null; LS.set('mosque',null); mdata=null; } vMasjid(); });
@@ -767,6 +770,7 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
   L.querySelectorAll('.fdel').forEach(b=>b.onclick=async()=>{ if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='متأكد؟'; return; } await famApi({op:'view',g:G.g,a:G.a,del:b.dataset.d}); famView(); });
 }
 async function famRoute(){ const q=new URLSearchParams(location.search); let hit=false;
+  if(q.has('mosque')){ hit=true; const c=CAL_MOSQUES[q.get('mosque')]; if(c){ mosque={slug:c.slug,name:c.name}; LS.set('mosque',mosque); mdata=null; loadMosque(true).then(()=>{ msqSave(mosque); render(); }); } }
   if(q.has('j')){ hit=true; const g=q.get('j'); if(/^[a-z0-9]{10}$/.test(g)) setTimeout(()=>famJoin(g),300); }
   if(q.has('fa')){ hit=true; String(q.get('fa')).split('~').forEach(p=>{ const [g,a]=p.split('.'); if(g&&a&&!FAMAS.some(x=>x.g===g)) FAMAS.push({g,a,t:''}); }); LS.set('famadmins',FAMAS); render(); setTimeout(famView,300); }
   if(q.has('famnew')){ hit=true; if(!FAMAS.length){ const r=await famCreate('العيلة'); if(!r.ok){ alert(r.err==='nokv'?'مخزن البيانات (KV) لسه مش متوصل في Cloudflare.':'مقدرتش أعمل الجروب.'); } } if(FAMAS.length){ render(); setTimeout(famView,300); } }
@@ -775,7 +779,7 @@ const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 10:05';
+const VER='01.12 – 10:20';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
