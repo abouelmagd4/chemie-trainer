@@ -949,7 +949,7 @@ setInterval(()=>{ const el=document.getElementById('prn'); if(!el) return; const
 function drSem(){ const st=new Date(2026,9,1), n=new Date(); let k=(n.getFullYear()-st.getFullYear())*2+(n.getMonth()>=9?1:n.getMonth()>=3?0:-1)-(st.getMonth()>=9?1:0); return Math.max(1,Math.min(12,k+1)); }
 function drBar(){ const s=drSem(), pct=Math.round(s/12*100), ph=s<=4?'Vorklinik':s<=10?'Klinik':'Praktisches Jahr';
   const segs=Array.from({length:12},(_,i)=>`<i class="${i<s?'on':''}" style="animation-delay:${i*60}ms"></i>`).join('');
-  return `<div class="drw" role="img" aria-label="Weg zum Dr.: Semester ${s} von 12, ${pct} Prozent"><div class="dr-r"><span class="dr-l">Weg zum <b>Dr.</b></span><span class="dr-p">${pct} %</span></div><div class="dr-t">${segs}<span class="dr-d" style="left:calc(${s/12*100}% - 7px)"></span></div><div class="dr-m"><span style="left:0">Start</span><span style="left:33.3%">Physikum</span><span style="left:100%">Approbation</span></div><div class="dr-s">Semester ${s} von 12 · ${ph}</div></div>`; }
+  return `<div class="drw" role="img" aria-label="Weg zum Arzt: Semester ${s} von 12, ${pct} Prozent"><div class="dr-r"><span class="dr-l">Weg zum <b>Arzt</b></span><span class="dr-p">${pct} %</span></div><div class="dr-t">${segs}<span class="dr-d" style="left:calc(${s/12*100}% - 7px)"></span></div><div class="dr-m"><span style="left:0">Start</span><span style="left:33.3%">Physikum</span><span style="left:100%">Approbation</span></div><div class="dr-s">Semester ${s} von 12 · ${ph}</div></div>`; }
 function countdown(){
   const all=FA.filter(f=>exD(f)).sort((a,b)=>exD(a)-exD(b));
   const ex=all.filter(f=>daysTo(exD(f))>=0); if(!ex.length) return '';
