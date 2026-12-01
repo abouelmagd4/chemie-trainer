@@ -241,6 +241,10 @@ html.dk .hf{color:#f7d58f!important}
 .fmc.top1{border-color:#f2b544;background:linear-gradient(140deg,#3a3a1b 0%,#24357f 45%,#2f4396)}
 .badn{display:block;font-size:12.5px;color:#ffb4a8;font-weight:400}.fmc:has(.badn){opacity:.7}
 .fok{border:0;background:rgba(63,207,134,.18);color:#3fcf86;border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.mq{cursor:pointer;border-radius:14px;padding:10px 8px!important;transition:background .15s}.mq:active{background:rgba(242,181,68,.12)}
+.mq.on{background:rgba(242,181,68,.12);box-shadow:inset -3px 0 0 #f2b544}
+.mqa{display:flex;align-items:center;gap:10px;flex:none}.mqa a{font-size:24px;text-decoration:none;line-height:1}
+.mqp{font-size:14px;border:1px solid rgba(242,181,68,.6);color:var(--gold);border-radius:999px;padding:3px 12px;white-space:nowrap}.mq.on .mqp{background:var(--gold);color:#1b2a6b;font-weight:700}
 </style>
 </head>
 <body>
@@ -618,6 +622,15 @@ async function findNear(){
     vMasjid();
   },()=>{nearMsg='محتاج تسمح بالموقع (Standort) علشان أعرف أقرب مسجد.';vMasjid()},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
 }
+const tfetch=(u,o,ms)=>{ const ac=new AbortController(); const t=setTimeout(()=>ac.abort(),ms); return fetch(u,{...(o||{}),signal:ac.signal}).finally(()=>clearTimeout(t)); };
+async function pickNear(m){ if(!m) return; vib(10); nearMsg=`بدوّر على مواقيت «${m.name}» على Mawaqit…`; vMasjid();
+  let j=null; try{ j=await (await tfetch(`/api/mfind?lat=${m.lat}&lng=${m.lng}&name=${encodeURIComponent(m.name)}`,null,16000)).json(); }catch(e){}
+  if(j&&j.ok&&j.slug){ const old=mosque; mosque={slug:j.slug,name:j.name||m.name,from:m.lat+','+m.lng}; LS.set('mosque',mosque); mdata=null; await loadMosque(true);
+    if(mdata){ nearMsg=`✓ المواقيت دلوقتي من «${mosque.name}» على Mawaqit، وهتتحدّث لوحدها كل يوم.`; vMasjid(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+    mosque=old; LS.set('mosque',mosque); }
+  mosque=null; LS.set('mosque',null); mdata=null; loc={lat:m.lat,lng:m.lng,name:m.name}; LS.set('loc',loc);
+  nearMsg=`«${m.name}» مش لاقيه على Mawaqit، فالمواقيت بقت محسوبة لمكانه. ولو المسجد ليه صفحة على Mawaqit، الصق لينكها تحت.`; vMasjid(); window.scrollTo({top:0,behavior:'smooth'}); }
+
 function vMasjid(){
   const T=times();
   app.innerHTML=`<header class="top"><h1>المسجد</h1><p class="ay">«صلاة الجماعة تفضل صلاة الفذ بسبع وعشرين درجة» – متفق عليه</p></header>
@@ -627,7 +640,7 @@ function vMasjid(){
     <div class="card"><div class="lbl">📍 أقرب مساجد ليك</div>
       <button class="big" id="fn" style="width:100%;margin:6px 0">حدد موقعي</button>
       ${nearMsg?`<p class="muted">${esc(nearMsg)}</p>`:''}
-      ${near?near.map(m=>`<div class="mq"><div><b>${esc(m.name)}</b><br><small><span class="num">${m.d.toFixed(1)}</span> كم${m.city?' · '+esc(m.city):''}</small></div><a href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank" rel="noopener">🧭 الطريق</a></div>`).join(''):''}
+      ${near?`<p class="muted" style="margin:2px 0 6px">دوس على المسجد علشان تاخد مواقيته 👇</p>`+near.map((m,i)=>{ const on=(mosque&&mosque.from===m.lat+','+m.lng)||(!mosque&&loc.lat===m.lat&&loc.lng===m.lng); return `<div class="mq${on?' on':''}" data-pick="${i}" role="button"><div><b>${esc(m.name)}</b><br><small><span class="num">${m.d.toFixed(1)}</span> كم${m.city?' · '+esc(m.city):''}</small></div><div class="mqa">${on?'<span class="mqp">✓ مختار</span>':'<span class="mqp">اختار</span>'}<a href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank" rel="noopener" aria-label="الطريق على الخريطة">🗺️</a></div></div>`; }).join(''):''}
       <p class="muted" style="margin:8px 0 0">${loc.name==='موقعك'&&!mosque?'المواقيت دلوقتي محسوبة على موقعك.':''}</p></div>
     <div class="card"><div class="lbl">🔗 اربط مواقيت مسجدك (Mawaqit)</div>
       <p class="muted" style="margin:4px 0 8px">لو مسجدك على mawaqit.net، الصق لينك صفحته هنا والمواقيت هتمشي على مواعيده وتتحدث كل يوم.</p>
@@ -636,6 +649,7 @@ function vMasjid(){
       <p class="muted" id="mm" style="margin:8px 0 0"></p></div>
   </div>`;
   document.getElementById('fn').onclick=findNear;
+  app.querySelectorAll('[data-pick]').forEach(el=>el.onclick=e=>{ if(e.target.closest('a')) return; pickNear(near[+el.dataset.pick]); });
   document.getElementById('ms').onclick=async()=>{ const v=document.getElementById('ml').value.trim(); const mi=v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?id\/(\d{1,8})/i), m=mi?[null,'id/'+mi[1]]:(v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?(?:m\/)?([a-z0-9-]+)/i)||v.match(/^([a-z0-9-]{2,})$/i));
     const mm=document.getElementById('mm'); if(!m){mm.textContent='اللينك مش واضح. لازم يبقى من mawaqit.net';return}
     mosque={slug:m[1].toLowerCase(),name:m[1].toLowerCase()}; LS.set('mosque',mosque); mm.textContent='بيتحمّل…'; mdata=null; await loadMosque(true); if(!mdata) document.getElementById('mm')&&(document.getElementById('mm').textContent='مقدرتش أجيب مواقيت المسجد ده. اتأكد من اللينك.'); };
@@ -753,7 +767,7 @@ const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 09:35';
+const VER='01.12 – 09:50';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
