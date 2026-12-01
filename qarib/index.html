@@ -291,7 +291,7 @@ const CAL_MOSQUES={'aachen-bilal':{slug:'cal:aachen-bilal',name:'Bilal Moschee A
 let loc=LS.get('loc',{lat:51.4818,lng:7.2162,name:'Bochum'});
 let mosque=LS.get('mosque',DEF_MOSQUE);
 let MSQ=LS.get('mosques',null); if(!Array.isArray(MSQ)){ MSQ=[DEF_MOSQUE]; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) MSQ.push({slug:mosque.slug,name:mosque.name}); LS.set('mosques',MSQ); }
-function msqSave(m){ if(!m||!m.slug) return; const i=MSQ.findIndex(x=>x.slug===m.slug); if(i<0) MSQ.push({slug:m.slug,name:m.name}); else if(m.name&&m.name!==m.slug) MSQ[i].name=m.name; LS.set('mosques',MSQ); }
+function msqSave(m){ if(!m||!m.slug) return; const i=MSQ.findIndex(x=>x.slug===m.slug); if(i<0) MSQ.push({slug:m.slug,name:m.name}); else if(m.name&&m.name!==m.slug) MSQ[i].name=m.name; LS.set('mosques',MSQ); if(typeof updManifest==='function') updManifest(); }
 let mdata=LS.get('mdata',null);
 async function loadMosque(force){
   if(!mosque){mdata=null;return}
@@ -713,7 +713,7 @@ async function famJoin(g){
   w.querySelector('#fx').onclick=()=>w.remove();
   w.querySelector('#fj').onclick=async()=>{ const n=inp.value.trim().replace(/\s+/g,' '); const ne=nameErr(n,!/عيل/.test(T)); if(ne){ w.querySelector('#fe').textContent=ne; inp.focus(); return; } const b=w.querySelector('#fj'); b.disabled=true; b.textContent='لحظة…';
     const r=await famApi({op:'join',g,name:n}); if(!r.ok){ b.disabled=false; b.textContent='انضم'; w.querySelector('#fe').textContent=r.err==='name'?r.msg:'مقدرتش أوصل للسيرفر. جرّب تاني.'; return; }
-    FAMS.push({g,m:r.m,k:r.k,n,t:T,p:!!r.p}); LS.set('fams',FAMS); render(); famPush(); w.querySelector('.famj').innerHTML=`<div style="font-size:40px">🤍</div><b>${/العيلة|عيلة/.test(T)?'بحبك يا '+esc(n)+' 🤍':'أحبك في الله يا '+esc(n)+' 🤍'}</b><p style="font-size:22px;margin:6px 0 16px">${isFem(n)?'نوّرتي الجروب ✨':'نوّرت الجروب ✨'}</p>${r.p?'<p class="muted" style="margin:-6px 0 14px">الترتيب هتلاقيه من زرار 🤝 فوق في صفحة «اليوم».</p>':''}<button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`; }; }
+    FAMS.push({g,m:r.m,k:r.k,n,t:T,p:!!r.p}); LS.set('fams',FAMS); updManifest(); render(); famPush(); w.querySelector('.famj').innerHTML=`<div style="font-size:40px">🤍</div><b>${/العيلة|عيلة/.test(T)?'بحبك يا '+esc(n)+' 🤍':'أحبك في الله يا '+esc(n)+' 🤍'}</b><p style="font-size:22px;margin:6px 0 16px">${isFem(n)?'نوّرتي الجروب ✨':'نوّرت الجروب ✨'}</p>${r.p?'<p class="muted" style="margin:-6px 0 14px">الترتيب هتلاقيه من زرار 🤝 فوق في صفحة «اليوم».</p>':''}<button class="big" style="width:100%" onclick="this.closest('.nudge').remove()">تمام</button>`; }; }
 const ago=t=>{ if(!t) return 'لسه'; const m=Math.round((Date.now()-t)/6e4); return m<2?'دلوقتي':m<60?`من ${ar(m)} دقيقة`:m<1440?`من ${ar(Math.round(m/60))} ساعة`:`من ${ar(Math.round(m/1440))} يوم`; };
 const BADN=/^(عمك|عمكم|عمكو|عمكوا|ابوك|أبوك|ابوكم|أبوكم|خالك|جدك|الزعيم|الباشا|باشا|البرنس|برنس|الملك|الكبير|كبيركم|المعلم|معلمك|حبيبك|حبيبكم|اسطورة|أسطورة|الاسطورة|الأسطورة|مجهول|مش مهم|مش هقول|اي حاجة|أي حاجة|اي حاجه|أي حاجه|اي اسم|أي اسم|انا|أنا|انت|أنت|هو|حد|ولا حد|محدش|لا احد|لا أحد|تست|تجربة|تجربه|اسم|الاسم|ههه+|هههه+|لول|test|testing|admin|user|name|anonymous|anon|unknown|nobody|asdf|qwerty|lol|xxx|abc)$/i;
 function nameErr(n,full){ const x=String(n||'').trim().replace(/\s+/g,' ');
@@ -725,7 +725,7 @@ function nameErr(n,full){ const x=String(n||'').trim().replace(/\s+/g,' ');
   return ''; }
 const FAM_NAMES=['العيلة','المتحابون في الله','أصدقاء كلاوستال'];
 const isFem=n=>{ const x=String(n).trim().replace(/^يا\s+/,''); return /^(ماما|مامي|ماما\s.*|أمي|امي|أمى|امى|تيتة|تيته|تيتا|جدتي|جدتى|ستي|ريم|أختي|اختي|أختى|اختى|خالتو|خالتي|عمتو|عمتي|بنتي|مراتي|حبيبتي)$/.test(x)||/[ةه]$/.test(x)&&!/^(طه|الله|عبدالله)$/.test(x)||/^(مريم|ريم|نور|سارة|هند|زينب|مي|ملك|جنى|سلمى|ليلى|هدى|منى|علياء|أسماء|شيماء|دعاء|آلاء|إسراء|رحاب|إيمان|ايمان|ياسمين|نسرين|شيرين|رنا|دينا|لينا|هالة|أمل|غادة)$/.test(x); };
-async function famCreate(t){ const r=await famApi({op:'create',t}); if(!r.ok) return r; FAMAS.push({g:r.g,a:r.a,t:r.t}); LS.set('famadmins',FAMAS); famCur=FAMAS.length-1; return r; }
+async function famCreate(t){ const r=await famApi({op:'create',t}); if(!r.ok) return r; FAMAS.push({g:r.g,a:r.a,t:r.t}); LS.set('famadmins',FAMAS); updManifest(); famCur=FAMAS.length-1; return r; }
 function famNew(){ const used=FAMAS.map(x=>x.t), sug=FAM_NAMES.filter(x=>!used.includes(x));
   const w=famSheet(`<div style="font-size:36px">➕</div><b>جروب جديد</b><p>اختار اسم، أو اكتب اسم من عندك.</p>
     <div class="chips" style="margin-bottom:10px">${sug.map(x=>`<button data-n="${esc(x)}">${esc(x)}</button>`).join('')}</div>
@@ -770,16 +770,28 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
   L.querySelectorAll('.fdel').forEach(b=>b.onclick=async()=>{ if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='متأكد؟'; return; } await famApi({op:'view',g:G.g,a:G.a,del:b.dataset.d}); famView(); });
 }
 async function famRoute(){ const q=new URLSearchParams(location.search); let hit=false;
+  if(q.has('restore')){ hit=true; if(restoreFrom(q.get('restore'))){ render(); setTimeout(famSoon,800); } }
   if(q.has('mosque')){ hit=true; const c=CAL_MOSQUES[q.get('mosque')]; if(c){ mosque={slug:c.slug,name:c.name}; LS.set('mosque',mosque); mdata=null; loadMosque(true).then(()=>{ msqSave(mosque); render(); }); } }
   if(q.has('j')){ hit=true; const g=q.get('j'); if(/^[a-z0-9]{10}$/.test(g)) setTimeout(()=>famJoin(g),300); }
   if(q.has('fa')){ hit=true; String(q.get('fa')).split('~').forEach(p=>{ const [g,a]=p.split('.'); if(g&&a&&!FAMAS.some(x=>x.g===g)) FAMAS.push({g,a,t:''}); }); LS.set('famadmins',FAMAS); render(); setTimeout(famView,300); }
   if(q.has('famnew')){ hit=true; if(!FAMAS.length){ const r=await famCreate('العيلة'); if(!r.ok){ alert(r.err==='nokv'?'مخزن البيانات (KV) لسه مش متوصل في Cloudflare.':'مقدرتش أعمل الجروب.'); } } if(FAMAS.length){ render(); setTimeout(famView,300); } }
-  if(hit) history.replaceState(null,'',location.pathname); }
+  if(hit) history.replaceState(null,'',location.pathname); updManifest(); }
 const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
+/* ---------- iPhone: Daten in die installierte App mitnehmen ---------- */
+const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
+function updManifest(){ try{ const d={}; if(FAMS.length) d.f=FAMS; if(FAMAS.length) d.a=FAMAS; if(MSQ.length>1||(MSQ[0]&&MSQ[0].slug!==DEF_MOSQUE.slug)) d.ms=MSQ; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) d.m=mosque;
+  const l=document.querySelector('link[rel=manifest]'); if(!l) return; l.href=Object.keys(d).length?'/api/manifest?s='+b64u.enc(JSON.stringify(d)):'manifest.json'; }catch(e){} }
+function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d=JSON.parse(b64u.dec(tok)); let ch=false;
+  (d.f||[]).forEach(x=>{ if(x&&x.g&&x.m&&x.k&&!FAMS.some(y=>y.g===x.g)){ FAMS.push(x); ch=true; } }); LS.set('fams',FAMS);
+  (d.a||[]).forEach(x=>{ if(x&&x.g&&x.a&&!FAMAS.some(y=>y.g===x.g)){ FAMAS.push(x); ch=true; } }); LS.set('famadmins',FAMAS);
+  (d.ms||[]).forEach(x=>{ if(x&&x.slug&&!MSQ.some(y=>y.slug===x.slug)){ MSQ.push(x); ch=true; } }); LS.set('mosques',MSQ);
+  if(d.m&&d.m.slug&&(!mosque||mosque.slug===DEF_MOSQUE.slug)){ mosque=d.m; LS.set('mosque',mosque); mdata=null; loadMosque(true); ch=true; }
+  LS.set('rst',tok); return ch; }catch(e){ return false; } }
+
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 10:30';
+const VER='01.12 – 10:45';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
