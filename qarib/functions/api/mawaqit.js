@@ -2,9 +2,9 @@
 
 export async function onRequestGet(ctx){
   const slug=(new URL(ctx.request.url).searchParams.get('slug')||'omar-witten').toLowerCase();
-  if(!/^[a-z0-9-]{2,120}$/.test(slug)) return new Response('{"ok":false}',{status:400,headers:{'Content-Type':'application/json'}});
+  if(!/^[a-z0-9-]{2,120}$/.test(slug)&&!/^id\/\d{1,8}$/.test(slug)) return new Response('{"ok":false}',{status:400,headers:{'Content-Type':'application/json'}});
   const SRC='https://mawaqit.net/de/'+slug;
-  const cache=caches.default, key=new Request('https://cache.local/mawaqit-'+slug);
+  const cache=caches.default, key=new Request('https://cache.local/mawaqit-'+slug.replace('/','-'));
   let hit=await cache.match(key); if(hit) return hit;
   let out={ok:false};
   try{

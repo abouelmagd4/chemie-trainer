@@ -24,7 +24,7 @@ export async function onRequestGet(ctx) {
   let last = '';
   for (const m of MIRRORS) {
     try {
-      const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 12000);
+      const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 7000);
       const res = await fetch(m, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'qarib.pages.dev (mosque finder)' }, signal: ac.signal });
       clearTimeout(t);
       if (!res.ok) { last = m + ' ' + res.status; continue; }

@@ -605,10 +605,11 @@ async function findNear(){
   nearMsg='بدوّر على موقعك…'; vMasjid();
   navigator.geolocation.getCurrentPosition(async p=>{
     const lat=p.coords.latitude,lng=p.coords.longitude; loc={lat,lng,name:'موقعك'}; LS.set('loc',loc); nearMsg='بدوّر على المساجد اللي جنبك…'; vMasjid();
-    const get=async r=>{ try{ const j=await (await fetch(`/api/near?lat=${lat}&lng=${lng}&r=${r}`)).json(); if(j.ok) return j.mosques; }catch(e){}
+    const tf=(u,o,ms)=>{ const ac=new AbortController(); const t=setTimeout(()=>ac.abort(),ms); return fetch(u,{...(o||{}),signal:ac.signal}).finally(()=>clearTimeout(t)); };
+    const get=async r=>{ try{ const j=await (await tf(`/api/near?lat=${lat}&lng=${lng}&r=${r}`,null,32000)).json(); if(j.ok) return j.mosques; }catch(e){}
         const sel=`["amenity"="place_of_worship"]["religion"="muslim"](around:${r},${lat},${lng})`, q=`[out:json][timeout:20];(node${sel};way${sel};relation${sel};);out center 60;`;
         for(const m of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter']){
-          try{ const j=await (await fetch(m,{method:'POST',body:'data='+encodeURIComponent(q)})).json(); return j.elements.map(e=>{const g=e.tags||{};return{name:g['name:ar']||g.name||'',city:g['addr:city']||'',lat:e.lat??(e.center&&e.center.lat),lng:e.lon??(e.center&&e.center.lon)}}).filter(x=>x.lat!=null); }catch(e){} }
+          try{ const j=await (await tf(m,{method:'POST',body:'data='+encodeURIComponent(q)},10000)).json(); return j.elements.map(e=>{const g=e.tags||{};return{name:g['name:ar']||g.name||'',city:g['addr:city']||'',lat:e.lat??(e.center&&e.center.lat),lng:e.lon??(e.center&&e.center.lon)}}).filter(x=>x.lat!=null); }catch(e){} }
         return null; };
     let L=await get(15000), wide=false; if(L&&!L.length){ nearMsg='ملقتش في 15 كم، بدوّر أبعد…'; vMasjid(); L=await get(40000); wide=true; }
     if(L==null) nearMsg='مقدرتش أجيب المساجد دلوقتي. جرّب تاني كمان شوية.';
@@ -630,12 +631,12 @@ function vMasjid(){
       <p class="muted" style="margin:8px 0 0">${loc.name==='موقعك'&&!mosque?'المواقيت دلوقتي محسوبة على موقعك.':''}</p></div>
     <div class="card"><div class="lbl">🔗 اربط مواقيت مسجدك (Mawaqit)</div>
       <p class="muted" style="margin:4px 0 8px">لو مسجدك على mawaqit.net، الصق لينك صفحته هنا والمواقيت هتمشي على مواعيده وتتحدث كل يوم.</p>
-      <input class="inp" id="ml" placeholder="https://mawaqit.net/de/omar-witten" value="${mosque?'https://mawaqit.net/de/'+esc(mosque.slug):''}">
+      <input class="inp" id="ml" placeholder="https://mawaqit.net/de/omar-witten" value="${mosque?'https://mawaqit.net/ar/'+esc(mosque.slug):''}">
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="big" id="ms">ربط</button><button class="ghost" id="md">مسجد عمر – Witten</button>${mosque?'<button class="ghost" id="mx">من غير مسجد (حساب)</button>':''}</div>
       <p class="muted" id="mm" style="margin:8px 0 0"></p></div>
   </div>`;
   document.getElementById('fn').onclick=findNear;
-  document.getElementById('ms').onclick=async()=>{ const v=document.getElementById('ml').value.trim(); const m=v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?(?:m\/)?([a-z0-9-]+)/i)||v.match(/^([a-z0-9-]{2,})$/i);
+  document.getElementById('ms').onclick=async()=>{ const v=document.getElementById('ml').value.trim(); const mi=v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?id\/(\d{1,8})/i), m=mi?[null,'id/'+mi[1]]:(v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?(?:m\/)?([a-z0-9-]+)/i)||v.match(/^([a-z0-9-]{2,})$/i));
     const mm=document.getElementById('mm'); if(!m){mm.textContent='اللينك مش واضح. لازم يبقى من mawaqit.net';return}
     mosque={slug:m[1].toLowerCase(),name:m[1].toLowerCase()}; LS.set('mosque',mosque); mm.textContent='بيتحمّل…'; mdata=null; await loadMosque(true); if(!mdata) document.getElementById('mm')&&(document.getElementById('mm').textContent='مقدرتش أجيب مواقيت المسجد ده. اتأكد من اللينك.'); };
   document.getElementById('md').onclick=async()=>{mosque=DEF_MOSQUE;LS.set('mosque',mosque);mdata=null;await loadMosque(true);vMasjid()};
@@ -752,7 +753,7 @@ const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 08:40';
+const VER='01.12 – 09:35';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
