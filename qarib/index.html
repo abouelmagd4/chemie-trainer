@@ -406,8 +406,17 @@ function vAdhkar(){
 
 /* ---------- Fokus-Modus: zählen per Stimme oder blind tippen ---------- */
 const arN=t=>String(t||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^ء-ي ]/g,' ').replace(/\s+/g,' ').trim();
-const STOPW=new Set(['الله','من','في','على','لا','ما','عن','الي','الا','اللهم','انت','انا','هو','بك','لك','به','له','و','يا','ان','اني','كل','ولا']);
+const STOPW=new Set(['الله','من','في','على','لا','ما','عن','الي','الا','اللهم','انت','انا','هو','بك','لك','به','له','و','يا','ان','اني','كل','ولا','علي']);
 function anchorOf(t){ const all=arN(t).replace(/^بسم الله الرحمن الرحيم /,'').split(' ').map(x=>x.replace(/^(و|ف)(?=..)/,'')); const cnt={}; all.forEach(x=>cnt[x]=(cnt[x]||0)+1); const c=all.slice(0,12).filter(x=>x.length>2&&!STOPW.has(x)&&cnt[x]===1); return c.sort((a,b)=>b.length-a.length)[0]||all.find(x=>cnt[x]===1&&x.length>2)||all[0]||''; }
+const lev=(a,b)=>{ if(Math.abs(a.length-b.length)>1) return 9; const d=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[b.length]; };
+const KEYX={'محمد':['سيدنا','النبي','صلي','صل','صلوا'],'اكبر':['كبر','اكبار'],'سبحان':['سبحانه','سبحانك'],'استغفر':['استغفرالله','نستغفر'],'بحمده':['حمده']};
+const tokz=t=>arN(t).replace(/^بسم الله الرحمن الرحيم /,'').split(' ').filter(Boolean).map(x=>x.replace(/^(و|ف)(?=...)/,''));
+function voiceKeys(t){ const tk=tokz(t);
+  if(tk.length<=8){ let ks=tk.filter(x=>x.length>=3&&!STOPW.has(x)); ks.slice().forEach(k=>(KEYX[k]||[]).forEach(e=>ks.push(e))); if(!ks.length) ks=[anchorOf(t)]; return {ks:[...new Set(ks)],win:Math.max(0,tk.length-1)}; }
+  return {ks:[anchorOf(t)],win:0}; }
+const tokMatch=(a,k)=>a===k||(k.length>=4&&a.length>=3&&(a.startsWith(k.slice(0,-1))||lev(a,k)<=1));
+function voiceHits(text,V){ const tk=tokz(text); let n=0; for(let i=0;i<tk.length;i++){ if(V.ks.some(k=>tokMatch(tk[i],k))){ n++; i+=V.win; } } return n; }
+
 let FOC=null;
 function focusOpen(p,x,mode){ if(!x) return; focusClose(true);
   const txt=p==='e'&&x.te?x.te:x.t;
@@ -430,10 +439,10 @@ function focusDec(k){ if(!FOC) return; if(FOC.kind==='tb'){ for(let i=0;i<k;i++)
   }
 function focusVoice(){ const F=FOC, st=F.w.querySelector('#fcs'); const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ st.textContent='المتصفح ده مش بيدعم التعرّف على الصوت. استخدم 👆 بدلها.'; return; }
-  const key=()=>F.kind==='tb'?anchorOf(TS[tb.i][0]):anchorOf(F.p==='e'&&F.x.te?F.x.te:F.x.t);
+  const src=()=>F.kind==='tb'?TS[tb.i][0]:(F.p==='e'&&F.x.te?F.x.te:F.x.t);
   const start=()=>{ if(!FOC||FOC!==F||!F.on) return; const r=new SR(); F.rec=r; r.lang='ar-SA'; r.continuous=true; r.interimResults=true; const counted={};
     r.onstart=()=>{ st.textContent='🎙️ بسمعك… قول الذكر عادي'; };
-    r.onresult=ev=>{ let n=0; const K=key(); for(let i=0;i<ev.results.length;i++){ const t=arN(ev.results[i][0].transcript).split(' ').map(x=>x.replace(/^(و|ف)(?=..)/,'')); n+=t.filter(x=>x===K||(K.length>3&&x.startsWith(K.slice(0,-1)))).length; }
+    r.onresult=ev=>{ const K=src(), V=voiceKeys(K); let n=0; for(let i=0;i<ev.results.length;i++) n+=voiceHits(ev.results[i][0].transcript,V);
       const c=counted[K]||0; if(n>c){ counted[K]=n; focusDec(n-c); } };
     r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ F.on=false; st.textContent='محتاج تسمح بالميكروفون، وعلى الآيفون لازم «الإملاء» يكون شغال (الإعدادات ← عام ← لوحة المفاتيح).'; } else if(e.error==='network') st.textContent='التعرّف على الصوت محتاج نت.'; };
     r.onend=()=>{ if(FOC===F&&F.on) setTimeout(start,250); };
@@ -877,7 +886,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 12:20';
+const VER='01.12 – 12:35';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
