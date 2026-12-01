@@ -413,7 +413,7 @@ function vHome(){
     </div>
     <div class="card hdcard" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
-    <p style="text-align:center;margin-top:18px"><button class="ghost sylink" onclick="syView()">${SY?(SY.u?'👤 '+esc(SY.u)+' ✓':'🔗 متربوط ✓'):'👤 حسابي / 🔗 اربط بمكان تاني'}</button></p>
+    <p style="text-align:center;margin-top:18px"><button class="ghost sylink" onclick="syView()">${SY&&SY.u?'👤 '+esc(SY.u)+' ✓':'👤 حسابي'}</button></p>
     <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة ${VER}</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
   </div>`;
@@ -970,11 +970,10 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
     else if(m==='pw') body=`<b>غيّر الباسورد</b><p>حساب «${esc(SY.u)}»</p>${inp('ap','الباسورد الجديد','password','autocomplete="new-password"')}<button class="big" id="ago">احفظ</button><button class="ghost syb" data-m="">رجوع</button>`;
     else if(SY) body=`<div style="font-size:34px">🔗</div>${SY.u?`<b>داخل باسم «${esc(SY.u)}» ✓</b>`:`<b>قريب متربوط ✓</b>`}<p>الأذكار والمسبحة والجروبات بتتحفظ في كل مكان متربوط.</p>
       ${SY.u?'':`<button class="big" data-m="reg">اعمل حساب باسم وباسورد</button><p class="muted" style="margin:6px 0 0;font-size:13px">اختياري – علشان ترجّع بياناتك على أي تلفون</p>`}
-      <button class="${SY.u?'big':'ghost syb'}" id="syc">اعمل كود لمكان تاني</button>${SY.u?`<button class="ghost syb" data-m="pw">غيّر الباسورد</button>`:''}<button class="ghost syb" id="syu">${SY.u?'اخرج من الحساب هنا':'فك الربط من هنا'}</button>`;
+      ${SY.u?`<p class="muted" style="font-size:14px">في أي مكان تاني: «عندي حساب» وادخل بنفس الاسم والباسورد.</p><button class="ghost syb" data-m="pw">غيّر الباسورد</button>`:''}<button class="ghost syb" id="syu">${SY.u?'اخرج من الحساب هنا':'فك الربط من هنا'}</button>`;
     else body=`<div style="font-size:34px">🔗</div><b>احفظ قريب في كل مكان</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ في قريب اللي على الشاشة الرئيسية وجوه الـMedizin-Trainer وأي تلفون تاني.</p>
       <div class="sygrid"><button class="big" data-m="log">عندي حساب</button><button class="big" data-m="reg">اعمل حساب</button></div>
-      <p class="muted" style="margin:16px 0 6px">أو من غير حساب، بكود ربط:</p><button class="ghost syb" id="syc" style="margin-top:0">اعمل كود ربط</button>
-      <div style="display:flex;gap:8px;margin-top:8px"><input id="syi" inputmode="numeric" maxlength="7" placeholder="عندي كود: ١٢٣٤٥٦" style="flex:1;min-width:0;text-align:center"><button class="big" id="syj" style="width:auto;padding:0 18px">اربط</button></div>`;
+      <p class="muted" style="margin:12px 0 0;font-size:13px">الحساب اختياري. من غيره قريب شغّال عادي، بس بيتحفظ على التلفون ده بس.</p>`;
     w.innerHTML=`<div><button class="syx" aria-label="قفل">✕</button>${body}${msg?`<div class="syc">${msg}</div>`:''}</div>`;
     w.querySelector('.syx').onclick=()=>w.remove(); w.onclick=e=>{ if(e.target===w) w.remove(); };
     w.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>draw(b.dataset.m));
@@ -994,10 +993,10 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
     const j=w.querySelector('#syj'); if(j) j.onclick=async()=>{ const cd=v('syi').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,''); if(cd.length!==6) return draw('','الكود ٦ أرقام.');
       draw('','⏳'); const r=await famApi({op:'sjoin',code:cd}); if(!r.ok) return draw('',r.err==='code'?'الكود ده غلط أو خلص وقته. اعمل كود جديد.':'مقدرتش أوصل للسيرفر.'); done(r,'✓ اتربط!'); }; };
   draw(mode||''); document.body.appendChild(w); }
-function syCard(){ return EMB&&!SY?`<div class="card sycard"><b>🔗 اربط بقريب اللي على تلفونك</b><p>ادخل بحسابك أو بكود ربط، علشان الأذكار والمسبحة والجروبات تتحفظ هنا وهناك مع بعض.</p><button class="big" onclick="syView()">اربط</button></div>`:''; }
+function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 12:00';
+const VER='01.12 – 12:10';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
