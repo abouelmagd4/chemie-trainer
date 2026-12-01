@@ -41,6 +41,18 @@ export async function onRequestPost(ctx) {
     return J({ ok: true, g: id, a, t });
   }
 
+  // Persönliche Synchronisierung (z. B. قريب-App ↔ قريب im Medizin-Trainer): sy:<id> = { k: sha(key), d, t }
+  if (op === 'snew') { const d = String(b.d || ''); if (d.length > 200000) return J({ ok: false }, 400); const id = rnd(10), k = rnd(20); await KV.put('sy:' + id, JSON.stringify({ k: await sha(k), d, t: Date.now() })); return J({ ok: true, id, k }); }
+  if (op === 'sget' || op === 'sput' || op === 'spair') {
+    const id = String(b.id || ''); if (!/^[a-z0-9]{10}$/.test(id)) return J({ ok: false }, 400);
+    const raw = await KV.get('sy:' + id); if (!raw) return J({ ok: false, err: 'gone' }, 404); const S = JSON.parse(raw);
+    if (S.k !== await sha(String(b.k || ''))) return J({ ok: false, err: 'auth' }, 403);
+    if (op === 'sget') return J({ ok: true, d: S.d, t: S.t });
+    if (op === 'sput') { const d = String(b.d || ''); if (!d || d.length > 200000) return J({ ok: false }, 400); if (d !== S.d) { S.d = d; S.t = Date.now(); await KV.put('sy:' + id, JSON.stringify(S)); } return J({ ok: true, t: S.t }); }
+    const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); await KV.put('pc:' + code, JSON.stringify({ id, k: String(b.k) }), { expirationTtl: 900 }); return J({ ok: true, code });
+  }
+  if (op === 'sjoin') { const c = String(b.code || '').replace(/\D/g, ''); if (!/^\d{6}$/.test(c)) return J({ ok: false }, 400); const r = await KV.get('pc:' + c); return r ? J(Object.assign({ ok: true }, JSON.parse(r))) : J({ ok: false, err: 'code' }, 404); }
+
   if (op === 'xput') { const d = String(b.d || ''); if (!d || d.length > 200000) return J({ ok: false }, 400); const code = rnd(10); await KV.put('xf:' + code, d, { expirationTtl: 3 * 86400 }); return J({ ok: true, code }); }
   if (op === 'xget') { const c = String(b.code || ''); if (!/^[a-z0-9]{10}$/.test(c)) return J({ ok: false }, 400); const d = await KV.get('xf:' + c); return d ? J({ ok: true, d }) : J({ ok: false, err: 'gone' }, 404); }
   if (!/^[a-z0-9]{10}$/.test(g)) return J({ ok: false }, 400);

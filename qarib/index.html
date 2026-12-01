@@ -279,6 +279,10 @@ html.dk .hf{color:#f7d58f!important}
 @keyframes undoin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 .hcard.back{animation:hback 1.2s ease}@keyframes hback{0%{box-shadow:0 0 0 0 rgba(242,181,68,.7)}100%{box-shadow:0 0 0 14px rgba(242,181,68,0)}}
 .kvw{border:1px solid rgba(242,181,68,.45);background:rgba(242,181,68,.08);font-size:15px;line-height:1.7;margin-bottom:12px}
+.syv .syx{float:left;background:none;border:0;color:inherit;font-size:20px;opacity:.6;margin:-8px -6px 0 0}
+.syv p{opacity:.8;line-height:1.7}.syv input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;color:#fff;padding:10px;font:inherit}
+.syc{margin-top:14px;display:flex;flex-direction:column;gap:6px;align-items:center;line-height:1.7}.sycode{font:700 40px Inter,sans-serif;letter-spacing:4px;color:var(--gold);direction:ltr}
+.sycard{border:1px solid rgba(242,181,68,.35);margin-bottom:12px;text-align:center}.sycard p{opacity:.8;margin:6px 0 12px}.sylink{font-size:14px;padding:8px 16px;opacity:.85}
 </style>
 </head>
 <body>
@@ -397,7 +401,7 @@ function vHome(){
   const T=times(), N=nextPrayer(), pm=hDone('m'), pe=hDone('e'), Lm=hList('m').length, Le=hList('e').length;
   const H=HAD_CUR&&HAD_CUR.key===hadNo()&&!HAD_CUR.err?HAD_CUR:null; if(!H) loadHadith();
   app.innerHTML=`<header class="top hero">${famShow()?`<button class="famb" onclick="famView()" aria-label="الجروبات">${FAMAS.length?'👨‍👩‍👧':'🤝'}</button>`:''}<p style="margin:0;opacity:.85">${greet()}</p><svg class="moon" viewBox="63 36 61 63" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg><h1>قريب</h1>${ayHTML('home')}<div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
-  <div class="wrap">${kvBanner()}${instCard()}
+  <div class="wrap">${kvBanner()}${syCard()}${instCard()}
     <div class="card pcard"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
       <div class="times">${PN.map(([k,n])=>`<div class="${k===N.k?'nx':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div>
       <p class="muted" style="margin:8px 0 0">🕌 ${esc(T.src)}</p></div>
@@ -407,6 +411,7 @@ function vHome(){
     </div>
     <div class="card hdcard" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
+    <p style="text-align:center;margin-top:18px"><button class="ghost sylink" onclick="syView()">${SY?'🔗 متربوط ✓':'🔗 اربط قريب بمكان تاني'}</button></p>
     <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة ${VER}</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
   </div>`;
@@ -795,7 +800,7 @@ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigat
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(tab==='home')vHome()});
 window.addEventListener('appinstalled',()=>{instEv=null;if(tab==='home')vHome()});
-function instCard(){ if(isStandalone()||LS.get('instx',0)) return '';
+function instCard(){ if(EMB||isStandalone()||LS.get('instx',0)) return '';
   const head=(t,u)=>`<img class="ii" src="icon-192.png" alt=""><div class="it"><b>${t}</b><span>${u}</span></div>`, x=`<button class="ix" onclick="instX()" aria-label="اقفل">✕</button>`;
   if(instEv) return `<div class="inst">${head('حوّل الموقع لتطبيق في ثواني','بلمسة واحدة بس')}<button class="ib" onclick="doInstall()">تثبيت</button>${x}</div>`;
   if(isIOS()) return `<div class="inst ios">${head('حوّل الموقع لتطبيق في ثواني','خطوتين بس من Safari')}${x}
@@ -906,19 +911,19 @@ async function famRoute(){ const q=new URLSearchParams(location.search); let hit
   if(q.has('fa')){ hit=true; String(q.get('fa')).split('~').forEach(p=>{ const [g,a]=p.split('.'); if(g&&a&&!FAMAS.some(x=>x.g===g)) FAMAS.push({g,a,t:''}); }); LS.set('famadmins',FAMAS); render(); setTimeout(famView,300); }
   if(q.has('famnew')){ hit=true; if(!FAMAS.length){ const r=await famCreate('العيلة'); if(!r.ok){ alert(r.err==='nokv'?'مخزن البيانات (KV) لسه مش متوصل في Cloudflare.':'مقدرتش أعمل الجروب.'); } } if(FAMAS.length){ render(); setTimeout(famView,300); } }
   if(hit) history.replaceState(null,'',location.pathname); updManifest(); }
-let xprT=null; const xprSoon=()=>{ if(!isIOS()||isStandalone()) return; clearTimeout(xprT); xprT=setTimeout(iosInstallPrep,60000); };
-const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); xprSoon(); };
-const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); xprSoon(); };
+let xprT=null; const xprSoon=()=>{ if(EMB||!isIOS()||isStandalone()) return; clearTimeout(xprT); xprT=setTimeout(iosInstallPrep,60000); };
+const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); xprSoon(); sySoon(); };
+const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); xprSoon(); sySoon(); };
 
 /* ---------- iPhone: Daten in die installierte App mitnehmen ---------- */
 const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
 function updManifest(){ setTimeout(iosInstallPrep,0); try{ const d={}; if(FAMS.length) d.f=FAMS; if(FAMAS.length) d.a=FAMAS; if(MSQ.length>1||(MSQ[0]&&MSQ[0].slug!==DEF_MOSQUE.slug)) d.ms=MSQ; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) d.m=mosque;
   const l=document.querySelector('link[rel=manifest]'); if(!l) return; l.href=Object.keys(d).length?'/api/manifest?s='+b64u.enc(JSON.stringify(d)):'manifest.json'; }catch(e){} }
-const XSKIP=new Set(['xfer','rst','instx','nudge','bukc','surahs2','mdata','fams','famadmins','mosques','mosque']);
+const XSKIP=new Set(['sync','syr','xfer','rst','instx','nudge','bukc','surahs2','mdata','fams','famadmins','mosques','mosque']);
 function lsDump(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k||!k.startsWith('ad_')) continue; const kk=k.slice(3); if(XSKIP.has(kk)) continue; const v=localStorage.getItem(k); if(v&&v.length<20000) o[kk]=v; } }catch(e){} return o; }
 function xferPayload(){ const d={}; const ls=lsDump(); if(Object.keys(ls).length) d.ls=ls; if(FAMS.length) d.f=FAMS; if(FAMAS.length) d.a=FAMAS; if(MSQ.length>1||(MSQ[0]&&MSQ[0].slug!==DEF_MOSQUE.slug)) d.ms=MSQ; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) d.m=mosque; return Object.keys(d).length?JSON.stringify(d):''; }
 let xferBusy=false;
-async function iosInstallPrep(){ if(!isIOS()||isStandalone()||xferBusy) return; const pl=xferPayload();
+async function iosInstallPrep(){ if(EMB||!isIOS()||isStandalone()||xferBusy) return; const pl=xferPayload();
   if(!pl){ if(/[?&]r=/.test(location.search)) history.replaceState(null,'',location.pathname); return; }
   let X=LS.get('xfer',null); const h=pl.length+':'+[...pl].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,0);
   if(!X||X.h!==h||Date.now()-X.t>2*86400000){ xferBusy=true; const r=await famApi({op:'xput',d:pl}); xferBusy=false; if(!r.ok) return; X={h,code:r.code,t:Date.now()}; LS.set('xfer',X); }
@@ -937,8 +942,44 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
       else if(k==='tb'&&A&&B&&(B.all||0)>(A.all||0)){ localStorage.setItem('ad_tb',v); ch=true; } } }
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
+/* ---------- مزامنة شخصية: قريب-App ↔ قريب im Medizin-Trainer (oder anderes Gerät) ---------- */
+const EMB=/[?&]embed=1/.test(location.search)||(()=>{try{return window.top!==window}catch(e){return true}})();
+let SY=LS.get('sync',null), syT=null, syBusy=false, syPulled=0;
+const syHash=s=>s.length+':'+[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,0);
+function syPayload(){ const ls={}; ['hsn','days','tb'].forEach(k=>{ const v=localStorage.getItem('ad_'+k); if(v!=null) ls[k]=v; });
+  const S=(a,f)=>a.map(f).sort((x,y)=>JSON.stringify(x)<JSON.stringify(y)?-1:1), d={ls};
+  if(FAMS.length) d.f=S(FAMS,x=>({g:x.g,m:x.m,k:x.k})); if(FAMAS.length) d.a=S(FAMAS,x=>({g:x.g,a:x.a})); if(MSQ.length) d.ms=S(MSQ,x=>x);
+  return JSON.stringify(d); }
+function sySoon(ms){ if(!SY) return; clearTimeout(syT); syT=setTimeout(syPush,ms==null?60000:ms); }
+function syDrop(r){ if(r&&(r.err==='auth'||r.err==='gone')){ SY=null; LS.set('sync',null); LS.set('syr',''); } }
+async function syMerge(d){ const ch=restoreFrom(b64u.enc(d)); LS.set('syr',syHash(d)); return ch; }
+async function syPush(){ clearTimeout(syT); syT=null; if(!SY||syBusy) return; let pl=syPayload(); if(syHash(pl)===LS.get('syr','')) return;
+  syBusy=true; try{ const g=await famApi({op:'sget',id:SY.id,k:SY.k}); if(!g.ok){ syDrop(g); return; }
+    if(g.d&&g.d!==pl&&syHash(g.d)!==LS.get('syr','')){ if(await syMerge(g.d)) return; pl=syPayload(); if(pl===g.d) return; }
+    const r=await famApi({op:'sput',id:SY.id,k:SY.k,d:pl}); if(r.ok) LS.set('syr',syHash(pl)); else syDrop(r); } finally{ syBusy=false; } }
+async function syPull(force){ if(!SY||syBusy||FOC||(!force&&Date.now()-syPulled<30000)) return; syPulled=Date.now();
+  const g=await famApi({op:'sget',id:SY.id,k:SY.k}); if(!g.ok){ syDrop(g); return; } if(!g.d) return sySoon(2000);
+  if(syHash(g.d)!==LS.get('syr','')){ if(await syMerge(g.d)) return; } if(syPayload()!==g.d) sySoon(3000); }
+function syView(){ document.querySelector('.syv')?.remove(); const w=document.createElement('div'); w.className='nudge syv';
+  const draw=(msg)=>{ w.innerHTML=`<div><button class="syx" aria-label="قفل">✕</button><div style="font-size:34px">🔗</div>
+    ${SY?`<b>قريب متربوط ✓</b><p>الأذكار والمسبحة والجروبات بتتحفظ في كل مكان متربوط.</p><button class="big" id="syc">اعمل كود لمكان تاني</button><button class="ghost" id="syu" style="margin-top:10px;width:100%">فك الربط من هنا</button>`
+    :`<b>اربط قريب بمكان تاني</b><p>زي قريب اللي جوه الـMedizin-Trainer وقريب اللي على الشاشة الرئيسية، علشان الأذكار والمسبحة والجروبات تتحفظ في الاتنين.</p>
+      <button class="big" id="syc">اعمل كود ربط</button><p class="muted" style="margin:14px 0 6px">أو لو معاك كود من المكان التاني:</p>
+      <div style="display:flex;gap:8px"><input id="syi" inputmode="numeric" maxlength="7" placeholder="١٢٣٤٥٦" style="flex:1;min-width:0;text-align:center;font-size:20px;letter-spacing:3px"><button class="big" id="syj" style="width:auto;padding:0 18px">اربط</button></div>`}
+    ${msg?`<div class="syc">${msg}</div>`:''}</div>`;
+    w.querySelector('.syx').onclick=()=>w.remove(); w.onclick=e=>{ if(e.target===w) w.remove(); };
+    w.querySelector('#syc').onclick=async()=>{ draw('⏳'); if(!SY){ const pl=syPayload(); const r=await famApi({op:'snew',d:pl}); if(!r.ok) return draw('مقدرتش أوصل للسيرفر. جرّب تاني.'); SY={id:r.id,k:r.k}; LS.set('sync',SY); LS.set('syr',syHash(pl)); }
+      const r=await famApi({op:'spair',id:SY.id,k:SY.k}); if(!r.ok){ syDrop(r); return draw('مقدرتش أعمل كود. جرّب تاني.'); }
+      draw(`<span>الكود:</span><b class="num sycode">${r.code.slice(0,3)} ${r.code.slice(3)}</b><span>افتح قريب في المكان التاني ← 🔗 تحت خالص ← اكتب الكود ده.<br><small>شغال ١٥ دقيقة.</small></span>`); };
+    const u=w.querySelector('#syu'); if(u) u.onclick=()=>{ if(u.dataset.c!=='1'){ u.dataset.c='1'; u.textContent='متأكد؟ اضغط تاني'; return; } SY=null; LS.set('sync',null); LS.set('syr',''); w.remove(); render(); };
+    const j=w.querySelector('#syj'); if(j) j.onclick=async()=>{ const c=(w.querySelector('#syi').value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,''); if(c.length!==6) return draw('الكود ٦ أرقام.');
+      draw('⏳'); const r=await famApi({op:'sjoin',code:c}); if(!r.ok) return draw(r.err==='code'?'الكود ده غلط أو خلص وقته. اعمل كود جديد.':'مقدرتش أوصل للسيرفر.');
+      SY={id:r.id,k:r.k}; LS.set('sync',SY); LS.set('syr',''); draw('✓ اتربط! بجيب بياناتك…'); await syPull(true); await syPush(); setTimeout(()=>{ w.remove(); render(); },900); }; };
+  draw(); document.body.appendChild(w); }
+function syCard(){ return EMB&&!SY?`<div class="card sycard"><b>🔗 اربط بقريب اللي على تلفونك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وهناك مع بعض.</p><button class="big" onclick="syView()">اربط</button></div>`:''; }
+
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 11:10';
+const VER='01.12 – 11:40';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
@@ -952,9 +993,10 @@ function nudge(){ fix(); if(document.body.classList.contains('reading')||documen
   document.body.appendChild(w); w.querySelector('#ng').onclick=()=>{w.remove();adP=p;setTab('adhkar')}; w.querySelector('#nl').onclick=()=>w.remove(); }
 
 render(); loadMosque(); setTimeout(nudge,700);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ checkUpdate(); famSoon(); fix(); loadMosque(); if(tab==='home') render(); setTimeout(nudge,400);} });
-window.addEventListener('pageshow',e=>{ if(e.persisted) checkUpdate(true); }); famRoute(); setTimeout(famSoon,1500); setTimeout(famRefresh,2500); setTimeout(()=>checkUpdate(true),3000);
-if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(syT) syPush(); return; } if(!document.hidden){ syPull(); checkUpdate(); famSoon(); fix(); loadMosque(); if(tab==='home') render(); setTimeout(nudge,400);} });
+window.addEventListener('pageshow',e=>{ if(e.persisted) checkUpdate(true); }); famRoute(); setTimeout(famSoon,1500); setTimeout(()=>syPull(true),1200); setTimeout(famRefresh,2500); setTimeout(()=>checkUpdate(true),3000);
+if(EMB){ document.documentElement.classList.add('emb'); const t=new URLSearchParams(location.search).get('t'); if(t&&['adhkar','quran','tasbih','masjid'].includes(t)) setTab(t); }
+if(!EMB&&'serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
