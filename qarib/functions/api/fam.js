@@ -8,7 +8,7 @@ const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', 
 const clean = (s, n) => String(s || '').replace(/[<>]/g, '').trim().slice(0, n);
 const pubOf = G => G.pub != null ? !!G.pub : /في الله|كلاوستال|clausthal/i.test(G.t || '');
 const isFull = G => !/عيل/.test(G.t || 'العيلة');
-const list = G => Object.entries(G.m).map(([id, x]) => ({ id, n: x.n, t: x.t, d: x.d, bad: !x.ok && !!nameErr(x.n, isFull(G)) }));
+const list = G => Object.entries(G.m).map(([id, x]) => ({ id, n: x.n, t: x.t, d: x.d, bad: !x.ok && !!nameErr(x.n, isFull(G)), msg: x.msg ? 1 : undefined }));
 const BADN=/^(عمك|عمكم|عمكو|عمكوا|ابوك|أبوك|ابوكم|أبوكم|خالك|جدك|الزعيم|الباشا|باشا|البرنس|برنس|الملك|الكبير|كبيركم|المعلم|معلمك|حبيبك|حبيبكم|اسطورة|أسطورة|الاسطورة|الأسطورة|مجهول|مش مهم|مش هقول|اي حاجة|أي حاجة|اي حاجه|أي حاجه|اي اسم|أي اسم|انا|أنا|انت|أنت|هو|حد|ولا حد|محدش|لا احد|لا أحد|تست|تجربة|تجربه|اسم|الاسم|ههه+|هههه+|لول|test|testing|admin|user|name|anonymous|anon|unknown|nobody|asdf|qwerty|lol|xxx|abc)$/i;
 function nameErr(n,full){ const x=String(n||'').trim().replace(/\s+/g,' ');
   if(x.length<2) return 'اكتب اسمك الحقيقي.';
@@ -104,9 +104,10 @@ export async function onRequestPost(ctx) {
   }
 
   const mem = G.m[String(b.m || '')];
-  if (op === 'push' || op === 'leave' || op === 'mview' || op === 'rename') {
+  if (op === 'push' || op === 'leave' || op === 'mview' || op === 'rename' || op === 'msgok') {
     if (!mem || mem.k !== await sha(String(b.k || ''))) return J({ ok: false, err: 'auth' }, 403);
     if (op === 'leave') { delete G.m[b.m]; await save(); return J({ ok: true }); }
+    if (op === 'msgok') { if (mem.msg) { delete mem.msg; await save(); } return J({ ok: true }); }
     if (op === 'rename') { const name = clean(b.name, 30).replace(/\s+/g, ' '); const ne = nameErr(name, isFull(G)); if (ne) return J({ ok: false, err: 'name', msg: ne }, 400); mem.n = name; await save(); return J({ ok: true, n: name }); }
     if (op === 'mview') { if (!pubOf(G)) return J({ ok: false, err: 'private' }, 403); return J({ ok: true, t: G.t || 'العيلة', p: true, me: b.m, members: list(G) }); }
     const d = b.d || {};
@@ -116,7 +117,7 @@ export async function onRequestPost(ctx) {
     const changed = JSON.stringify(nd) !== JSON.stringify(mem.d);
     // Sparmodus: ab 70 % nur noch wichtige Änderungen bzw. höchstens alle 60 Min; ab 95 % nur Tagesabschlüsse
     const p = pct(), keep = p >= 95 ? big : p >= 70 ? (big || (changed && age > 3600000)) : (changed || age > 6 * 3600000);
-    if (keep) { mem.d = nd; mem.t = Date.now(); await save(); } const ne = !mem.ok && nameErr(mem.n, isFull(G)); return J(Object.assign(ne ? { ok: true, rename: ne, t: G.t || 'العيلة', full: isFull(G), n: mem.n } : { ok: true }, pct() >= 70 ? { u: pct() } : {}));
+    if (keep) { mem.d = nd; mem.t = Date.now(); await save(); } const ne = !mem.ok && nameErr(mem.n, isFull(G)); return J(Object.assign(ne ? { ok: true, rename: ne, t: G.t || 'العيلة', full: isFull(G), n: mem.n } : { ok: true }, pct() >= 70 ? { u: pct() } : {}, mem.msg ? { msg: mem.msg } : {}));
   }
 
   if (op === 'astat') { if (G.a !== await sha(String(b.a || ''))) return J({ ok: false, err: 'auth' }, 403); let na = null; try { na = await acctCount(KV0); } catch (e) {} return J({ ok: true, na }); }
@@ -126,6 +127,8 @@ export async function onRequestPost(ctx) {
     if (b.t) { G.t = clean(b.t, 30) || G.t; await save(); }
     if (typeof b.pub === 'boolean') { G.pub = b.pub; await save(); }
     if (b.okm && G.m[b.okm]) { G.m[b.okm].ok = true; await save(); }
+    // Persönliche Nachricht vom Admin an ein Mitglied (wird beim nächsten Öffnen einmal gezeigt)
+    if (b.msgm && G.m[b.msgm]) { const t = clean(b.msg, 200); if (t) G.m[b.msgm].msg = { t, inst: !!b.inst }; else delete G.m[b.msgm].msg; await save(); }
     let na = null; try { na = await acctCount(KV0); } catch (e) {}
     return J({ ok: true, t: G.t || 'العيلة', p: pubOf(G), members: list(G), u: pct(), na });
   }

@@ -285,6 +285,7 @@ html.dk .hf{color:#f7d58f!important}
 .sycard{border:1px solid rgba(242,181,68,.35);margin-bottom:12px;text-align:center}.sycard p{opacity:.8;margin:6px 0 12px}.sylink{font-size:14px;padding:8px 16px;opacity:.85}
 .syv input{display:block;width:100%;box-sizing:border-box;margin:8px 0;text-align:right}.syv #syi{display:inline-block;margin:0;text-align:center}
 .syv .syb{width:100%;margin-top:10px}.syv .big{width:100%;margin-top:10px}.sygrid{display:flex;gap:8px}.sygrid .big{margin-top:0}.syv>div{max-height:88vh;overflow:auto}
+.fmsgb{border:0;background:rgba(242,181,68,.12);color:#f2b544;border-radius:999px;padding:2px 9px;font-size:13px;margin-inline-end:4px}.fmsgt{font:700 24px/1.6 Amiri,serif;margin:8px 0 16px}
 </style>
 </head>
 <body>
@@ -821,13 +822,29 @@ function kvWarn(u){ if(!FAMAS.length) return; const W=LS.get('kvwarn',null); if(
 function kvBanner(){ const W=LS.get('kvwarn',null); if(!FAMAS.length||!W||W.day!==today()) return ''; return `<div class="card kvw">⚠️ <b>الجروبات وصلت ${ar(W.u)}٪ من الحد المجاني النهارده.</b><br>التطبيق خفّف الحفظ لوحده علشان مانوصلش للحد، ومحدش هيدفع حاجة. ابعت لـClaude «الجروبات وصلت ${ar(W.u)}٪» يحلّها.</div>`; }
 const accTxt=n=>'👤 '+(n===2?'حسابين متسجّلين':ar(n)+' '+(n>=3&&n<=10?'حسابات متسجّلين':'حساب متسجّل'))+' في قريب';
 async function accStat(){ if(!FAMAS.length) return; const C=LS.get('nacc',null); if(C&&Date.now()-C.t<600000) return; const A=FAMAS[0]; const r=await famApi({op:'astat',g:A.g,a:A.a}); if(r.ok&&r.na!=null){ LS.set('nacc',{n:r.na,t:Date.now()}); const e=document.getElementById('nacc'); if(e) e.textContent=accTxt(r.na); } }
+const MSGSEEN=new Set();
+function famMsg(F,M){ const key=F.g+':'+M.t; if(MSGSEEN.has(key)) return; MSGSEEN.add(key);
+  if(M.inst){ LS.set('instx',0); if(tab==='home') vHome(); }
+  const w=document.createElement('div'); w.className='nudge fmsg'; w.innerHTML=`<div><div style="font-size:40px">💌</div><p class="fmsgt">${esc(M.t)}</p><button class="big">${M.inst&&!isStandalone()?'تمام 🤍 وريني التثبيت':'تمام 🤍'}</button></div>`;
+  const done=()=>{ w.remove(); famApi({op:'msgok',g:F.g,m:F.m,k:F.k}); if(M.inst&&!isStandalone()){ setTab('home'); setTimeout(()=>document.querySelector('.inst')?.scrollIntoView({block:'center',behavior:'smooth'}),250); } };
+  w.querySelector('button').onclick=done; w.onclick=e=>{ if(e.target===w) done(); }; document.body.appendChild(w); }
+function famMsgSend(G,x){ document.querySelector('.fmsgw')?.remove(); const w=document.createElement('div'); w.className='nudge fmsgw syv';
+  const first=String(x.n).split(' ')[0];
+  w.innerHTML=`<div><button class="syx" aria-label="قفل">✕</button><b>💌 رسالة لـ${esc(x.n)}</b><p class="muted" style="font-size:14px">هتظهرله مرة واحدة أول ما يفتح قريب.</p>
+    <textarea id="fmt" rows="3" maxlength="200" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;color:#fff;padding:10px;font:inherit;font-size:17px">نورت قريب يا ${esc(first)} 🤍</textarea>
+    <label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-size:15px"><input type="checkbox" id="fmi" checked> اظهرله زرار «حوّل الموقع لتطبيق» تاني</label>
+    <button class="big" id="fms">ابعت</button>${x.msg?`<button class="ghost syb" id="fmd">امسح الرسالة اللي مستنية</button>`:''}</div>`;
+  const cl=()=>w.remove(); w.querySelector('.syx').onclick=cl; w.onclick=e=>{ if(e.target===w) cl(); };
+  w.querySelector('#fms').onclick=async()=>{ const t=w.querySelector('#fmt').value.trim(); if(!t) return; const b=w.querySelector('#fms'); b.disabled=true; b.textContent='⏳'; const r=await famApi({op:'view',g:G.g,a:G.a,msgm:x.id,msg:t,inst:w.querySelector('#fmi').checked}); b.textContent=r.ok?'✓ اتبعتت':'مقدرتش أبعت'; if(r.ok) setTimeout(()=>{ cl(); famView(); },700); };
+  const d=w.querySelector('#fmd'); if(d) d.onclick=async()=>{ await famApi({op:'view',g:G.g,a:G.a,msgm:x.id,msg:''}); cl(); famView(); };
+  document.body.appendChild(w); }
 const FAMLAST={};
 function famSoon(ms){ if(!FAMS.length) return; clearTimeout(famT); famT=setTimeout(famPush,ms||8000); }
 async function famPush(){ if(!FAMS.length) return; fix(); const d={day:today(),am:hDone('m')>=hList('m').length,ae:hDone('e')>=hList('e').length,pm:hDone('m'),pe:hDone('e'),lm:hList('m').length,le:hList('e').length,st:streak(),tb:tb.day===today()?tb.tot:0};
   const js=JSON.stringify(d), now=Date.now(); let wait=0;
   for(const F of [...FAMS]){ const L=FAMLAST[F.g]; if(L&&L.js===js) continue;
     const big=!L||L.d.day!==d.day||L.d.am!==d.am||L.d.ae!==d.ae; if(!big&&now-L.t<120000){ wait=Math.max(wait,120000-(now-L.t)); continue; }
-    const r=await famApi({op:'push',g:F.g,m:F.m,k:F.k,d}); if(r&&r.ok) FAMLAST[F.g]={js,d,t:Date.now()}; if(r&&r.err==='auth'){ FAMS=FAMS.filter(x=>x!==F); LS.set('fams',FAMS); } else if(r&&r.rename) famRename(F,r); if(r&&r.u) kvWarn(r.u); }
+    const r=await famApi({op:'push',g:F.g,m:F.m,k:F.k,d}); if(r&&r.ok) FAMLAST[F.g]={js,d,t:Date.now()}; if(r&&r.err==='auth'){ FAMS=FAMS.filter(x=>x!==F); LS.set('fams',FAMS); } else if(r&&r.rename) famRename(F,r); if(r&&r.u) kvWarn(r.u); if(r&&r.msg) famMsg(F,r.msg); }
   if(wait) famSoon(wait+500); }
 function famRename(F,r){ if(document.querySelector('.famren')) return;
   const w=famSheet(`<div style="font-size:40px">✍️</div><b>محتاجين اسمك الحقيقي</b><p>في جروب «${esc(r.t)}» لازم ${r.full?'اسمك الأول واسم العيلة':'اسمك الحقيقي'}، علشان الكل يعرف مين مين. الاسم الحالي «${esc(r.n)}» مش هينفع.</p>
@@ -903,9 +920,10 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
   const rank=!!r.p, arr=rank?r.members.sort((a,b)=>{const A=sc(a),B=sc(b);return B[0]-A[0]||B[1]-A[1]||B[2]-A[2]}):r.members.sort((a,b)=>(b.t||0)-(a.t||0));
   let pos=0,prev=null; const P=arr.map((x,i)=>{const k=sc(x).join(',');if(k!==prev){pos=i+1;prev=k}return pos});
   L.innerHTML=(rank?'<p class="rkh">🏆 ترتيب النهارده</p>':'')+arr.map((x,i)=>{ const d=dd(x), me=!adm&&x.id===G.m, p=P[i], med=rank?(x.bad?'⚠️':p===1?'🥇':p===2?'🥈':p===3?'🥉':`<span class="rkn">${ar(p)}</span>`):'';
-    return `<div class="fmc${me?' me':''}${rank&&p<=3&&sc(x)[0]?' top'+p:''}"><div class="fmt">${rank?`<span class="rk">${med}</span>`:''}<b>${esc(x.n)}${me?' <small class="meb">(إنت)</small>':''}${x.bad?' <small class="badn">مستني اسمه الحقيقي</small>':''}</b>${adm&&x.bad?`<button class="fok" data-ok="${x.id}">✓ سيبه</button>`:''}<small>${ago(x.t)}</small>${adm?`<button class="fdel" data-d="${x.id}" aria-label="شيل">✕</button>`:''}</div>
+    return `<div class="fmc${me?' me':''}${rank&&p<=3&&sc(x)[0]?' top'+p:''}"><div class="fmt">${rank?`<span class="rk">${med}</span>`:''}<b>${esc(x.n)}${me?' <small class="meb">(إنت)</small>':''}${x.bad?' <small class="badn">مستني اسمه الحقيقي</small>':''}</b>${adm&&x.bad?`<button class="fok" data-ok="${x.id}">✓ سيبه</button>`:''}<small>${ago(x.t)}</small>${adm?`<button class="fmsgb" data-mm="${x.id}" aria-label="ابعتله رسالة">${x.msg?'💌…':'✉️'}</button>`:''}${adm?`<button class="fdel" data-d="${x.id}" aria-label="شيل">✕</button>`:''}</div>
       <div class="fms"><div>☀️ الصباح ${d&&d.am?ok(1):`<span class="num">${d?d.pm:0}/${d?d.lm:'–'}</span>`}</div><div>🌙 المساء ${d&&d.ae?ok(1):`<span class="num">${d?d.pe:0}/${d?d.le:'–'}</span>`}</div><div>🔥 <span class="num">${x.d?x.d.st:0}</span></div><div>📿 <span class="num">${d?d.tb:0}</span></div></div></div>`; }).join('');
   L.querySelectorAll('.fok').forEach(b=>b.onclick=async()=>{ b.disabled=true; await famApi({op:'view',g:G.g,a:G.a,okm:b.dataset.ok}); famView(); });
+  L.querySelectorAll('.fmsgb').forEach(b=>b.onclick=()=>{ const x=(r.members||[]).find(y=>y.id===b.dataset.mm); if(x) famMsgSend(G,x); });
   L.querySelectorAll('.fdel').forEach(b=>b.onclick=async()=>{ if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='متأكد؟'; return; } await famApi({op:'view',g:G.g,a:G.a,del:b.dataset.d}); famView(); });
 }
 async function famRoute(){ const q=new URLSearchParams(location.search); let hit=false;
@@ -1000,7 +1018,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 12:40';
+const VER='01.12 – 21:45';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
