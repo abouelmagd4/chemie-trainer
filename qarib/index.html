@@ -267,6 +267,14 @@ html.dk .hf{color:#f7d58f!important}
 .tbfoc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tbfoc .hfb{font-family:inherit;cursor:pointer}
 .fretry{margin-top:10px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font:inherit}
 .ayr{cursor:pointer;transition:opacity .18s;-webkit-tap-highlight-color:transparent;line-height:1.7}.ayr small{display:block;font-family:inherit;font-size:12px;opacity:.6;margin-top:2px;color:var(--gold)}.tby{font-size:17px!important;margin:4px 0 10px!important}.hero .ayr{margin-top:10px!important}
+
+/* tasbih ring: beads */
+.beadw{box-shadow:none}.beadw svg{display:none}
+.beadw .bead2{inset:11%;background:radial-gradient(circle at 50% 35%,#1e2c6e 0%,#111a48 70%);border:1px solid rgba(255,255,255,.07);box-shadow:0 25px 50px -25px rgba(0,0,0,.9)}
+.dts{position:absolute;inset:0;pointer-events:none}
+.dts i{position:absolute;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);transform:translate(-50%,-50%) scale(.85);transition:background .25s,box-shadow .25s,transform .25s}
+.dts i.on{background:radial-gradient(circle at 35% 30%,#ffe3a3,#e9a63a);box-shadow:0 0 8px rgba(242,181,68,.55);transform:translate(-50%,-50%) scale(1.1)}
+.beadw.done .dts i.on{box-shadow:0 0 14px rgba(242,181,68,.9)}
 </style>
 </head>
 <body>
@@ -698,7 +706,12 @@ function beadsStep(hit){ if(!BD) return; BD.beads.forEach(b=>{ b.s++; if(b.s>BD.
   if(hit){ const m=document.getElementById('msb'); m.classList.add('done'); setTimeout(()=>m.classList.remove('done'),900); } }
 function tbGoal(i){ return (tb.goal&&tb.goal[i])||TS[i][1]; }
 function tbRound(){ const g=tbGoal(tb.i), r=Math.floor(tb.c/g); return r?`✓ ${ar(r)} ${r===1?'مرة':'مرات'} × ${ar(g)}`:`من ${ar(g)}`; }
-function tbRing(anim){ const g=tbGoal(tb.i), rp=document.getElementById('rp'); if(!rp) return; const f=tb.c&&tb.c%g===0?1:(tb.c%g)/g; rp.style.transition=anim?'stroke-dashoffset .25s ease':'none'; rp.setAttribute('stroke-dashoffset',String(100-100*f)); rp.style.opacity=f?1:0; if(f===1&&anim) setTimeout(()=>{ if(document.getElementById('rp')){rp.style.transition='none';rp.setAttribute('stroke-dashoffset','100');rp.style.opacity=0} },700); }
+function tbDots(f,anim){ const w=document.getElementById('bw'); if(!w) return; const g=tbGoal(tb.i), N=g<=40?g:33; let d=document.getElementById('dts');
+  if(!d||+d.dataset.n!==N){ d&&d.remove(); d=document.createElement('div'); d.id='dts'; d.className='dts'; d.dataset.n=N; d.setAttribute('aria-hidden','true'); const r=46, sz=Math.max(2.6,Math.min(3.6,100/N*0.95));
+    for(let i=0;i<N;i++){ const a=(i/N)*2*Math.PI-Math.PI/2, e=document.createElement('i'); e.style.cssText=`left:${50+r*Math.cos(a)}%;top:${50+r*Math.sin(a)}%;width:${sz}%`; d.appendChild(e); } w.insertBefore(d,w.firstChild); }
+  const lit=Math.round(f*N); [...d.children].forEach((e,i)=>e.classList.toggle('on',i<lit));
+  if(f===1&&anim) setTimeout(()=>{ const D=document.getElementById('dts'); if(D) [...D.children].forEach(e=>e.classList.remove('on')); },700); }
+function tbRing(anim){ const g=tbGoal(tb.i), rp=document.getElementById('rp'); if(!rp) return; const f=tb.c&&tb.c%g===0?1:(tb.c%g)/g; tbDots(f,anim); rp.style.transition=anim?'stroke-dashoffset .25s ease':'none'; rp.setAttribute('stroke-dashoffset',String(100-100*f)); rp.style.opacity=f?1:0; if(f===1&&anim) setTimeout(()=>{ if(document.getElementById('rp')){rp.style.transition='none';rp.setAttribute('stroke-dashoffset','100');rp.style.opacity=0} },700); }
 function goalEdit(i){ const cur=tbGoal(i), w=document.createElement('div'); w.className='nudge';
   w.innerHTML=`<div class="cnted"><b>${TS[i][0]}</b><p>كام مرة؟ الأصل ${ar(TS[i][1])}.</p>
     <div class="cntrow"><button class="cm" data-d="-1">−</button><input id="cv" type="number" inputmode="numeric" min="1" max="10000" value="${cur}"><button class="cm" data-d="1">+</button></div>
@@ -910,7 +923,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 10:30';
+const VER='01.12 – 10:40';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
