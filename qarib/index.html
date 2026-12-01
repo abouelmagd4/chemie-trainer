@@ -278,6 +278,7 @@ html.dk .hf{color:#f7d58f!important}
 .undob{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 18px;border-radius:999px;border:1px solid rgba(242,181,68,.35);background:rgba(16,22,58,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--gold);font:inherit;font-size:15px;box-shadow:0 10px 30px -10px rgba(0,0,0,.8);animation:undoin .25s ease}
 @keyframes undoin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 .hcard.back{animation:hback 1.2s ease}@keyframes hback{0%{box-shadow:0 0 0 0 rgba(242,181,68,.7)}100%{box-shadow:0 0 0 14px rgba(242,181,68,0)}}
+.kvw{border:1px solid rgba(242,181,68,.45);background:rgba(242,181,68,.08);font-size:15px;line-height:1.7;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -396,7 +397,7 @@ function vHome(){
   const T=times(), N=nextPrayer(), pm=hDone('m'), pe=hDone('e'), Lm=hList('m').length, Le=hList('e').length;
   const H=HAD_CUR&&HAD_CUR.key===hadNo()&&!HAD_CUR.err?HAD_CUR:null; if(!H) loadHadith();
   app.innerHTML=`<header class="top hero">${famShow()?`<button class="famb" onclick="famView()" aria-label="الجروبات">${FAMAS.length?'👨‍👩‍👧':'🤝'}</button>`:''}<p style="margin:0;opacity:.85">${greet()}</p><svg class="moon" viewBox="63 36 61 63" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg><h1>قريب</h1>${ayHTML('home')}<div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
-  <div class="wrap">${instCard()}
+  <div class="wrap">${kvBanner()}${instCard()}
     <div class="card pcard"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
       <div class="times">${PN.map(([k,n])=>`<div class="${k===N.k?'nx':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div>
       <p class="muted" style="margin:8px 0 0">🕌 ${esc(T.src)}</p></div>
@@ -808,13 +809,15 @@ function instX(){ LS.set('instx',1); if(tab==='home') vHome(); }
 const lsArr=(k,old)=>{ let v=LS.get(k,null); if(v==null){ const o=LS.get(old,null); v=o?[o]:[]; LS.set(k,v); } return Array.isArray(v)?v:[]; };
 let FAMS=lsArr('fams','fam'), FAMAS=lsArr('famadmins','famadmin'), famT=null, famCur=0;
 const famApi=b=>fetch('/api/fam',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({ok:false}));
+function kvWarn(u){ if(!FAMAS.length) return; const W=LS.get('kvwarn',null); if(W&&W.day===today()&&W.u>=u) return; LS.set('kvwarn',{day:today(),u}); if(tab==='home') vHome(); }
+function kvBanner(){ const W=LS.get('kvwarn',null); if(!FAMAS.length||!W||W.day!==today()) return ''; return `<div class="card kvw">⚠️ <b>الجروبات وصلت ${ar(W.u)}٪ من الحد المجاني النهارده.</b><br>التطبيق خفّف الحفظ لوحده علشان مانوصلش للحد، ومحدش هيدفع حاجة. ابعت لـClaude «الجروبات وصلت ${ar(W.u)}٪» يحلّها.</div>`; }
 const FAMLAST={};
 function famSoon(ms){ if(!FAMS.length) return; clearTimeout(famT); famT=setTimeout(famPush,ms||8000); }
 async function famPush(){ if(!FAMS.length) return; fix(); const d={day:today(),am:hDone('m')>=hList('m').length,ae:hDone('e')>=hList('e').length,pm:hDone('m'),pe:hDone('e'),lm:hList('m').length,le:hList('e').length,st:streak(),tb:tb.day===today()?tb.tot:0};
   const js=JSON.stringify(d), now=Date.now(); let wait=0;
   for(const F of [...FAMS]){ const L=FAMLAST[F.g]; if(L&&L.js===js) continue;
     const big=!L||L.d.day!==d.day||L.d.am!==d.am||L.d.ae!==d.ae; if(!big&&now-L.t<120000){ wait=Math.max(wait,120000-(now-L.t)); continue; }
-    const r=await famApi({op:'push',g:F.g,m:F.m,k:F.k,d}); if(r&&r.ok) FAMLAST[F.g]={js,d,t:Date.now()}; if(r&&r.err==='auth'){ FAMS=FAMS.filter(x=>x!==F); LS.set('fams',FAMS); } else if(r&&r.rename) famRename(F,r); }
+    const r=await famApi({op:'push',g:F.g,m:F.m,k:F.k,d}); if(r&&r.ok) FAMLAST[F.g]={js,d,t:Date.now()}; if(r&&r.err==='auth'){ FAMS=FAMS.filter(x=>x!==F); LS.set('fams',FAMS); } else if(r&&r.rename) famRename(F,r); if(r&&r.u) kvWarn(r.u); }
   if(wait) famSoon(wait+500); }
 function famRename(F,r){ if(document.querySelector('.famren')) return;
   const w=famSheet(`<div style="font-size:40px">✍️</div><b>محتاجين اسمك الحقيقي</b><p>في جروب «${esc(r.t)}» لازم ${r.full?'اسمك الأول واسم العيلة':'اسمك الحقيقي'}، علشان الكل يعرف مين مين. الاسم الحالي «${esc(r.n)}» مش هينفع.</p>
@@ -881,6 +884,7 @@ async function famView(){ document.querySelectorAll('.fam').forEach(x=>x.remove(
     w.querySelector('#fadm').onclick=()=>{ w.querySelector('#fmsg').innerHTML='⚠️ اللينك ده بيفتح كل جروباتك. ماتبعتهوش لحد، استخدمه على أجهزتك بس.'; share(admL,'قريب – جروباتي'); }; }
   const r=adm?await famApi({op:'view',g:G.g,a:G.a}):await famApi({op:'mview',g:G.g,m:G.m,k:G.k}); const L=w.querySelector('#fls'); if(!L) return;
   if(!r.ok){ if(!adm&&r.err==='private'){ G.p=false; LS.set('fams',FAMS); } L.innerHTML=`<p class="muted" style="text-align:center">${r.err==='nokv'?'مخزن البيانات لسه مش متوصل في Cloudflare.':r.err==='private'?'صاحب الجروب قفل عرض النتايج.':r.err==='auth'||r.err==='nogroup'?'الجروب ده مش موجود.':'مقدرتش أوصل للسيرفر.'}</p>`; return; }
+  if(adm&&r.u>=70) kvWarn(r.u);
   if(adm){ if(r.t&&r.t!==G.t){ const A=FAMAS.find(x=>x.g===G.g); if(A){A.t=r.t;LS.set('famadmins',FAMAS)} }
     const cb=w.querySelector('#gpub'); cb.checked=!!r.p; cb.onchange=async()=>{ await famApi({op:'view',g:G.g,a:G.a,pub:cb.checked}); }; }
   if(!r.members.length){ L.innerHTML='<p class="muted" style="text-align:center;margin-top:30px">لسه محدش انضم.<br>ابعت لينك الدعوة 👇</p>'; return; }
@@ -934,7 +938,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 11:00';
+const VER='01.12 – 11:10';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);

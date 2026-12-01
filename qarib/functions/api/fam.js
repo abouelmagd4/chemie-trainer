@@ -17,11 +17,21 @@ function nameErr(n,full){ const x=String(n||'').trim().replace(/\s+/g,' ');
   if(BADN.test(x)||x.split(' ').some(w=>BADN.test(w)&&x.split(' ').length<3)) return 'اكتب اسمك الحقيقي، مش لقب أو هزار 🙂';
   if(full&&(x.split(' ').length<2||x.split(' ').some(w=>w.length<2))) return 'اكتب اسمك الأول واسم العيلة، زي «أحمد أبو المجد».';
   return ''; }
+
+// Grobe Zählung der KV-Schreibvorgänge pro UTC-Tag über die (kostenlose) Cache-API,
+// damit wir ab ~70 % des Gratis-Limits (1000/Tag) selbst sparen und den Admin warnen.
+const LIMIT = 1000;
+const cKey = () => 'https://qarib-cnt.local/kvw/' + new Date().toISOString().slice(0, 10);
+async function used() { try { const r = await caches.default.match(cKey()); return r ? +(await r.text()) || 0 : 0; } catch (e) { return 0; } }
+async function bump(n) { try { await caches.default.put(cKey(), new Response(String(n), { headers: { 'Cache-Control': 'max-age=172800' } })); } catch (e) {} }
 const num = (x, max) => Math.max(0, Math.min(max, Math.floor(+x || 0)));
 
 export async function onRequestPost(ctx) {
-  const KV = ctx.env.FAM;
-  if (!KV) return J({ ok: false, err: 'nokv' }, 503);
+  const KV0 = ctx.env.FAM;
+  if (!KV0) return J({ ok: false, err: 'nokv' }, 503);
+  let U = await used();
+  const KV = { get: (...a) => KV0.get(...a), put: async (...a) => { await KV0.put(...a); U++; ctx.waitUntil ? ctx.waitUntil(bump(U)) : await bump(U); } };
+  const pct = () => Math.round(100 * U / LIMIT);
   let b; try { b = await ctx.request.json(); } catch (e) { return J({ ok: false }, 400); }
   const op = b.op, g = String(b.g || '');
 
@@ -56,7 +66,11 @@ export async function onRequestPost(ctx) {
     const d = b.d || {};
     const nd = { day: clean(d.day, 12), am: !!d.am, ae: !!d.ae, pm: num(d.pm, 99), pe: num(d.pe, 99), lm: num(d.lm, 99), le: num(d.le, 99), st: num(d.st, 9999), tb: num(d.tb, 1e6) };
     // KV-Schreiblimit schonen: unveränderte Daten nicht neu speichern
-    if (JSON.stringify(nd) !== JSON.stringify(mem.d) || Date.now() - (mem.t || 0) > 6 * 3600000) { mem.d = nd; mem.t = Date.now(); await save(); } const ne = !mem.ok && nameErr(mem.n, isFull(G)); return J(ne ? { ok: true, rename: ne, t: G.t || 'العيلة', full: isFull(G), n: mem.n } : { ok: true });
+    const od = mem.d || {}, big = od.day !== nd.day || od.am !== nd.am || od.ae !== nd.ae, age = Date.now() - (mem.t || 0);
+    const changed = JSON.stringify(nd) !== JSON.stringify(mem.d);
+    // Sparmodus: ab 70 % nur noch wichtige Änderungen bzw. höchstens alle 60 Min; ab 95 % nur Tagesabschlüsse
+    const p = pct(), keep = p >= 95 ? big : p >= 70 ? (big || (changed && age > 3600000)) : (changed || age > 6 * 3600000);
+    if (keep) { mem.d = nd; mem.t = Date.now(); await save(); } const ne = !mem.ok && nameErr(mem.n, isFull(G)); return J(Object.assign(ne ? { ok: true, rename: ne, t: G.t || 'العيلة', full: isFull(G), n: mem.n } : { ok: true }, pct() >= 70 ? { u: pct() } : {}));
   }
 
   if (op === 'view') {
@@ -65,7 +79,7 @@ export async function onRequestPost(ctx) {
     if (b.t) { G.t = clean(b.t, 30) || G.t; await save(); }
     if (typeof b.pub === 'boolean') { G.pub = b.pub; await save(); }
     if (b.okm && G.m[b.okm]) { G.m[b.okm].ok = true; await save(); }
-    return J({ ok: true, t: G.t || 'العيلة', p: pubOf(G), members: list(G) });
+    return J({ ok: true, t: G.t || 'العيلة', p: pubOf(G), members: list(G), u: pct() });
   }
   return J({ ok: false }, 400);
 }
