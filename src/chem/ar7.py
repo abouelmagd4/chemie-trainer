@@ -12,3 +12,15 @@ AR={
 27:f'دي أسئلة الامتحانات القديمة على Stunde 7، وكلها جاية من القواعد اللي فوق:<br>١) أحماض قوية بنفس التركيز ← زي بعض.<br>٢) الحمض ← القاعدة المرافقة (بروتون واحد بس).<br>٣) مش Paar ← فرق ٢ بروتون.<br>٤) ترتيب {F("HClO → HClO₄")} ← كل ما الأكسجين يزيد، الحمض يقوى.',
 }
 SL={}
+SL={
+4:[(5,'Homolytische vs. heterolytische Spaltung des Bindungselektronenpaars.','<b>الهدف:</b> الفرق بين نوعين كسر الرابطة.<br><b>لازم تعرف:</b> Homolyse بيطلع Radikale، و Heterolyse بيطلع أيونات. والأحماض كلها Heterolyse.')],
+8:[(9,'Protonenübertragung: HA gibt H⁺ ab, B nimmt es auf.','<b>الهدف:</b> المعادلة الأساسية لأي حمض وقاعدة.<br><b>لازم تعرف:</b> البروتون بينتقل من الحمض للقاعدة، ومينفعش يطلع لوحده في الهوا.')],
+11:[(12,'Konjugierte Paare: HCl/Cl⁻ und H₃O⁺/H₂O – Unterschied genau ein Proton.','<b>الهدف:</b> تعرف تطلّع الـ Paare من أي معادلة.<br><b>لازم تعرف:</b> كل معادلة فيها Paarين: الحمض مع اللي طلع منه، والقاعدة مع اللي طلع منها.')],
+14:[(19,'Mehrprotonige Säuren geben ihre Protonen schrittweise ab (Kohlensäure).',f'<b>الهدف:</b> تفهم إن البروتونات بتطلع واحد واحد.<br><b>لازم تعرف:</b> {F("HCO₃⁻")} بيبان في الخطوتين: مرة قاعدة ومرة حمض، يعني Ampholyt.')],
+16:[(22,'Aminosäure als Ampholyt: saure COOH-Gruppe und basische NH₂-Gruppe.','<b>الهدف:</b> مثال للـ Ampholyt من جسمك.<br><b>لازم تعرف:</b> الحمض الأميني فيه حتة حمضية (COOH) وحتة قاعدية (NH₂)، وعشان كده بيبقى Zwitterion.'),(23,'Wasser als Ampholyt: wird zu OH⁻ oder zu H₃O⁺.',f'<b>الهدف:</b> المية نفسها Ampholyt.<br><b>لازم تعرف:</b> لما ترمي بروتون تبقى {F("OH⁻")}، ولما تاخد بروتون تبقى {F("H₃O⁺")}.')],
+19:[(25,'Starke Säure (HCl) vollständig, schwache Säure (Essigsäure) nur teilweise protolysiert.','<b>الهدف:</b> الفرق بين القوي والضعيف.<br><b>لازم تعرف:</b> القوي سهمه → (كله بيتفكك)، والضعيف سهمه ⇌ (جزء بس).')],
+20:[(36,'Je stärker die Säure, desto schwächer ihre konjugierte Base.',f'<b>الهدف:</b> قاعدة الميزان بين الحمض وقاعدته.<br><b>لازم تعرف:</b> HCl قوي، فالـ {F("Cl⁻")} ضعيفة جدًا. والخل ضعيف، فالـ Acetat قاعدة أقوى.')],
+22:[(27,'Nicht-Oxo-Säuren: zuerst EN, dann (wichtiger) die Atomgröße.',f'<b>الهدف:</b> ترتيب أحماض HX.<br><b>لازم تعرف:</b> كل ما الذرة تكبر، الحمض بيقوى: {F("HF < HCl < HBr < HI")}.'),(28,'Oxo-Säuren HOZOₙ: höhere EN von Z und mehr O-Atome → stärker.',f'<b>الهدف:</b> ترتيب الأحماض اللي فيها أكسجين.<br><b>لازم تعرف:</b> كل ما الأكسجين يزيد، الحمض بيقوى: {F("HClO < HClO₂ < HClO₃ < HClO₄")}.')],
+23:[(30,'Carbonsäuren: Jedes Cl am α-C macht die Säure stärker.',f'<b>الهدف:</b> تأثير الكلور على الحمض الكربوكسيلي.<br><b>لازم تعرف:</b> كل ما الكلور يزيد، الحمض بيقوى. يعني {F("Cl₃CCOOH")} أقوى واحد.')],
+24:[(34,'Zwischenfrage: 1 M HClO₄, HCl, HNO₃ → jeweils 1 M H₃O⁺, kein Unterschied.','<b>الهدف:</b> نفس سؤال الامتحان اللي بيتكرر.<br><b>لازم تعرف:</b> الإجابة «مفيش فرق»، لأن الـ ٣ بيتفككوا ١٠٠٪.')],
+}
