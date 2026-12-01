@@ -367,7 +367,10 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .qrbbar{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#141c4a;color:#fff;direction:rtl;border-bottom:1px solid rgba(242,181,68,.2)}
 .qrbbar b{font:700 22px Amiri,serif;color:#f2b544}.qrbbar button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:15px}
 html.qrbon,html.qrbon body{overflow:hidden}
-.tile[data-qrb] .no{padding-left:38px;font-size:14px!important}
+.hsnrow>.tile.qrbt,.grid>.tile.qrbt,.tile.qrbt{position:relative;overflow:hidden;display:flex!important;flex-direction:column;align-items:center!important;justify-content:center;padding:14px!important;text-align:center!important;background:radial-gradient(circle at 50% 30%,#2a3c99 0%,#1a2766 45%,#0f1745 100%)!important;border-color:rgba(242,181,68,.3)!important}
+.tile.qrbt::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 25%,#fff8 50%,transparent),radial-gradient(1px 1px at 80% 20%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 70% 70%,#fff5 50%,transparent),radial-gradient(1px 1px at 15% 75%,#fff6 50%,transparent),radial-gradient(1px 1px at 45% 12%,#fff7 50%,transparent)}
+.tile.qrbt .m{filter:drop-shadow(0 0 14px rgba(242,181,68,.55));line-height:0}.tile.qrbt b{font:700 40px/1.1 Amiri,serif;color:#fff;margin-top:2px}.tile.qrbt small{font:14px Amiri,serif;color:#f2b544;opacity:.9}
+.tile.qrbt:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -1114,7 +1117,7 @@ async function cloudLoad(){
 }
 /* ---------- قريب (eingebettet, ersetzt حصنك) ---------- */
 const QARIB='https://qarib.pages.dev/?embed=1';
-function qaribTile(){ return `<button class="tile hsnt" data-qrb="1"><span class="no">أذكار · مصحف · مسبحة</span><span class="sym">قريب</span><span class="tfl"><svg viewBox="63 36 61 63" width="28" height="28" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg></span><span class="nm">﴿ فَإِنِّي قَرِيبٌ ﴾</span><span class="sb">افتح ←</span></button>`; }
+function qaribTile(){ return `<button class="tile hsnt qrbt" data-qrb="1" aria-label="افتح قريب"><span class="m"><svg viewBox="63 36 61 63" width="46" height="46" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg></span><b>قريب</b><small>أذكار · مصحف · مسبحة</small></button>`; }
 function qaribOpen(){ let w=document.getElementById('qrbw');
   if(!w){ w=document.createElement('div'); w.id='qrbw'; w.innerHTML=`<div class="qrbbar"><button id="qrbx">→ رجوع للمذاكرة</button><b>قريب</b></div><iframe src="${QARIB}" title="قريب" allow="microphone; geolocation; screen-wake-lock; clipboard-write"></iframe>`; document.body.appendChild(w); w.querySelector('#qrbx').onclick=qaribClose; }
   w.classList.add('on'); document.documentElement.classList.add('qrbon'); try{ history.pushState({qrb:1},''); }catch(e){} }
