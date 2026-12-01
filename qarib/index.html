@@ -172,9 +172,13 @@ html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
 html.dk .hf{color:#f7d58f!important}
 .hedit{background:rgba(242,181,68,.18)}
 .tbh{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:14px}.tbh h1{font-size:30px;margin:0}
-.tstat2{display:flex;gap:10px;justify-content:center;margin-top:8px}.tstat2>*{flex:0 1 150px;background:rgba(255,255,255,.1);border:1px solid rgba(242,181,68,.3);border-radius:16px;padding:8px 10px;color:#fff;display:flex;flex-direction:column;align-items:center}
-.tstat2 span{font-size:14px;color:var(--gold)}.tstat2 b{font:700 26px Inter,sans-serif}
-.tstat2 button[aria-expanded=true]{background:rgba(242,181,68,.18)}
+.tstat2{display:flex;align-items:stretch;justify-content:center;margin:10px auto 0;max-width:300px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tstat2>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 10px;border:0;background:none;color:#fff;border-radius:999px;font:inherit;transition:background .2s}
+.tstat2>*+*{position:relative}.tstat2>*+*::before{content:'';position:absolute;top:22%;bottom:22%;inset-inline-start:0;width:1px;background:rgba(255,255,255,.1)}
+.tstat2 span{font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.2px;display:flex;align-items:center;gap:4px}
+.tstat2 b{font:600 21px Inter,sans-serif;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums}
+.tstat2 .chev{display:inline-block;width:9px!important;height:6px!important;min-width:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;opacity:.7;transition:transform .25s}
+.tstat2 button[aria-expanded=true]{background:rgba(242,181,68,.1)}.tstat2 button[aria-expanded=true] .chev{transform:rotate(180deg)}.tstat2 button[aria-expanded=true] b{color:var(--gold)}
 .tbw{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px}
 .tsel{display:flex;gap:8px;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none;scroll-snap-type:x proximity}.tsel::-webkit-scrollbar{display:none}
 .tsel button{flex:none;scroll-snap-align:center;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:17px;white-space:nowrap}
@@ -636,7 +640,7 @@ function vTasbih(){
   const [w]=TS[tb.i], g=tbGoal(tb.i), seq=tb.i<3;
   const days=Math.max(1,Object.keys(tb.hist).length), last7=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return {k:dk(d),n:tb.hist[dk(d)]||0,l:['ح','ن','ث','ر','خ','ج','س'][d.getDay()]}}), mx=Math.max(1,...last7.map(x=>x.n));
   app.innerHTML=`<header class="top tbh"><h1>المسبحة</h1>${ayHTML('tasbih','tby')}
-    <div class="tstat2"><div><span>النهارده</span><b class="num" id="tt">${tb.tot}</b></div><button id="tall" aria-expanded="${tbShow}"><span>📊 الإجمالي</span><b class="num" id="ta">${tb.all}</b></button></div></header>
+    <div class="tstat2"><div><span>النهارده</span><b class="num" id="tt">${tb.tot}</b></div><button id="tall" aria-expanded="${tbShow}"><span>الإجمالي <svg class="chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b class="num" id="ta">${tb.all}</b></button></div></header>
   <div class="wrap tbw">
     ${tbShow?`<div class="card tbstats"><div class="lbl">من ${esc(String(tb.since).split('-').reverse().slice(0,2).join('/'))} · ${ar(days)} ${days===1?'يوم':'أيام'} · متوسط <span class="num">${Math.round(tb.all/days)}</span> في اليوم</div>
       <div class="wk">${last7.map(x=>`<div><i style="height:${Math.max(4,70*x.n/mx)}px" class="${x.k===today()?'on':''}"></i><span class="num">${x.n||''}</span><small>${x.l}</small></div>`).join('')}</div>
@@ -906,7 +910,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 10:25';
+const VER='01.12 – 10:30';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
