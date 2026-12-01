@@ -605,10 +605,15 @@ async function findNear(){
   nearMsg='بدوّر على موقعك…'; vMasjid();
   navigator.geolocation.getCurrentPosition(async p=>{
     const lat=p.coords.latitude,lng=p.coords.longitude; loc={lat,lng,name:'موقعك'}; LS.set('loc',loc); nearMsg='بدوّر على المساجد اللي جنبك…'; vMasjid();
-    try{ const q=`[out:json][timeout:20];(node["amenity"="place_of_worship"]["religion"="muslim"](around:15000,${lat},${lng});way["amenity"="place_of_worship"]["religion"="muslim"](around:15000,${lat},${lng}););out center 40;`;
-      const j=await (await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)})).json();
-      near=j.elements.map(e=>{const la=e.lat||(e.center&&e.center.lat),lo=e.lon||(e.center&&e.center.lon);return{name:(e.tags&&(e.tags['name:ar']||e.tags.name))||'مسجد',city:e.tags&&(e.tags['addr:city']||''),lat:la,lng:lo,d:dist(lat,lng,la,lo)}}).filter(x=>x.lat).sort((a,b)=>a.d-b.d).slice(0,12);
-      nearMsg=near.length?'':'ملقتش مساجد في 15 كم حواليك.'; }catch(e){ nearMsg='مقدرتش أجيب المساجد دلوقتي. جرّب تاني.'; }
+    const get=async r=>{ try{ const j=await (await fetch(`/api/near?lat=${lat}&lng=${lng}&r=${r}`)).json(); if(j.ok) return j.mosques; }catch(e){}
+        const sel=`["amenity"="place_of_worship"]["religion"="muslim"](around:${r},${lat},${lng})`, q=`[out:json][timeout:20];(node${sel};way${sel};relation${sel};);out center 60;`;
+        for(const m of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter']){
+          try{ const j=await (await fetch(m,{method:'POST',body:'data='+encodeURIComponent(q)})).json(); return j.elements.map(e=>{const g=e.tags||{};return{name:g['name:ar']||g.name||'',city:g['addr:city']||'',lat:e.lat??(e.center&&e.center.lat),lng:e.lon??(e.center&&e.center.lon)}}).filter(x=>x.lat!=null); }catch(e){} }
+        return null; };
+    let L=await get(15000), wide=false; if(L&&!L.length){ nearMsg='ملقتش في 15 كم، بدوّر أبعد…'; vMasjid(); L=await get(40000); wide=true; }
+    if(L==null) nearMsg='مقدرتش أجيب المساجد دلوقتي. جرّب تاني كمان شوية.';
+    else { near=L.map(x=>({name:x.name||'مسجد',city:x.city,lat:x.lat,lng:x.lng,d:dist(lat,lng,x.lat,x.lng)})).sort((a,b)=>a.d-b.d).slice(0,12);
+      nearMsg=near.length?(wide?'مفيش مساجد في 15 كم، دي أقرب المساجد في 40 كم.':''):'ملقتش مساجد مسجّلة في 40 كم حواليك.'; }
     vMasjid();
   },()=>{nearMsg='محتاج تسمح بالموقع (Standort) علشان أعرف أقرب مسجد.';vMasjid()},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
 }
@@ -747,7 +752,7 @@ const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='30.11 – 21:25';
+const VER='01.12 – 08:40';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
