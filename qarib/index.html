@@ -808,9 +808,14 @@ function instX(){ LS.set('instx',1); if(tab==='home') vHome(); }
 const lsArr=(k,old)=>{ let v=LS.get(k,null); if(v==null){ const o=LS.get(old,null); v=o?[o]:[]; LS.set(k,v); } return Array.isArray(v)?v:[]; };
 let FAMS=lsArr('fams','fam'), FAMAS=lsArr('famadmins','famadmin'), famT=null, famCur=0;
 const famApi=b=>fetch('/api/fam',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({ok:false}));
-function famSoon(){ if(!FAMS.length) return; clearTimeout(famT); famT=setTimeout(famPush,3000); }
+const FAMLAST={};
+function famSoon(ms){ if(!FAMS.length) return; clearTimeout(famT); famT=setTimeout(famPush,ms||8000); }
 async function famPush(){ if(!FAMS.length) return; fix(); const d={day:today(),am:hDone('m')>=hList('m').length,ae:hDone('e')>=hList('e').length,pm:hDone('m'),pe:hDone('e'),lm:hList('m').length,le:hList('e').length,st:streak(),tb:tb.day===today()?tb.tot:0};
-  for(const F of [...FAMS]){ const r=await famApi({op:'push',g:F.g,m:F.m,k:F.k,d}); if(r&&r.err==='auth'){ FAMS=FAMS.filter(x=>x!==F); LS.set('fams',FAMS); } else if(r&&r.rename) famRename(F,r); } }
+  const js=JSON.stringify(d), now=Date.now(); let wait=0;
+  for(const F of [...FAMS]){ const L=FAMLAST[F.g]; if(L&&L.js===js) continue;
+    const big=!L||L.d.day!==d.day||L.d.am!==d.am||L.d.ae!==d.ae; if(!big&&now-L.t<120000){ wait=Math.max(wait,120000-(now-L.t)); continue; }
+    const r=await famApi({op:'push',g:F.g,m:F.m,k:F.k,d}); if(r&&r.ok) FAMLAST[F.g]={js,d,t:Date.now()}; if(r&&r.err==='auth'){ FAMS=FAMS.filter(x=>x!==F); LS.set('fams',FAMS); } else if(r&&r.rename) famRename(F,r); }
+  if(wait) famSoon(wait+500); }
 function famRename(F,r){ if(document.querySelector('.famren')) return;
   const w=famSheet(`<div style="font-size:40px">✍️</div><b>محتاجين اسمك الحقيقي</b><p>في جروب «${esc(r.t)}» لازم ${r.full?'اسمك الأول واسم العيلة':'اسمك الحقيقي'}، علشان الكل يعرف مين مين. الاسم الحالي «${esc(r.n)}» مش هينفع.</p>
     <input class="inp" id="rn" maxlength="30" placeholder="${r.full?'اسمك الأول واسم العيلة':'اكتب اسمك'}" style="text-align:center"><p id="re" class="muted" style="margin:6px 0 0"></p>
@@ -897,7 +902,7 @@ async function famRoute(){ const q=new URLSearchParams(location.search); let hit
   if(q.has('fa')){ hit=true; String(q.get('fa')).split('~').forEach(p=>{ const [g,a]=p.split('.'); if(g&&a&&!FAMAS.some(x=>x.g===g)) FAMAS.push({g,a,t:''}); }); LS.set('famadmins',FAMAS); render(); setTimeout(famView,300); }
   if(q.has('famnew')){ hit=true; if(!FAMAS.length){ const r=await famCreate('العيلة'); if(!r.ok){ alert(r.err==='nokv'?'مخزن البيانات (KV) لسه مش متوصل في Cloudflare.':'مقدرتش أعمل الجروب.'); } } if(FAMAS.length){ render(); setTimeout(famView,300); } }
   if(hit) history.replaceState(null,'',location.pathname); updManifest(); }
-let xprT=null; const xprSoon=()=>{ if(!isIOS()||isStandalone()) return; clearTimeout(xprT); xprT=setTimeout(iosInstallPrep,15000); };
+let xprT=null; const xprSoon=()=>{ if(!isIOS()||isStandalone()) return; clearTimeout(xprT); xprT=setTimeout(iosInstallPrep,60000); };
 const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); xprSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); xprSoon(); };
 
@@ -929,7 +934,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 10:50';
+const VER='01.12 – 11:00';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);

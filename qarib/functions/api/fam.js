@@ -54,8 +54,9 @@ export async function onRequestPost(ctx) {
     if (op === 'rename') { const name = clean(b.name, 30).replace(/\s+/g, ' '); const ne = nameErr(name, isFull(G)); if (ne) return J({ ok: false, err: 'name', msg: ne }, 400); mem.n = name; await save(); return J({ ok: true, n: name }); }
     if (op === 'mview') { if (!pubOf(G)) return J({ ok: false, err: 'private' }, 403); return J({ ok: true, t: G.t || 'العيلة', p: true, me: b.m, members: list(G) }); }
     const d = b.d || {};
-    mem.d = { day: clean(d.day, 12), am: !!d.am, ae: !!d.ae, pm: num(d.pm, 99), pe: num(d.pe, 99), lm: num(d.lm, 99), le: num(d.le, 99), st: num(d.st, 9999), tb: num(d.tb, 1e6) };
-    mem.t = Date.now(); await save(); const ne = !mem.ok && nameErr(mem.n, isFull(G)); return J(ne ? { ok: true, rename: ne, t: G.t || 'العيلة', full: isFull(G), n: mem.n } : { ok: true });
+    const nd = { day: clean(d.day, 12), am: !!d.am, ae: !!d.ae, pm: num(d.pm, 99), pe: num(d.pe, 99), lm: num(d.lm, 99), le: num(d.le, 99), st: num(d.st, 9999), tb: num(d.tb, 1e6) };
+    // KV-Schreiblimit schonen: unveränderte Daten nicht neu speichern
+    if (JSON.stringify(nd) !== JSON.stringify(mem.d) || Date.now() - (mem.t || 0) > 6 * 3600000) { mem.d = nd; mem.t = Date.now(); await save(); } const ne = !mem.ok && nameErr(mem.n, isFull(G)); return J(ne ? { ok: true, rename: ne, t: G.t || 'العيلة', full: isFull(G), n: mem.n } : { ok: true });
   }
 
   if (op === 'view') {
