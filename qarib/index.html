@@ -302,7 +302,7 @@ async function loadMosque(force){
 function berlinSummer(d){ try{ return /GMT\+2|CEST|MESZ/.test(d.toLocaleString('en-US',{timeZone:'Europe/Berlin',timeZoneName:'short'})); }catch(e){ const m=d.getMonth(); return m>3&&m<9; } }
 function times(d){ d=d||new Date();
   if(mosque&&mdata&&mdata.slug===mosque.slug){
-    try{ if(mdata.calendar){const e=mdata.calendar[d.getMonth()]&&mdata.calendar[d.getMonth()][String(d.getDate())]; if(e&&e.length>=6){const sh=mdata.dst==='eu'&&berlinSummer(d)?1:0, v=e.map(x=>toH(x)+sh); if(v.every(isFinite)) return {fajr:v[0],sunrise:v[1],dhuhr:v[2],asr:v[3],maghrib:v[4],isha:v[5],src:mosque.name}}}
+    try{ if(mdata.calendar){const cm=mdata.calendar[d.getMonth()], e=cm&&(cm[String(d.getDate())]||(d.getMonth()===1&&d.getDate()===29?cm['28']:null)); if(e&&e.length>=6){const sh=mdata.dst==='eu'&&berlinSummer(d)?1:0, v=e.map(x=>toH(x)+sh); if(v.every(isFinite)) return {fajr:v[0],sunrise:v[1],dhuhr:v[2],asr:v[3],maghrib:v[4],isha:v[5],src:mosque.name}}}
       if(mdata.times&&mdata.fetched===dk(d)){const v=mdata.times.map(toH); if(v.length>=5&&v.every(isFinite)) return {fajr:v[0],sunrise:toH(mdata.shuruq),dhuhr:v[1],asr:v[2],maghrib:v[3],isha:v[4],src:mosque.name}} }catch(e){}
   }
   return Object.assign(PT(loc.lat,loc.lng,d),{src:'محسوب لـ '+loc.name});
@@ -779,7 +779,7 @@ const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 10:20';
+const VER='01.12 – 10:30';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
