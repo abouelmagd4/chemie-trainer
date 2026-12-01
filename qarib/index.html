@@ -393,13 +393,13 @@ function vAdhkar(){
   app.innerHTML=`<header class="top"><h1>${p==='m'?'أذكار الصباح':'أذكار المساء'}</h1><div>${flame()}</div>
     <div class="seg"><button data-p="m" aria-pressed="${p==='m'}">☀️ الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 المساء</button></div>
     <div class="bar"><i style="width:${100*d/L.length}%"></i></div><p style="margin:0;font-weight:700">${ar(d)} من ${ar(L.length)}</p></header>
-  <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c===100?`<span class="hedit" data-e="${x.n}">×${tgt(x)} ✎ غيّر العدد</span> · `:x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}${hLeft(p,x)>1?`<span class="hfoc"><span class="hfb" data-fm="v">🎙️ عدّ بصوتي</span><span class="hfb" data-fm="t">👆 من غير ما أبص</span></span>`:''}</button>`).join('')
+  <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c===100?`<span class="hedit" data-e="${x.n}">×${tgt(x)} ✎ غيّر العدد</span> · `:x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}${hLeft(p,x)>1?`<span class="hfoc"><span class="hfb" data-fm="v">🎙️ عدّ بصوتي</span><span class="hfb" data-fm="t">👆 اضغط في أي مكان</span></span>`:''}</button>`).join('')
     :`<div class="done">${celebrate?`<div class="fbig">🔥</div><b>${ar(streak())} ${streak()===1?'يوم':'أيام'} ورا بعض!</b><span>خلصت أذكار الصباح والمساء النهارده. كمّل بكره علشان الشعلة تفضل منورة</span>`:`<b>تقبّل الله منك ✓</b><span>خلصت ${p==='m'?'أذكار الصباح':'أذكار المساء'}${hFull()?'':' – فاضل '+(p==='m'?'أذكار المساء':'أذكار الصباح')+' علشان الشعلة 🔥'}</span>`}</div>`}
     ${d?`<p style="text-align:center"><button class="ghost" id="rs">↺ أعد من الأول</button></p>`:''}</div>`;
   celebrate=false;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{adP=b.dataset.p;vAdhkar()});
   const rs=document.getElementById('rs'); if(rs) rs.onclick=()=>{hsn[p]={};hSave();vAdhkar()};
-  app.querySelectorAll('.hcard').forEach(b=>b.onclick=e=>{ if(e.target.closest('.hedit')){ cntEdit(L.find(y=>y.n===+b.dataset.n)); return; } const fb=e.target.closest('[data-fm]'); if(fb){ focusOpen(p,L.find(y=>y.n===+b.dataset.n),fb.dataset.fm); return; } const n=+b.dataset.n, x=L.find(y=>y.n===n), v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hSave(); vib(v<=0?[20,40,20]:8);
+  app.querySelectorAll('.hcard').forEach(b=>b.onclick=e=>{ if(e.target.closest('.hedit')){ cntEdit(L.find(y=>y.n===+b.dataset.n)); return; } const fb=e.target.closest('[data-fm]'); if(fb){ focusOpen(p,L.find(y=>y.n===+b.dataset.n),fb.dataset.fm); return; } const n=+b.dataset.n, x=L.find(y=>y.n===n), v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hSave(); if(v<=0) vib([20,40,20]);
     if(v>0){b.querySelector('.hc').textContent=v;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')}
     else{b.classList.add('gone');setTimeout(()=>{const y=window.scrollY;vAdhkar();window.scrollTo(0,y)},350)} });
 }
@@ -411,8 +411,8 @@ function anchorOf(t){ const all=arN(t).replace(/^بسم الله الرحمن ا
 let FOC=null;
 function focusOpen(p,x,mode){ if(!x) return; focusClose(true);
   const txt=p==='e'&&x.te?x.te:x.t;
-  const w=document.createElement('div'); w.className='foc'; w.innerHTML=`<div class="foch"><button id="fcx" aria-label="قفل">✕</button><span id="fmode">${mode==='v'?'🎙️ بيعدّ بصوتك':'👆 دوس في أي حتة'}</span><span class="fcr"><button id="fun" aria-label="رجّع واحدة">↺</button><button id="fsw" aria-label="غيّر الطريقة">${mode==='v'?'👆':'🎙️'}</button></span></div>
-    <div class="fct">${esc(txt).replace(/\n/g,'<br>')}</div><div class="fcn" id="fcn">${hLeft(p,x)}</div><div class="fcs" id="fcs">${mode==='v'?'بجهّز الميكروفون…':'كل دوسة = مرة، والموبايل هيهتز'}</div>
+  const w=document.createElement('div'); w.className='foc'; w.innerHTML=`<div class="foch"><button id="fcx" aria-label="قفل">✕</button><span id="fmode">${mode==='v'?'🎙️ بيعدّ بصوتك':'👆 اضغط في أي مكان'}</span><span class="fcr"><button id="fun" aria-label="رجّع واحدة">↺</button><button id="fsw" aria-label="غيّر الطريقة">${mode==='v'?'👆':'🎙️'}</button></span></div>
+    <div class="fct">${esc(txt).replace(/\n/g,'<br>')}</div><div class="fcn" id="fcn">${hLeft(p,x)}</div><div class="fcs" id="fcs">${mode==='v'?'بجهّز الميكروفون…':'كل ضغطة = مرة'}</div>
     <div class="fch">↺ فوق = رجّع واحدة لو عدّ غلط</div>`;
   document.body.appendChild(w); document.body.style.overflow='hidden';
   FOC={p,x,mode,w,rec:null,on:true,base:0,lock:null};
@@ -427,7 +427,7 @@ function focusDec(k){ if(!FOC) return; if(FOC.kind==='tb'){ for(let i=0;i<k;i++)
   for(let i=0;i<k&&v>0;i++) v--; hsn[p][x.n]=v; hSave();
   const n=w.querySelector('#fcn'); n.textContent=v; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
   if(v<=0){ vib([60,80,60,80,200]); n.textContent='✓'; w.querySelector('#fcs').textContent='تقبّل الله منك 🤍'; FOC.on=false; try{FOC.rec&&FOC.rec.stop()}catch(e){} setTimeout(()=>{ focusClose(); },1600); }
-  else vib(25); }
+  }
 function focusVoice(){ const F=FOC, st=F.w.querySelector('#fcs'); const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ st.textContent='المتصفح ده مش بيدعم التعرّف على الصوت. استخدم 👆 بدلها.'; return; }
   const key=()=>F.kind==='tb'?anchorOf(TS[tb.i][0]):anchorOf(F.p==='e'&&F.x.te?F.x.te:F.x.t);
@@ -440,8 +440,8 @@ function focusVoice(){ const F=FOC, st=F.w.querySelector('#fcs'); const SR=windo
     try{ r.start(); }catch(e){ st.textContent='مقدرتش أشغّل الميكروفون.'; } };
   start(); }
 function tbFocusOpen(mode){ focusClose(true);
-  const w=document.createElement('div'); w.className='foc'; w.innerHTML=`<div class="foch"><button id="fcx" aria-label="قفل">✕</button><span id="fmode">${mode==='v'?'🎙️ بيعدّ بصوتك':'👆 دوس في أي حتة'}</span><span class="fcr"><button id="fun" aria-label="رجّع واحدة">↺</button><button id="fsw" aria-label="غيّر الطريقة">${mode==='v'?'👆':'🎙️'}</button></span></div>
-    <div class="fct" id="ftt"></div><div class="fcn" id="fcn"></div><div class="fcs" id="fcs">${mode==='v'?'بجهّز الميكروفون…':'كل دوسة = تسبيحة، والموبايل هيهتز'}</div><div class="fch" id="fgo"></div>`;
+  const w=document.createElement('div'); w.className='foc'; w.innerHTML=`<div class="foch"><button id="fcx" aria-label="قفل">✕</button><span id="fmode">${mode==='v'?'🎙️ بيعدّ بصوتك':'👆 اضغط في أي مكان'}</span><span class="fcr"><button id="fun" aria-label="رجّع واحدة">↺</button><button id="fsw" aria-label="غيّر الطريقة">${mode==='v'?'👆':'🎙️'}</button></span></div>
+    <div class="fct" id="ftt"></div><div class="fcn" id="fcn"></div><div class="fcs" id="fcs">${mode==='v'?'بجهّز الميكروفون…':'كل ضغطة = تسبيحة'}</div><div class="fch" id="fgo"></div>`;
   document.body.appendChild(w); document.body.style.overflow='hidden';
   FOC={kind:'tb',mode,w,rec:null,on:true,lock:null};
   try{ navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{ if(FOC) FOC.lock=l; }).catch(()=>{}); }catch(e){}
@@ -617,7 +617,7 @@ function vTasbih(){
     ${tb.mode==='beads'?`<div class="msb" id="msb" role="button" aria-label="سبّح"><div class="msc"><b class="num" id="bc">${tb.c}</b><span>${w}</span><small id="bg">${tbRound()}</small><div class="bar"><i id="mbar"></i></div><em>دوس أو اسحب لتحت</em></div><div class="bds" id="bds"></div></div>`
     :`<div class="beadw" id="bw"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2b544"/></linearGradient></defs><circle cx="50" cy="50" r="46" class="rb"/><circle cx="50" cy="50" r="46" class="rp" id="rp" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
       <button class="bead2" id="bead"><b class="num" id="bc">${tb.c}</b><span>${w}</span><small id="bg">${tbRound()}</small></button></div>`}
-    <div class="tbfoc"><button class="hfb" id="tbv">🎙️ عدّ بصوتي</button><button class="hfb" id="tbt">👆 من غير ما أبص</button></div>
+    <div class="tbfoc"><button class="hfb" id="tbv">🎙️ عدّ بصوتي</button><button class="hfb" id="tbt">👆 اضغط في أي مكان</button></div>
     <div class="tbtn"><button class="ghost" id="tr">↺ صفّر</button><button class="ghost" id="tgo">🎯 <span class="num">${g}</span></button><div class="tmseg" role="group" aria-label="شكل العدّاد"><button data-md="ring" aria-pressed="${tb.mode!=='beads'}" aria-label="دايرة"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/><path d="M12 3a9 9 0 0 1 8.5 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button data-md="beads" aria-pressed="${tb.mode==='beads'}" aria-label="سبحة"><span class="emo">📿</span></button></div></div>
   </div>`;
   tbRing(false);
@@ -640,7 +640,7 @@ function vTasbih(){
 function tbTap(){ if(tb.day!==today()){tb.day=today();tb.tot=0}
   const [w]=TS[tb.i], g=tbGoal(tb.i), seq=tb.i<3;
   tb.c++; tb.tot++; tb.all++; tb.per[w]=(tb.per[w]||0)+1; tb.hist[today()]=(tb.hist[today()]||0)+1; LS.set('tb',tb);
-  const hit=tb.c%g===0; vib(hit?[30,60,30]:8);
+  const hit=tb.c%g===0; if(hit) vib([30,60,30]);
   document.getElementById('bc').textContent=tb.c; document.getElementById('tt').textContent=tb.tot; document.getElementById('ta').textContent=tb.all; document.getElementById('bg').textContent=tbRound();
   const bead=document.getElementById('bead'); if(bead){ bead.classList.remove('tap'); void bead.offsetWidth; bead.classList.add('tap'); tbRing(true);
     if(hit){ const bw=document.getElementById('bw'); bw.classList.add('done'); setTimeout(()=>bw.classList.remove('done'),900); } }
@@ -877,7 +877,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 12:10';
+const VER='01.12 – 12:20';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
