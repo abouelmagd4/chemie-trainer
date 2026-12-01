@@ -249,6 +249,16 @@ html.dk .hf{color:#f7d58f!important}
 .msqi{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:9px 12px;cursor:pointer}
 .msqi.on{border-color:#f2b544;background:rgba(242,181,68,.12)}.msqi.on span{color:var(--gold);font-weight:700}
 .msqx{flex:none;border:0;background:rgba(255,255,255,.08);color:var(--mute);border-radius:999px;min-width:30px;height:30px;padding:0 9px;font-size:14px}.msqx.sure{background:#c0392b;color:#fff}
+.hfoc{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.hfb{font-size:14.5px;border:1px solid rgba(242,181,68,.55);color:var(--gold);border-radius:999px;padding:4px 12px;background:rgba(242,181,68,.08)}
+.foc{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 30%,#24357f,#0e1330 70%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.foch{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;font-size:16px;color:rgba(255,255,255,.75)}
+.foch button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:19px}
+.fct{max-width:560px;max-height:34vh;overflow:auto;margin:18px 0 6px;text-align:center;font-family:'Amiri Quran',Amiri,serif;font-size:21px;line-height:1.9}
+.fcn{font:800 clamp(90px,30vw,150px)/1 Inter,sans-serif;color:var(--gold);margin:auto 0 8px;text-shadow:0 0 40px rgba(242,181,68,.35)}
+@keyframes fcpop{40%{transform:scale(.9)}}.fcn.pop{animation:fcpop .2s}
+.fcs{font-size:17px;color:rgba(255,255,255,.8);text-align:center;min-height:52px;max-width:480px}
+.fcr{display:flex;gap:8px}.fch{margin-top:auto;font-size:13px;color:rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
@@ -381,16 +391,53 @@ function vAdhkar(){
   app.innerHTML=`<header class="top"><h1>${p==='m'?'أذكار الصباح':'أذكار المساء'}</h1><div>${flame()}</div>
     <div class="seg"><button data-p="m" aria-pressed="${p==='m'}">☀️ الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 المساء</button></div>
     <div class="bar"><i style="width:${100*d/L.length}%"></i></div><p style="margin:0;font-weight:700">${ar(d)} من ${ar(L.length)}</p></header>
-  <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c===100?`<span class="hedit" data-e="${x.n}">×${tgt(x)} ✎ غيّر العدد</span> · `:x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}</button>`).join('')
+  <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c===100?`<span class="hedit" data-e="${x.n}">×${tgt(x)} ✎ غيّر العدد</span> · `:x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}${hLeft(p,x)>1?`<span class="hfoc"><span class="hfb" data-fm="v">🎙️ عدّ بصوتي</span><span class="hfb" data-fm="t">👆 من غير ما أبص</span></span>`:''}</button>`).join('')
     :`<div class="done">${celebrate?`<div class="fbig">🔥</div><b>${ar(streak())} ${streak()===1?'يوم':'أيام'} ورا بعض!</b><span>خلصت أذكار الصباح والمساء النهارده. كمّل بكره علشان الشعلة تفضل منورة</span>`:`<b>تقبّل الله منك ✓</b><span>خلصت ${p==='m'?'أذكار الصباح':'أذكار المساء'}${hFull()?'':' – فاضل '+(p==='m'?'أذكار المساء':'أذكار الصباح')+' علشان الشعلة 🔥'}</span>`}</div>`}
     ${d?`<p style="text-align:center"><button class="ghost" id="rs">↺ أعد من الأول</button></p>`:''}</div>`;
   celebrate=false;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{adP=b.dataset.p;vAdhkar()});
   const rs=document.getElementById('rs'); if(rs) rs.onclick=()=>{hsn[p]={};hSave();vAdhkar()};
-  app.querySelectorAll('.hcard').forEach(b=>b.onclick=e=>{ if(e.target.closest('.hedit')){ cntEdit(L.find(y=>y.n===+b.dataset.n)); return; } const n=+b.dataset.n, x=L.find(y=>y.n===n), v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hSave(); vib(v<=0?[20,40,20]:8);
+  app.querySelectorAll('.hcard').forEach(b=>b.onclick=e=>{ if(e.target.closest('.hedit')){ cntEdit(L.find(y=>y.n===+b.dataset.n)); return; } const fb=e.target.closest('[data-fm]'); if(fb){ focusOpen(p,L.find(y=>y.n===+b.dataset.n),fb.dataset.fm); return; } const n=+b.dataset.n, x=L.find(y=>y.n===n), v=hLeft(p,x)-1; hsn[p][n]=Math.max(0,v); hSave(); vib(v<=0?[20,40,20]:8);
     if(v>0){b.querySelector('.hc').textContent=v;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')}
     else{b.classList.add('gone');setTimeout(()=>{const y=window.scrollY;vAdhkar();window.scrollTo(0,y)},350)} });
 }
+
+/* ---------- Fokus-Modus: zählen per Stimme oder blind tippen ---------- */
+const arN=t=>String(t||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^ء-ي ]/g,' ').replace(/\s+/g,' ').trim();
+const STOPW=new Set(['الله','من','في','على','لا','ما','عن','الي','الا','اللهم','انت','انا','هو','بك','لك','به','له','و','يا','ان','اني','كل','ولا']);
+function anchorOf(t){ const all=arN(t).replace(/^بسم الله الرحمن الرحيم /,'').split(' ').map(x=>x.replace(/^(و|ف)(?=..)/,'')); const cnt={}; all.forEach(x=>cnt[x]=(cnt[x]||0)+1); const c=all.slice(0,12).filter(x=>x.length>2&&!STOPW.has(x)&&cnt[x]===1); return c.sort((a,b)=>b.length-a.length)[0]||all.find(x=>cnt[x]===1&&x.length>2)||all[0]||''; }
+let FOC=null;
+function focusOpen(p,x,mode){ if(!x) return; focusClose(true);
+  const txt=p==='e'&&x.te?x.te:x.t;
+  const w=document.createElement('div'); w.className='foc'; w.innerHTML=`<div class="foch"><button id="fcx" aria-label="قفل">✕</button><span id="fmode">${mode==='v'?'🎙️ بيعدّ بصوتك':'👆 دوس في أي حتة'}</span><span class="fcr"><button id="fun" aria-label="رجّع واحدة">↺</button><button id="fsw" aria-label="غيّر الطريقة">${mode==='v'?'👆':'🎙️'}</button></span></div>
+    <div class="fct">${esc(txt).replace(/\n/g,'<br>')}</div><div class="fcn" id="fcn">${hLeft(p,x)}</div><div class="fcs" id="fcs">${mode==='v'?'بجهّز الميكروفون…':'كل دوسة = مرة، والموبايل هيهتز'}</div>
+    <div class="fch">↺ فوق = رجّع واحدة لو عدّ غلط</div>`;
+  document.body.appendChild(w); document.body.style.overflow='hidden';
+  FOC={p,x,mode,w,rec:null,on:true,base:0,lock:null};
+  try{ navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{ if(FOC) FOC.lock=l; }).catch(()=>{}); }catch(e){}
+  w.querySelector('#fcx').onclick=e=>{ e.stopPropagation(); focusClose(); };
+  w.querySelector('#fsw').onclick=e=>{ e.stopPropagation(); const m=FOC.mode==='v'?'t':'v'; focusOpen(p,x,m); };
+  w.querySelector('#fun').onclick=e=>{ e.stopPropagation(); const v=Math.min(tgt(x),hLeft(p,x)+1); hsn[p][x.n]=v; hSave(); w.querySelector('#fcn').textContent=v; vib(30); };
+  w.onclick=e=>{ if(e.target.closest('button')) return; focusDec(1); };
+  if(mode==='v') focusVoice();
+}
+function focusDec(k){ if(!FOC) return; const {p,x,w}=FOC; let v=hLeft(p,x);
+  for(let i=0;i<k&&v>0;i++) v--; hsn[p][x.n]=v; hSave();
+  const n=w.querySelector('#fcn'); n.textContent=v; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
+  if(v<=0){ vib([60,80,60,80,200]); n.textContent='✓'; w.querySelector('#fcs').textContent='تقبّل الله منك 🤍'; FOC.on=false; try{FOC.rec&&FOC.rec.stop()}catch(e){} setTimeout(()=>{ focusClose(); },1600); }
+  else vib(25); }
+function focusVoice(){ const F=FOC, st=F.w.querySelector('#fcs'); const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ st.textContent='المتصفح ده مش بيدعم التعرّف على الصوت. استخدم 👆 بدلها.'; return; }
+  const key=anchorOf(F.p==='e'&&F.x.te?F.x.te:F.x.t);
+  const start=()=>{ if(!FOC||FOC!==F||!F.on) return; const r=new SR(); F.rec=r; r.lang='ar-SA'; r.continuous=true; r.interimResults=true; let counted=0;
+    r.onstart=()=>{ st.textContent='🎙️ بسمعك… قول الذكر عادي'; };
+    r.onresult=ev=>{ let n=0; for(let i=0;i<ev.results.length;i++){ const t=arN(ev.results[i][0].transcript).split(' ').map(x=>x.replace(/^(و|ف)(?=..)/,'')); n+=t.filter(x=>x===key||(key.length>3&&x.startsWith(key.slice(0,-1)))).length; }
+      if(n>counted){ focusDec(n-counted); counted=n; } };
+    r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ F.on=false; st.textContent='محتاج تسمح بالميكروفون، وعلى الآيفون لازم «الإملاء» يكون شغال (الإعدادات ← عام ← لوحة المفاتيح).'; } else if(e.error==='network') st.textContent='التعرّف على الصوت محتاج نت.'; };
+    r.onend=()=>{ if(FOC===F&&F.on) setTimeout(start,250); };
+    try{ r.start(); }catch(e){ st.textContent='مقدرتش أشغّل الميكروفون.'; } };
+  start(); }
+function focusClose(silent){ if(!FOC) return; const F=FOC; FOC=null; F.on=false; try{F.rec&&F.rec.abort()}catch(e){} try{F.lock&&F.lock.release()}catch(e){} F.w.remove(); document.body.style.overflow=''; if(!silent&&tab==='adhkar'){ const y=window.scrollY; vAdhkar(); window.scrollTo(0,y); } }
 
 /* ---------- Anzahl für 100er-Adhkar ---------- */
 function cntEdit(x){ if(!x) return; const cur=tgt(x);
@@ -791,7 +838,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 10:45';
+const VER='01.12 – 11:10';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
