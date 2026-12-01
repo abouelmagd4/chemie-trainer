@@ -825,14 +825,17 @@ async function famRoute(){ const q=new URLSearchParams(location.search); let hit
   if(q.has('fa')){ hit=true; String(q.get('fa')).split('~').forEach(p=>{ const [g,a]=p.split('.'); if(g&&a&&!FAMAS.some(x=>x.g===g)) FAMAS.push({g,a,t:''}); }); LS.set('famadmins',FAMAS); render(); setTimeout(famView,300); }
   if(q.has('famnew')){ hit=true; if(!FAMAS.length){ const r=await famCreate('العيلة'); if(!r.ok){ alert(r.err==='nokv'?'مخزن البيانات (KV) لسه مش متوصل في Cloudflare.':'مقدرتش أعمل الجروب.'); } } if(FAMAS.length){ render(); setTimeout(famView,300); } }
   if(hit) history.replaceState(null,'',location.pathname); updManifest(); }
-const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
-const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
+let xprT=null; const xprSoon=()=>{ if(!isIOS()||isStandalone()) return; clearTimeout(xprT); xprT=setTimeout(iosInstallPrep,15000); };
+const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); xprSoon(); };
+const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); xprSoon(); };
 
 /* ---------- iPhone: Daten in die installierte App mitnehmen ---------- */
 const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
 function updManifest(){ setTimeout(iosInstallPrep,0); try{ const d={}; if(FAMS.length) d.f=FAMS; if(FAMAS.length) d.a=FAMAS; if(MSQ.length>1||(MSQ[0]&&MSQ[0].slug!==DEF_MOSQUE.slug)) d.ms=MSQ; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) d.m=mosque;
   const l=document.querySelector('link[rel=manifest]'); if(!l) return; l.href=Object.keys(d).length?'/api/manifest?s='+b64u.enc(JSON.stringify(d)):'manifest.json'; }catch(e){} }
-function xferPayload(){ const d={}; if(FAMS.length) d.f=FAMS; if(FAMAS.length) d.a=FAMAS; if(MSQ.length>1||(MSQ[0]&&MSQ[0].slug!==DEF_MOSQUE.slug)) d.ms=MSQ; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) d.m=mosque; return Object.keys(d).length?JSON.stringify(d):''; }
+const XSKIP=new Set(['xfer','rst','instx','nudge','bukc','surahs2','mdata','fams','famadmins','mosques','mosque']);
+function lsDump(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k||!k.startsWith('ad_')) continue; const kk=k.slice(3); if(XSKIP.has(kk)) continue; const v=localStorage.getItem(k); if(v&&v.length<20000) o[kk]=v; } }catch(e){} return o; }
+function xferPayload(){ const d={}; const ls=lsDump(); if(Object.keys(ls).length) d.ls=ls; if(FAMS.length) d.f=FAMS; if(FAMAS.length) d.a=FAMAS; if(MSQ.length>1||(MSQ[0]&&MSQ[0].slug!==DEF_MOSQUE.slug)) d.ms=MSQ; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) d.m=mosque; return Object.keys(d).length?JSON.stringify(d):''; }
 let xferBusy=false;
 async function iosInstallPrep(){ if(!isIOS()||isStandalone()||xferBusy) return; const pl=xferPayload();
   if(!pl){ if(/[?&]r=/.test(location.search)) history.replaceState(null,'',location.pathname); return; }
@@ -845,10 +848,16 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   (d.a||[]).forEach(x=>{ if(x&&x.g&&x.a&&!FAMAS.some(y=>y.g===x.g)){ FAMAS.push(x); ch=true; } }); LS.set('famadmins',FAMAS);
   (d.ms||[]).forEach(x=>{ if(x&&x.slug&&!MSQ.some(y=>y.slug===x.slug)){ MSQ.push(x); ch=true; } }); LS.set('mosques',MSQ);
   if(d.m&&d.m.slug&&(!mosque||mosque.slug===DEF_MOSQUE.slug)){ mosque=d.m; LS.set('mosque',mosque); mdata=null; loadMosque(true); ch=true; }
-  LS.set('rst',tok); return ch; }catch(e){ return false; } }
+  if(d.ls){ const J=v=>{try{return JSON.parse(v)}catch(e){return null}};
+    for(const [k,v] of Object.entries(d.ls)){ const cur=localStorage.getItem('ad_'+k), A=J(cur), B=J(v);
+      if(cur==null){ localStorage.setItem('ad_'+k,v); ch=true; continue; }
+      if(k==='hsn'&&A&&B){ if(B.d===aday()&&A.d!==aday()){ localStorage.setItem('ad_hsn',v); ch=true; } else if(A.d===B.d){ ['m','e'].forEach(p=>{ A[p]=A[p]||{}; for(const [n,x] of Object.entries(B[p]||{})){ if(A[p][n]==null||x<A[p][n]){ A[p][n]=x; ch=true; } } }); localStorage.setItem('ad_hsn',JSON.stringify(A)); } }
+      else if(k==='days'&&Array.isArray(A)&&Array.isArray(B)){ const u=[...new Set([...A,...B])].sort(); if(u.length!==A.length){ localStorage.setItem('ad_days',JSON.stringify(u)); ch=true; } }
+      else if(k==='tb'&&A&&B&&(B.all||0)>(A.all||0)){ localStorage.setItem('ad_tb',v); ch=true; } } }
+  LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 11:40';
+const VER='01.12 – 11:55';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
