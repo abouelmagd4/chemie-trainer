@@ -53,7 +53,8 @@ export async function onRequestPost(ctx) {
   }
   // Optionales Konto: Benutzername + Passwort zeigt auf dieselbe Sync-Ablage (acct:<u> = { s, h, id, k })
   if (op === 'areg' || op === 'alog' || op === 'apw') {
-    const u = String(b.u || '').trim().toLowerCase(); if (!/^[a-z0-9_.ء-ي]{3,20}$/.test(u)) return J({ ok: false, err: 'user' }, 400);
+    const u = String(b.u || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+    if (!/^[a-z0-9_.ء-ي ]{3,30}$/.test(u)) return J({ ok: false, err: 'user' }, 400);
     const pw = String(b.p || ''); const key = 'acct:' + u;
     const hash = async (p, s) => { const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveBits']); const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(s), iterations: 10000 }, km, 256); return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join(''); };
     const fKey = 'https://qarib-cnt.local/fail/' + encodeURIComponent(u);

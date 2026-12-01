@@ -964,7 +964,7 @@ async function syPull(force){ if(!SY||syBusy||FOC||(!force&&Date.now()-syPulled<
   if(syHash(g.d)!==LS.get('syr','')){ if(await syMerge(g.d)) return; } if(syPayload()!==g.d) sySoon(3000); }
 function syView(mode){ document.querySelector('.syv')?.remove(); const w=document.createElement('div'); w.className='nudge syv';
   const inp=(id,ph,type,extra)=>`<input id="${id}" type="${type||'text'}" placeholder="${ph}" autocomplete="${type==='password'?'current-password':'username'}" autocapitalize="none" spellcheck="false" ${extra||''}>`;
-  const draw=(m,msg)=>{ mode=m; let body='';
+  const draw=(m,msg)=>{ const keep={au:(w.querySelector('#au')||{}).value,ap:(w.querySelector('#ap')||{}).value}; const same=m===mode; mode=m; let body='';
     if(m==='reg') body=`<b>اعمل حساب</b><p>اختياري. بيه تقدر تدخل من أي مكان أو تلفون جديد وكل حاجة ترجع.</p>${inp('au','اسم المستخدم')}${inp('ap','الباسورد (٦ حروف أو أكتر)','password','autocomplete="new-password"')}<button class="big" id="ago">اعمل الحساب</button><button class="ghost syb" data-m="">رجوع</button>`;
     else if(m==='log') body=`<b>ادخل على حسابك</b>${inp('au','اسم المستخدم')}${inp('ap','الباسورد','password')}<button class="big" id="ago">ادخل</button><button class="ghost syb" data-m="">رجوع</button>`;
     else if(m==='pw') body=`<b>غيّر الباسورد</b><p>حساب «${esc(SY.u)}»</p>${inp('ap','الباسورد الجديد','password','autocomplete="new-password"')}<button class="big" id="ago">احفظ</button><button class="ghost syb" data-m="">رجوع</button>`;
@@ -976,15 +976,16 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
       <p class="muted" style="margin:12px 0 0;font-size:13px">الحساب اختياري. من غيره قريب شغّال عادي، بس بيتحفظ على التلفون ده بس.</p>`;
     w.innerHTML=`<div><button class="syx" aria-label="قفل">✕</button>${body}${msg?`<div class="syc">${msg}</div>`:''}</div>`;
     w.querySelector('.syx').onclick=()=>w.remove(); w.onclick=e=>{ if(e.target===w) w.remove(); };
+    if(same) ['au','ap'].forEach(k=>{ const e=w.querySelector('#'+k); if(e&&keep[k]) e.value=keep[k]; });
     w.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>draw(b.dataset.m));
     const v=id=>(w.querySelector('#'+id)||{}).value||'';
     const done=async(r,msg)=>{ SY={id:r.id,k:r.k,u:r.u||(SY&&SY.u)||undefined}; LS.set('sync',SY); LS.set('syr',''); draw('',msg+' بجيب بياناتك…'); await syPull(true); await syPush(); setTimeout(()=>{ w.remove(); render(); },900); };
-    const go=w.querySelector('#ago'); if(go) go.onclick=async()=>{ const u=v('au').trim().toLowerCase(), pw=v('ap');
-      if(m!=='pw'&&!/^[a-z0-9_.ء-ي]{3,20}$/.test(u)) return draw(m,'اسم المستخدم من ٣ لـ٢٠ حرف، حروف أو أرقام من غير مسافات.');
+    const go=w.querySelector('#ago'); if(go) go.onclick=async()=>{ const u=v('au').trim().replace(/\s+/g,' '), pw=v('ap');
+      if(m!=='pw'&&!/^[a-zA-Z0-9_.ء-ي ًٌٍَُِّْٰـ]{3,30}$/.test(u)) return draw(m,'اسم المستخدم من ٣ لـ٣٠ حرف، حروف أو أرقام (المسافات عادي).');
       if((m==='reg'||m==='pw')&&pw.length<6) return draw(m,'الباسورد لازم ٦ حروف أو أكتر.');
       go.disabled=true; go.textContent='⏳';
-      if(m==='reg'){ const r=await famApi(SY?{op:'areg',u,p:pw,id:SY.id,k:SY.k}:{op:'areg',u,p:pw,d:syPayload()}); if(!r.ok) return draw(m,r.err==='taken'?'الاسم ده متاخد، جرّب اسم تاني.':'مقدرتش أعمل الحساب. جرّب تاني.'); return done(r,'✓ اتعمل الحساب!'); }
-      if(m==='log'){ const r=await famApi({op:'alog',u,p:pw}); if(!r.ok) return draw(m,r.err==='locked'?'محاولات كتير غلط. استنى ساعة وجرّب تاني.':r.err==='login'?'اسم المستخدم أو الباسورد غلط.':'مقدرتش أوصل للسيرفر.'); return done(r,'✓ أهلاً «'+esc(u)+'»!'); }
+      if(m==='reg'){ const r=await famApi(SY?{op:'areg',u,p:pw,id:SY.id,k:SY.k}:{op:'areg',u,p:pw,d:syPayload()}); if(!r.ok) return draw(m,r.err==='taken'?'الاسم ده متاخد، جرّب اسم تاني.':'مقدرتش أعمل الحساب. جرّب تاني.'); r.u=u; return done(r,'✓ اتعمل الحساب!'); }
+      if(m==='log'){ const r=await famApi({op:'alog',u,p:pw}); if(!r.ok) return draw(m,r.err==='locked'?'محاولات كتير غلط. استنى ساعة وجرّب تاني.':r.err==='login'?'اسم المستخدم أو الباسورد غلط.':'مقدرتش أوصل للسيرفر.'); r.u=u; return done(r,'✓ أهلاً «'+esc(u)+'»!'); }
       if(m==='pw'){ const r=await famApi({op:'apw',u:SY.u,id:SY.id,k:SY.k,np:pw}); return draw('',r.ok?'✓ الباسورد اتغيّر.':'مقدرتش أغيّر الباسورد.'); } };
     const c=w.querySelector('#syc'); if(c) c.onclick=async()=>{ draw(m,'⏳'); if(!SY){ const pl=syPayload(); const r=await famApi({op:'snew',d:pl}); if(!r.ok) return draw(m,'مقدرتش أوصل للسيرفر. جرّب تاني.'); SY={id:r.id,k:r.k}; LS.set('sync',SY); LS.set('syr',syHash(pl)); }
       const r=await famApi({op:'spair',id:SY.id,k:SY.k}); if(!r.ok){ syDrop(r); return draw('','مقدرتش أعمل كود. جرّب تاني.'); }
@@ -996,7 +997,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 12:10';
+const VER='01.12 – 12:20';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
