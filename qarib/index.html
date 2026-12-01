@@ -261,6 +261,7 @@ html.dk .hf{color:#f7d58f!important}
 .fcs{font-size:17px;color:rgba(255,255,255,.8);text-align:center;min-height:52px;max-width:480px}
 .fcr{display:flex;gap:8px}.fch{margin-top:auto;font-size:13px;color:rgba(255,255,255,.4)}
 .tbfoc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tbfoc .hfb{font-family:inherit;cursor:pointer}
+.fretry{margin-top:10px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font:inherit}
 </style>
 </head>
 <body>
@@ -437,6 +438,13 @@ function focusDec(k){ if(!FOC) return; if(FOC.kind==='tb'){ for(let i=0;i<k;i++)
   const n=w.querySelector('#fcn'); n.textContent=v; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
   if(v<=0){ vib([60,80,60,80,200]); n.textContent='✓'; w.querySelector('#fcs').textContent='تقبّل الله منك 🤍'; FOC.on=false; try{FOC.rec&&FOC.rec.stop()}catch(e){} setTimeout(()=>{ focusClose(); },1600); }
   }
+function micDenied(F,st,retry){
+  const ios=isIOS(), app=isStandalone();
+  const how=ios?(app?'اقفل «قريب» خالص (اسحبه من الخلفية) وافتحه تاني، وهيسألك من جديد. واختار «سماح».':'اعمل ريفرش للصفحة 🔄 وهيسألك تاني، أو اضغط «ᴀA» جنب العنوان ← إعدادات الموقع ← الميكروفون ← سماح.')
+    :(app?'اضغط ضغطة طويلة على أيقونة «قريب» ← معلومات التطبيق ← الأذونات ← الميكروفون ← سماح.':'اضغط على 🔒 جنب العنوان ← الأذونات ← الميكروفون ← سماح.');
+  st.innerHTML=`<b>الميكروفون مقفول 🎙️</b><br>المتصفح بيفتكر الرفض ومش بيسمح لأي موقع يسأل تاني لوحده.<br>${how}${ios?'<br><small>ولازم «الإملاء» يكون شغال: الإعدادات ← عام ← لوحة المفاتيح.</small>':''}<br><button class="fretry">🔄 جرّب تاني</button>`;
+  const b=st.querySelector('.fretry'); ['pointerdown','touchstart','click'].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation()));
+  b.addEventListener('click',()=>{ st.textContent='…'; retry(); }); }
 function focusVoice(){ const F=FOC, st=F.w.querySelector('#fcs'); const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ st.textContent='المتصفح ده مش بيدعم التعرّف على الصوت. استخدم 👆 بدلها.'; return; }
   const src=()=>F.kind==='tb'?TS[tb.i][0]:(F.p==='e'&&F.x.te?F.x.te:F.x.t);
@@ -444,7 +452,7 @@ function focusVoice(){ const F=FOC, st=F.w.querySelector('#fcs'); const SR=windo
     r.onstart=()=>{ st.textContent='🎙️ بسمعك… قول الذكر عادي'; };
     r.onresult=ev=>{ const K=src(), V=voiceKeys(K); let n=0; for(let i=0;i<ev.results.length;i++) n+=voiceHits(ev.results[i][0].transcript,V);
       const c=counted[K]||0; if(n>c){ counted[K]=n; focusDec(n-c); } };
-    r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ F.on=false; st.textContent='محتاج تسمح بالميكروفون، وعلى الآيفون لازم «الإملاء» يكون شغال (الإعدادات ← عام ← لوحة المفاتيح).'; } else if(e.error==='network') st.textContent='التعرّف على الصوت محتاج نت.'; };
+    r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ F.on=false; micDenied(F,st,()=>{ F.on=true; start(); }); } else if(e.error==='network') st.textContent='التعرّف على الصوت محتاج نت.'; };
     r.onend=()=>{ if(FOC===F&&F.on) setTimeout(start,250); };
     try{ r.start(); }catch(e){ st.textContent='مقدرتش أشغّل الميكروفون.'; } };
   start(); }
@@ -886,7 +894,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 12:35';
+const VER='01.12 – 10:10';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
