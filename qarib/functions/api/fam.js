@@ -51,6 +51,36 @@ export async function onRequestPost(ctx) {
     if (op === 'sput') { const d = String(b.d || ''); if (!d || d.length > 200000) return J({ ok: false }, 400); if (d !== S.d) { S.d = d; S.t = Date.now(); await KV.put('sy:' + id, JSON.stringify(S)); } return J({ ok: true, t: S.t }); }
     const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); await KV.put('pc:' + code, JSON.stringify({ id, k: String(b.k) }), { expirationTtl: 900 }); return J({ ok: true, code });
   }
+  // Optionales Konto: Benutzername + Passwort zeigt auf dieselbe Sync-Ablage (acct:<u> = { s, h, id, k })
+  if (op === 'areg' || op === 'alog' || op === 'apw') {
+    const u = String(b.u || '').trim().toLowerCase(); if (!/^[a-z0-9_.ء-ي]{3,20}$/.test(u)) return J({ ok: false, err: 'user' }, 400);
+    const pw = String(b.p || ''); const key = 'acct:' + u;
+    const hash = async (p, s) => { const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveBits']); const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(s), iterations: 10000 }, km, 256); return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join(''); };
+    const fKey = 'https://qarib-cnt.local/fail/' + encodeURIComponent(u);
+    const fails = async () => { try { const r = await caches.default.match(fKey); return r ? +(await r.text()) || 0 : 0; } catch (e) { return 0; } };
+    const fail = async n => { try { await caches.default.put(fKey, new Response(String(n), { headers: { 'Cache-Control': 'max-age=3600' } })); } catch (e) {} };
+    if (op === 'areg') {
+      if (pw.length < 6) return J({ ok: false, err: 'pw' }, 400);
+      if (await KV.get(key)) return J({ ok: false, err: 'taken' }, 409);
+      let id = String(b.id || ''), k = String(b.k || '');
+      if (id) { const raw = await KV.get('sy:' + id); if (!raw || JSON.parse(raw).k !== await sha(k)) return J({ ok: false, err: 'auth' }, 403); }
+      else { const d = String(b.d || ''); if (d.length > 200000) return J({ ok: false }, 400); id = rnd(10); k = rnd(20); await KV.put('sy:' + id, JSON.stringify({ k: await sha(k), d, t: Date.now() })); }
+      const s = rnd(16); await KV.put(key, JSON.stringify({ s, h: await hash(pw, s), id, k, c: Date.now() }));
+      return J({ ok: true, id, k, u });
+    }
+    const raw = await KV.get(key);
+    if (op === 'alog') {
+      const n = await fails(); if (n >= 10) return J({ ok: false, err: 'locked' }, 429);
+      if (!raw) { await fail(n + 1); return J({ ok: false, err: 'login' }, 403); }
+      const A = JSON.parse(raw); if (A.h !== await hash(pw, A.s)) { await fail(n + 1); return J({ ok: false, err: 'login' }, 403); }
+      return J({ ok: true, id: A.id, k: A.k, u });
+    }
+    // apw: neues Passwort setzen – nur von einem Gerät, das schon verbunden ist (id + k)
+    if (!raw) return J({ ok: false, err: 'login' }, 403); const A = JSON.parse(raw);
+    if (A.id !== String(b.id || '') || A.k !== String(b.k || '')) return J({ ok: false, err: 'auth' }, 403);
+    const np = String(b.np || ''); if (np.length < 6) return J({ ok: false, err: 'pw' }, 400);
+    A.s = rnd(16); A.h = await hash(np, A.s); await KV.put(key, JSON.stringify(A)); return J({ ok: true });
+  }
   if (op === 'sjoin') { const c = String(b.code || '').replace(/\D/g, ''); if (!/^\d{6}$/.test(c)) return J({ ok: false }, 400); const r = await KV.get('pc:' + c); return r ? J(Object.assign({ ok: true }, JSON.parse(r))) : J({ ok: false, err: 'code' }, 404); }
 
   if (op === 'xput') { const d = String(b.d || ''); if (!d || d.length > 200000) return J({ ok: false }, 400); const code = rnd(10); await KV.put('xf:' + code, d, { expirationTtl: 3 * 86400 }); return J({ ok: true, code }); }
