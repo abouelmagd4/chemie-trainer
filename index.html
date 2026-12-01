@@ -241,6 +241,19 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .lp-go{flex:none;margin-left:auto;background:#f2b544;color:#1b2a6b;font-weight:800;font-size:13px;border-radius:999px;padding:5px 11px}
 .lp-pv div{font-size:13.5px;opacity:.85;padding:3px 2px}.lp-bkl>summary,.lp-all>summary{cursor:pointer;font-size:13px;padding:8px 2px;opacity:.9}.lp-bkl>summary{color:#ff9b8a}
 .tile.xprob{border:2px dashed #e0a030!important}
+.drw{margin:16px 0 4px;background:rgba(11,26,74,.45);border:1px solid rgba(227,194,103,.4);border-radius:20px;padding:14px 18px 12px}
+.drw .dr-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.drw .dr-l{font-size:15px;color:#c9d3ee}.drw .dr-l b{font-family:'Playfair Display',Georgia,serif;color:#e3c267;font-size:21px;margin-left:4px}
+.drw .dr-p{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:#f3e6bf}
+.drw .dr-t{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:12px;margin-top:10px}
+.drw .dr-t i{background:#0b1a4a;border:1px solid rgba(227,194,103,.35);border-radius:4px}
+.drw .dr-t i.on{background:linear-gradient(90deg,#b8902c,#f8e7ae 50%,#c9a44a);border-color:#e3c267;transform-origin:left;animation:drfill .6s ease-out both}
+.drw .dr-d{position:absolute;top:0;width:12px;height:12px;border-radius:50%;background:#fffbea;box-shadow:0 0 10px 4px rgba(255,236,170,.7)}
+.drw .dr-m{position:relative;height:18px;margin-top:6px;font-size:11px;color:#9fb0dd}
+.drw .dr-m span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.drw .dr-m span:first-child{transform:none}.drw .dr-m span:last-child{transform:translateX(-100%)}
+.drw .dr-s{font-size:13px;color:#e6ebf7;margin-top:4px}
+@keyframes drfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.drw .dr-t i.on{animation:none}}
 .toprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 18px;align-items:start;margin:16px 0 4px}
 .toprow .cd,.toprow .cdw,.toprow .plw{max-width:none;margin:0}
 .plw{max-width:560px;margin:8px 0 4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 14px}
@@ -933,6 +946,10 @@ let prLast=-1;
 setInterval(()=>{ const el=document.getElementById('prn'); if(!el) return; const p=prNext(); el.textContent=prLeft(p.at-Date.now());
   const k=p.i+(p.tom?10:0); if(prLast!==-1&&prLast!==k){ const w=document.getElementById('prw'); if(w){ const o=w.open; w.outerHTML=prayerBox(); if(o) document.getElementById('prw').open=true; } } prLast=k; },1000);
 
+function drSem(){ const st=new Date(2026,9,1), n=new Date(); let k=(n.getFullYear()-st.getFullYear())*2+(n.getMonth()>=9?1:n.getMonth()>=3?0:-1)-(st.getMonth()>=9?1:0); return Math.max(1,Math.min(12,k+1)); }
+function drBar(){ const s=drSem(), pct=Math.round(s/12*100), ph=s<=4?'Vorklinik':s<=10?'Klinik':'Praktisches Jahr';
+  const segs=Array.from({length:12},(_,i)=>`<i class="${i<s?'on':''}" style="animation-delay:${i*60}ms"></i>`).join('');
+  return `<div class="drw" role="img" aria-label="Weg zum Dr.: Semester ${s} von 12, ${pct} Prozent"><div class="dr-r"><span class="dr-l">Weg zum <b>Dr.</b></span><span class="dr-p">${pct} %</span></div><div class="dr-t">${segs}<span class="dr-d" style="left:calc(${s/12*100}% - 7px)"></span></div><div class="dr-m"><span style="left:0">Start</span><span style="left:33.3%">Physikum</span><span style="left:100%">Approbation</span></div><div class="dr-s">Semester ${s} von 12 · ${ph}</div></div>`; }
 function countdown(){
   const all=FA.filter(f=>exD(f)).sort((a,b)=>exD(a)-exD(b));
   const ex=all.filter(f=>daysTo(exD(f))>=0); if(!ex.length) return '';
@@ -1057,6 +1074,7 @@ function faecher(){
   <header class="band top"><div class="wrap">
     <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&(sess.name||sess.email)||'')} ${syncOk?'· ☁️ synchronisiert':''}${themeBtn()}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer</h1>
+    ${drBar()}
     <div class="toprow">${lpBox()}${countdown()}${planBox()}</div>
     <div class="mrow">${motiHTML()}${dhikrHTML()}</div>
     <div class="stats">
