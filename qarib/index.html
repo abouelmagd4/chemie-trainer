@@ -245,6 +245,10 @@ html.dk .hf{color:#f7d58f!important}
 .mq.on{background:rgba(242,181,68,.12);box-shadow:inset -3px 0 0 #f2b544}
 .mqa{display:flex;align-items:center;gap:10px;flex:none}.mqa a{font-size:24px;text-decoration:none;line-height:1}
 .mqp{font-size:14px;border:1px solid rgba(242,181,68,.6);color:var(--gold);border-radius:999px;padding:3px 12px;white-space:nowrap}.mq.on .mqp{background:var(--gold);color:#1b2a6b;font-weight:700}
+.msql{display:flex;flex-direction:column;gap:8px}
+.msqi{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:9px 12px;cursor:pointer}
+.msqi.on{border-color:#f2b544;background:rgba(242,181,68,.12)}.msqi.on span{color:var(--gold);font-weight:700}
+.msqx{flex:none;border:0;background:rgba(255,255,255,.08);color:var(--mute);border-radius:999px;min-width:30px;height:30px;padding:0 9px;font-size:14px}.msqx.sure{background:#c0392b;color:#fff}
 </style>
 </head>
 <body>
@@ -285,12 +289,14 @@ const hm=h=>{if(!isFinite(h))return '–';const m=Math.round(h*60);return String
 const DEF_MOSQUE={slug:'omar-witten',name:'مسجد عمر بن الخطاب – Witten'};
 let loc=LS.get('loc',{lat:51.4818,lng:7.2162,name:'Bochum'});
 let mosque=LS.get('mosque',DEF_MOSQUE);
+let MSQ=LS.get('mosques',null); if(!Array.isArray(MSQ)){ MSQ=[DEF_MOSQUE]; if(mosque&&mosque.slug!==DEF_MOSQUE.slug) MSQ.push({slug:mosque.slug,name:mosque.name}); LS.set('mosques',MSQ); }
+function msqSave(m){ if(!m||!m.slug) return; const i=MSQ.findIndex(x=>x.slug===m.slug); if(i<0) MSQ.push({slug:m.slug,name:m.name}); else if(m.name&&m.name!==m.slug) MSQ[i].name=m.name; LS.set('mosques',MSQ); }
 let mdata=LS.get('mdata',null);
 async function loadMosque(force){
   if(!mosque){mdata=null;return}
   if(!force&&mdata&&mdata.slug===mosque.slug&&mdata.fetched===today()) return;
   try{const r=await fetch('/api/mawaqit?slug='+encodeURIComponent(mosque.slug),{cache:'no-store'});const j=await r.json();
-    if(j&&j.ok){j.slug=mosque.slug;j.fetched=today();mdata=j;LS.set('mdata',j);if(j.name&&mosque.name===mosque.slug){mosque.name=j.name;LS.set('mosque',mosque)}render()}}catch(e){}
+    if(j&&j.ok){j.slug=mosque.slug;j.fetched=today();mdata=j;LS.set('mdata',j);if(j.name&&mosque.name===mosque.slug){mosque.name=j.name;LS.set('mosque',mosque)}msqSave(mosque);render()}}catch(e){}
 }
 function times(d){ d=d||new Date();
   if(mosque&&mdata&&mdata.slug===mosque.slug){
@@ -645,7 +651,8 @@ function vMasjid(){
     <div class="card"><div class="lbl">🔗 اربط مواقيت مسجدك (Mawaqit)</div>
       <p class="muted" style="margin:4px 0 8px">لو مسجدك على mawaqit.net، الصق لينك صفحته هنا والمواقيت هتمشي على مواعيده وتتحدث كل يوم.</p>
       <input class="inp" id="ml" placeholder="https://mawaqit.net/de/omar-witten" value="${mosque?'https://mawaqit.net/ar/'+esc(mosque.slug):''}">
-      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="big" id="ms">ربط</button><button class="ghost" id="md">مسجد عمر – Witten</button>${mosque?'<button class="ghost" id="mx">من غير مسجد (حساب)</button>':''}</div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="big" id="ms">ربط</button>${mosque?'<button class="ghost" id="mx">من غير مسجد (حساب)</button>':''}</div>
+      ${MSQ.length?`<div class="lbl" style="margin-top:14px">⭐ مساجدي المحفوظة</div><div class="msql">${MSQ.map((x,i)=>`<div class="msqi${mosque&&mosque.slug===x.slug?' on':''}" data-ms="${i}" role="button"><span>${mosque&&mosque.slug===x.slug?'✓ ':''}${esc(x.name)}</span><button class="msqx" data-mx="${i}" aria-label="احذف">✕</button></div>`).join('')}</div>`:''}
       <p class="muted" id="mm" style="margin:8px 0 0"></p></div>
   </div>`;
   document.getElementById('fn').onclick=findNear;
@@ -653,7 +660,8 @@ function vMasjid(){
   document.getElementById('ms').onclick=async()=>{ const v=document.getElementById('ml').value.trim(); const mi=v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?id\/(\d{1,8})/i), m=mi?[null,'id/'+mi[1]]:(v.match(/mawaqit\.net\/(?:[a-z]{2}\/)?(?:m\/)?([a-z0-9-]+)/i)||v.match(/^([a-z0-9-]{2,})$/i));
     const mm=document.getElementById('mm'); if(!m){mm.textContent='اللينك مش واضح. لازم يبقى من mawaqit.net';return}
     mosque={slug:m[1].toLowerCase(),name:m[1].toLowerCase()}; LS.set('mosque',mosque); mm.textContent='بيتحمّل…'; mdata=null; await loadMosque(true); if(!mdata) document.getElementById('mm')&&(document.getElementById('mm').textContent='مقدرتش أجيب مواقيت المسجد ده. اتأكد من اللينك.'); };
-  document.getElementById('md').onclick=async()=>{mosque=DEF_MOSQUE;LS.set('mosque',mosque);mdata=null;await loadMosque(true);vMasjid()};
+  app.querySelectorAll('[data-ms]').forEach(el=>el.onclick=async e=>{ if(e.target.closest('.msqx')) return; const x=MSQ[+el.dataset.ms]; if(!x||(mosque&&mosque.slug===x.slug)) return; vib(10); mosque={slug:x.slug,name:x.name}; LS.set('mosque',mosque); mdata=null; nearMsg=''; document.getElementById('mm').textContent='بيتحمّل…'; await loadMosque(true); vMasjid(); if(!mdata) document.getElementById('mm').textContent='مقدرتش أجيب مواقيت المسجد ده دلوقتي.'; });
+  app.querySelectorAll('.msqx').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const i=+b.dataset.mx, x=MSQ[i]; if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='احذف؟'; b.classList.add('sure'); return; } MSQ.splice(i,1); LS.set('mosques',MSQ); if(mosque&&x&&mosque.slug===x.slug){ mosque=null; LS.set('mosque',null); mdata=null; } vMasjid(); });
   const mx=document.getElementById('mx'); if(mx) mx.onclick=()=>{mosque=null;LS.set('mosque',null);vMasjid()};
 }
 
@@ -767,7 +775,7 @@ const _hSave=hSave; hSave=function(){ _hSave(); famSoon(); };
 const _tbTap=tbTap; tbTap=function(){ _tbTap(); famSoon(); };
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 09:50';
+const VER='01.12 – 10:05';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
