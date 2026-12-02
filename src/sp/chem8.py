@@ -1,0 +1,32 @@
+THEMA='Chemie Stunde 8 · Säuren und Basen Teil 2 (pH, Titration, Puffer)'
+V=[
+('der pH-Wert','negativer Logarithmus der H₃O⁺-Konzentration','الأس الهيدروجيني'),
+('sauer / basisch / neutral','pH < 7 / > 7 / = 7','حمضي / قاعدي / متعادل'),
+('das Ionenprodukt des Wassers','Kw = 10⁻¹⁴','الحاصل الأيوني للمية'),
+('die Säurekonstante (Ks)','Maß für die Säurestärke','ثابت الحمض'),
+('die Titration','Bestimmung einer Konzentration durch Neutralisation','المعايرة'),
+('der Äquivalenzpunkt','Säure genau neutralisiert','نقطة التكافؤ'),
+('der Indikator','Farbstoff, der beim Umschlag die Farbe ändert','الدليل (الكاشف)'),
+('der Puffer','hält den pH-Wert konstant','المحلول المنظّم'),
+('die Pufferkapazität','wie viel Säure/Base ein Puffer abfangen kann','سعة البفر'),
+('die Übersäuerung (Azidose)','Blut-pH unter 7,35','حموضة الدم'),
+('die Alkalose','Blut-pH über 7,45','قلوية الدم'),
+('die Blutgasanalyse (BGA)','Messung von pH, CO₂, O₂ im Blut','تحليل غازات الدم'),
+('das Hydrogencarbonat (Bicarbonat)','HCO₃⁻, Base des Blutpuffers','البيكربونات'),
+]
+S=[
+('p','Bei einem Puffer im Verhältnis 1 : 1 gilt <b>pH = pKs</b>.','في البفر بنسبة 1:1 الـ pH بيساوي الـ pKs.'),
+('p','Je <b>kleiner</b> der pKs-Wert, desto <b>stärker</b> die Säure.','كل ما الـ pKs يصغر، الحمض بيبقى أقوى.'),
+('p','Am Äquivalenzpunkt ist die Säure vollständig <b>neutralisiert</b>.','عند نقطة التكافؤ الحمض بيكون اتعادل بالكامل.'),
+('p','Schwefelsäure ist <b>zweiprotonig</b>, also ist z = 2.','حمض الكبريتيك ثنائي البروتون، يعني z = 2.'),
+('p','Der Pufferbereich liegt bei <b>pKs ± 1</b>.','مدى البفر حوالين الـ pKs زائد ناقص 1.'),
+('k','Der normale Blut-pH liegt zwischen <b>7,35 und 7,45</b>.','الـ pH الطبيعي للدم بين 7,35 و 7,45.'),
+('k','Die <b>Blutgasanalyse</b> zeigt eine respiratorische Azidose.','تحليل غازات الدم بيبيّن حماض تنفسي.'),
+('k','Der Patient atmet zu flach, das CO₂ steigt und der pH sinkt.','المريض بيتنفس سطحي، الـ CO₂ بيعلى والـ pH بيقل.'),
+('k','Bei einer Panikattacke hyperventiliert der Patient – es entsteht eine <b>Alkalose</b>.','في نوبة الهلع المريض بينهج، فبتحصل قلوية.'),
+('k','Das Bicarbonat ist erniedrigt – das spricht für eine <b>metabolische Azidose</b>.','البيكربونات واطية — ده يرجّح حماض أيضي.'),
+('c','Kannst du bitte eine arterielle <b>BGA</b> abnehmen?','ممكن تسحب غازات دم شرياني لو سمحت؟'),
+('c','Wir geben Bicarbonat, um die Azidose auszugleichen.','هنديله بيكربونات عشان نعدّل الحموضة.'),
+('pa','„Atmen Sie bitte ruhig und langsam in diese Tüte.“','«اتنفّس بهدوء وببطء في الكيس ده لو سمحت».'),
+('pa','„Wir messen jetzt den Säuregehalt in Ihrem Blut.“','«هنقيس دلوقتي درجة الحموضة في دمك».'),
+]

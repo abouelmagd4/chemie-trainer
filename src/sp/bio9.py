@@ -1,0 +1,32 @@
+THEMA='Biologie Vorlesung 9 · Zellbiologie II (Zytoskelett & Zellkontakte)'
+V=[
+('das Zytoskelett','Gerüst der Zelle aus Proteinfäden','الهيكل الخلوي'),
+('das Aktinfilament (Mikrofilament)','dünnster Faden, 6 nm','خيط الأكتين'),
+('der Mikrotubulus, die Mikrotubuli','Röhre aus Tubulin, 25 nm','الأنيبيب الدقيق'),
+('das Intermediärfilament','Zugfestigkeit, 10 nm','الخيط المتوسط'),
+('die Zilie (Flimmerhärchen)','bewegliches Härchen, 9×2+2','الهدب'),
+('der Zellkontakt, die Zellkontakte','Verbindung zwischen Zellen','الوصلة الخلوية'),
+('die Gap Junction','Kanal zwischen zwei Zellen','الوصلة الفجوية'),
+('die Tight Junction','dichtet den Zellzwischenraum ab','الوصلة المحكمة'),
+('das Desmosom','punktförmiger Haftkontakt mit Keratin','الجسيم الرابط'),
+('die Zellteilung','Mitose und Zytokinese','انقسام الخلية'),
+('das Chemotherapeutikum','Medikament gegen Krebs','دوا العلاج الكيماوي'),
+('die Kugelzellanämie','Spektrin-Defekt der Erythrozyten','أنيميا الكرات الكروية'),
+('die Unfruchtbarkeit','Unfähigkeit, Kinder zu bekommen','العُقم'),
+]
+S=[
+('p','Mikrotubuli haben einen Durchmesser von <b>25 nm</b>, Aktinfilamente von <b>6 nm</b>.','الأنيبيبات قطرها 25 نانو، والأكتين 6 نانو.'),
+('p','<b>Kinesin</b> läuft zum Plus-Ende, <b>Dynein</b> zum Minus-Ende.','الكاينيسين بيمشي للطرف الموجب، والداينين للسالب.'),
+('p','Ein Zentriol besteht aus <b>9 Tripletts</b>, eine Kinozilie hat ein 9×2+2-Axonem.','السنتريول من 9 تلاتيات، والهدب المتحرك محوره 9×2+2.'),
+('p','<b>Taxol</b> verhindert den Abbau der Mikrotubuli, Colchizin den Aufbau.','التاكسول بيمنع فك الأنيبيبات، والكولشيسين بيمنع بناءها.'),
+('p','Cadherine brauchen <b>Ca²⁺</b> und binden homophil.','الكادهيرين محتاج كالسيوم وبيمسك في نفس نوعه.'),
+('p','Im Schlussleistenkomplex gibt es <b>keine Gap Junctions</b>.','في مجمع الوصلات مفيش Gap Junctions.'),
+('k','Der Patient hat chronische Bronchitiden, ist unfruchtbar und hat einen <b>Situs inversus</b> – Kartagener-Syndrom.','المريض عنده التهاب شعب مزمن وعقم وأعضاء معكوسة — متلازمة كارتاجينر.'),
+('k','Unter Taxol-Therapie kann eine <b>Polyneuropathie</b> auftreten.','مع علاج التاكسول ممكن يحصل التهاب أعصاب طرفية.'),
+('k','Die Erythrozyten sind kugelig und werden in der Milz abgebaut – Verdacht auf <b>Sphärozytose</b>.','الكرات الحمرا كروية وبتتكسر في الطحال — اشتباه أنيميا الكرات الكروية.'),
+('k','Bei der Epidermolysis bullosa sind die Hemidesmosomen defekt – es bilden sich <b>Blasen</b>.','في الـ Epidermolysis bullosa الـ Hemidesmosomen بايظة فبتطلع فقاقيع.'),
+('c','Colchizin wird beim akuten <b>Gichtanfall</b> eingesetzt.','الكولشيسين بيُستخدم في نوبة النقرس الحادة.'),
+('c','Im Herzen leiten Gap Junctions die Erregung von Zelle zu Zelle.','في القلب الوصلات الفجوية بتنقل الإشارة من خلية للتانية.'),
+('pa','„Das Medikament stoppt die Teilung der Krebszellen.“','«الدوا ده بيوقف انقسام الخلايا السرطانية».'),
+('pa','„Haben Sie Taubheitsgefühle in Händen oder Füßen seit der Chemotherapie?“','«عندك خدر في إيديك أو رجليك من ساعة الكيماوي؟»'),
+]
