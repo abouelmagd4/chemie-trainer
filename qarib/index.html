@@ -302,7 +302,9 @@ html.dk .hf{color:#f7d58f!important}
 'use strict';
 const app=document.getElementById('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={get(k,d){try{const v=localStorage.getItem('ad_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ad_'+k,JSON.stringify(v))}catch(e){}}};
+const LS={get(k,d){try{const v=localStorage.getItem('ad_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ad_'+k,JSON.stringify(v))}catch(e){} if(k==='sync'&&!LS._in) qparPost({qrbSync:v||null});}};
+const QPAR=['https://medizin-trainer.pages.dev','https://chemie-1semester-abouelmagd.pages.dev'];
+function qparPost(m){ try{ if(window.parent===window) return; QPAR.forEach(o=>{ try{ window.parent.postMessage(m,o); }catch(e){} }); }catch(e){} }
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); const today=()=>dk(new Date());
 const aDate=()=>{ const d=new Date(); try{ if(d.getHours()+d.getMinutes()/60<times(d).fajr) d.setDate(d.getDate()-1); }catch(e){} return d; }; const aday=()=>dk(aDate());
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -1114,7 +1116,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 01:50';
+const VER='02.12 – 02:05';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
@@ -1130,6 +1132,8 @@ function nudge(){ fix(); if(document.body.classList.contains('reading')||documen
 render(); loadMosque(); setTimeout(nudge,700);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(syT) syPush(); return; } if(!document.hidden){ syPull(); checkUpdate(); famSoon(); fix(); loadMosque(); if(tab==='home') render(); setTimeout(nudge,400);} });
 window.addEventListener('pageshow',e=>{ if(e.persisted) checkUpdate(true); }); famRoute(); setTimeout(famSoon,1500); setTimeout(accStat,2000); setTimeout(()=>syPull(true),1200); setTimeout(famRefresh,2500); setTimeout(()=>checkUpdate(true),3000);
+if(EMB){ window.addEventListener('message',e=>{ if(!QPAR.includes(e.origin)) return; const d=e.data||{}; if(d.qrbSync&&d.qrbSync.id&&d.qrbSync.k&&!(SY&&SY.id)){ SY=d.qrbSync; LS._in=1; LS.set('sync',SY); LS._in=0; LS.set('syr',''); (async()=>{ try{ await syPull(true); }catch(e){} render(); })(); } });
+  if(!(SY&&SY.id)) qparPost({qrbNeed:1}); else qparPost({qrbSync:SY}); }
 if(EMB){ document.documentElement.classList.add('emb'); const t=new URLSearchParams(location.search).get('t'); if(t&&['adhkar','quran','tasbih','masjid'].includes(t)) setTab(t); }
 if(!EMB&&'serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

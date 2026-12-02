@@ -1145,6 +1145,9 @@ async function cloudLoad(){
 /* ---------- قريب (eingebettet, ersetzt حصنك) ---------- */
 const QARIB='https://qarib.pages.dev/?embed=1';
 function qaribTile(){ return `<button class="tile hsnt qrbt" data-qrb="1" aria-label="افتح قريب"><span class="m"><svg viewBox="63 36 61 63" width="46" height="46" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg></span><b>قريب</b><small>أذكار · مصحف · مسبحة</small></button>`; }
+window.addEventListener('message',e=>{ if(e.origin!=='https://qarib.pages.dev') return; const d=e.data||{}, key='qrb_sync_'+((typeof sess!=='undefined'&&sess&&sess.uid)||'x');
+  try{ if('qrbSync' in d){ if(d.qrbSync&&d.qrbSync.id) localStorage.setItem(key,JSON.stringify(d.qrbSync)); else if(d.qrbSync===null) localStorage.removeItem(key); }
+    if(d.qrbNeed){ const v=localStorage.getItem(key); if(v&&e.source) e.source.postMessage({qrbSync:JSON.parse(v)},e.origin); } }catch(err){} });
 function qaribOpen(){ let w=document.getElementById('qrbw');
   if(!w){ w=document.createElement('div'); w.id='qrbw'; w.innerHTML=`<div class="qrbbar"><button id="qrbx">→ رجوع للمذاكرة</button><b>قريب</b></div><iframe src="${QARIB}" title="قريب" allow="microphone; geolocation; screen-wake-lock; clipboard-write"></iframe>`; document.body.appendChild(w); w.querySelector('#qrbx').onclick=qaribClose; }
   w.classList.add('on'); document.documentElement.classList.add('qrbon'); try{ history.pushState({qrb:1},''); }catch(e){} }
@@ -1283,7 +1286,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 2.12. 01:35</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 2.12. 02:05</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
