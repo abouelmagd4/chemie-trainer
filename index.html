@@ -673,7 +673,17 @@ const QVID=[{f:'anatomie',n:7,m:'Glanzstreifen (Disci intercalares) ist richtig'
   {f:'anatomie',n:4,m:'muköses Sekret produziert',src:'src/video/alt-ana-endstueck.mp4',poster:'src/video/alt-ana-endstueck.jpg',t:'Muköses Endstück (Bild) – Altfrage erklärt',d:'1:02'},
   {f:'anatomie',n:6,m:'mehrkernigen Osteoblasten',src:'src/video/alt-ana-knochenumbau.mp4',poster:'src/video/alt-ana-knochenumbau.jpg',t:'Knochenumbau (Bild) – Altfrage erklärt',d:'1:02'},
   {f:'anatomie',n:5,m:'ekkrine Drüsen vorhanden',src:'src/video/alt-ana-leistenhaut.mp4',poster:'src/video/alt-ana-leistenhaut.jpg',t:'Leistenhaut (Bild) – Altfrage erklärt',d:'1:02'},
-  {f:'anatomie',n:14,m:'Nierengenerationen',src:'src/video/alt-ana-pax2.mp4',poster:'src/video/alt-ana-pax2.jpg',t:'Pax2 (Bild) – Altfrage erklärt',d:'1:01'}];
+  {f:'anatomie',n:14,m:'Nierengenerationen',src:'src/video/alt-ana-pax2.mp4',poster:'src/video/alt-ana-pax2.jpg',t:'Pax2 (Bild) – Altfrage erklärt',d:'1:01'},
+  {f:'bio',n:2,m:'zusätzliche COOH',src:'src/video/alt-bio-aminosaeuren.mp4',poster:'src/video/alt-bio-aminosaeuren.jpg',t:'Aminosäuren-Seitenketten – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:12,m:'glykosidischen Bindung findet sich im Peptidoglykan',src:'src/video/alt-bio-peptidoglykan.mp4',poster:'src/video/alt-bio-peptidoglykan.jpg',t:'Peptidoglykan – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:12,m:'Stoffwechsel der Bakterien',src:'src/video/alt-bio-stoffwechsel.mp4',poster:'src/video/alt-bio-stoffwechsel.jpg',t:'Stoffwechsel der Bakterien – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:12,m:'Wirkung von Penicillin',src:'src/video/alt-bio-penicillin.mp4',poster:'src/video/alt-bio-penicillin.jpg',t:'Penicillin – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:13,m:'ausschließlich für Na',src:'src/video/alt-bio-nernst.mp4',poster:'src/video/alt-bio-nernst.jpg',t:'Nernst-Gleichung – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:5,m:'Cap-Struktur',src:'src/video/alt-bio-transkription.mp4',poster:'src/video/alt-bio-transkription.jpg',t:'Transkription – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:13,m:'primär aktiven Na',src:'src/video/alt-bio-natkatpase.mp4',poster:'src/video/alt-bio-natkatpase.jpg',t:'Na⁺/K⁺-ATPase – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:3,m:'zwischen einem Guanin und einer Ribose',src:'src/video/alt-bio-glykosidisch.mp4',poster:'src/video/alt-bio-glykosidisch.jpg',t:'Bindung Base–Ribose – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:7,m:'Wobble',src:'src/video/alt-bio-wobble.mp4',poster:'src/video/alt-bio-wobble.jpg',t:'Translation – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:4,m:'freie 3',src:'src/video/alt-bio-replikation.mp4',poster:'src/video/alt-bio-replikation.jpg',t:'Replikation – Altfrage erklärt',d:'1:03'}];
 const qVid=q=>QVID.find(v=>(!F||v.f===F.id)&&q&&q.q&&(q.q+' '+(q.o||[]).join(' ')).includes(v.m));
 const qVidBtn=q=>{ const v=qVid(q); return v?`<button class="qvbtn" data-qv="${QVID.indexOf(v)}">🎬 Video-Erklärung <span>شرح بالفيديو</span></button>`:''; };
 function openQVid(i){ const v=QVID[i]; if(!v) return; const w=document.createElement('div'); w.className='qvmod';
@@ -1342,7 +1352,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 3.12. 00:05</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 3.12. 00:35</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
