@@ -683,7 +683,24 @@ const QVID=[{f:'anatomie',n:7,m:'Glanzstreifen (Disci intercalares) ist richtig'
   {f:'bio',n:13,m:'primär aktiven Na',src:'src/video/alt-bio-natkatpase.mp4',poster:'src/video/alt-bio-natkatpase.jpg',t:'Na⁺/K⁺-ATPase – Altfrage erklärt',d:'1:03'},
   {f:'bio',n:3,m:'zwischen einem Guanin und einer Ribose',src:'src/video/alt-bio-glykosidisch.mp4',poster:'src/video/alt-bio-glykosidisch.jpg',t:'Bindung Base–Ribose – Altfrage erklärt',d:'1:03'},
   {f:'bio',n:7,m:'Wobble',src:'src/video/alt-bio-wobble.mp4',poster:'src/video/alt-bio-wobble.jpg',t:'Translation – Altfrage erklärt',d:'1:03'},
-  {f:'bio',n:4,m:'freie 3',src:'src/video/alt-bio-replikation.mp4',poster:'src/video/alt-bio-replikation.jpg',t:'Replikation – Altfrage erklärt',d:'1:03'}];
+  {f:'bio',n:4,m:'freie 3',src:'src/video/alt-bio-replikation.mp4',poster:'src/video/alt-bio-replikation.jpg',t:'Replikation – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:4,m:'Die Telomerase ist eine',src:'src/video/alt-bio-telomerase.mp4',poster:'src/video/alt-bio-telomerase.jpg',t:'Telomerase – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:12,m:'FtsA',src:'src/video/alt-bio-ftsz.mp4',poster:'src/video/alt-bio-ftsz.jpg',t:'Bakterielle Zellteilung – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:12,m:'Koch’schen Postulaten',src:'src/video/alt-bio-koch.mp4',poster:'src/video/alt-bio-koch.jpg',t:'Koch’sche Postulate – Altfrage erklärt',d:'1:03'},
+  {f:'bio',n:12,m:'virale Hülle',src:'src/video/alt-bio-viren.mp4',poster:'src/video/alt-bio-viren.jpg',t:'Viren – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:13,m:'intrazellulären Wirkort',src:'src/video/alt-bio-steroid.mp4',poster:'src/video/alt-bio-steroid.jpg',t:'Intrazellulärer Wirkort – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:14,m:'Chromosomentranslokation',src:'src/video/alt-bio-translokation.mp4',poster:'src/video/alt-bio-translokation.jpg',t:'Familiäre Translokation – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:12,m:'ACE-2',src:'src/video/alt-bio-sars.mp4',poster:'src/video/alt-bio-sars.jpg',t:'SARS-CoV-2 – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:12,m:'Mikroaerophil',src:'src/video/alt-bio-sauerstoff.mp4',poster:'src/video/alt-bio-sauerstoff.jpg',t:'Sauerstoff & Wachstum – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:13,m:'K⁺-Gleichgewichtspotenzial',src:'src/video/alt-bio-rmp.mp4',poster:'src/video/alt-bio-rmp.jpg',t:'Ruhemembranpotenzial – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:13,m:'kolloidosmotischen',src:'src/video/alt-bio-kod.mp4',poster:'src/video/alt-bio-kod.jpg',t:'Kolloidosmotischer Druck – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:11,m:'Kernspindelapparat',src:'src/video/alt-bio-spindel.mp4',poster:'src/video/alt-bio-spindel.jpg',t:'Spindelapparat – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:9,m:'Alle Zellen enthalten Lamine',src:'src/video/alt-bio-if.mp4',poster:'src/video/alt-bio-if.jpg',t:'Intermediärfilamente – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:13,m:'Na⁺-Konzentration eines',src:'src/video/alt-bio-nakonz.mp4',poster:'src/video/alt-bio-nakonz.jpg',t:'Ionenkonzentrationen – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:10,m:'Stachelsaumvesikel',src:'src/video/alt-bio-vesikel.mp4',poster:'src/video/alt-bio-vesikel.jpg',t:'Endozytose & Vesikel – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:9,m:'Zonula adhaerens befindet sich',src:'src/video/alt-bio-kontakte.mp4',poster:'src/video/alt-bio-kontakte.jpg',t:'Zellkontakte – Altfrage erklärt',d:'1:02'},
+  {f:'bio',n:8,m:'Je höher die Wellenlänge',src:'src/video/alt-bio-mikroskop.mp4',poster:'src/video/alt-bio-mikroskop.jpg',t:'Lichtmikroskop – Altfrage erklärt',d:'1:01'},
+  {f:'bio',n:10,m:'rauen endoplasmatischen',src:'src/video/alt-bio-rer.mp4',poster:'src/video/alt-bio-rer.jpg',t:'Proteinsynthese am rER – Altfrage erklärt',d:'1:02'}];
 const qVid=q=>QVID.find(v=>(!F||v.f===F.id)&&q&&q.q&&(q.q+' '+(q.o||[]).join(' ')).includes(v.m));
 const qVidBtn=q=>{ const v=qVid(q); return v?`<button class="qvbtn" data-qv="${QVID.indexOf(v)}">🎬 Video-Erklärung <span>شرح بالفيديو</span></button>`:''; };
 function openQVid(i){ const v=QVID[i]; if(!v) return; const w=document.createElement('div'); w.className='qvmod';
@@ -1352,7 +1369,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 3.12. 01:25</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 3.12. 01:30</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
