@@ -412,6 +412,7 @@ function vHome(){
       <button class="tile" data-go="m"><b>☀️ أذكار الصباح</b><span>${pm>=Lm?'تقبّل الله ✓':ar(pm)+' من '+ar(Lm)}</span><div class="bar"><i style="width:${100*pm/Lm}%"></i></div></button>
       <button class="tile" data-go="e"><b>🌙 أذكار المساء</b><span>${pe>=Le?'تقبّل الله ✓':ar(pe)+' من '+ar(Le)}</span><div class="bar"><i style="width:${100*pe/Le}%"></i></div></button>
     </div>
+    ${hzCard()}
     <div class="card hdcard" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
       ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
     ${FAMAS.length?`<p class="muted" id="nacc" style="text-align:center;margin:18px 0 0;font-size:14px">${LS.get('nacc',null)?accTxt(LS.get('nacc',null).n):''}</p>`:''}
@@ -419,7 +420,7 @@ function vHome(){
     <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة ${VER}</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
   </div>`;
-  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{adP=b.dataset.go;setTab('adhkar')});
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{adP=b.dataset.go;setTab('adhkar')}); hzBind();
   const hp=document.getElementById('hp'); if(hp){hp.onclick=()=>{hadOff--;vHome()};document.getElementById('hn').onclick=()=>{hadOff++;vHome()};const h0=document.getElementById('h0');if(h0)h0.onclick=()=>{hadOff=0;vHome()}}
   const qc=document.getElementById('qcont'); if(qc) qc.onclick=()=>{const q=LS.get('qpos');openPage(q.p)};
   clearInterval(cdT); const tick=()=>{const e=document.getElementById('cd'); if(!e){clearInterval(cdT);return} const n=nextPrayer(); const s=Math.max(0,Math.round(n.left*3600)); e.textContent=`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}; tick(); cdT=setInterval(tick,1000);
@@ -536,6 +537,100 @@ function cntEdit(x){ if(!x) return; const cur=tgt(x);
   const cr=w.querySelector('#cr'); if(cr) cr.onclick=()=>save(100);
   w.querySelector('#cc').onclick=()=>w.remove(); w.onclick=e=>{ if(e.target===w) w.remove(); };
 }
+
+/* ---------- خطة الحفظ (Hifz-Plan, pro Gerät/Konto in LS 'hifz') ---------- */
+const HMON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const hzD=d=>ar(d.getDate())+' '+HMON[d.getMonth()];
+const HWD=['الحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const HZdef=()=>({sn:2,name:'البقرة',p0:2,p1:49,done:1,rate:1,hd:[1,4,6,0],rd:[2,3,5],rv:2,log:{},start:today()});
+function hzGet(){ return LS.get('hifz',null); }
+function hzSet(h){ h.ts=Date.now(); LS.set('hifz',h); try{ sySoon(5000); }catch(e){} }
+function hzMem(h){ return Math.max(0,Math.floor(h.done)-h.p0+1); }
+function hzFmt(a,b){ return a===b?'صفحة '+ar(a):'صفحة '+ar(a)+' – '+ar(b); }
+function hzTask(h,d){ d=d||new Date(); const w=d.getDay(), k=dk(d), L=h.log[k];
+  if(h.hd.includes(w)){
+    if(h.done>=h.p1&&!L) return {t:'x'};
+    const from=(L&&L.t==='h')?L.prev:h.done, np=Math.floor(from)+1;
+    const txt=h.rate===1?'احفظ صفحة '+ar(np):(from%1?'احفظ النص التاني من صفحة ':'احفظ النص الأول من صفحة ')+ar(np);
+    const m=Math.floor(from), rec=m>=h.p0?[Math.max(h.p0,m-1),m]:null;
+    return {t:'h',txt,rec,page:np,done:!!L};
+  }
+  if(h.rd.includes(w)){
+    const mem=hzMem(L&&L.t==='r'?{...h,done:L.done}:h); if(mem<1) return {t:'r0'};
+    const n=Math.min(10,Math.max(2,Math.ceil(mem/Math.max(1,h.rd.length))));
+    const last=Math.floor(h.done); let a=(L&&L.t==='r')?L.a:h.rv; if(a>last||a<h.p0) a=h.p0;
+    const b=Math.min(last,a+n-1);
+    return {t:'r',a,b,page:a,txt:'راجع '+hzFmt(a,b),done:!!L};
+  }
+  return {t:'0'};
+}
+function hzDone(){ const h=hzGet(); if(!h) return; const d=new Date(), k=dk(d), T=hzTask(h,d); if(T.done) return;
+  if(T.t==='h'){ h.log[k]={t:'h',prev:h.done}; h.done=hzNext(h,h.done); }
+  else if(T.t==='r'){ h.log[k]={t:'r',a:T.a,b:T.b,prevrv:h.rv,done:h.done}; h.rv=T.b+1>Math.floor(h.done)?h.p0:T.b+1; }
+  else return;
+  hzSet(h); vib([30,40,60]); }
+function hzUndo(){ const h=hzGet(); const k=today(), L=h&&h.log[k]; if(!L) return;
+  if(L.t==='h') h.done=L.prev; if(L.t==='r') h.rv=L.prevrv; delete h.log[k]; hzSet(h); }
+function hzNext(h,d){ return Math.min(h.p1, h.rate===1?Math.floor(d)+1:d+0.5); }
+function hzWeeks(h){ const per=h.rate*Math.max(1,h.hd.length); const rest=Math.max(0,h.p1-h.done); return Math.ceil(rest/per); }
+function hzEnd(h){ const per=h.rate*h.hd.length; if(!per) return null; let rest=Math.max(0,h.p1-h.done), d=new Date(); if(!rest) return d; d.setDate(d.getDate()+1);
+  for(let i=0;i<2000&&rest>0;i++){ if(h.hd.includes(d.getDay())) rest-=h.rate; if(rest>0) d.setDate(d.getDate()+1); } return d; }
+function hzCard(){ const h=hzGet();
+  if(!h) return `<button class="tile" id="hzopen" style="width:100%;box-sizing:border-box;margin-top:14px"><b>🎯 خطة حفظ القرآن</b><span>اعمل خطة حفظ ومراجعة، وعلّم ✓ كل يوم</span></button>`;
+  const T=hzTask(h), mem=hzMem(h), tot=h.p1-h.p0+1, pct=Math.round(100*mem/tot);
+  const lbl=T.t==='h'?'📖 حفظ النهارده':T.t==='r'?'🔁 مراجعة النهارده':T.t==='x'?'🎉 خلصت السورة':'☕ النهارده راحة';
+  const body=T.t==='h'||T.t==='r'?`<b style="font-size:20px">${esc(T.txt)}</b>${T.rec?`<span class="muted" style="font-size:14px">+ كرّر ${hzFmt(T.rec[0],T.rec[1])} (اللي حفظته قريب)</span>`:''}`:T.t==='r0'?'<span>لسه مفيش محفوظ تراجعه</span>':T.t==='x'?'<span>ما شاء الله! غيّر السورة من الخطة</span>':'<span>مفيش ورد النهارده</span>';
+  return `<div class="card" style="margin-top:14px;border-color:rgba(242,181,68,.5)"><div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">${lbl}</div><button class="ghost" id="hzopen" style="padding:4px 12px;font-size:14px">الخطة ›</button></div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin:8px 0">${body}</div>
+    <div class="bar"><i style="width:${pct}%"></i></div><p class="muted" style="margin:6px 0 0;font-size:14px">سورة ${esc(h.name)}: ${ar(mem)} من ${ar(tot)} صفحة (${ar(pct)}٪)</p>
+    ${T.t==='h'||T.t==='r'?(T.done?`<p style="margin:10px 0 0;text-align:center">✅ تقبّل الله <button class="ghost" id="hzu" style="padding:2px 10px;font-size:13px">تراجع</button></p>`:`<div style="display:flex;gap:8px;margin-top:10px"><button class="ghost" id="hzpg" style="flex:1">افتح ${ar(T.page)}</button><button class="big" id="hzok" style="flex:2;margin:0">✓ خلصت</button></div>`):''}</div>`;
+}
+function hzBind(){ const o=document.getElementById('hzopen'); if(o) o.onclick=hzView;
+  const ok=document.getElementById('hzok'); if(ok) ok.onclick=()=>{hzDone(); render();};
+  const u=document.getElementById('hzu'); if(u) u.onclick=()=>{hzUndo(); render();};
+  const pg=document.getElementById('hzpg'); if(pg) pg.onclick=()=>{const T=hzTask(hzGet()); openPage(T.page);}; }
+function hzSurahs(){ return (SUR&&SUR.length)?SUR:[{n:2,name:'البقرة',p:[2,49]}]; }
+function hzRange(sn){ const L=hzSurahs(), i=L.findIndex(s=>s.n===sn); if(i<0) return [2,49]; const s=L[i]; const a=s.p?s.p[0]:2; let b=s.p&&s.p[1]?s.p[1]:(L[i+1]&&L[i+1].p?L[i+1].p[0]-(L[i+1].p[0]>a?1:0):604); return [a,Math.max(a,b)]; }
+function hzView(){ loadSurahs&&loadSurahs(); document.querySelectorAll('.fam').forEach(x=>x.remove());
+  let h=hzGet(), isNew=!h; if(!h) h=HZdef();
+  const w=document.createElement('div'); w.className='fam'; document.body.appendChild(w);
+  const draw=()=>{ const tot=h.p1-h.p0+1, mem=hzMem(h), end=hzEnd(h);
+    const days=[...Array(14)].map((_,i)=>{const d=new Date(); d.setDate(d.getDate()+i); return d;});
+    const H2=JSON.parse(JSON.stringify(h)); // Vorschau simulieren
+    const prev=days.map(d=>{ const T=hzTask(H2,d), k=dk(d); const tag=T.t==='h'?'📖 '+T.txt:T.t==='r'?'🔁 '+T.txt:T.t==='x'?'🎉':'☕ راحة';
+      const done=!!h.log[k]; if(!(dk(d)===today()&&done)&&(T.t==='h'||T.t==='r')){ if(T.t==='h') H2.done=hzNext(H2,H2.done); else H2.rv=T.b+1>Math.floor(H2.done)?H2.p0:T.b+1; }
+      return `<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)${dk(d)===today()?';color:#f2b544':''}"><span style="min-width:96px">${HWD[d.getDay()]} ${hzD(d)}</span><span style="flex:1">${tag}</span><span>${done?'✅':''}</span></div>`; }).join('');
+    const opts=hzSurahs().map(s=>`<option value="${s.n}" ${s.n===h.sn?'selected':''}>${ar(s.n)}. ${esc(s.name)}</option>`).join('');
+    const dch=(arr,key)=>HWD.map((n,i)=>`<button data-k="${key}" data-d="${i}" aria-pressed="${arr.includes(i)}">${n}</button>`).join('');
+    w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><button class="ghost" id="hzx">→ رجوع</button><b style="font-size:20px">🎯 خطة الحفظ</b><span></span></div>
+      <p style="font-family:Amiri,serif;font-size:21px;text-align:center;color:#f2b544;margin:14px 0 4px">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
+      ${!isNew?`<div class="card" style="background:rgba(255,255,255,.06);color:#fff"><b>سورة ${esc(h.name)}</b><div class="bar" style="margin:8px 0"><i style="width:${100*mem/tot}%"></i></div>
+        <p style="margin:0">محفوظ: ${ar(mem)} من ${ar(tot)} صفحة · فاضل ${ar(Math.max(0,h.p1-Math.floor(h.done)))}</p>
+        ${end?`<p style="margin:4px 0 0;opacity:.85">لو مشيت على الخطة هتختمها حوالي <b>${hzD(end)} ${ar(end.getFullYear())}</b> إن شاء الله</p>`:''}</div>
+      <div class="card" style="background:rgba(255,255,255,.06);color:#fff"><b>الأسبوعين الجايين</b>${prev}</div>`:''}
+      <div class="card" style="background:rgba(255,255,255,.06);color:#fff"><b>${isNew?'ابدأ خطتك':'إعدادات الخطة'}</b>
+        <p style="margin:10px 0 4px">السورة</p><select class="inp" id="hzs">${opts}</select>
+        <p style="margin:12px 0 4px">حافظ لحد صفحة كام؟ <span style="opacity:.7">(من ${ar(h.p0)} لـ ${ar(h.p1)}، اكتب ${ar(h.p0-1)} لو هتبدأ من الأول)</span></p><input class="inp" id="hzd" type="number" inputmode="numeric" value="${Math.floor(h.done)}">
+        <p style="margin:12px 0 4px">📖 أيام الحفظ <span style="opacity:.7">(خليها الأيام الأخف عليك)</span></p><div class="chips">${dch(h.hd,'hd')}</div>
+        <p style="margin:12px 0 4px">🔁 أيام المراجعة <span style="opacity:.7">(الأيام التقيلة)</span></p><div class="chips">${dch(h.rd,'rd')}</div>
+        <p style="margin:12px 0 4px">كمية الحفظ في اليوم</p><div class="chips"><button data-r="1" aria-pressed="${h.rate===1}">وجه كامل</button><button data-r="0.5" aria-pressed="${h.rate===0.5}">نص وجه</button></div>
+        <button class="big" id="hzsave" style="width:100%;margin-top:16px">${isNew?'ابدأ الخطة':'حفظ'}</button>
+        ${!isNew?'<p style="text-align:center;margin:12px 0 0"><button class="ghost" id="hzdel" style="font-size:13px">امسح الخطة</button></p>':''}</div>
+      <div class="card" style="background:rgba(255,255,255,.06);color:#fff;font-size:15px;line-height:1.8"><b>إزاي الخطة شغالة؟</b><br>
+        • <b>أيام الحفظ:</b> وجه جديد، وتكرّر آخر وجهين حفظتهم عشان يثبتوا.<br>
+        • <b>أيام المراجعة:</b> بتراجع المحفوظ القديم بالدور. الكمية بتتحسب بحيث تراجع كل المحفوظ <b>مرة كل أسبوع</b> (بحد أقصى ١٠ صفحات في اليوم).<br>
+        • لو فوّت يوم، الخطة مش بتضيع: الورد الجاي بيبدأ من آخر حاجة علّمت عليها ✓.<br>
+        • احفظ بعد الفجر لو تقدر، وراجع المحفوظ في الصلاة 🤍</div>`;
+    w.querySelector('#hzx').onclick=()=>{w.remove(); render();};
+    w.querySelector('#hzs').onchange=e=>{ const sn=+e.target.value, s=hzSurahs().find(x=>x.n===sn), r=hzRange(sn); h.sn=sn; h.name=s?s.name:''; h.p0=r[0]; h.p1=r[1]; h.done=r[0]-1; h.rv=r[0]; draw(); };
+    w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k, o=k==='hd'?'rd':'hd', d=+b.dataset.d; if(h[k].includes(d)) h[k]=h[k].filter(x=>x!==d); else { h[k].push(d); h[o]=h[o].filter(x=>x!==d); } h.done=Math.max(h.p0-1,Math.min(h.p1,+w.querySelector('#hzd').value||h.done)); draw(); });
+    w.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ h.rate=+b.dataset.r; draw(); });
+    w.querySelector('#hzsave').onclick=()=>{ const v=+w.querySelector('#hzd').value; if(!isNaN(v)) h.done=Math.max(h.p0-1,Math.min(h.p1,Math.floor(v))); if(h.rv<h.p0||h.rv>Math.max(h.p0,h.done)) h.rv=h.p0; if(!h.hd.length){ alertBox('اختار يوم حفظ واحد على الأقل'); return; } hzSet(h); isNew=false; h=hzGet(); draw(); };
+    const del=w.querySelector('#hzdel'); if(del) del.onclick=()=>{ if(del.dataset.c){ LS.set('hifz',null); try{localStorage.removeItem('ad_hifz')}catch(e){} w.remove(); render(); } else { del.dataset.c=1; del.textContent='متأكد؟ دوس تاني'; } };
+  };
+  draw();
+}
+function alertBox(t){ const p=document.createElement('p'); p.textContent=t; p.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#f2b544;color:#1b2a6b;padding:10px 16px;border-radius:999px;z-index:200;font-weight:700'; document.body.appendChild(p); setTimeout(()=>p.remove(),2500); }
 
 /* ---------- Mushaf: Madinah-Layout (15 Zeilen), Schrift des King-Fahd-Komplexes (QCF V2) ---------- */
 let SUR=LS.get('surahs2',null), qPage=null, qData=null, qErr=false;
@@ -962,14 +1057,15 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
       if(cur==null){ localStorage.setItem('ad_'+k,v); ch=true; continue; }
       if(k==='hsn'&&A&&B){ if(B.d===aday()&&A.d!==aday()){ localStorage.setItem('ad_hsn',v); ch=true; } else if(A.d===B.d){ ['m','e'].forEach(p=>{ A[p]=A[p]||{}; for(const [n,x] of Object.entries(B[p]||{})){ if(A[p][n]==null||x<A[p][n]){ A[p][n]=x; ch=true; } } }); localStorage.setItem('ad_hsn',JSON.stringify(A)); } }
       else if(k==='days'&&Array.isArray(A)&&Array.isArray(B)){ const u=[...new Set([...A,...B])].sort(); if(u.length!==A.length){ localStorage.setItem('ad_days',JSON.stringify(u)); ch=true; } }
-      else if(k==='tb'&&A&&B&&(B.all||0)>(A.all||0)){ localStorage.setItem('ad_tb',v); ch=true; } } }
+      else if(k==='tb'&&A&&B&&(B.all||0)>(A.all||0)){ localStorage.setItem('ad_tb',v); ch=true; }
+      else if(k==='hifz'&&B&&(!A||(B.ts||0)>(A.ts||0))){ localStorage.setItem('ad_hifz',v); ch=true; } } }
   LS.set('rst',tok); if(d.ls&&ch) setTimeout(()=>location.reload(),300); return ch; }catch(e){ return false; } }
 
 /* ---------- مزامنة شخصية: قريب-App ↔ قريب im Medizin-Trainer (oder anderes Gerät) ---------- */
 const EMB=/[?&]embed=1/.test(location.search)||(()=>{try{return window.top!==window}catch(e){return true}})();
 let SY=LS.get('sync',null), syT=null, syBusy=false, syPulled=0;
 const syHash=s=>s.length+':'+[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,0);
-function syPayload(){ const ls={}; ['hsn','days','tb'].forEach(k=>{ const v=localStorage.getItem('ad_'+k); if(v!=null) ls[k]=v; });
+function syPayload(){ const ls={}; ['hsn','days','tb','hifz'].forEach(k=>{ const v=localStorage.getItem('ad_'+k); if(v!=null) ls[k]=v; });
   const S=(a,f)=>a.map(f).sort((x,y)=>JSON.stringify(x)<JSON.stringify(y)?-1:1), d={ls};
   if(FAMS.length) d.f=S(FAMS,x=>({g:x.g,m:x.m,k:x.k})); if(FAMAS.length) d.a=S(FAMAS,x=>({g:x.g,a:x.a})); if(MSQ.length) d.ms=S(MSQ,x=>x);
   return JSON.stringify(d); }
@@ -1018,7 +1114,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='01.12 – 21:45';
+const VER='02.12 – 01:50';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
