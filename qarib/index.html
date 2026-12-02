@@ -441,7 +441,7 @@ const HL=[
  ctx:'ثلاث حاجات النبي ﷺ ربطها بالإيمان بالله واليوم الآخر: ما تأذيش جارك، وتكرم ضيفك، وتحاسب على كلامك.',
  learn:'الإيمان بيبان في المعاملة كل يوم، مش في العبادة بس.',
  apply:'قبل ما تتكلم النهارده اسأل نفسك: الكلام ده خير؟ لو مش خير، اسكت.'},
-{topic:'🎯 النية',n:1,from:'عمر بن الخطاب',ct:'📖 المعنى',
+{topic:'🎯 النية',n:54,from:'عن عمر',ct:'📖 المعنى',
  ctx:'النبي ﷺ بيقول إن قيمة أي عمل بالنية اللي وراه. اتنين ممكن يعملوا نفس الحاجة، وواحد ياخد أجر والتاني لأ.',
  learn:'ممكن تحوّل حاجات عادية لعبادة بالنية: أكلك علشان تقوى على الطاعة، وشغلك علشان تكفي أهلك.',
  apply:'قبل ما تبدأ مذاكرتك أو شغلك النهارده، انوي إنه لله ولخدمة الناس.'},
@@ -1435,7 +1435,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 03:20';
+const VER='02.12 – 03:30';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
