@@ -179,6 +179,41 @@ html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
 .hsec p{margin:0;padding:0 14px 12px;font-size:17px;line-height:1.8}
 .hsec.hdo{background:linear-gradient(90deg,rgba(242,181,68,.18),rgba(242,181,68,.05));border-color:rgba(242,181,68,.35)}
 .hnav{display:flex;gap:8px;margin-top:14px;justify-content:space-between}.hnav .ghost{flex:1}
+.hdcard{position:relative;overflow:hidden;margin-top:14px;border-radius:24px;padding:16px;color:#fff;border:1px solid rgba(242,181,68,.45);background:radial-gradient(110% 80% at 12% 0%,rgba(242,181,68,.2),transparent 55%),linear-gradient(160deg,#4a2245 0%,#2e2a6e 50%,#1b2a6b 100%);box-shadow:0 10px 30px rgba(10,20,60,.35)}
+.hdcard>*:not(.hdart){position:relative;z-index:1}
+.hdart{position:absolute;left:10px;top:-8px;width:62px;pointer-events:none;opacity:.95}
+.hdsw{transform-origin:50px 0;animation:hdsw 5s ease-in-out infinite}@keyframes hdsw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.hdglow{animation:hzg 3s ease-in-out infinite;transform-origin:50px 88px}.hdfl{animation:hdfl 1.4s ease-in-out infinite;transform-origin:50px 90px}@keyframes hdfl{0%,100%{transform:scale(1)}50%{transform:scale(1.15,1.25)}}
+.hdcard .htop{margin-left:64px}.hdcard .lbl{color:#f2b544!important;font-size:19px}
+.hcnt{font-size:13px;color:rgba(255,255,255,.7)}
+.hprog{height:4px;border-radius:9px;background:rgba(255,255,255,.12);margin:0 0 12px 64px;overflow:hidden}.hprog i{display:block;height:100%;background:linear-gradient(90deg,#f2b544,#ffd98a);border-radius:9px}
+.hdcard .hchip{color:#ffe7a8;background:rgba(255,255,255,.08)}
+.hdcard .hadith{color:#fff}.hdcard .hadith b{color:#ffd98a!important}
+.hdcard .src{color:#ffe7a8!important;background:rgba(0,0,0,.22)!important}
+.hdcard .hsec{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}.hdcard .hsec.hdo{background:linear-gradient(90deg,rgba(242,181,68,.22),rgba(242,181,68,.06));border-color:rgba(242,181,68,.4)}
+.hdcard .ghost{color:#fff;border-color:rgba(255,255,255,.25)}
+.hrbtn{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;margin-top:14px;padding:12px;border-radius:999px;font-weight:700;font-size:18px;color:#1b2a6b;background:linear-gradient(180deg,#f7c766,#f2b544);box-shadow:0 6px 16px -6px rgba(242,181,68,.9);cursor:pointer}
+.hrd{margin-top:14px;text-align:center;padding:10px;border-radius:16px;background:rgba(31,107,74,.35);border:1px solid rgba(120,220,160,.35);font-weight:700;font-size:17px}.hrd small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.hrd.pop{animation:hback 1.2s ease}
+.meb{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:1.5px solid #f2b544;background:linear-gradient(160deg,#f7c766,#c48a12)!important;color:#1b2a6b!important;opacity:1!important;font-weight:700;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(242,181,68,.15);cursor:pointer;padding:0;font-family:Amiri,serif}
+.pfin{max-width:520px;margin:auto;position:relative}
+.pfx{all:unset;cursor:pointer;position:absolute;top:4px;left:0;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);text-align:center;line-height:38px}
+.pfhead{text-align:center;padding:18px 0 8px}
+.pfav{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#1b2a6b;background:linear-gradient(160deg,#ffe7a8,#f2b544 55%,#c48a12);box-shadow:0 0 0 6px rgba(242,181,68,.18),0 0 30px rgba(242,181,68,.45)}
+.pfname{display:block;font-size:26px}.pfed{all:unset;cursor:pointer;color:#f2b544;font-size:15px;margin-top:4px}
+.pfacc{color:rgba(255,255,255,.65);font-size:13px;margin:8px 0 0}
+.pfgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pfgrid>div{border-radius:18px;padding:12px;background:linear-gradient(150deg,rgba(58,78,168,.55),rgba(27,42,107,.55));border:1px solid rgba(242,181,68,.3);display:flex;flex-direction:column}
+.pfgrid span{font-size:14px;opacity:.85}.pfgrid b{font-size:28px;color:#ffd98a;line-height:1.3}.pfgrid small{font-size:12px;opacity:.7}
+.pfsec{margin-top:14px;border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.pflbl{color:#f2b544;font-weight:700;margin-bottom:8px}
+.pfrow,.pfrowb{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.pfrow em,.pfrowb em{font-style:normal;color:#ffd98a}
+.pfsec .bar{background:rgba(255,255,255,.12);margin:4px 0 6px}.pfsec .bar i{background:linear-gradient(90deg,#f2b544,#ffd98a)}
+.pfrowb{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;padding:10px 0 2px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px}
+.pfwk{display:flex;gap:6px;justify-content:space-between}.pfwk i{flex:1;font-style:normal;text-align:center;padding:8px 0;border-radius:10px;background:rgba(255,255,255,.07);font-size:13px;opacity:.7}.pfwk i.on{background:linear-gradient(180deg,#f7c766,#f2b544);color:#1b2a6b;opacity:1;font-weight:700}
+.pfplan{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 12px;background:linear-gradient(155deg,rgba(15,90,92,.7),rgba(27,42,107,.7));border:1px solid rgba(242,181,68,.35)}
+.pfplan>div{flex:1;display:flex;flex-direction:column;gap:2px}.pfplan span{font-size:13px;opacity:.8}.pfplan em{font-style:normal;font-size:20px;font-weight:700;color:#ffd98a}
+.pfbtns{display:flex;gap:8px;margin-top:16px}.pfbtns .ghost{flex:1;color:#fff;border-color:rgba(255,255,255,.25)}
 /* ===== Adhkar cards (calm) ===== */
 .hcard{border-radius:20px;border:1px solid var(--line);box-shadow:inset -4px 0 0 #f2b544}
 .hc{background:linear-gradient(180deg,#f7c766,#f2b544)!important;color:#1b2a6b!important;box-shadow:0 0 0 4px rgba(242,181,68,.18),0 6px 14px -6px rgba(242,181,68,.9)}
@@ -405,7 +440,107 @@ const HL=[
 {topic:'🏠 الجار والضيف والكلام',n:6018,from:'عن ابي هريره',ct:'📖 المعنى',
  ctx:'ثلاث حاجات النبي ﷺ ربطها بالإيمان بالله واليوم الآخر: ما تأذيش جارك، وتكرم ضيفك، وتحاسب على كلامك.',
  learn:'الإيمان بيبان في المعاملة كل يوم، مش في العبادة بس.',
- apply:'قبل ما تتكلم النهارده اسأل نفسك: الكلام ده خير؟ لو مش خير، اسكت.'}
+ apply:'قبل ما تتكلم النهارده اسأل نفسك: الكلام ده خير؟ لو مش خير، اسكت.'},
+{topic:'🎯 النية',n:1,from:'عمر بن الخطاب',ct:'📖 المعنى',
+ ctx:'النبي ﷺ بيقول إن قيمة أي عمل بالنية اللي وراه. اتنين ممكن يعملوا نفس الحاجة، وواحد ياخد أجر والتاني لأ.',
+ learn:'ممكن تحوّل حاجات عادية لعبادة بالنية: أكلك علشان تقوى على الطاعة، وشغلك علشان تكفي أهلك.',
+ apply:'قبل ما تبدأ مذاكرتك أو شغلك النهارده، انوي إنه لله ولخدمة الناس.'},
+{topic:'🛡️ المسلم الحقيقي',n:10,from:'عن عبد الله بن عمرو',ct:'📖 المعنى',
+ ctx:'المسلم بجد هو اللي الناس في أمان من لسانه وإيده، والمهاجر بجد هو اللي يسيب اللي ربنا نهى عنه.',
+ learn:'الإسلام مش صلاة وصيام بس، ده كمان إنك ما تأذيش حد بكلمة أو بفعل.',
+ apply:'النهارده ما تقولش كلمة تجرح حد، ولا حتى في هزار أو في رسالة.'},
+{topic:'❤️ جسد واحد',n:6011,from:'النعمان بن بشير',ct:'📖 المعنى',
+ ctx:'المؤمنين في رحمتهم وحبهم لبعض زي الجسم الواحد: لو حتة فيه تعبت، الجسم كله يحس بيها.',
+ learn:'وجع أخوك المسلم المفروض يوجعك، سواء كان جارك أو حد في بلد تانية.',
+ apply:'اسأل النهارده على حد تعرف إنه تعبان أو زعلان، وادعيله.'},
+{topic:'✨ الصدق',n:6094,from:'عن عبد الله',ct:'📖 المعنى',
+ ctx:'الصدق بيوصّل للبر، والبر بيوصّل للجنة. والكدب بيوصّل للفجور، والفجور بيوصّل للنار.',
+ learn:'الكذبة الصغيرة بتجرّ اللي بعدها. والصدق عادة بتتبني يوم بعد يوم.',
+ apply:'النهارده ما تكدبش ولا كذبة صغيرة، حتى لو «علشان تمشّي الموقف».'},
+{topic:'🌱 قليل دايم',n:6464,from:'عن عائشه',ct:'📖 المعنى',
+ ctx:'أحب الأعمال لربنا هي اللي بتدوم، حتى لو قليلة.',
+ learn:'أحسن تعمل حاجة صغيرة كل يوم من إنك تعمل حاجة كبيرة مرة وتقف.',
+ apply:'اختار عبادة صغيرة تعملها كل يوم من غير ما تبطّل، زي صفحة قرآن أو ١٠٠ تسبيحة.'},
+{topic:'⏳ الصحة والفراغ',n:6412,from:'عن ابن عباس',ct:'📖 المعنى',
+ ctx:'فيه نعمتين ناس كتير «مغبونين» فيهم، يعني خسرانين وما بيستفادوش منهم كويس: الصحة ووقت الفراغ.',
+ learn:'وقتك وصحتك رأس مالك. اللي يضيعهم بيخسر من غير ما يحس.',
+ apply:'النهارده خد ١٠ دقايق من وقت الموبايل، واعمل فيهم حاجة تنفعك.'},
+{topic:'🧳 عابر سبيل',n:6416,from:'عن عبد الله بن عمر',ct:'📍 الموقف',
+ ctx:'النبي ﷺ مسك كتف ابن عمر ونصحه يعيش في الدنيا كأنه غريب أو عابر سبيل. وابن عمر بعدها كان بيوصي الناس يستغلوا صحتهم قبل المرض، وحياتهم قبل الموت.',
+ learn:'الدنيا محطة مش آخر الطريق، فما تتعلقش بيها لدرجة إنها تنسّيك الآخرة.',
+ apply:'لو فيه حاجة خير بتأجلها، اعملها النهارده.'},
+{topic:'🤍 إخوة',n:6065,from:'عن انس',ct:'📖 المعنى',
+ ctx:'النبي ﷺ نهى عن الكره والحسد وإن الناس يدّوا ضهرهم لبعض، وقال إن المسلم ما يحلّش له يخاصم أخوه أكتر من ٣ أيام.',
+ learn:'الزعل وارد، بس الخصام الطويل مش من أخلاق المسلم.',
+ apply:'لو انت مخاصم حد، ابعتله النهارده ولو «السلام عليكم».'},
+{topic:'☀️ صدقة كل يوم',n:2989,from:'عن ابي هريره',ct:'📖 المعنى',
+ ctx:'كل مفصل في جسمك عليه صدقة كل يوم. وحاجات بسيطة بتتحسب صدقة: تصلح بين اتنين، أو تساعد حد، أو الكلمة الطيبة، أو كل خطوة رايح بيها الصلاة، أو تشيل الأذى من الطريق.',
+ learn:'الصدقة مش فلوس بس. يومك مليان فرص صدقة ببلاش.',
+ apply:'اعمل النهارده ٣ صدقات من غير فلوس: كلمة طيبة، ومساعدة، وتشيل حاجة مضايقة الناس من الطريق.'},
+{topic:'🌼 كل معروف صدقة',n:6021,from:'عن جابر',ct:'📖 المعنى',
+ ctx:'أي معروف أو خير تعمله لحد بيتكتبلك صدقة.',
+ learn:'ابتسامة، أو مساعدة، أو إنك تدلّ حد على الطريق، كله بيتحسب.',
+ apply:'اعمل النهارده معروف صغير لحد ما تعرفوش.'},
+{topic:'🔥 ولو بشق تمرة',n:6023,from:'عن عدي بن حاتم',ct:'📍 الموقف',
+ ctx:'النبي ﷺ ذكر النار واستعاذ منها، وقال للناس يتقوها ولو بنص تمرة يتصدقوا بيها، واللي مش لاقي يبقى بكلمة طيبة.',
+ learn:'ما تستقلّش الصدقة الصغيرة، ولا الكلمة الطيبة. ممكن تكون سبب نجاتك.',
+ apply:'اتصدق النهارده بأي مبلغ صغير، ولو مش معاك، قول كلمة طيبة لحد.'},
+{topic:'👩 أمك ثم أمك',n:5971,from:'عن ابي هريره',ct:'📍 الموقف',
+ ctx:'راجل سأل النبي ﷺ: مين أحق الناس إني أعامله أحسن معاملة؟ فقال: «أمك» تلات مرات، وبعدين «أبوك».',
+ learn:'حق الأم كبير جدًا، وبرّها من أعظم القربات.',
+ apply:'كلّم مامتك النهارده أو اعملها حاجة تفرّحها. ولو متوفية، ادعيلها.'},
+{topic:'🤲 في حاجة أخيك',n:2442,from:'عبد الله بن عمر',ct:'📖 المعنى',
+ ctx:'المسلم أخو المسلم: ما يظلموش وما يسيبوش في وقت الشدة. واللي يقف جنب أخوه ربنا يقف جنبه، واللي يستره ربنا يستره يوم القيامة.',
+ learn:'اللي بتعمله مع الناس ربنا بيرجّعهولك أضعاف.',
+ apply:'لو عرفت غلطة حد النهارده، استرها وما تحكيهاش.'},
+{topic:'🌟 أحسن الناس',n:6035,from:'عن مسروق',ct:'📖 المعنى',
+ ctx:'النبي ﷺ ما كانش بيقول كلام وحش ولا فاحش، وكان بيقول إن أحسن الناس هم أحسنهم أخلاقًا.',
+ learn:'الأخلاق الحلوة مش رفاهية، دي مقياس الخيرية في الإسلام.',
+ apply:'النهارده ركّز على كلامك: من غير شتيمة ولا كلام وحش، حتى وانت متضايق.'},
+{topic:'🕊️ سيد الاستغفار',n:6306,from:'عن شداد',ct:'📖 المعنى',
+ ctx:'النبي ﷺ علّمنا أفضل صيغة للاستغفار. واللي يقولها الصبح وهو متيقن بيها ويموت في يومه يدخل الجنة، وكمان لو قالها بالليل ومات قبل الصبح.',
+ learn:'دعاء قصير بأجر عظيم، وهو موجود في أذكار الصباح والمساء في التطبيق.',
+ apply:'قول سيد الاستغفار النهارده في أذكار الصباح والمساء، وانت فاهم معناه.'},
+{topic:'🌙 قبل النوم وبعده',n:6312,from:'عن حذيفه',ct:'📖 المعنى',
+ ctx:'النبي ﷺ كان قبل ما ينام يقول: «باسمك اللهم أموت وأحيا»، ولما يصحى يقول: «الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور».',
+ learn:'النوم شبه الموت، والصحيان نعمة جديدة كل يوم.',
+ apply:'قول الدعاء ده الليلة قبل ما تنام، وبكرة أول ما تصحى.'},
+{topic:'🤧 العطسة',n:6224,from:'عن ابي هريره',ct:'📖 المعنى',
+ ctx:'لما حد يعطس يقول «الحمد لله»، واللي جنبه يرد «يرحمك الله»، والعاطس يرد «يهديكم الله ويصلح بالكم».',
+ learn:'سنّة صغيرة بتحوّل موقف عادي لدعاء متبادل بين الناس.',
+ apply:'طبّق الآداب دي النهارده كل مرة تعطس أو حد يعطس جنبك.'},
+{topic:'👋 مين يسلّم الأول',n:6231,from:'عن ابي هريره',ct:'📖 المعنى',
+ ctx:'الصغير يسلّم على الكبير، واللي ماشي يسلّم على القاعد، والعدد القليل يسلّم على الكتير.',
+ learn:'السلام ليه آداب بتنشر الاحترام والمحبة.',
+ apply:'ابدأ انت بالسلام النهارده على كل حد تقابله.'},
+{topic:'🍲 أحسن الإسلام',n:12,from:'عن عبد الله بن عمرو',ct:'📍 الموقف',
+ ctx:'راجل سأل النبي ﷺ: أي الإسلام خير؟ فقال: إنك تطعم الطعام، وتسلّم على اللي تعرفه واللي ما تعرفوش.',
+ learn:'حاجتين بسيطتين بيبنوا المحبة بين الناس: الأكل والسلام.',
+ apply:'سلّم النهارده على حد ما تعرفوش، أو أكّل حد معاك.'},
+{topic:'👨‍👩‍👧 صلة الرحم',n:2067,from:'انس بن مالك',ct:'📖 المعنى',
+ ctx:'اللي عايز ربنا يوسّع عليه في رزقه ويبارك في عمره، يوصل رحمه.',
+ learn:'صلة الرحم مش بس واجب، دي كمان بركة في الرزق والعمر.',
+ apply:'كلّم النهارده حد من قرايبك ما كلمتوش من زمان.'},
+{topic:'🙂 يسّروا',n:69,from:'عن انس',ct:'📖 المعنى',
+ ctx:'النبي ﷺ قال: سهّلوا ما تصعّبوش، وبشّروا ما تنفّروش.',
+ learn:'الدين يسر، وإنت بتنصح حد خلي كلامك يقرّبه مش يبعّده.',
+ apply:'لو هتنصح حد النهارده، ابدأ بكلمة حلوة وسهّل عليه.'},
+{topic:'📿 سبحان الله وبحمده',n:6405,from:'عن ابي هريره',ct:'📖 المعنى',
+ ctx:'اللي يقول «سبحان الله وبحمده» ١٠٠ مرة في اليوم خطاياه بتتمسح، حتى لو كانت زي زبد البحر.',
+ learn:'ذكر سهل بياخد دقيقتين، وأجره عظيم.',
+ apply:'قول «سبحان الله وبحمده» ١٠٠ مرة النهارده، وتقدر تعدّهم في المسبحة 📿.'},
+{topic:'⚖️ كلمتان خفيفتان',n:6406,from:'عن ابي هريره',ct:'📖 المعنى',
+ ctx:'فيه كلمتين خفاف على اللسان، تقال في الميزان، وحبايب للرحمن: «سبحان الله وبحمده، سبحان الله العظيم».',
+ learn:'أجر كبير جدًا في كلام قليل.',
+ apply:'قولهم وانت ماشي أو مستني في أي حتة النهارده.'},
+{topic:'🛠️ من عمل إيده',n:2072,from:'عن المقدام',ct:'📖 المعنى',
+ ctx:'ما حدش أكل أكل أحسن من اللي كسبه بشغل إيده، ونبي الله داود كان بياكل من شغل إيده.',
+ learn:'الشغل والكسب الحلال شرف، حتى لو الشغل بسيط.',
+ apply:'انوي إن شغلك أو مذاكرتك النهارده علشان تكسب حلال وتستغني عن الناس.'},
+{topic:'📖 خيركم',n:5027,from:'عن عثمان',ct:'📖 المعنى',
+ ctx:'أحسن الناس هو اللي يتعلم القرآن ويعلّمه لغيره.',
+ learn:'تعلم القرآن وتعليمه من أعظم الأعمال، حتى لو آية واحدة.',
+ apply:'علّم حد النهارده آية أو ذكر انت حافظه.'}
 ];
 const dayNo=()=>Math.floor((new Date(new Date().toDateString())-new Date(2026,0,1))/864e5);
 let hadOff=0, HADC=LS.get('bukc2',{}), hadBusy=false;
@@ -420,22 +555,76 @@ async function getHadith(i){ const x=HL[i]; let t=HADC[x.n];
   if(!t){ try{ const j=await (await fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/'+x.n+'.json')).json(); const h=j.hadiths&&j.hadiths[0];
       if(!h||!h.text||h.text.trim().length<20) return null; t=h.text.trim(); HADC[x.n]=t; LS.set('bukc2',HADC); }catch(e){ return null; } }
   return Object.assign({h:hFmt(hCut(t,x.from)),plain:hCut(t,x.from).replace(/‏/g,'').replace(/"/g,'').replace(/\s+/g,' ').trim()},x); }
+let HRD=LS.get('hread',{n:[],d:{}}); if(!HRD.n) HRD={n:[],d:{}};
+const hRead=n=>HRD.n.includes(n), hReadDays=()=>Object.keys(HRD.d||{}).length;
+function hMark(n){ if(!HRD.n.includes(n)) HRD.n.push(n); HRD.d=HRD.d||{}; HRD.d[today()]=1; const k=Object.keys(HRD.d).sort(); while(k.length>400) delete HRD.d[k.shift()]; LS.set('hread',HRD); }
 let HAD_CUR=null;
 async function loadHadith(){ const n=hadNo(); if(HAD_CUR&&HAD_CUR.key===n) return; if(hadBusy) return; hadBusy=true; const h=await getHadith(n); hadBusy=false; HAD_CUR=h?Object.assign({key:n},h):{key:n,err:1}; if(tab==='home') vHome(); }
+const HDART=`<svg class="hdart" viewBox="0 0 100 150" aria-hidden="true"><defs><radialGradient id="hdl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".95"/><stop offset=".45" stop-color="#f2b544" stop-opacity=".4"/><stop offset="1" stop-color="#f2b544" stop-opacity="0"/></radialGradient></defs>
+  <g class="hdsw"><path d="M50 0V34" stroke="#c9a35a" stroke-width="1.5"/><circle class="hdglow" cx="50" cy="88" r="44" fill="url(#hdl)"/>
+  <path d="M38 40h24l-4 8H42z" fill="#f2b544"/><path d="M44 34h12v6H44z" fill="#c9a35a"/>
+  <path d="M40 48h20l8 18v32l-8 14H40l-8-14V66z" fill="rgba(255,231,168,.18)" stroke="#f2b544" stroke-width="2"/>
+  <path d="M50 48v64M32 66h36M32 98h36M40 48l-8 18M60 48l8 18M40 112l-8-14M60 112l8-14" stroke="#f2b544" stroke-width="1" opacity=".55"/>
+  <path class="hdfl" d="M50 72c6 7 6 13 0 18c-6-5-6-11 0-18z" fill="#ffe7a8"/>
+  <path d="M42 112h16l-3 7h-10z" fill="#f2b544"/><circle cx="50" cy="124" r="3" fill="#f2b544"/></g></svg>`;
 function hadCard(H){
   const sec=(c,t,x,o)=>`<details class="hsec ${c}"${o?' open':''}><summary>${t}</summary><p>${esc(x)}</p></details>`;
   const i=hadNo();
-  return `<div class="card hdcard" style="margin-top:14px"><div class="htop"><span class="lbl">📜 حديث اليوم</span><span class="muted num" style="font-size:13px">${ar(i+1)} / ${ar(HL.length)}</span></div>
+  return `<div class="hdcard">${HDART}<div class="htop"><span class="lbl">📜 حديث اليوم</span><span class="hcnt">${ar(i+1)} من ${ar(HL.length)}</span></div>
+    <div class="hprog"><i style="width:${100*(i+1)/HL.length}%"></i></div>
     <span class="hchip">${HL[i].topic}</span>
     ${H?`<div class="hadith">${H.h}</div><div class="src">📚 صحيح البخاري – حديث رقم <span class="num">${ar(H.n)}</span></div>
     ${sec('',H.ct,H.ctx,false)}${sec('','💡 نستفيد إيه؟',H.learn,false)}${sec('hdo','✅ طبّقها النهارده',H.apply,true)}
+    ${hRead(H.n)?`<div class="hrd">✨ قريته، جزاك الله خيرًا<small>قريت ${ar(HRD.n.length)} من ${ar(HL.length)} حديث</small></div>`:`<button class="hrbtn" id="hrd">✓ قريت الحديث</button>`}
     <div class="hnav"><button class="ghost" id="hp">→ اللي قبله</button>${navigator.share?'<button class="ghost" id="hs">↗ شارك</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>
     ${hadOff?'<p style="text-align:center;margin:8px 0 0"><button class="ghost" id="h0">حديث النهارده</button></p>':''}`
     :`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>`; }
 function hadBind(){ const hp=document.getElementById('hp'); if(!hp) return; hp.onclick=()=>{hadOff--;vHome()}; document.getElementById('hn').onclick=()=>{hadOff++;vHome()};
   const h0=document.getElementById('h0'); if(h0) h0.onclick=()=>{hadOff=0;vHome()};
+  const hr=document.getElementById('hrd'); if(hr) hr.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; hMark(H.n); vib(25); vHome(); const e=document.querySelector('.hrd'); if(e) e.classList.add('pop'); };
   const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; navigator.share({text:H.plain+'\n\n📚 صحيح البخاري – حديث رقم '+H.n+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
 
+
+/* ---------- البروفايل ---------- */
+function pfView(){ document.querySelectorAll('.fam').forEach(x=>x.remove()); const w=document.createElement('div'); w.className='fam pfv'; document.body.appendChild(w);
+  const draw=edit=>{ const n=myName(), f=firstName(), pm=hDone('m'), pe=hDone('e'), Lm=hList('m').length, Le=hList('e').length, st=streak(), h=hzGet();
+    const wk=[...Array(7)].map((_,k)=>{ const d=aDate(); d.setDate(d.getDate()-6+k); const key=dk(d); return `<i class="${days.includes(key)?'on':''}" title="${key}">${'حنثرخجس'[d.getDay()]}</i>`; }).join('');
+    let hz='<button class="pfplan" id="pfhz">🎯 ابدأ خطة حفظ القرآن ›</button>';
+    if(h){ const mem=hzMem(h), tot=h.p1-h.p0+1, pct=Math.round(100*mem/tot), T=hzTask(h);
+      hz=`<button class="pfplan" id="pfhz"><div><b>🎯 ${esc(h.label)}</b><span>${ar(mem)} من ${ar(tot)} صفحة · ${T.done?'خلصت مهمة النهارده ✓':T.t==='h'?'حفظ النهارده: '+esc(T.txt):T.t==='r'?'مراجعة النهارده: '+esc(T.txt):'النهارده راحة'}</span><div class="bar"><i style="width:${pct}%"></i></div></div><em>${ar(pct)}٪</em></button>`; }
+    const q=LS.get('qpos',null), bm=LS.get('qbm',null);
+    w.innerHTML=`<div class="pfin"><button class="pfx" id="pfx" aria-label="رجوع">✕</button>
+      <div class="pfhead"><div class="pfav">${f?esc(f.slice(0,1)):'👤'}</div>
+      ${edit?`<input class="inp" id="pfn" maxlength="30" value="${esc(n)}" placeholder="اكتب اسمك" style="text-align:center"><p id="pfe" class="muted" style="margin:6px 0 0"></p><button class="big" id="pfs" style="width:100%;margin-top:10px">احفظ</button>`
+        :`<b class="pfname">${n?esc(n):'أهلًا بيك 🤍'}</b><button class="pfed" id="pfed">${n?'✏️ غيّر الاسم':'✍️ اكتب اسمك علشان نناديك بيه'}</button>`}
+      <p class="pfacc">${SY&&SY.u?'👤 حساب «'+esc(SY.u)+'» ✓ – بياناتك محفوظة':'بياناتك محفوظة على الجهاز ده بس'}</p></div>
+      <div class="pfgrid">
+        <div><span>🔥 السلسلة</span><b>${ar(st)}</b><small>${st===1?'يوم':'أيام'} ورا بعض</small></div>
+        <div><span>✅ أيام كاملة</span><b>${ar(days.length)}</b><small>صباح ومساء</small></div>
+        <div><span>📿 تسبيحات</span><b>${ar(tb.day===today()?tb.tot:0)}</b><small>النهارده · ${ar(tb.all||0)} إجمالي</small></div>
+        <div><span>📜 أحاديث</span><b>${ar(HRD.n.length)}</b><small>من ${ar(HL.length)} قريتها</small></div>
+      </div>
+      <div class="pfsec"><div class="pflbl">النهارده</div>
+        <div class="pfrow"><span>☀️ أذكار الصباح</span><em>${pm>=Lm?'✓':ar(pm)+'/'+ar(Lm)}</em></div><div class="bar"><i style="width:${100*pm/Lm}%"></i></div>
+        <div class="pfrow"><span>🌙 أذكار المساء</span><em>${pe>=Le?'✓':ar(pe)+'/'+ar(Le)}</em></div><div class="bar"><i style="width:${100*pe/Le}%"></i></div>
+        <div class="pfrow"><span>📜 حديث اليوم</span><em>${HRD.d&&HRD.d[today()]?'✓':'لسه'}</em></div></div>
+      <div class="pfsec"><div class="pflbl">آخر ٧ أيام (أذكار الصباح والمساء)</div><div class="pfwk">${wk}</div></div>
+      <div class="pfsec"><div class="pflbl">📖 القرآن</div>${hz}
+        ${q&&q.p?`<button class="pfrowb" id="pfq"><span>كمّل قراءة: سورة ${esc(q.name||'')}</span><em>صفحة ${ar(q.p)} ›</em></button>`:''}
+        ${bm?`<button class="pfrowb" id="pfbm"><span>🔖 العلامة</span><em>صفحة ${ar(bm.p||bm)} ›</em></button>`:''}</div>
+      <div class="pfbtns">${famShow()?'<button class="ghost" id="pffam">🤝 الجروبات</button>':''}<button class="ghost" id="pfsy">👤 ${SY&&SY.u?'الحساب':'اعمل حساب أو ادخل'}</button></div>
+    </div>`;
+    const $=id=>w.querySelector('#'+id), go=fn=>()=>{ w.remove(); fn(); };
+    $('pfx').onclick=()=>{ w.remove(); render(); };
+    if($('pfed')) $('pfed').onclick=()=>{ draw(true); setTimeout(()=>$('pfn')&&$('pfn').focus(),100); };
+    if($('pfs')) $('pfs').onclick=()=>{ const v=$('pfn').value.trim().replace(/\s+/g,' '); if(v){ const e=nameErr(v,false); if(e){ $('pfe').textContent=e; return; } } LS.set('myname',v); draw(false); };
+    $('pfhz').onclick=go(hzView);
+    if($('pfq')) $('pfq').onclick=go(()=>openPage(q.p));
+    if($('pfbm')) $('pfbm').onclick=go(()=>openPage(bm.p||bm));
+    if($('pffam')) $('pffam').onclick=go(famView);
+    $('pfsy').onclick=()=>syView();
+  };
+  draw(!myName()&&false); }
 /* ---------- Views ---------- */
 let tab='home', adP=null;
 function setTab(t){ if(updPending&&!(t==='quran'&&tab==='quran')){location.reload();return} if(t!=='quran'||tab==='quran') qPage=null; document.body.classList.remove('reading'); tab=t; window.scrollTo(0,0); render(); }
@@ -454,7 +643,9 @@ function ayDay(){ const d=new Date(); return Math.floor((Date.UTC(d.getFullYear(
 function ayIdx(k){ const L=AYAT[k].length, d=ayDay(); if(!AYI[k]||AYI[k].d!==d) AYI[k]={d,i:d%L}; return AYI[k].i; }
 function ayHTML(k,cls){ const [t,r]=AYAT[k][ayIdx(k)]; return `<p class="ay ayr${cls?' '+cls:''}" data-k="${k}" onclick="ayNext(this)" role="button" aria-label="آية تانية">﴿ ${t} ﴾<small>${r}</small></p>`; }
 function ayNext(el){ const k=el.dataset.k; ayIdx(k); AYI[k].i=(AYI[k].i+1)%AYAT[k].length; el.style.opacity=0; setTimeout(()=>{ const n=document.createElement('div'); n.innerHTML=ayHTML(k); const ne=n.firstChild; ne.style.opacity=0; el.replaceWith(ne); requestAnimationFrame(()=>ne.style.opacity=1); },180); }
-function greet(){ const h=new Date().getHours(); return h<12?'صباح الخير ☀️':h<17?'مساء النور 🌤':'مساء الخير 🌙'; }
+function myName(){ const n=LS.get('myname',''); if(n) return n; const f=(typeof FAMS!=='undefined'&&FAMS.find(x=>x&&x.n)); return f?f.n:''; }
+const firstName=()=>myName().trim().split(/\s+/)[0]||'';
+function greet(){ const h=new Date().getHours(), f=firstName(), y=f?' يا '+esc(f):''; return h<12?'صباح الخير'+y+' ☀️':h<17?'مساء النور'+y+' 🌤':'مساء الخير'+y+' 🌙'; }
 let cdT=null;
 function nightT(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60; let d1=new Date(now); const T0=times(now); if(h<T0.fajr) d1.setDate(d1.getDate()-1); const d2=new Date(d1); d2.setDate(d1.getDate()+1);
   const A=times(d1), B=times(d2); const len=24-A.maghrib+B.fajr; return {mid:A.maghrib+len/2, third:A.maghrib+2*len/3, fajr:B.fajr, inThird:(()=>{ const x=h<T0.fajr?h+24:h; return x>=A.maghrib+2*len/3&&x<24+B.fajr; })()}; }
@@ -462,7 +653,7 @@ function nightBox(){ try{ const N=nightT(); return `<div class="nightb${N.inThir
 function vHome(){
   const T=times(), N=nextPrayer(), pm=hDone('m'), pe=hDone('e'), Lm=hList('m').length, Le=hList('e').length;
   const H=HAD_CUR&&HAD_CUR.key===hadNo()&&!HAD_CUR.err?HAD_CUR:null; if(!H) loadHadith();
-  app.innerHTML=`<header class="top hero">${famShow()?`<button class="famb" onclick="famView()" aria-label="الجروبات">${FAMAS.length?'👨‍👩‍👧':'🤝'}</button>`:''}<p style="margin:0;opacity:.85">${greet()}</p><svg class="moon" viewBox="63 36 61 63" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg><h1>قريب</h1>${ayHTML('home')}<div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
+  app.innerHTML=`<header class="top hero"><button class="meb" onclick="pfView()" aria-label="البروفايل">${firstName()?esc(firstName().slice(0,1)):'👤'}</button>${famShow()?`<button class="famb" onclick="famView()" aria-label="الجروبات">${FAMAS.length?'👨‍👩‍👧':'🤝'}</button>`:''}<p style="margin:0;opacity:.85">${greet()}</p><svg class="moon" viewBox="63 36 61 63" aria-hidden="true"><path d="M118,38 a30,30 0 1,0 22,44 a24,24 0 1,1 -22,-44z" fill="#f2b544" transform="translate(-18,0)"/></svg><h1>قريب</h1>${ayHTML('home')}<div style="margin-top:12px">${flame(true)}</div><p style="margin:6px 0 0;font-size:15px;opacity:.85">${streak()?ar(streak())+' '+(streak()===1?'يوم':'أيام')+' ورا بعض':'خلّص أذكار الصباح والمساء النهارده وابدأ السلسلة'}</p></header>
   <div class="wrap">${kvBanner()}${syCard()}${instCard()}
     <div class="card pcard"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
       <div class="times">${PN.map(([k,n])=>`<div class="${k===N.k?'nx':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div>
@@ -1195,7 +1386,7 @@ function restoreFrom(tok){ try{ if(LS.get('rst','')===tok) return false; const d
 const EMB=/[?&]embed=1/.test(location.search)||(()=>{try{return window.top!==window}catch(e){return true}})();
 let SY=LS.get('sync',null), syT=null, syBusy=false, syPulled=0;
 const syHash=s=>s.length+':'+[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,0);
-function syPayload(){ const ls={}; ['hsn','days','tb','hifz'].forEach(k=>{ const v=localStorage.getItem('ad_'+k); if(v!=null) ls[k]=v; });
+function syPayload(){ const ls={}; ['hsn','days','tb','hifz','hread','myname'].forEach(k=>{ const v=localStorage.getItem('ad_'+k); if(v!=null) ls[k]=v; });
   const S=(a,f)=>a.map(f).sort((x,y)=>JSON.stringify(x)<JSON.stringify(y)?-1:1), d={ls};
   if(FAMS.length) d.f=S(FAMS,x=>({g:x.g,m:x.m,k:x.k})); if(FAMAS.length) d.a=S(FAMAS,x=>({g:x.g,a:x.a})); if(MSQ.length) d.ms=S(MSQ,x=>x);
   return JSON.stringify(d); }
@@ -1244,7 +1435,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 03:10';
+const VER='02.12 – 03:20';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
