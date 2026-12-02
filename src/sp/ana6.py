@@ -1,0 +1,32 @@
+THEMA='Anatomie Vorlesung 6 · Knorpel & Knochen'
+V=[
+('der Knorpel','gefäßfreies, druckelastisches Stützgewebe','الغضروف'),
+('der Knochen, die Knochen','verkalktes Stützgewebe','العضم'),
+('das Gelenk, die Gelenke','bewegliche Verbindung zweier Knochen','المفصل'),
+('die Bandscheibe','Faserknorpel zwischen Wirbeln','الغضروف بين الفقرات (الديسك)'),
+('der Meniskus, die Menisken','Faserknorpel im Kniegelenk','الغضروف الهلالي'),
+('die Wachstumsfuge','Knorpelzone für das Längenwachstum','غضروف النمو'),
+('der Bruch (die Fraktur)','Knochenbruch','الكسر'),
+('der Gips','starre Ruhigstellung','الجبس'),
+('die Arthrose','Gelenkverschleiß','خشونة المفاصل'),
+('die Osteoporose','Knochenschwund','هشاشة العظام'),
+('der Bandscheibenvorfall','Austritt von Bandscheibengewebe','انزلاق غضروفي'),
+('das Röntgenbild','Bild mit Röntgenstrahlen','صورة الأشعة'),
+('die Knochendichte','Mineralgehalt des Knochens','كثافة العظام'),
+]
+S=[
+('p','Die Ohrmuschel besteht aus <b>elastischem</b> Knorpel.','صوان الودن من غضروف مرن.'),
+('p','Faserknorpel besitzt <b>kein Perichondrium</b>.','الغضروف الليفي مالوش غشاء غضروفي.'),
+('p','<b>Osteoklasten</b> sind mehrkernige Riesenzellen und stammen von Monozyten ab.','الـ Osteoklasten خلايا عملاقة متعددة الأنوية وأصلها خلايا وحيدة النواة.'),
+('p','Das Schädeldach entsteht durch <b>desmale</b> Ossifikation.','سقف الجمجمة بيتكوّن بالتعظّم المباشر.'),
+('p','In der Proliferationszone liegen die Chondrozyten in <b>Säulen</b>.','في منطقة الانقسام الخلايا الغضروفية بتبقى مترصّة في أعمدة.'),
+('k','Auf dem Röntgenbild sieht man eine <b>Fraktur</b> des Radius.','في الأشعة باين كسر في عضمة الكعبرة.'),
+('k','Die Patientin ist 70 und hat eine <b>Schenkelhalsfraktur</b> – wir sollten eine Osteoporose abklären.','الست عندها 70 سنة وعندها كسر في رقبة الفخد — لازم نشوف هشاشة العظام.'),
+('k','Bei der <b>Arthrose</b> ist der Gelenkspalt verschmälert.','في الخشونة المسافة بين المفصل بتضيق.'),
+('k','Die Wachstumsfugen sind noch offen, der Junge wächst noch.','غضاريف النمو لسه مفتوحة، الولد لسه بيطوّل.'),
+('c','Wir machen eine <b>Knochendichtemessung</b> (DXA).','هنعمل قياس كثافة عظام.'),
+('c','Der Bruch muss sechs Wochen im <b>Gips</b> bleiben.','الكسر لازم يفضل في الجبس 6 أسابيع.'),
+('pa','„Haben Sie Schmerzen beim Gehen oder eher in Ruhe?“','«بيوجعك وانت ماشي ولا وانت قاعد مرتاح؟»'),
+('pa','„Ist das Knie morgens steif?“','«ركبتك بتبقى متيبسة الصبح؟»'),
+('pa','„Der Knochen ist gebrochen, wir müssen ihn ruhigstellen.“','«العضمة مكسورة، لازم نثبّتها».'),
+]

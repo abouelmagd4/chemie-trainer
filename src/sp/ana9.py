@@ -1,0 +1,32 @@
+THEMA='Anatomie Vorlesung 9 · Blut'
+V=[
+('das Blutbild','Laboranalyse der Blutzellen','صورة الدم (CBC)'),
+('die roten Blutkörperchen (Erythrozyten)','O₂-Transport','كرات الدم الحمرا'),
+('die weißen Blutkörperchen (Leukozyten)','Abwehrzellen','كرات الدم البيضا'),
+('die Blutplättchen (Thrombozyten)','Blutstillung','الصفائح الدموية'),
+('der Hämoglobinwert (Hb)','Menge des roten Blutfarbstoffs','نسبة الهيموجلوبين'),
+('die Blutarmut (Anämie)','zu wenig Hämoglobin','الأنيميا'),
+('die Entzündungswerte','Leukozyten, CRP usw.','مؤشرات الالتهاب'),
+('die Blutabnahme','Entnahme einer Blutprobe','سحب الدم'),
+('die Blutgerinnung','Bildung eines Gerinnsels','تجلط الدم'),
+('die Blutgruppe','AB0- und Rhesus-System','فصيلة الدم'),
+('die Bluttransfusion','Übertragung von Blut','نقل الدم'),
+('erhöht / erniedrigt','über / unter dem Normalwert','عالي / واطي'),
+('die Linksverschiebung','mehr junge (stabkernige) Neutrophile','زيادة الخلايا الصغيرة'),
+]
+S=[
+('p','Erythrozyten sind <b>kernlos</b> und gewinnen Energie nur durch anaerobe Glykolyse.','الكرات الحمرا من غير نواة وبتاخد طاقتها من التحلل السكري اللاهوائي بس.'),
+('p','Neutrophile Granulozyten sind die <b>häufigsten</b> Leukozyten.','الـ Neutrophile أكتر نوع كرات بيضا.'),
+('p','Eosinophile Granulozyten dienen vor allem der <b>Parasitenabwehr</b>.','الـ Eosinophile شغلتها أساسًا ضد الطفيليات.'),
+('p','Monozyten wandern ins Gewebe und werden zu <b>Makrophagen</b>.','الـ Monozyten بتدخل الأنسجة وتبقى ماكروفاج.'),
+('p','Thrombozyten entstehen durch Abschnürung von <b>Megakaryozyten</b>.','الصفائح بتتكوّن من تقطّع الـ Megakaryozyten.'),
+('k','Der Hb-Wert ist <b>erniedrigt</b>, die Patientin hat eine Eisenmangelanämie.','الهيموجلوبين واطي، المريضة عندها أنيميا نقص حديد.'),
+('k','Die Leukozyten sind auf 18 000 erhöht, mit <b>Linksverschiebung</b> – eher bakteriell.','الكرات البيضا عالية 18 ألف مع زيادة الخلايا الصغيرة — غالبًا بكتيري.'),
+('k','Vor der OP bitte <b>Blutbild</b> und Gerinnung abnehmen.','قبل العملية اسحب صورة دم وتحليل تجلط لو سمحت.'),
+('k','Der Patient nimmt Aspirin – das müssen wir eine Woche vor der Operation pausieren.','المريض بياخد أسبرين — لازم نوقفه قبل العملية بأسبوع.'),
+('c','Die Eosinophilen sind erhöht – hat der Patient Allergien oder Würmer?','الـ Eosinophile عالية — المريض عنده حساسية ولا ديدان؟'),
+('c','Wir brauchen zwei Konserven der Blutgruppe A positiv.','محتاجين كيسين دم فصيلة A موجب.'),
+('pa','„Ich nehme Ihnen jetzt Blut ab, es piekst kurz.“','«هسحب منك دم دلوقتي، هتحس بشكّة صغيرة».'),
+('pa','„Fühlen Sie sich oft müde oder schwindelig?“','«بتحس بتعب أو دوخة كتير؟»'),
+('pa','„Bekommen Sie leicht blaue Flecken?“','«بيطلعلك كدمات زرقا بسهولة؟»'),
+]

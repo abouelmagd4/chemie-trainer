@@ -1,0 +1,33 @@
+THEMA='Anatomie Vorlesung 5 · Binde-, Fettgewebe & Haut'
+V=[
+('das Bindegewebe','Gewebe aus wenigen Zellen und viel Matrix','النسيج الضام'),
+('der Fibroblast, die Fibroblasten','bildet die Extrazellulärmatrix','الخلية الليفية'),
+('das Kollagen','zugfestes Faserprotein','الكولاجين'),
+('die Sehne, die Sehnen','verbindet Muskel und Knochen','الوتر'),
+('das Band, die Bänder','verbindet Knochen mit Knochen','الرباط'),
+('das Fettgewebe','Gewebe aus Adipozyten','النسيج الدهني'),
+('die Haut','größtes Organ des Körpers','الجلد'),
+('die Oberhaut (Epidermis)','äußere Hautschicht','البشرة'),
+('die Lederhaut (Dermis)','Bindegewebsschicht der Haut','الأدمة'),
+('die Unterhaut (Subkutis)','Fettschicht unter der Haut','تحت الجلد'),
+('die Narbe, die Narben','Ersatzgewebe nach Verletzung','الندبة'),
+('der Juckreiz','Gefühl, kratzen zu müssen','الهرش/الحكة'),
+('der Ausschlag','Hautveränderung, z. B. Rötung','الطفح الجلدي'),
+('die Wundheilung','Verschluss einer Wunde','التئام الجرح'),
+]
+S=[
+('p','Kollagen Typ I ist <b>zugfest</b> und kommt in Sehnen, Bändern und Knochen vor.','الكولاجين نوع 1 مقاوم للشد وموجود في الأوتار والأربطة والعضم.'),
+('p','Für die Hydroxylierung von Kollagen wird <b>Vitamin C</b> benötigt.','تحويل الكولاجين للشكل الصح محتاج فيتامين C.'),
+('p','Braunes Fettgewebe enthält viele Mitochondrien und dient der <b>Wärmebildung</b>.','الدهن البني فيه ميتوكوندريا كتير وشغلته يعمل حرارة.'),
+('p','Die <b>Leistenhaut</b> hat weder Haare noch Talgdrüsen.','جلد الكف وباطن القدم مفيهوش شعر ولا غدد دهنية.'),
+('p','Langerhans-Zellen liegen im <b>Stratum spinosum</b> und dienen der Immunabwehr.','خلايا لانجرهانز في الطبقة الشوكية وشغلتها المناعة.'),
+('k','Die Wunde ist gut verheilt, es ist nur eine kleine <b>Narbe</b> geblieben.','الجرح لمّ كويس، فاضل بس ندبة صغيرة.'),
+('k','Der Patient hat einen juckenden <b>Ausschlag</b> nach dem Insektenstich.','المريض عنده طفح بيهرش بعد قرصة الحشرة.'),
+('k','Bei einem Marfan-Syndrom müssen wir regelmäßig die <b>Aorta</b> kontrollieren.','في متلازمة مارفان لازم نتابع الأورطى بانتظام.'),
+('k','Der Patient kann nach dem Sport nicht mehr auf den Zehenspitzen stehen – Verdacht auf <b>Achillessehnenruptur</b>.','المريض مش قادر يقف على صوابع رجله بعد الرياضة — اشتباه قطع وتر أكيليس.'),
+('c','Die subkutane Injektion geht ins <b>Unterhautfettgewebe</b>.','الحقنة تحت الجلد بتروح في الدهن اللي تحت الجلد.'),
+('c','Das Muttermal sollten wir dermatologisch abklären lassen.','الشامة دي لازم دكتور جلدية يشوفها.'),
+('pa','„Seit wann haben Sie diesen <b>Ausschlag</b>? Juckt er?“','«من إمتى عندك الطفح ده؟ بيهرش؟»'),
+('pa','„Cremen Sie die Stelle zweimal täglich ein.“','«ادهن المكان مرتين في اليوم».'),
+('pa','„Bitte benutzen Sie Sonnencreme, Ihre Haut ist sehr empfindlich.“','«استخدم كريم شمس لو سمحت، جلدك حساس جدًا».'),
+]

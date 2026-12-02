@@ -1,0 +1,32 @@
+THEMA='Anatomie Vorlesung 8 · Nervengewebe'
+V=[
+('der Nerv, die Nerven','Bündel von Nervenfasern','العصب'),
+('die Nervenzelle (das Neuron)','signalleitende Zelle','الخلية العصبية'),
+('das Rückenmark','Teil des ZNS im Wirbelkanal','النخاع الشوكي'),
+('das Gehirn','Teil des ZNS im Schädel','المخ'),
+('afferent / efferent','zum ZNS hin / vom ZNS weg','وارد (داخل) / صادر (خارج)'),
+('die Gefühlsstörung (Sensibilitätsstörung)','gestörtes Empfinden','اضطراب الإحساس'),
+('das Kribbeln','Missempfindung wie Ameisenlaufen','تنميل'),
+('die Taubheit','fehlendes Gefühl','خدَر/فقدان الإحساس'),
+('der Schlaganfall','Durchblutungsstörung im Gehirn','السكتة الدماغية'),
+('die Sprachstörung','gestörtes Sprechen oder Verstehen','اضطراب الكلام'),
+('der Reflex, die Reflexe','unwillkürliche schnelle Reaktion','المنعكس'),
+('die Bandscheibe drückt auf den Nerv','Nervenwurzelkompression','الديسك ضاغط على العصب'),
+('die Lähmung','Ausfall der Motorik','الشلل'),
+]
+S=[
+('p','Das Aktionspotenzial entsteht am <b>Axonhügel</b>, der frei von Nissl-Substanz ist.','جهد الفعل بيبدأ عند منطقة Axonhügel اللي مفيهاش Nissl.'),
+('p','<b>Oligodendrozyten</b> myelinisieren im ZNS, <b>Schwann-Zellen</b> im PNS.','الـ Oligodendrozyten بتعمل Myelin في المركزي، وخلايا شفان في الطرفي.'),
+('p','Der anterograde Transport erfolgt über <b>Kinesin</b>, der retrograde über <b>Dynein</b>.','النقل للأمام بالكاينيسين، وللخلف بالداينين.'),
+('p','Astrozyten sind an der <b>Blut-Hirn-Schranke</b> beteiligt.','الخلايا النجمية بتشارك في الحاجز الدموي الدماغي.'),
+('p','C-Fasern sind <b>marklos</b> und leiten den langsamen, dumpfen Schmerz.','ألياف C من غير ميالين وبتنقل الألم البطيء المكتوم.'),
+('k','Der Patient hat eine <b>Sensibilitätsstörung</b> im Dermatom L5.','المريض عنده اضطراب إحساس في الـ Dermatom L5.'),
+('k','Die Reflexe sind seitengleich und mittellebhaft.','المنعكسات متساوية في الناحيتين ومتوسطة.'),
+('k','Verdacht auf <b>Schlaganfall</b> – sofort ein CT des Kopfes!','اشتباه سكتة دماغية — أشعة مقطعية على الراس فورًا!'),
+('k','Der Patient versteht alles, kann aber kaum sprechen – eine <b>Broca-Aphasie</b>.','المريض فاهم كل حاجة بس بالعافية بيتكلم — حبسة بروكا.'),
+('c','Bei Multipler Sklerose wird das Myelin im ZNS zerstört.','في التصلب المتعدد الميالين في المركزي بيتدمّر.'),
+('c','Wir sollten die <b>Nervenleitgeschwindigkeit</b> messen.','لازم نقيس سرعة التوصيل العصبي.'),
+('pa','„Spüren Sie das hier genauso wie auf der anderen Seite?“','«حاسس هنا زي الناحية التانية بالظبط؟»'),
+('pa','„Haben Sie Kribbeln oder Taubheitsgefühle in den Händen?“','«عندك تنميل أو خدَر في إيديك؟»'),
+('pa','„Strahlt der Schmerz ins Bein aus?“','«الألم بينزل على رجلك؟»'),
+]

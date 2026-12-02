@@ -1,0 +1,31 @@
+THEMA='Anatomie Vorlesung 7 · Muskelgewebe'
+V=[
+('der Muskel, die Muskeln','kontraktiles Organ','العضلة'),
+('die Skelettmuskulatur','willkürliche, quergestreifte Muskeln','العضلات الهيكلية'),
+('die glatte Muskulatur','unwillkürliche Muskeln der Organe','العضلات الملساء'),
+('der Herzmuskel (das Myokard)','Muskelschicht des Herzens','عضلة القلب'),
+('sich zusammenziehen (kontrahieren)','sich verkürzen','ينقبض'),
+('die Muskelfaser','Skelettmuskelzelle','الليفة العضلية'),
+('der Herzinfarkt','Absterben von Herzmuskel','جلطة القلب'),
+('der Muskelkater','Schmerzen nach Belastung','ألم العضلات بعد المجهود'),
+('die Zerrung','Überdehnung eines Muskels','شدّ عضلي'),
+('der Krampf, die Krämpfe','unwillkürliche starke Kontraktion','تقلّص/تشنج'),
+('die Lähmung','Ausfall der Muskelfunktion','الشلل'),
+('die Muskelschwäche','verminderte Kraft','ضعف العضلات'),
+('die Kraftprüfung','Untersuchung der Muskelkraft','اختبار القوة'),
+]
+S=[
+('p','Bei der Kontraktion bleibt die <b>A-Bande</b> gleich lang, I-Bande und H-Zone werden kürzer.','في الانقباض الـ A-Bande بتفضل نفس الطول، والـ I والـ H بيقصروا.'),
+('p','Die <b>Glanzstreifen</b> enthalten Desmosomen, Fasciae adhaerentes und Nexus.','الـ Glanzstreifen فيها Desmosomen و Fasciae adhaerentes و Nexus.'),
+('p','Satellitenzellen sind die <b>Stammzellen</b> der Skelettmuskulatur.','الخلايا التابعة هي الخلايا الجذعية للعضلات الهيكلية.'),
+('p','In der glatten Muskulatur bindet Ca²⁺ an <b>Calmodulin</b>, nicht an Troponin.','في العضلات الملساء الكالسيوم بيرتبط بالكالمودولين مش بالتروبونين.'),
+('p','Skelettmuskelfasern haben viele Kerne am <b>Rand</b>, Herzmuskelzellen ein bis zwei Kerne in der <b>Mitte</b>.','ألياف العضلات الهيكلية فيها أنوية كتير على الحرف، وخلايا القلب نواة أو اتنين في النص.'),
+('k','Die Troponinwerte sind erhöht – Verdacht auf einen <b>Herzinfarkt</b>.','التروبونين عالي — اشتباه جلطة قلب.'),
+('k','Der Junge zeigt ein positives <b>Gowers-Zeichen</b> – an Duchenne denken.','الولد عنده علامة جاورز إيجابية — فكّر في دوشين.'),
+('k','Die Patientin hat eine belastungsabhängige <b>Muskelschwäche</b>, die abends schlimmer wird.','المريضة عندها ضعف عضلي بيزيد مع المجهود وبيبقى أسوأ بالليل.'),
+('c','Bitte prüfen Sie die <b>Kraft</b> in beiden Beinen.','لو سمحت افحص القوة في الرجلين الاتنين.'),
+('c','Der Patient hat nach der Spritze eine schlaffe <b>Lähmung</b> entwickelt.','المريض حصل له شلل رخو بعد الحقنة.'),
+('pa','„Drücken Sie bitte so fest wie möglich meine Hand.“','«اضغط على إيدي بأقوى ما عندك لو سمحت».'),
+('pa','„Haben Sie Muskelkrämpfe, zum Beispiel nachts in den Waden?“','«بيجيلك تقلّصات في العضل، زي بالليل في السمّانة؟»'),
+('pa','„Haben Sie Schmerzen in der Brust, die in den linken Arm ausstrahlen?“','«عندك ألم في صدرك بيمتد للدراع الشمال؟»'),
+]
