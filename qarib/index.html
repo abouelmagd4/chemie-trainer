@@ -99,7 +99,7 @@ html.dk .phd{color:#e8e2cf}
 .mtxt.measure .ql{display:block;width:max-content;height:auto}
 .qw,.qe{padding:0 .02em}.qe{color:#b8860b}
 html.dk .qe{color:var(--gold)}
-.qh{padding:0 2%}.sban{position:relative;width:100%;height:82%;display:flex;align-items:center;justify-content:center}
+.qh{padding:0 2%;display:flex;align-items:center;justify-content:center}
 .sban svg{position:absolute;inset:0;width:100%;height:100%}.sb1{fill:rgba(27,42,107,.06);stroke:#c9a227;stroke-width:2}.sb2{fill:var(--royal);stroke:#c9a227;stroke-width:1.5}.sb3{fill:none;stroke:#c9a227;stroke-width:1.3}
 .sban span{position:relative;font-family:'Amiri Quran',Amiri,serif;font-size:.62em;color:#fff}
 .qb{font-family:'Amiri Quran',Amiri,serif;font-size:.78em}
@@ -232,6 +232,16 @@ html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
 .hdcard .hrd{background:rgba(120,200,150,.08);border-color:rgba(120,200,150,.25);color:#cfe8d6}
 .hdcard .ghost{color:#e6e2d6;border-color:rgba(255,255,255,.14)}
 .hdcard .hisb{color:rgba(232,199,126,.75)}
+.orn{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:9/1;max-width:100%;margin:0 auto}
+.orn .ornsvg{position:absolute;inset:0;width:100%;height:100%}
+.orn .oO{fill:rgba(27,42,107,.55);stroke:#d4a93c;stroke-width:2.5}
+.orn .oP{fill:#1b2a6b;stroke:#e2b84f;stroke-width:2.2}
+.orn .oL{fill:none;stroke:#e2b84f;stroke-width:1.8;stroke-linecap:round}
+.orn .oF{fill:#e2b84f}
+.orn span{position:relative;font-family:'Amiri Quran',Amiri,serif;color:#fff;white-space:nowrap}
+.sban.orn{height:82%;width:auto}.sban.orn span{font-size:.62em}
+html:not(.dk) .q .sban .oO{fill:rgba(27,42,107,.08)}
+.hdorn{width:100%;margin-bottom:8px}.hdorn span{font-family:Amiri,serif;font-weight:700;font-size:20px;color:#f3e6c4}
 /* ===== Adhkar cards (calm) ===== */
 .hcard{border-radius:20px;border:1px solid var(--line);box-shadow:inset -4px 0 0 #f2b544}
 .hc{background:linear-gradient(180deg,#f7c766,#f2b544)!important;color:#1b2a6b!important;box-shadow:0 0 0 4px rgba(242,181,68,.18),0 6px 14px -6px rgba(242,181,68,.9)}
@@ -588,9 +598,8 @@ const HDART=`<svg class="hdart" viewBox="0 0 100 150" aria-hidden="true"><defs><
 function hadCard(H){
   const sec=(c,t,x,o)=>`<details class="hsec ${c}"${o?' open':''}><summary>${t}</summary><p>${esc(x)}</p></details>`;
   const i=hadNo();
-  return `<div class="hdcard"><div class="htop"><span class="lbl">📜 حديث اليوم</span><span class="hcnt">${ar(i+1)} من ${ar(HL.length)}</span></div>
+  return `<div class="hdcard">${ornBox('حديث اليوم','hdorn')}<div class="htop"><span class="hchip" style="margin:0">${HL[i].topic}</span><span class="hcnt">${ar(i+1)} من ${ar(HL.length)}</span></div>
     <div class="hprog"><i style="width:${100*(i+1)/HL.length}%"></i></div>
-    <span class="hchip">${HL[i].topic}</span>
     ${H?`<div class="hadith">${hIsnad&&H.full?H.full:H.h}</div>${H.cut?`<button class="hisb" id="his">${hIsnad?'إخفاء السند':'📜 الحديث بالسند كامل'}</button>`:''}<div class="src">📚 ${H.src?esc(H.src):'صحيح البخاري – حديث رقم <span class="num">'+ar(H.n)+'</span>'}</div>
     ${sec('',H.ct,H.ctx,false)}${sec('','💡 نستفيد إيه؟',H.learn,false)}${sec('hdo','✅ طبّقها النهارده',H.apply,true)}
     ${hRead(H.n)?`<div class="hrd">✨ قريته، جزاك الله خيرًا<small>قريت ${ar(HRD.n.length)} من ${ar(HL.length)} حديث</small></div>`:`<button class="hrbtn" id="hrd">✓ قريت الحديث</button>`}
@@ -999,7 +1008,22 @@ function layout(P){
   for(let l=lo;l<=hi;l++){ if(lines[l]) out.push({l,w:lines[l]}); else if(special[l]) out.push(Object.assign({l},special[l])); else out.push({l,empty:1}); }
   return out;
 }
-const banner=name=>`<div class="sban"><svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="42" rx="4" class="sb1"/><rect x="50" y="6" width="300" height="32" rx="16" class="sb2"/><g class="sb3"><circle cx="25" cy="22" r="9"/><circle cx="25" cy="22" r="3.5"/><path d="M5 22h11M34 22h13"/><circle cx="375" cy="22" r="9"/><circle cx="375" cy="22" r="3.5"/><path d="M384 22h11M353 22h13"/></g></svg><span>سُورَةُ ${esc(name)}</span></div>`;
+const ORNEND=`<path d="M8 50C18 40 26 36 34 42C38 46 38 54 34 58C26 64 18 60 8 50Z" class="oF"/>
+  <circle cx="60" cy="50" r="13" class="oL"/><circle cx="60" cy="50" r="5.5" class="oF"/>
+  <path d="M34 50H47M73 50H84" class="oL"/>
+  <path d="M48 38C50 26 64 22 72 28C78 33 74 41 68 38C64 36 66 31 70 32" class="oL"/>
+  <path d="M48 62C50 74 64 78 72 72C78 67 74 59 68 62C64 64 66 69 70 68" class="oL"/>
+  <path d="M84 50C90 38 98 30 112 26M84 50C90 62 98 70 112 74" class="oL"/>
+  <path d="M90 28C86 20 92 14 98 18M90 72C86 80 92 86 98 82" class="oL"/>
+  <circle cx="100" cy="50" r="3" class="oF"/>`;
+const ORN=`<svg class="ornsvg" viewBox="0 0 900 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="3" y="3" width="894" height="94" rx="8" class="oO"/>
+  <rect x="9" y="9" width="882" height="82" rx="5" class="oL" style="opacity:.45"/>
+  <path d="M150 16H750C772 16 784 32 794 50C784 68 772 84 750 84H150C128 84 116 68 106 50C116 32 128 16 150 16Z" class="oP"/>
+  <path d="M156 22H744C762 22 772 36 780 50C772 64 762 78 744 78H156C138 78 128 64 120 50C128 36 138 22 156 22Z" class="oL" style="opacity:.35"/>
+  <g>${ORNEND}</g><g transform="translate(900 0) scale(-1 1)">${ORNEND}</g></svg>`;
+const ornBox=(html,cls)=>`<div class="orn ${cls||''}">${ORN}<span>${html}</span></div>`;
+const banner=name=>ornBox(`سُورَةُ ${esc(name)}`,'sban');
 function pageHTML(n,P){
   const L=layout(P);
   return L.map(x=>{ if(x.w) return `<div class="ql" data-l="${x.l}">${x.w.map(w=>`<span class="${w.e?'qe':'qw'}" data-s="${w.s}" data-a="${w.a}">${w.c}</span>`).join('')}</div>`;
@@ -1454,7 +1478,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 04:05';
+const VER='02.12 – 04:20';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
