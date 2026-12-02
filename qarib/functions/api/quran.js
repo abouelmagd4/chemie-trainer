@@ -21,6 +21,9 @@ export async function onRequestGet(ctx){
     }else if(t==='font'&&n>=1&&n<=604){
       for(const src of FONT_SRC(n)){ try{ const r=await fetch(src,{cf:{cacheTtl:2592000}}); if(r.ok){ const b=await r.arrayBuffer(); if(b.byteLength>1000){ res=new Response(b,{headers:{'Content-Type':src.endsWith('.ttf')?'font/ttf':'font/woff2','Cache-Control':'public, max-age=31536000, immutable'}}); break; } } }catch(e){} }
       if(!res) return new Response('font not found',{status:502});
+    }else if(t==='sname'){
+      for(const src of ['https://static-cdn.tarteel.ai/qul/fonts/surah-names/v4/surah-name-v4.woff2','https://static-cdn.tarteel.ai/qul/fonts/surah-names/v4/surah-name-v4.ttf','https://static-cdn.tarteel.ai/qul/fonts/surah-names/v4/surah-name-v4.woff']){ try{ const r=await fetch(src,{cf:{cacheTtl:2592000}}); if(r.ok){ const b=await r.arrayBuffer(); if(b.byteLength>1000){ res=new Response(b,{headers:{'Content-Type':src.endsWith('.ttf')?'font/ttf':src.endsWith('.woff')?'font/woff':'font/woff2','Cache-Control':'public, max-age=31536000, immutable'}}); break; } } }catch(e){} }
+      if(!res) return new Response('font not found',{status:502});
     }else if(t==='chapters'){
       const j=await (await fetch('https://api.quran.com/api/v4/chapters?language=ar')).json();
       res=J({ok:true,c:j.chapters.map(c=>({n:c.id,name:c.name_arabic,p:c.pages,c:c.verses_count,t:c.revelation_place==='makkah'?'مكية':'مدنية'}))});
