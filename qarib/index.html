@@ -615,20 +615,12 @@ function hzTarget(h){ // setzt p0,p1,label nach kind
 const HZAY=[
 ['وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ','القمر ١٧'],
 ['بَلْ هُوَ آيَاتٌ بَيِّنَاتٌ فِي صُدُورِ الَّذِينَ أُوتُوا الْعِلْمَ','العنكبوت ٤٩'],
-['إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ','الحجر ٩'],
-['إِنَّ الَّذِينَ يَتْلُونَ كِتَابَ اللَّهِ وَأَقَامُوا الصَّلَاةَ وَأَنفَقُوا مِمَّا رَزَقْنَاهُمْ سِرًّا وَعَلَانِيَةً يَرْجُونَ تِجَارَةً لَّن تَبُورَ','فاطر ٢٩'],
+['إِنَّ الَّذِينَ يَتْلُونَ كِتَابَ اللَّهِ وَأَقَامُوا الصَّلَاةَ وَأَنفَقُوا مِمَّا رَزَقْنَاهُمْ سِرًّا وَعَلَانِيَةً يَرْجُونَ تِجَارَةً لَّن تَبُورَ ۝ لِيُوَفِّيَهُمْ أُجُورَهُمْ وَيَزِيدَهُم مِّن فَضْلِهِ ۚ إِنَّهُ غَفُورٌ شَكُورٌ','فاطر ٢٩–٣٠'],
 ['كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ','ص ٢٩'],
-['إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ','الإسراء ٩'],
-['وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ','الإسراء ٨٢'],
-['الَّذِينَ آتَيْنَاهُمُ الْكِتَابَ يَتْلُونَهُ حَقَّ تِلَاوَتِهِ أُولَٰئِكَ يُؤْمِنُونَ بِهِ','البقرة ١٢١'],
-['وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا','المزمل ٤'],
-['وَقُل رَّبِّ زِدْنِي عِلْمًا','طه ١١٤'],
 ['«خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ»','حديث · صحيح البخاري ٥٠٢٧',1],
-['«الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ، وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ وَهُوَ عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ»','حديث · صحيح مسلم ٧٩٨',1],
-['«اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ»','حديث · صحيح مسلم ٨٠٤',1],
-['«تَعَاهَدُوا هَذَا الْقُرْآنَ، فَوَالَّذِي نَفْسُ مُحَمَّدٍ بِيَدِهِ لَهُوَ أَشَدُّ تَفَلُّتًا مِنَ الْإِبِلِ فِي عُقُلِهَا»','حديث · متفق عليه (البخاري ٥٠٣٣، مسلم ٧٩١)',1]];
+['«اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ»','حديث · صحيح مسلم ٨٠٤',1]];
 let hzAi=Math.floor(Date.now()/864e5)%HZAY.length;
-function hzAyH(){ const [t,src,hd]=HZAY[hzAi]; return `<p class="hzay ${hd?'hd':''}">${hd?esc(t):'﴿ '+esc(t)+' ﴾'}</p><span class="hzsrc">${esc(src)}</span><div class="hzaynav"><button id="hzap" aria-label="اللي قبلها">›</button><span>${ar(hzAi+1)} / ${ar(HZAY.length)}</span><button id="hzan" aria-label="اللي بعدها">‹</button></div>`; }
+function hzAyH(){ const [t,src,hd]=HZAY[hzAi]; return `<button class="hzayb" id="hzat" aria-label="اللي بعدها"><p class="hzay ${hd?'hd':''}">${hd?esc(t):'﴿ '+esc(t)+' ﴾'}</p><span class="hzsrc">${esc(src)}</span><span class="hzdots">${HZAY.map((_,i)=>`<i class="${i===hzAi?'on':''}"></i>`).join('')}</span><span class="hzhint">دوس عشان تشوف اللي بعدها</span></button>`; }
 function hzView(){ try{loadSurahs()}catch(e){} document.querySelectorAll('.fam').forEach(x=>x.remove());
   let h=hzGet(), isNew=!h; if(!h) h=HZdef();
   const w=document.createElement('div'); w.className='fam hzv'; document.body.appendChild(w);
@@ -663,7 +655,7 @@ function hzView(){ try{loadSurahs()}catch(e){} document.querySelectorAll('.fam')
         <p>⏭️ لو فوّت يوم الخطة مش بتبوظ، الورد الجاي بيكمّل من آخر ✓.</p>
         <p>🌙 أحسن وقت للحفظ بعد الفجر، وراجع محفوظك في الصلاة 🤍</p></div>`;
     w.querySelector('#hzx').onclick=()=>{w.remove(); render();};
-    const ayb=()=>{ const box=w.querySelector('#hzayb'); box.innerHTML=hzAyH(); box.querySelector('#hzap').onclick=()=>{hzAi=(hzAi+HZAY.length-1)%HZAY.length; ayb();}; box.querySelector('#hzan').onclick=()=>{hzAi=(hzAi+1)%HZAY.length; ayb();}; }; ayb();
+    const ayb=()=>{ const box=w.querySelector('#hzayb'); box.innerHTML=hzAyH(); box.querySelector('#hzat').onclick=()=>{hzAi=(hzAi+1)%HZAY.length; ayb(); vib(15);}; }; ayb();
     w.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ rd(); h.kind=b.dataset.kind; hzTarget(h); draw(); });
     const sS=w.querySelector('#hzs'); if(sS) sS.onchange=e=>{ h.sn=+e.target.value; h.done=-1; hzTarget(h); draw(); };
     const sJ=w.querySelector('#hzj'); if(sJ) sJ.onchange=e=>{ h.jz=+e.target.value; h.done=-1; hzTarget(h); draw(); };
@@ -698,6 +690,8 @@ function alertBox(t){ const p=document.createElement('p'); p.textContent=t; p.st
 .hzv .hzvh{display:flex;justify-content:space-between;align-items:center}.hzv .hzvh b{font-size:20px}
 .hzhero{position:relative;text-align:center;padding:122px 0 6px}.hzhero .hzart{position:absolute;left:50%;top:0;transform:translateX(-50%);width:150px;bottom:auto}
 .hzay{font-family:'Amiri Quran',Amiri,serif;font-size:22px;line-height:1.9;color:#f2b544;margin:6px 8px 0;min-height:84px;display:flex;align-items:center;justify-content:center}.hzay.hd{font-family:Amiri,serif;font-size:20px;color:#ffe7a8}.hzsrc{font-size:13px;opacity:.6}
+
+.hzayb{all:unset;cursor:pointer;display:block;width:100%}.hzdots{display:flex;gap:6px;justify-content:center;margin-top:10px}.hzdots i{width:7px;height:7px;border-radius:50%;background:rgba(242,181,68,.3)}.hzdots i.on{background:#f2b544;width:18px;border-radius:4px}.hzhint{display:block;font-size:12px;opacity:.5;margin-top:6px}
 .hzaynav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:8px;font-size:13px;opacity:.8}.hzaynav button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;border:1px solid rgba(242,181,68,.5);color:#f2b544;font-size:20px;text-align:center;line-height:30px}
 .hzsum{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(242,181,68,.35);border-radius:18px;padding:14px;margin:14px 0}.hzsum .hzring{width:78px;height:78px}.hzsum p{margin:4px 0 0;opacity:.85}.hzsum .g{color:#f2b544}
 .hzbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;margin-bottom:14px}.hzbox>b{font-size:18px}
@@ -1192,7 +1186,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 02:45';
+const VER='02.12 – 02:55';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
