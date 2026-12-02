@@ -58,6 +58,8 @@ def refs(k):
         us=[int(x) for x in m.groups() if x]; us=[u if u<=7 else (12 if u<=30 else 13 if u<=36 else 14) for u in us]; return ('bio',sorted(set(us)))
     m=re.match(r'Chemie (\d+)(?:\+(\d+))?',k)
     if m: return ('chemie',[int(x) for x in m.groups() if x])
+    m=re.match(r'Psycho (\d+)',k)
+    if m: return ('psycho',[int(m.group(1))])
     m=re.match(r'Physik K(\d+)',k)
     if m: return ('physik',[int(m.group(1))])
     return None
@@ -114,5 +116,5 @@ for x in R:
         if LO and x['d']<='2027-01-25':
             k,it=LO.pop(0); rf=refs(it[2]); x['t'].insert(0,[k,it[1]+' (letzte neue Einheit)','']+([{'f':rf[0],'r':[[u,0] for u in rf[1]]}] if rf else []))
         Days.append(x)
-json.dump({'v':7,'ver':7,'start':'2026-12-02','N':N,'days':Days},open('/home/claude/chemie-trainer/src/lernplan.json','w'),ensure_ascii=False)
+json.dump({'v':8,'ver':8,'start':'2026-12-02','N':N,'days':Days},open('/home/claude/chemie-trainer/src/lernplan.json','w'),ensure_ascii=False)
 for x in Days[:10]: print(x['d'],x['n'],' | '.join(f"{a}:{b[:40]}" for a,b,*c in x["t"]))
