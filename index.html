@@ -1009,7 +1009,8 @@ const FICON={
 const FCOL={chemie:'#0f5e63',anatomie:'#8a2a5c',bio:'#0e6a8f',physik:'#3f3a9e',termi:'#7a4e14',psycho:'#55296b'};
 const fIcon=f=>{ const x=FICON[f.id]; return x?`<span class="ficon" style="background:${x.bg}">${x.svg}</span>`:`<span class="sym">${f.sym}</span>`; };
 /* ---------- Meine Termine (privat, nur im eigenen Konto) ---------- */
-try{ if(location.hash.startsWith('#plan=')){ sessionStorage.setItem('pendingPlan',location.hash.slice(6)); history.replaceState(null,'',location.pathname+location.search); } }catch(e){}
+function planHash(){ try{ if(location.hash.startsWith('#plan=')){ sessionStorage.setItem('pendingPlan',location.hash.slice(6)); history.replaceState(null,'',location.pathname+location.search); if(typeof sess!=='undefined'&&sess&&typeof importPlan==='function'){ importPlan(); if(!F&&typeof faecher==='function') faecher(); } } }catch(e){} }
+planHash(); window.addEventListener('hashchange',planHash);
 const pKey=()=>'plan_'+((typeof sess!=='undefined'&&sess&&sess.uid)||'x');
 function getPlan(){try{return JSON.parse(localStorage.getItem(pKey())||'null')}catch(e){return null}}
 function setPlan(p){try{localStorage.setItem(pKey(),JSON.stringify(p))}catch(e){}}
@@ -1023,7 +1024,7 @@ function getLP(){try{return JSON.parse(localStorage.getItem(lpK())||'null')}catc
 function setLP(p){try{localStorage.setItem(lpK(),JSON.stringify(p))}catch(e){}}
 function getLPD(){try{return JSON.parse(localStorage.getItem(lpdK())||'{}')}catch(e){return {}}}
 function setLPD(p){try{localStorage.setItem(lpdK(),JSON.stringify(p))}catch(e){}}
-function lpHash(){ try{ if(location.hash==='#lernplan'){ sessionStorage.setItem('pendingLP','1'); history.replaceState(null,'',location.pathname+location.search); if(typeof sess!=='undefined'&&sess) importLP(); } }catch(e){} }
+function lpHash(){ try{ if(location.hash==='#lernplan'){ sessionStorage.setItem('pendingLP','1'); history.replaceState(null,'',location.pathname+location.search); if(typeof sess!=='undefined'&&sess) importLP().then(()=>{ if(!F&&typeof faecher==='function') faecher(); }); } }catch(e){} }
 lpHash(); window.addEventListener('hashchange',lpHash);
 const LPVER=8;
 async function lpUpdate(){ const P=getLP(); if(!P||(P.ver||1)>=LPVER||!sess) return; try{ await token(); setAuthCookie(); const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); if(!r.ok) throw new Error('http '+r.status); const p=await r.json(); if(p&&p.days&&(p.ver||1)>=LPVER){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); } }catch(e){} }
@@ -1287,7 +1288,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 2.12. 03:30</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 2.12. 03:35</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
