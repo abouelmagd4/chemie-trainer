@@ -38,6 +38,8 @@ html.dk nav.tabs button[aria-current=true]{color:var(--gold)}
 .flame{display:inline-flex;align-items:center;gap:4px;font:700 17px Inter,sans-serif;color:#ff8a1f;background:rgba(255,138,31,.16);border-radius:999px;padding:3px 12px}.flame.cold{filter:grayscale(1);opacity:.6}.flame.big{font-size:26px;padding:4px 16px}
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
 .top .bar{background:rgba(255,255,255,.18);max-width:420px;margin:12px auto 4px}
+.nightb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.nightb div{display:flex;justify-content:space-between;align-items:center;background:rgba(10,15,45,.35);border:1px solid rgba(165,139,255,.35);border-radius:14px;padding:8px 12px;color:#fff}.nightb span{font-size:15px;opacity:.85}.nightb b{font-family:Inter,sans-serif;font-size:17px}.nightb.on div:last-child{border-color:#f2b544;box-shadow:0 0 14px rgba(242,181,68,.45)}
+.nightq{margin:8px 0 0;font-size:15px;line-height:1.8;color:#ffe7a8}.nightq span{font-size:12px;opacity:.7}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .tile b{font-size:20px}.tile span{font-size:15px;color:var(--mute)}
@@ -402,6 +404,9 @@ function ayHTML(k,cls){ const [t,r]=AYAT[k][ayIdx(k)]; return `<p class="ay ayr$
 function ayNext(el){ const k=el.dataset.k; ayIdx(k); AYI[k].i=(AYI[k].i+1)%AYAT[k].length; el.style.opacity=0; setTimeout(()=>{ const n=document.createElement('div'); n.innerHTML=ayHTML(k); const ne=n.firstChild; ne.style.opacity=0; el.replaceWith(ne); requestAnimationFrame(()=>ne.style.opacity=1); },180); }
 function greet(){ const h=new Date().getHours(); return h<12?'صباح الخير ☀️':h<17?'مساء النور 🌤':'مساء الخير 🌙'; }
 let cdT=null;
+function nightT(){ const now=new Date(), h=now.getHours()+now.getMinutes()/60; let d1=new Date(now); const T0=times(now); if(h<T0.fajr) d1.setDate(d1.getDate()-1); const d2=new Date(d1); d2.setDate(d1.getDate()+1);
+  const A=times(d1), B=times(d2); const len=24-A.maghrib+B.fajr; return {mid:A.maghrib+len/2, third:A.maghrib+2*len/3, fajr:B.fajr, inThird:(()=>{ const x=h<T0.fajr?h+24:h; return x>=A.maghrib+2*len/3&&x<24+B.fajr; })()}; }
+function nightBox(){ try{ const N=nightT(); return `<div class="nightb${N.inThird?' on':''}"><div><span>🌗 نص الليل</span><b>${hm(N.mid)}</b></div><div><span>✨ الثلث الأخير</span><b>${hm(N.third)}</b></div></div>${N.inThird?'<p class="nightq">إنت دلوقتي في الثلث الأخير 🤍 «ينزل ربنا تبارك وتعالى كل ليلة إلى السماء الدنيا حين يبقى ثلث الليل الآخر، يقول: من يدعوني فأستجيب له، من يسألني فأعطيه، من يستغفرني فأغفر له» <span>متفق عليه</span></p>':''}`; }catch(e){ return ''; } }
 function vHome(){
   const T=times(), N=nextPrayer(), pm=hDone('m'), pe=hDone('e'), Lm=hList('m').length, Le=hList('e').length;
   const H=HAD_CUR&&HAD_CUR.key===hadNo()&&!HAD_CUR.err?HAD_CUR:null; if(!H) loadHadith();
@@ -409,6 +414,7 @@ function vHome(){
   <div class="wrap">${kvBanner()}${syCard()}${instCard()}
     <div class="card pcard"><div class="next"><div><div class="lbl">الصلاة الجاية</div><b style="font-size:24px">${N.n} <span class="num">${hm(N.at)}</span></b></div><div class="cd" id="cd"></div></div>
       <div class="times">${PN.map(([k,n])=>`<div class="${k===N.k?'nx':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('')}</div>
+      ${nightBox()}
       <p class="muted" style="margin:8px 0 0">🕌 ${esc(T.src)}</p></div>
     <div class="grid2">
       <button class="tile" data-go="m"><b>☀️ أذكار الصباح</b><span>${pm>=Lm?'تقبّل الله ✓':ar(pm)+' من '+ar(Lm)}</span><div class="bar"><i style="width:${100*pm/Lm}%"></i></div></button>
@@ -1187,7 +1193,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 02:55';
+const VER='02.12 – 03:05';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
