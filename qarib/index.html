@@ -239,7 +239,7 @@ html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
 .orn .oL{fill:none;stroke:#cfae62;stroke-width:1.3;stroke-linecap:round}
 .orn .oF{fill:#cfae62}
 .orn span{position:relative;font-family:'Amiri Quran',Amiri,serif;color:#fff;white-space:nowrap}
-.sban.orn{height:84%;width:auto}.sban.orn span{font-size:.7em}
+.sban.orn{height:84%;width:auto}.sban.orn span{font-size:.5em}
 .sban .snl{display:flex;flex-direction:row;direction:rtl;gap:.12em;align-items:center;font-family:qsname!important;font-size:1.45em!important;line-height:1;font-feature-settings:"liga" 1,"calt" 1}
 .sban .snl i{font-style:normal}.sban .snl .snw{font-family:'Amiri Quran',Amiri,serif;font-size:.62em;margin-left:.15em}
 /* ===== Adhkar cards (calm) ===== */
@@ -1488,7 +1488,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 05:45';
+const VER='02.12 – 05:50';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
