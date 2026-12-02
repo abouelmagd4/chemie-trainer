@@ -756,7 +756,7 @@ function focusOpen(p,x,mode){ if(!x) return; focusClose(true);
 function focusDec(k){ if(!FOC) return; if(FOC.kind==='tb'){ for(let i=0;i<k;i++) tbTap(); tbFocusSync(true); return; } const {p,x,w}=FOC; let v=hLeft(p,x);
   for(let i=0;i<k&&v>0;i++) v--; hsn[p][x.n]=v; hSave();
   const n=w.querySelector('#fcn'); n.textContent=v; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
-  if(v<=0){ undoPush(p,x.n); vib([60,80,60,80,200]); n.textContent='✓'; w.querySelector('#fcs').textContent='تقبّل الله منك 🤍'; FOC.on=false; try{FOC.rec&&FOC.rec.stop()}catch(e){} setTimeout(()=>{ focusClose(); },1600); }
+  if(v<=0){ undoPush(p,x.n); vib([60,80,60,80,200]); n.textContent='✓'; w.querySelector('#fcs').textContent='تقبّل الله منك 🤍'; FOC.on=false; try{FOC.stopVoice&&FOC.stopVoice()}catch(e){} setTimeout(()=>{ focusClose(); },1600); }
   }
 function micDenied(F,st,retry){
   const ios=isIOS(), app=isStandalone();
@@ -768,13 +768,31 @@ function micDenied(F,st,retry){
 function focusVoice(){ const F=FOC, st=F.w.querySelector('#fcs'); const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ st.textContent='المتصفح ده مش بيدعم التعرّف على الصوت. استخدم 👆 بدلها.'; return; }
   const src=()=>F.kind==='tb'?TS[tb.i][0]:(F.p==='e'&&F.x.te?F.x.te:F.x.t);
-  const start=()=>{ if(!FOC||FOC!==F||!F.on) return; const r=new SR(); F.rec=r; r.lang='ar-SA'; r.continuous=true; r.interimResults=true; const counted={};
-    r.onstart=()=>{ st.textContent='🎙️ بسمعك… قول الذكر عادي'; };
-    r.onresult=ev=>{ const K=src(), V=voiceKeys(K); let n=0; for(let i=0;i<ev.results.length;i++) n+=voiceHits(ev.results[i][0].transcript,V);
-      const c=counted[K]||0; if(n>c){ counted[K]=n; focusDec(n-c); } };
-    r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ F.on=false; micDenied(F,st,()=>{ F.on=true; start(); }); } else if(e.error==='network') st.textContent='التعرّف على الصوت محتاج نت.'; };
-    r.onend=()=>{ if(FOC===F&&F.on) setTimeout(start,250); };
-    try{ r.start(); }catch(e){ st.textContent='مقدرتش أشغّل الميكروفون.'; } };
+  F.gen=0; F.fails=0; F.last=Date.now(); F.retryT=null;
+  const alive=()=>FOC===F&&F.on;
+  const kill=()=>{ const r=F.rec; F.rec=null; if(r){ r.onresult=r.onerror=r.onend=r.onstart=null; try{ r.abort(); }catch(e){} } };
+  const again=ms=>{ clearTimeout(F.retryT); F.retryT=setTimeout(()=>{ if(alive()) start(); }, ms); };
+  function start(){ if(!alive()) return; kill(); const g=++F.gen, r=new SR(); F.rec=r; F.K=src(); F.t0=Date.now(); F.last=Date.now();
+    r.lang='ar-SA'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1; let counted=0;
+    r.onstart=()=>{ if(g!==F.gen) return; F.fails=0; F.last=Date.now(); st.textContent='🎙️ بسمعك… قول الذكر عادي'; };
+    r.onresult=ev=>{ if(g!==F.gen||!alive()) return; F.last=Date.now();
+      const K=src(); if(K!==F.K){ again(150); return; }   // الذكر اتغيّر (المسبحة) ← ابدأ من جديد علشان ما يتعدّش مرتين
+      const V=voiceKeys(K); let n=0, fin=true; for(let i=0;i<ev.results.length;i++){ n+=voiceHits(ev.results[i][0].transcript,V); if(!ev.results[i].isFinal) fin=false; }
+      if(n>counted){ const d=n-counted; counted=n; focusDec(d); }
+      // جلسة طويلة بتتقل وتعلّق ← نجددها بعد ٢٥ ثانية لما الكلام يخلص
+      if(fin&&alive()&&Date.now()-F.t0>25000) again(80); };
+    r.onerror=e=>{ if(g!==F.gen) return; const er=e.error;
+      if(er==='not-allowed'||er==='service-not-allowed'){ F.on=false; kill(); micDenied(F,st,()=>{ F.on=true; F.fails=0; start(); }); return; }
+      if(er==='network'){ st.textContent='التعرّف على الصوت محتاج نت… بحاول تاني'; again(2500); return; }
+      if(er==='no-speech'||er==='aborted'){ again(200); return; }
+      F.fails++; again(Math.min(3000,300*F.fails)); };
+    r.onend=()=>{ if(g!==F.gen) return; if(alive()) again(150); };
+    try{ r.start(); }catch(e){ F.fails++; st.textContent='بيشغّل الميكروفون تاني…'; again(Math.min(3000,400*F.fails)); } }
+  // حارس: لو الميكروفون سكت ومفيش أي حاجة حصلت ١٢ ثانية، نعيد تشغيله
+  clearInterval(F.wd); F.wd=setInterval(()=>{ if(!alive()){ clearInterval(F.wd); clearTimeout(F.retryT); kill(); return; } if(Date.now()-F.last>12000) start(); },3000);
+  F.vis=()=>{ if(document.visibilityState==='visible'&&alive()) start(); };
+  document.addEventListener('visibilitychange',F.vis);
+  F.stopVoice=()=>{ clearInterval(F.wd); clearTimeout(F.retryT); document.removeEventListener('visibilitychange',F.vis); kill(); };
   start(); }
 function tbFocusOpen(mode){ focusClose(true);
   const w=document.createElement('div'); w.className='foc'; w.innerHTML=`<div class="foch"><button id="fcx" aria-label="قفل">✕</button><span id="fmode">${mode==='v'?'🎙️ بيعدّ بصوتك':'👆 اضغط في أي مكان'}</span><span class="fcr"><button id="fun" aria-label="رجّع واحدة">↺</button><button id="fsw" aria-label="غيّر الطريقة">${mode==='v'?'👆':'🎙️'}</button></span></div>
@@ -793,7 +811,7 @@ function tbFocusSync(anim){ if(!FOC||FOC.kind!=='tb') return; const w=FOC.w, g=t
   w.querySelector('#fgo').textContent=tbRound()+(tb.i<3?' · تسبيح بعد الصلاة':'');
   if(anim&&tb.c%g===0&&tb.i<3) setTimeout(()=>tbFocusSync(false),700); }
 
-function focusClose(silent){ if(!FOC) return; const F=FOC; FOC=null; F.on=false; try{F.rec&&F.rec.abort()}catch(e){} try{F.lock&&F.lock.release()}catch(e){} F.w.remove(); document.body.style.overflow=''; if(!silent&&tab==='adhkar'){ const y=window.scrollY; vAdhkar(); window.scrollTo(0,y); } }
+function focusClose(silent){ if(!FOC) return; const F=FOC; FOC=null; F.on=false; try{F.stopVoice&&F.stopVoice()}catch(e){} try{F.rec&&F.rec.abort()}catch(e){} try{F.lock&&F.lock.release()}catch(e){} F.w.remove(); document.body.style.overflow=''; if(!silent&&tab==='adhkar'){ const y=window.scrollY; vAdhkar(); window.scrollTo(0,y); } }
 
 /* ---------- Anzahl für 100er-Adhkar ---------- */
 function cntEdit(x){ if(!x) return; const cur=tgt(x);
@@ -1481,7 +1499,7 @@ function syView(mode){ (function(e){return e&&e.remove.apply(e,[].slice.call(arg
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 10:30';
+const VER='02.12 – 10:45';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
