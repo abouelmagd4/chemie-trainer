@@ -393,6 +393,27 @@ html.qrbon,html.qrbon body{overflow:hidden}
 .tile.qrbt::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 25%,#fff8 50%,transparent),radial-gradient(1px 1px at 80% 20%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 70% 70%,#fff5 50%,transparent),radial-gradient(1px 1px at 15% 75%,#fff6 50%,transparent),radial-gradient(1px 1px at 45% 12%,#fff7 50%,transparent)}
 .tile.qrbt .m{filter:drop-shadow(0 0 14px rgba(242,181,68,.55));line-height:0}.tile.qrbt b{font:700 40px/1.1 Amiri,serif;color:#fff;margin-top:2px}.tile.qrbt small{font:14px Amiri,serif;color:#f2b544;opacity:.9}
 .tile.qrbt:active{transform:scale(.97)}
+
+/* ===== Premium-Feinschliff (Dez 2026) ===== */
+header.band.top{position:relative;overflow:hidden;background:radial-gradient(90% 60% at 100% 0%,rgba(242,181,68,.13),transparent 60%),radial-gradient(80% 50% at 0% 30%,rgba(90,130,255,.18),transparent 65%),linear-gradient(180deg,#22348a 0%,#1b2a6b 45%,#141f55 100%)}
+header.band.top::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)}
+header.band.top>.wrap{position:relative}
+header.band.top h1{letter-spacing:.3px;text-shadow:0 2px 18px rgba(0,0,0,.25);margin-bottom:6px}
+header.band.top h1::after{content:'';display:block;width:64px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#f2b544,#ffe3a1,rgba(242,181,68,0))}
+.toprow>*,.mrow>*,.stat{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.045))!important;border:1px solid rgba(242,181,68,.28)!important;border-radius:20px!important;box-shadow:0 12px 30px rgba(4,12,48,.32),inset 0 1px 0 rgba(255,255,255,.09);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.toprow>details>summary.cd{background:none!important;border:0!important;box-shadow:none!important;margin:0;padding:14px 18px}
+.toprow>.cdw{padding:0}
+.toprow .plw{padding:14px 18px}
+.toprow .plw>summary b,.toprow .cd b{font-size:18px;letter-spacing:.2px}
+.cdn{background:linear-gradient(180deg,#ffe7a8,#f2b544 60%,#d99a2b);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 2px 8px rgba(242,181,68,.35))}
+.stat b{background:linear-gradient(180deg,#ffe7a8,#f2b544);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.stat{padding:16px 18px!important}
+.mrow>.moti{border-right:3px solid #f2b544!important}
+.toprow>*:hover,.mrow>*:hover{border-color:rgba(242,181,68,.55)!important}
+.grid .tile{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;box-shadow:0 6px 18px rgba(16,27,77,.08)}
+.grid .tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(16,27,77,.16);border-color:rgba(242,181,68,.6)}
+html.dark .grid .tile{box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.sec h2{position:relative;padding-bottom:8px}.sec h2::after{content:'';position:absolute;left:0;bottom:0;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,#f2b544,rgba(242,181,68,0))}
 </style>
 </head>
 <body>
@@ -1083,7 +1104,7 @@ function faecher(){
     <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.9">👤 ${esc(sess&&(sess.name||sess.email)||'')} ${syncOk?'· ☁️ synchronisiert':''}${themeBtn()}<button class="ghost" id="lo" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:36px;padding:4px 12px">Abmelden</button></div>
     <h1>Medizin-Trainer</h1>
     ${drBar()}
-    <div class="toprow">${lpBox()}${countdown()}${planBox()}</div>
+    <div class="toprow">${countdown()}${planBox()}${lpBox()}</div>
     <div class="mrow">${motiHTML()}${dhikrHTML()}</div>
     <div class="stats">
       <div class="stat"><b>${FA.filter(f=>!f.soon).length} / ${FA.length}</b><span>Fächer fertig</span></div>
@@ -1288,7 +1309,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 2.12. 03:35</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 2.12. 03:45</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
