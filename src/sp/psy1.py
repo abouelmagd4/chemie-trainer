@@ -1,0 +1,31 @@
+THEMA='Med. Psychologie VL 1 · Biopsychosoziales Modell & Placebo'
+V=[
+('das biopsychosoziale Modell','Krankheit = Körper + Psyche + soziales Umfeld','النموذج الحيوي النفسي الاجتماعي'),
+('die Erwartung, die Erwartungen','was der Patient glaubt, was passieren wird','التوقّع'),
+('der Placeboeffekt / der Noceboeffekt','Besserung / Verschlechterung durch Erwartung','تأثير البلاسيبو / النوسيبو'),
+('die Nebenwirkung, die Nebenwirkungen','unerwünschte Wirkung','العرض الجانبي'),
+('die Schmerzwahrnehmung','wie Schmerz erlebt wird','الإحساس بالألم'),
+('die Arzt-Patienten-Kommunikation','Gespräch zwischen Arzt und Patient','التواصل بين الدكتور والمريض'),
+('die Zuwendung / die Empathie','Aufmerksamkeit, Mitgefühl','الاهتمام / التعاطف'),
+('die Spontanremission','Besserung ohne Behandlung','الشفاء التلقائي'),
+('die Regression zur Mitte','extreme Werte nähern sich dem Mittel','الانحدار نحو المتوسط'),
+('die Konditionierung','Lernen durch Verknüpfung','الإشراط (التعلم بالربط)'),
+('der Doppelblindversuch','weder Patient noch Arzt kennen die Gruppe','التجربة مزدوجة التعمية'),
+('die Adhärenz','Therapietreue des Patienten','التزام المريض بالعلاج'),
+]
+S=[
+('p','Nach dem <b>biopsychosozialen Modell</b> entstehen Krankheiten durch das Zusammenwirken biologischer, psychischer und sozialer Faktoren.','حسب النموذج الحيوي النفسي الاجتماعي، الأمراض بتحصل من تفاعل عوامل جسدية ونفسية واجتماعية.'),
+('p','Der <b>Placeboeffekt</b> beruht vor allem auf <b>Erwartung</b> und <b>Konditionierung</b>.','تأثير البلاسيبو قايم أساسًا على التوقّع والإشراط.'),
+('p','Nebenwirkungen in der Placebogruppe bezeichnet man als <b>Noceboeffekt</b>.','الأعراض الجانبية في مجموعة البلاسيبو اسمها تأثير النوسيبو.'),
+('p','Die Besserung in der Placebogruppe ist nicht nur Placeboeffekt, sondern auch <b>Spontanremission</b> und <b>Regression zur Mitte</b>.','التحسن في مجموعة البلاسيبو مش كله بلاسيبو، فيه كمان شفاء تلقائي وانحدار نحو المتوسط.'),
+('p','Ein Medikament wirkt bei <b>offener Gabe</b> stärker als bei <b>verdeckter Gabe</b>.','الدوا بيشتغل أقوى لما المريض يعرف إنه بياخده، عن لما يتدّي من غير ما يعرف.'),
+('k','Positive, realistische Formulierungen können die <b>Schmerzwahrnehmung</b> des Patienten verringern.','الكلام الإيجابي الواقعي ممكن يقلل إحساس المريض بالألم.'),
+('k','Eine gute <b>Arzt-Patienten-Kommunikation</b> verbessert die <b>Adhärenz</b>.','التواصل الكويس مع المريض بيخليه يلتزم بالعلاج أكتر.'),
+('pa','„Damit es für Sie angenehm wird, betäuben wir jetzt diese Stelle.“','«عشان تبقى مرتاح، هنخدّر المكان ده دلوقتي».'),
+('pa','„Dieses Medikament hilft vielen Patienten sehr gut gegen die Schmerzen.“','«الدوا ده بيساعد مرضى كتير جدًا في الألم».'),
+('pa','„Wenn Sie Fragen haben, können Sie mich jederzeit ansprechen.“','«لو عندك أي سؤال، تقدر تكلمني في أي وقت».'),
+('pa','„Wie stark sind Ihre Schmerzen auf einer Skala von 0 bis 10?“','«الألم عندك قد إيه من صفر لعشرة؟»'),
+('c','Wir sollten den Patienten nicht mit Sätzen wie „Sie sind ein Risikopatient“ verunsichern – das kann einen <b>Noceboeffekt</b> auslösen.','مينفعش نخوّف المريض بجمل زي «إنت مريض عالي الخطورة»، لأنها ممكن تعمل نوسيبو.'),
+('c','Die Studie war ein <b>Doppelblindversuch</b>, deshalb ist der Rosenthal-Effekt kontrolliert.','الدراسة كانت مزدوجة التعمية، فتأثير Rosenthal متحكَم فيه.'),
+('k','Bei chronischen Schmerzen berücksichtigen wir neben dem Körper auch die Psyche und das soziale Umfeld.','في الألم المزمن بناخد في اعتبارنا النفسية والظروف الاجتماعية، مش الجسم بس.'),
+]

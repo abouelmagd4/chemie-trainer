@@ -1,0 +1,31 @@
+THEMA='Chemie Stunde 7 · Säuren und Basen'
+V=[
+('die Säure, die Säuren','Protonendonator (gibt H⁺ ab)','الحمض (بيدّي بروتون)'),
+('die Base, die Basen','Protonenakzeptor (nimmt H⁺ auf)','القاعدة (بتاخد بروتون)'),
+('das Proton (H⁺)','Wasserstoffkern','البروتون'),
+('das Oxonium-/Hydronium-Ion (H₃O⁺)','H⁺ an Wasser gebunden','أيون الهيدرونيوم'),
+('das Hydroxid-Ion (OH⁻)','basisches Ion','أيون الهيدروكسيد'),
+('das konjugierte Säure-Base-Paar','unterscheidet sich um genau ein H⁺','الزوج المرافق (فرق بروتون واحد)'),
+('der Ampholyt, die Ampholyte','kann Säure und Base sein','مادة مزدوجة السلوك (حمض وقاعدة)'),
+('die Protolyse','Protonenübertragung','انتقال البروتون'),
+('stark / schwach','vollständig / teilweise dissoziiert','قوي (بيتفكك كله) / ضعيف (جزء بس)'),
+('mehrprotonig','gibt mehrere H⁺ schrittweise ab','متعدد البروتونات'),
+('die Säurestärke','Neigung, H⁺ abzugeben','قوة الحمض'),
+('das Gleichgewicht','Hin- = Rückreaktion','الاتزان'),
+]
+S=[
+('p','Nach Brønsted ist eine <b>Säure</b> ein <b>Protonendonator</b> und eine <b>Base</b> ein <b>Protonenakzeptor</b>.','حسب برونستد: الحمض بيدّي بروتون، والقاعدة بتاخد بروتون.'),
+('p','Ein <b>konjugiertes Säure-Base-Paar</b> unterscheidet sich immer um genau <b>ein Proton</b>.','الزوج المرافق دايمًا الفرق بينهم بروتون واحد بالظبط.'),
+('p','Wasser ist ein <b>Ampholyt</b>: Es kann ein Proton abgeben oder aufnehmen.','المية مادة مزدوجة: ممكن تدّي بروتون أو تاخده.'),
+('p','Je <b>stärker</b> eine Säure ist, desto <b>schwächer</b> ist ihre konjugierte Base.','كل ما الحمض يبقى أقوى، قاعدته المرافقة بتبقى أضعف.'),
+('p','Starke Säuren wie Salzsäure sind in Wasser <b>vollständig protolysiert</b>.','الأحماض القوية زي حمض الهيدروكلوريك بتتفكك في المية بالكامل.'),
+('p','<b>Kohlensäure</b> ist eine zweiprotonige Säure; Hydrogencarbonat ist dabei ein Ampholyt.','حمض الكربونيك حمض ثنائي البروتون، والبيكربونات فيه مادة مزدوجة.'),
+('k','Im Blut ist das Paar <b>Kohlensäure/Hydrogencarbonat</b> entscheidend für den Säure-Base-Haushalt.','في الدم، الزوج حمض الكربونيك/البيكربونات هو الأساس في توازن الحمض والقاعدة.'),
+('k','Der Magen produziert <b>Salzsäure</b>; bei Reflux kann sie die Speiseröhre schädigen.','المعدة بتفرز حمض الهيدروكلوريك، ولو حصل ارتجاع ممكن يأذي المريء.'),
+('k','<b>Antazida</b> sind schwache Basen, die überschüssige Magensäure neutralisieren.','مضادات الحموضة قواعد ضعيفة بتعادل حمض المعدة الزيادة.'),
+('k','Aminosäuren sind <b>Ampholyte</b>; deshalb können Proteine im Blut Protonen abpuffern.','الأحماض الأمينية مواد مزدوجة، عشان كده البروتينات في الدم بتقدر تمتص البروتونات.'),
+('pa','„Das Medikament neutralisiert die überschüssige Magensäure – nehmen Sie es bitte nach dem Essen.“','«الدوا ده بيعادل حموضة المعدة الزيادة، خده بعد الأكل لو سمحت».'),
+('c','Liegt bei dem Patienten eher eine <b>Azidose</b> oder eine <b>Alkalose</b> vor?','المريض عنده حموضة في الدم (Azidose) ولا قلوية (Alkalose)؟'),
+('c','Das ist eine <b>schwache Säure</b>, sie liegt also überwiegend <b>undissoziiert</b> vor.','ده حمض ضعيف، يعني أغلبه موجود من غير ما يتفكك.'),
+('p','Bei gleicher Konzentration haben HCl, HNO₃ und HClO₄ in Wasser die <b>gleiche H₃O⁺-Konzentration</b>.','لو بنفس التركيز، HCl و HNO₃ و HClO₄ بيدّوا نفس تركيز H₃O⁺ في المية.'),
+]
