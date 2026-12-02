@@ -1,0 +1,30 @@
+THEMA='Anatomie Vorlesung 13 · Embryologie: Stammzellen & Befruchtung'
+V=[
+('die Schwangerschaft','Zeit vom Beginn bis zur Geburt','الحمل'),
+('die Schwangerschaftswoche (SSW)','gezählt ab letzter Periode','أسبوع الحمل'),
+('die Eizelle / das Spermium','weibliche / männliche Keimzelle','البويضة / الحيوان المنوي'),
+('die Befruchtung','Verschmelzung von Ei- und Samenzelle','الإخصاب'),
+('die Stammzelle','undifferenzierte, sich erneuernde Zelle','الخلية الجذعية'),
+('die Fehlgeburt','Verlust der Schwangerschaft','الإجهاض (التلقائي)'),
+('die künstliche Befruchtung (IVF)','Befruchtung im Labor','أطفال الأنابيب'),
+('der Kinderwunsch','Wunsch, ein Kind zu bekommen','الرغبة في الإنجاب'),
+('die Unfruchtbarkeit','Unfähigkeit, Kinder zu bekommen','العُقم'),
+('der Geburtstermin','errechneter Tag der Geburt','موعد الولادة المتوقع'),
+('der Frauenarzt (Gynäkologe)','Arzt für Frauenheilkunde','دكتور النسا'),
+('die letzte Regelblutung','Beginn der letzten Periode','آخر دورة شهرية'),
+]
+S=[
+('p','<b>Totipotent</b> sind die Zygote und die Blastomeren bis zum 8-Zell-Stadium.','الـ Zygote والـ Blastomeren لحد 8 خلايا قدرتهم كاملة.'),
+('p','Die Befruchtung ist erst mit der <b>Vereinigung der Vorkerne</b> abgeschlossen.','الإخصاب بيخلص لما النواتين يتحدوا.'),
+('p','Spermatozyten II sind bereits <b>haploid</b> (1n/2c).','الخلايا المنوية الثانوية بقت أحادية الصيغة.'),
+('p','Die Oozyte ruht bis kurz vor dem Eisprung in der <b>Prophase I</b>.','البويضة بتفضل واقفة في Prophase I لحد قبل التبويض.'),
+('p','iPS-Zellen entstehen durch <b>Reprogrammierung</b> von Körperzellen.','خلايا iPS بتتعمل بإعادة برمجة خلايا الجسم.'),
+('k','Die Patientin ist in der 12. <b>Schwangerschaftswoche</b>.','المريضة في الأسبوع 12 من الحمل.'),
+('k','Wann war der erste Tag Ihrer <b>letzten Regelblutung</b>?','إمتى كان أول يوم في آخر دورة؟'),
+('k','Der hCG-Wert ist sehr hoch und es gibt keine Herztöne – Verdacht auf <b>Blasenmole</b>.','الـ hCG عالي جدًا ومفيش نبض — اشتباه حمل عنقودي.'),
+('c','Das Paar hat seit zwei Jahren einen unerfüllten <b>Kinderwunsch</b>.','الزوجين بقالهم سنتين عايزين يخلّفوا ومفيش حمل.'),
+('c','Die Spermienkonzentration ist normal.','تركيز الحيوانات المنوية طبيعي.'),
+('pa','„Herzlichen Glückwunsch, Sie sind schwanger!“','«مبروك، انتِ حامل!»'),
+('pa','„Der errechnete Geburtstermin ist der 15. August.“','«موعد الولادة المتوقع 15 أغسطس».'),
+('pa','„Nehmen Sie bitte Folsäure, das ist wichtig für das Kind.“','«خدي حمض الفوليك لو سمحتِ، مهم للبيبي».'),
+]

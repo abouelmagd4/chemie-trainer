@@ -1,0 +1,30 @@
+THEMA='Anatomie Vorlesung 10 · Knochenmark & Blutbildung'
+V=[
+('das Knochenmark','blutbildendes Gewebe im Knochen','نخاع العظم'),
+('die Blutbildung (Hämatopoese)','Bildung der Blutzellen','تكوين الدم'),
+('die Stammzelle, die Stammzellen','Ursprungszelle mit Selbsterneuerung','الخلية الجذعية'),
+('die Knochenmarkpunktion','Entnahme von Knochenmark','بزل النخاع'),
+('der Beckenkamm','oberer Rand des Darmbeins','عُرف الحوض'),
+('die Leukämie','bösartige Erkrankung der Blutbildung','سرطان الدم'),
+('die Stammzelltransplantation','Übertragung von Blutstammzellen','زرع الخلايا الجذعية'),
+('der Spender / der Empfänger','gibt / bekommt','المتبرّع / المستقبِل'),
+('die Blutungsneigung','erhöhte Neigung zu bluten','قابلية النزيف'),
+('unreif / reif','jung / ausdifferenziert','غير ناضج / ناضج'),
+('das Erythropoetin (EPO)','Hormon der Niere für die Erythropoese','هرمون الإريثروبويتين'),
+('die Blasten','unreife Vorläuferzellen','الخلايا البدائية'),
+]
+S=[
+('p','Der <b>Megakaryozyt</b> ist die größte Zelle des Knochenmarks und polyploid.','الـ Megakaryozyt أكبر خلية في النخاع ومتعدد الصيغة الصبغية.'),
+('p','Der <b>Myelozyt</b> ist die letzte teilungsfähige Stufe der Granulopoese.','الـ Myelozyt آخر مرحلة بتقدر تنقسم في تكوين الـ Granulozyten.'),
+('p','EPO wird in der <b>Niere</b> gebildet, wenn der Sauerstoff knapp ist.','الـ EPO بيتعمل في الكلية لما الأكسجين يقل.'),
+('p','Das fetale Hämoglobin hat die Struktur <b>α2γ2</b>.','الهيموجلوبين الجنيني تركيبه ألفا 2 جاما 2.'),
+('p','Im <b>Erythroblastennest</b> liegt ein zentraler Makrophage.','في عش الـ Erythroblasten فيه ماكروفاج في النص.'),
+('k','Wir machen eine <b>Knochenmarkpunktion</b> am hinteren Beckenkamm.','هنعمل بزل نخاع من عُرف الحوض الخلفي.'),
+('k','Im Blutausstrich finden sich viele <b>Blasten</b> – Verdacht auf akute Leukämie.','في مسحة الدم فيه Blasten كتير — اشتباه لوكيميا حادة.'),
+('k','Die Retikulozyten sind erhöht – das Knochenmark arbeitet verstärkt.','الـ Retikulozyten عالية — النخاع بيشتغل زيادة.'),
+('c','Die Patientin hat eine <b>Panzytopenie</b> – alle drei Zellreihen sind erniedrigt.','المريضة عندها نقص في كل خلايا الدم التلاتة.'),
+('c','Für die Transplantation suchen wir einen passenden <b>Spender</b>.','للزرع بندوّر على متبرّع مناسب.'),
+('pa','„Die Untersuchung ist unangenehm, aber Sie bekommen vorher eine örtliche Betäubung.“','«الفحص مزعج شوية، بس هتاخد بنج موضعي الأول».'),
+('pa','„Haben Sie häufig Nasenbluten oder Zahnfleischbluten?“','«بيجيلك نزيف من مناخيرك أو لثتك كتير؟»'),
+('pa','„Hatten Sie in letzter Zeit oft Infekte oder Fieber?“','«جالك عدوى أو حرارة كتير الفترة اللي فاتت؟»'),
+]

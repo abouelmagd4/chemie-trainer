@@ -1,0 +1,31 @@
+THEMA='Anatomie Vorlesung 12 · Gefäße, Mikrozirkulation & Lymphe'
+V=[
+('die Gefäßwand','Wand eines Blutgefäßes','جدار الوعاء'),
+('die Gefäßverkalkung (Atherosklerose)','Verhärtung und Verengung der Arterien','تصلّب الشرايين'),
+('die Verengung (Stenose)','Einengung eines Gefäßes','التضيّق'),
+('die Durchblutungsstörung','zu wenig Blutfluss','ضعف الدورة الدموية'),
+('die Venenklappe','Klappe gegen Rückfluss','صمام الوريد'),
+('die Schwellung (das Ödem)','Wassereinlagerung im Gewebe','التورّم (الوذمة)'),
+('der Lymphknoten','Filterstation der Lymphe','العقدة اللمفاوية'),
+('die Kompressionsstrümpfe','Strümpfe mit Druck gegen Ödeme','الشراب الضاغط'),
+('der Cholesterinspiegel','Menge an Cholesterin im Blut','نسبة الكوليسترول'),
+('die Schaufensterkrankheit (pAVK)','Durchblutungsstörung der Beine','مرض الشرايين الطرفية'),
+('geschwollen','dicker durch Flüssigkeit','وارم'),
+('tasten','mit den Fingern fühlen','يجسّ'),
+]
+S=[
+('p','Die <b>Vasa vasorum</b> liegen in der Tunica adventitia.','أوعية الأوعية موجودة في الطبقة الخارجية.'),
+('p','Die <b>Membrana elastica interna</b> ist bei Arterien vom muskulären Typ deutlich sichtbar.','الغشاء المرن الداخلي واضح في الشرايين العضلية.'),
+('p','Die Aorta ist eine Arterie vom <b>elastischen Typ</b> mit Windkesselfunktion.','الأورطى شريان من النوع المرن وبيعمل وظيفة Windkessel.'),
+('p','Lebersinusoide haben ein <b>diskontinuierliches</b> Endothel.','جيوب الكبد بطانتها متقطعة.'),
+('p','Die Lymphe mündet im <b>Venenwinkel</b> in das venöse Blut.','اللمف بيصب في الدم الوريدي عند زاوية الأوردة.'),
+('k','Der Patient raucht seit 30 Jahren und muss nach 200 m stehen bleiben – Verdacht auf <b>pAVK</b>.','المريض بيدخّن من 30 سنة وبيقف بعد 200 متر — اشتباه مرض الشرايين الطرفية.'),
+('k','Die Halsschlagader zeigt im Ultraschall eine <b>Stenose</b> von 70 %.','الشريان السباتي في السونار فيه تضيّق 70%.'),
+('k','Nach der Brustkrebs-OP hat die Patientin ein <b>Lymphödem</b> am Arm.','بعد عملية سرطان الثدي المريضة عندها تورّم لمفاوي في الدراع.'),
+('k','Die Lymphknoten am Hals sind vergrößert und druckschmerzhaft.','العقد اللمفاوية في الرقبة متضخّمة وبتوجع مع الضغط.'),
+('c','Wir sollten den <b>Cholesterinspiegel</b> und das LDL kontrollieren.','لازم نتابع الكوليسترول والـ LDL.'),
+('c','Bitte verordnen Sie Kompressionsstrümpfe.','لو سمحت اكتب له شراب ضاغط.'),
+('pa','„Müssen Sie beim Gehen wegen Schmerzen in den Waden stehen bleiben?“','«بتضطر تقف وانت ماشي عشان سمّانتك بتوجعك؟»'),
+('pa','„Sind Ihre Beine abends geschwollen?“','«رجليك بتورم بالليل؟»'),
+('pa','„Hören Sie bitte auf zu rauchen – das ist das Wichtigste für Ihre Gefäße.“','«بطّل تدخين لو سمحت — دي أهم حاجة لأوعيتك».'),
+]

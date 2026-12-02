@@ -1,0 +1,32 @@
+THEMA='Anatomie Vorlesung 11 · Herz & Gefäße I–II'
+V=[
+('das Herz','muskuläre Pumpe des Kreislaufs','القلب'),
+('der Vorhof / die Kammer','Atrium / Ventrikel','الأذين / البطين'),
+('die Hauptschlagader (Aorta)','größte Arterie','الشريان الأورطي'),
+('die Schlagader (Arterie)','Gefäß vom Herzen weg','الشريان'),
+('die Vene, die Venen','Gefäß zum Herzen hin','الوريد'),
+('der Kreislauf','Weg des Blutes durch den Körper','الدورة الدموية'),
+('der Blutdruck','Druck in den Arterien','ضغط الدم'),
+('der Puls','tastbare Druckwelle','النبض'),
+('die Krampfader (Varize)','erweiterte oberflächliche Vene','الدوالي'),
+('die Thrombose','Blutgerinnsel in einem Gefäß','الجلطة'),
+('die Brustschmerzen','Schmerzen im Brustkorb','ألم في الصدر'),
+('die Atemnot','Gefühl, zu wenig Luft zu bekommen','ضيق التنفس'),
+('der Stauschlauch','Band zur Venenstauung','الرباط الضاغط'),
+]
+S=[
+('p','Die <b>rechte Kammer</b> pumpt das Blut in den Lungenkreislauf.','البطين اليمين بيضخ الدم للدورة الرئوية.'),
+('p','Die Vv. pulmonales führen <b>sauerstoffreiches</b> Blut zum linken Vorhof.','الأوردة الرئوية بتودّي دم غني بالأكسجين للأذين الشمال.'),
+('p','Arterien führen vom Herzen <b>weg</b> – unabhängig vom O₂-Gehalt.','الشرايين بتخرج من القلب — بغض النظر عن الأكسجين.'),
+('p','Der Verschluss einer <b>Endarterie</b> führt zu einem Infarkt.','قفل شريان طرفي بيعمل احتشاء.'),
+('p','Das kritische Herzgewicht liegt bei etwa <b>500 g</b>.','الوزن الحرج للقلب حوالي 500 جرام.'),
+('k','Der Patient hat drückende <b>Brustschmerzen</b> mit Ausstrahlung in den linken Arm – sofort EKG!','المريض عنده ألم ضاغط في صدره بيمتد للدراع الشمال — رسم قلب فورًا!'),
+('k','Der Blutdruck liegt bei 160 zu 95 – das ist zu hoch.','الضغط 160 على 95 — ده عالي.'),
+('k','Das Bein ist geschwollen, warm und schmerzhaft – Verdacht auf <b>tiefe Beinvenenthrombose</b>.','الرجل وارمة وسخنة وبتوجع — اشتباه جلطة أوردة عميقة.'),
+('k','Die Fußpulse sind beidseits gut tastbar.','نبض القدم واضح في الناحيتين.'),
+('c','Ich lege einen Zugang in der Ellenbeuge.','هركّب كانيولا في ثنية الكوع.'),
+('c','Im Röntgen-Thorax ist das Herz vergrößert.','في أشعة الصدر القلب متضخّم.'),
+('pa','„Ich lege jetzt den Stauschlauch an, machen Sie bitte eine Faust.“','«هربط الرباط دلوقتي، اقفل إيدك لو سمحت».'),
+('pa','„Haben Sie Atemnot beim Treppensteigen?“','«بتنهج وانت طالع السلم؟»'),
+('pa','„Ich messe jetzt Ihren Blutdruck.“','«هقيس ضغطك دلوقتي».'),
+]

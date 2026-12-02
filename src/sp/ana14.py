@@ -1,0 +1,30 @@
+THEMA='Anatomie Vorlesung 14 · Furchung bis Gastrulation'
+V=[
+('der Eileiter (Tuba uterina)','Verbindung Eierstock – Gebärmutter','قناة فالوب'),
+('die Gebärmutter (Uterus)','Organ, in dem das Kind wächst','الرحم'),
+('die Einnistung (Implantation)','Eindringen des Keims in die Schleimhaut','الانغراس'),
+('die Plazenta (Mutterkuchen)','Versorgungsorgan des Kindes','المشيمة'),
+('der Schwangerschaftstest','Nachweis von hCG','اختبار الحمل'),
+('die Eileiterschwangerschaft','Einnistung im Eileiter','حمل خارج الرحم'),
+('die Zwillinge (eineiig / zweieiig)','aus einer / zwei Eizellen','توأم متطابق / غير متطابق'),
+('das Keimblatt, die Keimblätter','Ekto-, Meso-, Endoderm','الطبقة الجرثومية'),
+('die Fruchtblase','mit Fruchtwasser gefüllte Hülle','كيس السلى'),
+('die Nabelschnur','Verbindung Kind – Plazenta','الحبل السري'),
+('der Ultraschall','Bildgebung mit Schallwellen','السونار'),
+('die Blutung','Austritt von Blut','نزيف'),
+]
+S=[
+('p','Ektoderm, Mesoderm und Endoderm entstehen <b>alle aus dem Epiblasten</b>.','الطبقات التلاتة كلها بتطلع من الـ Epiblast.'),
+('p','Der <b>Synzytiotrophoblast</b> dringt invasiv in das Endometrium ein und bildet hCG.','الـ Synzytiotrophoblast بيغزو بطانة الرحم وبيعمل hCG.'),
+('p','Die Furchung findet in der <b>Tube</b> statt, nicht im Uterus.','الـ Furchung بتحصل في قناة فالوب مش في الرحم.'),
+('p','Die Lunge entsteht aus dem <b>Endoderm</b>, die Niere aus dem intermediären Mesoderm.','الرئة من الـ Endoderm، والكلية من الـ Mesoderm الوسطاني.'),
+('p','Teilt sich der Embryoblast am Tag 4–8, entstehen <b>monochorial-diamniote</b> Zwillinge.','لو الـ Embryoblast اتقسم يوم 4–8 بيطلع توأم بمشيمة واحدة وكيسين.'),
+('k','Der Schwangerschaftstest ist positiv, aber im Ultraschall ist die Gebärmutter leer – Verdacht auf <b>Eileiterschwangerschaft</b>.','اختبار الحمل إيجابي بس الرحم فاضي في السونار — اشتباه حمل خارج الرحم.'),
+('k','Die Patientin hat starke Unterbauchschmerzen und eine leichte <b>Blutung</b>.','المريضة عندها ألم شديد تحت البطن ونزيف خفيف.'),
+('k','Im Ultraschall sieht man <b>monochoriale</b> Zwillinge – wir müssen engmaschig kontrollieren.','في السونار توأم بمشيمة واحدة — لازم متابعة قريبة.'),
+('c','Der hCG-Wert verdoppelt sich nicht – das spricht gegen eine intakte Schwangerschaft.','الـ hCG مش بيتضاعف — ده ضد إن الحمل سليم.'),
+('c','Das Paar macht eine <b>ICSI</b>, weil die Spermienqualität schlecht ist.','الزوجين بيعملوا حقن مجهري عشان جودة الحيوانات المنوية ضعيفة.'),
+('pa','„Wir machen jetzt einen Ultraschall, um zu sehen, wo sich die Schwangerschaft befindet.“','«هنعمل سونار دلوقتي نشوف الحمل فين بالظبط».'),
+('pa','„Haben Sie Schmerzen oder Blutungen?“','«عندك ألم أو نزيف؟»'),
+('pa','„Es sind Zwillinge!“','«دول توأم!»'),
+]
