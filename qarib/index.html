@@ -730,13 +730,21 @@ const arN=t=>String(t||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا'
 const STOPW=new Set(['الله','من','في','على','لا','ما','عن','الي','الا','اللهم','انت','انا','هو','بك','لك','به','له','و','يا','ان','اني','كل','ولا','علي']);
 function anchorOf(t){ const all=arN(t).replace(/^بسم الله الرحمن الرحيم /,'').split(' ').map(x=>x.replace(/^(و|ف)(?=..)/,'')); const cnt={}; all.forEach(x=>cnt[x]=(cnt[x]||0)+1); const c=all.slice(0,12).filter(x=>x.length>2&&!STOPW.has(x)&&cnt[x]===1); return c.sort((a,b)=>b.length-a.length)[0]||all.find(x=>cnt[x]===1&&x.length>2)||all[0]||''; }
 const lev=(a,b)=>{ if(Math.abs(a.length-b.length)>1) return 9; const d=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[b.length]; };
-const KEYX={'محمد':['سيدنا','النبي','صلي','صل','صلوا'],'اكبر':['كبر','اكبار'],'سبحان':['سبحانه','سبحانك'],'استغفر':['استغفرالله','نستغفر'],'بحمده':['حمده']};
+const KEYX={'محمد':['سيدنا','النبي'],'اكبر':['كبر','اكبار'],'سبحان':['سبحانه','سبحانك'],'استغفر':['استغفرالله','نستغفر'],'بحمده':['حمده']};
 const tokz=t=>arN(t).replace(/^بسم الله الرحمن الرحيم /,'').split(' ').filter(Boolean).map(x=>x.replace(/^(و|ف)(?=...)/,''));
-function voiceKeys(t){ const tk=tokz(t);
-  if(tk.length<=8){ let ks=tk.filter(x=>x.length>=3&&!STOPW.has(x)); ks.slice().forEach(k=>(KEYX[k]||[]).forEach(e=>ks.push(e))); if(!ks.length) ks=[anchorOf(t)]; return {ks:[...new Set(ks)],win:Math.max(0,tk.length-1)}; }
-  return {ks:[anchorOf(t)],win:0}; }
 const tokMatch=(a,k)=>a===k||(k.length>=4&&a.length>=3&&(a.startsWith(k.slice(0,-1))||lev(a,k)<=1));
-function voiceHits(text,V){ const tk=tokz(text); let n=0; for(let i=0;i<tk.length;i++){ if(V.ks.some(k=>tokMatch(tk[i],k))){ n++; i+=V.win; } } return n; }
+// مفاتيح الذكر بترتيبها: كلمات مميزة (مش متكررة) من أول الذكر لآخره
+function voiceKeys(t){ const tk=tokz(t), cnt={}; tk.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  let A=[]; tk.forEach((x,i)=>{ if(x.length>=3&&!STOPW.has(x)&&cnt[x]===1) A.push({k:x,pos:i}); });
+  if(!A.length){ const k=anchorOf(t); A=[{k,pos:Math.max(0,tk.indexOf(k))}]; }
+  if(A.length>6){ const pick=[]; for(let j=0;j<6;j++) pick.push(A[Math.round(j*(A.length-1)/5)]); A=pick; }   // ٦ مفاتيح موزّعة على الذكر كله
+  const out=[]; A.forEach(o=>{ out.push(o); (KEYX[o.k]||[]).forEach(e=>{ if(!tk.some(x=>tokMatch(x,e))) out.push({k:e,pos:o.pos}); }); });
+  return {A:out,len:tk.length}; }
+// عدّ المرات: كل ما نسمع مفتاح من أول الذكر تاني (مكانه قبل أو زي آخر مفتاح سمعناه) تبقى مرة جديدة
+function voiceHits(text,V){ const tk=tokz(text); let n=0, last=-1, since=0;
+  for(const w of tk){ since++; if(STOPW.has(w)) continue; const m=V.A.find(o=>w===o.k)||V.A.find(o=>tokMatch(w,o.k)); if(!m) continue;
+    if(last<0||m.pos<=last||since>V.len+3){ n++; } last=m.pos; since=0; }
+  return n; }
 
 let FOC=null;
 function focusOpen(p,x,mode){ if(!x) return; focusClose(true);
@@ -773,14 +781,15 @@ function focusVoice(){ const F=FOC, st=F.w.querySelector('#fcs'); const SR=windo
   const kill=()=>{ const r=F.rec; F.rec=null; if(r){ r.onresult=r.onerror=r.onend=r.onstart=null; try{ r.abort(); }catch(e){} } };
   const again=ms=>{ clearTimeout(F.retryT); F.retryT=setTimeout(()=>{ if(alive()) start(); }, ms); };
   function start(){ if(!alive()) return; kill(); const g=++F.gen, r=new SR(); F.rec=r; F.K=src(); F.t0=Date.now(); F.last=Date.now();
-    r.lang='ar-SA'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1; let counted=0;
+    r.lang='ar-SA'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1; let counted=0, prevLen=0;
     r.onstart=()=>{ if(g!==F.gen) return; F.fails=0; F.last=Date.now(); st.textContent='🎙️ بسمعك… قول الذكر عادي'; };
     r.onresult=ev=>{ if(g!==F.gen||!alive()) return; F.last=Date.now();
       const K=src(); if(K!==F.K){ again(150); return; }   // الذكر اتغيّر (المسبحة) ← ابدأ من جديد علشان ما يتعدّش مرتين
-      const V=voiceKeys(K); let n=0, fin=true; for(let i=0;i<ev.results.length;i++){ n+=voiceHits(ev.results[i][0].transcript,V); if(!ev.results[i].isFinal) fin=false; }
-      if(n>counted){ const d=n-counted; counted=n; focusDec(d); }
-      // جلسة طويلة بتتقل وتعلّق ← نجددها بعد ٢٥ ثانية لما الكلام يخلص
-      if(fin&&alive()&&Date.now()-F.t0>25000) again(80); };
+      const V=voiceKeys(K), L=ev.results.length;
+      if(L<prevLen) counted=0;   // الآيفون ساعات بيبدأ قايمة الكلام من الأول في نفس الجلسة
+      prevLen=L; let txt=''; for(let i=0;i<L;i++) txt+=' '+ev.results[i][0].transcript;
+      const n=voiceHits(txt,V);
+      if(n>counted){ const d=n-counted; counted=n; focusDec(d); } };
     r.onerror=e=>{ if(g!==F.gen) return; const er=e.error;
       if(er==='not-allowed'||er==='service-not-allowed'){ F.on=false; kill(); micDenied(F,st,()=>{ F.on=true; F.fails=0; start(); }); return; }
       if(er==='network'){ st.textContent='التعرّف على الصوت محتاج نت… بحاول تاني'; again(2500); return; }
@@ -1499,7 +1508,7 @@ function syView(mode){ (function(e){return e&&e.remove.apply(e,[].slice.call(arg
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 10:45';
+const VER='02.12 – 11:05';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
