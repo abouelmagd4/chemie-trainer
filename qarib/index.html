@@ -239,7 +239,7 @@ html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
 .orn .oL{fill:none;stroke:#d9b45a;stroke-width:2.1;stroke-linecap:round}
 .orn .oF{fill:#d9b45a}
 .orn span{position:relative;font-family:'Amiri Quran',Amiri,serif;color:#fff;white-space:nowrap}
-.sban.orn{height:84%;width:auto}.sban.orn span{font-size:.58em}
+.sban.orn{height:84%;width:auto}.sban.orn span{font-size:.7em}
 .sban .snl{display:flex;flex-direction:row;direction:rtl;gap:.18em;align-items:center;font-family:qsname!important;font-size:.95em!important;line-height:1;font-feature-settings:"liga" 1,"calt" 1}
 .sban .snl i{font-style:normal}
 /* ===== Adhkar cards (calm) ===== */
@@ -1021,7 +1021,7 @@ const ORN=`<svg class="ornsvg" viewBox="0 0 1000 108" preserveAspectRatio="none"
   <g>${ORNEND}</g><g transform="translate(1000 0) scale(-1 1)">${ORNEND}</g></svg>`;
 let SNOK=false;
 const banner=(name,sn)=>`<div class="orn sban" data-sn="${sn||''}" data-nm="${esc(name)}">${ORN}${SNOK&&sn?`<span class="snl"><i>surah-icon</i><i>surah${String(sn).padStart(3,'0')}</i></span>`:`<span>سُورَةُ ${esc(name)}</span>`}</div>`;
-try{ const F=new FontFace('qsname',"url('/api/quran?t=sname')"); F.load().then(f=>{ document.fonts.add(f); SNOK=true; document.querySelectorAll('.sban[data-sn]').forEach(b=>{ if(b.dataset.sn) b.outerHTML=banner(b.dataset.nm,+b.dataset.sn); }); }).catch(()=>{}); }catch(e){}
+try{ const F=new FontFace('qsname',"url('/api/quran?t=sname') format('woff2'), url('https://static-cdn.tarteel.ai/qul/fonts/surah-names/v4/surah-name-v4.woff2') format('woff2'), url('https://static-cdn.tarteel.ai/qul/fonts/surah-names/v4/surah-name-v4.ttf') format('truetype')"); F.load().then(f=>{ document.fonts.add(f); SNOK=true; document.querySelectorAll('.sban[data-sn]').forEach(b=>{ if(b.dataset.sn) b.outerHTML=banner(b.dataset.nm,+b.dataset.sn); }); }).catch(()=>{}); }catch(e){}
 function pageHTML(n,P){
   const L=layout(P);
   return L.map(x=>{ if(x.w) return `<div class="ql" data-l="${x.l}">${x.w.map(w=>`<span class="${w.e?'qe':'qw'}" data-s="${w.s}" data-a="${w.a}">${w.c}</span>`).join('')}</div>`;
@@ -1476,7 +1476,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 04:35';
+const VER='02.12 – 04:45';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
