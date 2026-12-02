@@ -544,16 +544,19 @@ function cntEdit(x){ if(!x) return; const cur=tgt(x);
 const HMON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const hzD=d=>ar(d.getDate())+' '+HMON[d.getMonth()];
 const HWD=['الحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
-const HZdef=()=>({sn:2,name:'البقرة',p0:2,p1:49,done:1,rate:1,hd:[1,4,6,0],rd:[2,3,5],rv:2,log:{},start:today()});
-function hzGet(){ return LS.get('hifz',null); }
+const HZRATES=[[0.5,'نص وجه'],[1,'وجه'],[2,'وجهين'],[3,'٣ أوجه']];
+const hzJuz=n=>[n===1?1:(n-1)*20+2, n===30?604:n*20+1];
+const HZdef=()=>({kind:'s',sn:2,jz:1,label:'سورة البقرة',name:'البقرة',p0:2,p1:49,done:1,rate:1,hd:[1,4,6,0],rd:[2,3,5],rv:2,log:{},start:today()});
+function hzGet(){ const h=LS.get('hifz',null); if(h&&!h.kind){ h.kind='s'; h.label='سورة '+h.name; } return h; }
 function hzSet(h){ h.ts=Date.now(); LS.set('hifz',h); try{ sySoon(5000); }catch(e){} }
 function hzMem(h){ return Math.max(0,Math.floor(h.done)-h.p0+1); }
 function hzFmt(a,b){ return a===b?'صفحة '+ar(a):'صفحة '+ar(a)+' – '+ar(b); }
+function hzNext(h,d){ return Math.min(h.p1, h.rate<1?d+0.5:Math.floor(d)+h.rate); }
 function hzTask(h,d){ d=d||new Date(); const w=d.getDay(), k=dk(d), L=h.log[k];
   if(h.hd.includes(w)){
     if(h.done>=h.p1&&!L) return {t:'x'};
-    const from=(L&&L.t==='h')?L.prev:h.done, np=Math.floor(from)+1;
-    const txt=h.rate===1?'احفظ صفحة '+ar(np):(from%1?'احفظ النص التاني من صفحة ':'احفظ النص الأول من صفحة ')+ar(np);
+    const from=(L&&L.t==='h')?L.prev:h.done, np=Math.floor(from)+1, to=Math.min(h.p1,Math.floor(from)+Math.max(1,h.rate));
+    const txt=h.rate<1?(from%1?'احفظ النص التاني من صفحة ':'احفظ النص الأول من صفحة ')+ar(np):'احفظ '+hzFmt(np,to);
     const m=Math.floor(from), rec=m>=h.p0?[Math.max(h.p0,m-1),m]:null;
     return {t:'h',txt,rec,page:np,done:!!L};
   }
@@ -573,66 +576,120 @@ function hzDone(){ const h=hzGet(); if(!h) return; const d=new Date(), k=dk(d), 
   hzSet(h); vib([30,40,60]); }
 function hzUndo(){ const h=hzGet(); const k=today(), L=h&&h.log[k]; if(!L) return;
   if(L.t==='h') h.done=L.prev; if(L.t==='r') h.rv=L.prevrv; delete h.log[k]; hzSet(h); }
-function hzNext(h,d){ return Math.min(h.p1, h.rate===1?Math.floor(d)+1:d+0.5); }
-function hzWeeks(h){ const per=h.rate*Math.max(1,h.hd.length); const rest=Math.max(0,h.p1-h.done); return Math.ceil(rest/per); }
-function hzEnd(h){ const per=h.rate*h.hd.length; if(!per) return null; let rest=Math.max(0,h.p1-h.done), d=new Date(); if(!rest) return d; d.setDate(d.getDate()+1);
-  for(let i=0;i<2000&&rest>0;i++){ if(h.hd.includes(d.getDay())) rest-=h.rate; if(rest>0) d.setDate(d.getDate()+1); } return d; }
+function hzEnd(h){ if(!h.hd.length) return null; let x=h.done, d=new Date(); if(x>=h.p1) return d; d.setDate(d.getDate()+1);
+  for(let i=0;i<4000&&x<h.p1;i++){ if(h.hd.includes(d.getDay())) x=hzNext(h,x); if(x<h.p1) d.setDate(d.getDate()+1); } return d; }
+function hzStreak(h){ let n=0; const d=new Date(); if(!h.log[dk(d)]) d.setDate(d.getDate()-1);
+  for(let i=0;i<400;i++){ const w=d.getDay(), act=h.hd.includes(w)||h.rd.includes(w); if(act){ if(h.log[dk(d)]) n++; else break; } d.setDate(d.getDate()-1); } return n; }
+const HZART=`<svg class="hzart" viewBox="0 0 120 100" aria-hidden="true"><defs><radialGradient id="hzg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".95"/><stop offset=".5" stop-color="#f2b544" stop-opacity=".35"/><stop offset="1" stop-color="#f2b544" stop-opacity="0"/></radialGradient><linearGradient id="hzp" x1="0" x2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f3e6c4"/></linearGradient></defs>
+  <circle class="hzglow" cx="60" cy="40" r="44" fill="url(#hzg)"/>
+  <g class="hzrays" stroke="#ffd98a" stroke-width="1.6" stroke-linecap="round" opacity=".8"><path d="M60 6v10M36 14l5 8M84 14l-5 8M22 32l9 4M98 32l-9 4"/></g>
+  <path d="M18 66 L60 78 L102 66 L102 72 L60 86 L18 72Z" fill="#8a5a2b"/><path d="M60 78 L40 96 M60 78 L80 96" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 44 C46 36 30 36 20 40 L20 68 C30 64 46 64 60 72Z" fill="url(#hzp)" stroke="#f2b544" stroke-width="1.6"/>
+  <path d="M60 44 C74 36 90 36 100 40 L100 68 C90 64 74 64 60 72Z" fill="url(#hzp)" stroke="#f2b544" stroke-width="1.6"/>
+  <g stroke="#c9a35a" stroke-width="1" opacity=".8"><path d="M27 47c9-3 19-3 27 1M27 53c9-3 19-3 27 1M27 59c9-3 19-3 27 1M66 48c8-4 18-4 27-1M66 54c8-4 18-4 27-1M66 60c8-4 18-4 27-1"/></g>
+  <path d="M60 44V72" stroke="#c9a35a" stroke-width="1.2"/></svg>`;
+function hzRing(p){ const r=26,c=2*Math.PI*r; return `<svg class="hzring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" stroke="rgba(255,255,255,.15)" stroke-width="6" fill="none"/><circle cx="32" cy="32" r="${r}" stroke="url(#hzrg)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 32 32)"/><defs><linearGradient id="hzrg"><stop offset="0" stop-color="#f2b544"/><stop offset="1" stop-color="#ffe7a8"/></linearGradient></defs><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Inter">${p}%</text></svg>`; }
 function hzCard(){ const h=hzGet();
-  if(!h) return `<button class="tile" id="hzopen" style="width:100%;box-sizing:border-box;margin-top:14px"><b>🎯 خطة حفظ القرآن</b><span>اعمل خطة حفظ ومراجعة، وعلّم ✓ كل يوم</span></button>`;
-  const T=hzTask(h), mem=hzMem(h), tot=h.p1-h.p0+1, pct=Math.round(100*mem/tot);
-  const lbl=T.t==='h'?'📖 حفظ النهارده':T.t==='r'?'🔁 مراجعة النهارده':T.t==='x'?'🎉 خلصت السورة':'☕ النهارده راحة';
-  const body=T.t==='h'||T.t==='r'?`<b style="font-size:20px">${esc(T.txt)}</b>${T.rec?`<span class="muted" style="font-size:14px">+ كرّر ${hzFmt(T.rec[0],T.rec[1])} (اللي حفظته قريب)</span>`:''}`:T.t==='r0'?'<span>لسه مفيش محفوظ تراجعه</span>':T.t==='x'?'<span>ما شاء الله! غيّر السورة من الخطة</span>':'<span>مفيش ورد النهارده</span>';
-  return `<div class="card" style="margin-top:14px;border-color:rgba(242,181,68,.5)"><div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">${lbl}</div><button class="ghost" id="hzopen" style="padding:4px 12px;font-size:14px">الخطة ›</button></div>
-    <div style="display:flex;flex-direction:column;gap:4px;margin:8px 0">${body}</div>
-    <div class="bar"><i style="width:${pct}%"></i></div><p class="muted" style="margin:6px 0 0;font-size:14px">سورة ${esc(h.name)}: ${ar(mem)} من ${ar(tot)} صفحة (${ar(pct)}٪)</p>
-    ${T.t==='h'||T.t==='r'?(T.done?`<p style="margin:10px 0 0;text-align:center">✅ تقبّل الله <button class="ghost" id="hzu" style="padding:2px 10px;font-size:13px">تراجع</button></p>`:`<div style="display:flex;gap:8px;margin-top:10px"><button class="ghost" id="hzpg" style="flex:1">افتح ${ar(T.page)}</button><button class="big" id="hzok" style="flex:2;margin:0">✓ خلصت</button></div>`):''}</div>`;
+  if(!h) return `<button class="hzc hzc0" id="hzopen">${HZART}<div class="hzt"><b>🎯 خطة حفظ القرآن</b><span>اختار سورة أو جزء أو القرآن كله، وحدد كمية الحفظ، وعلّم ✓ كل يوم</span><i class="hzgo">ابدأ ›</i></div></button>`;
+  const T=hzTask(h), mem=hzMem(h), tot=h.p1-h.p0+1, pct=Math.round(100*mem/tot), st=hzStreak(h);
+  const lbl=T.t==='h'?'📖 حفظ النهارده':T.t==='r'?'🔁 مراجعة النهارده':T.t==='x'?'🎉 ختمت الهدف':'☕ النهارده راحة';
+  const body=T.t==='h'||T.t==='r'?`<b class="hzmain">${esc(T.txt)}</b>${T.rec?`<span>+ كرّر ${hzFmt(T.rec[0],T.rec[1])} اللي حفظتهم قريب</span>`:''}`:T.t==='r0'?'<span>لسه مفيش محفوظ تراجعه</span>':T.t==='x'?'<span>ما شاء الله تبارك الله! اختار هدف جديد من الخطة</span>':'<span>مفيش ورد النهارده، ريّح دماغك 🤍</span>';
+  const act=T.t==='h'||T.t==='r';
+  return `<div class="hzc ${T.done?'hzok':''} ${T.t==='r'?'hzrv':''}">${HZART}
+    <div class="hztop"><span class="hzlbl">${lbl}</span><button class="hzpl" id="hzopen">الخطة ›</button></div>
+    <div class="hzrow"><div class="hzt">${body}<small>${esc(h.label)} · ${ar(mem)} من ${ar(tot)} صفحة${st>1?' · 🔥 '+ar(st):''}</small></div>${hzRing(pct)}</div>
+    ${act?(T.done?`<div class="hzdone">✨ تقبّل الله، ربنا يثبّته في قلبك <button id="hzu">تراجع</button></div>`:`<div class="hzbtns"><button class="hzopen" id="hzpg">📖 افتح صفحة ${ar(T.page)}</button><button class="hzokb" id="hzok">✓ خلصت</button></div>`):''}</div>`;
 }
 function hzBind(){ const o=document.getElementById('hzopen'); if(o) o.onclick=hzView;
   const ok=document.getElementById('hzok'); if(ok) ok.onclick=()=>{hzDone(); render();};
   const u=document.getElementById('hzu'); if(u) u.onclick=()=>{hzUndo(); render();};
   const pg=document.getElementById('hzpg'); if(pg) pg.onclick=()=>{const T=hzTask(hzGet()); openPage(T.page);}; }
-function hzSurahs(){ return (SUR&&SUR.length)?SUR:[{n:2,name:'البقرة',p:[2,49]}]; }
-function hzRange(sn){ const L=hzSurahs(), i=L.findIndex(s=>s.n===sn); if(i<0) return [2,49]; const s=L[i]; const a=s.p?s.p[0]:2; let b=s.p&&s.p[1]?s.p[1]:(L[i+1]&&L[i+1].p?L[i+1].p[0]-(L[i+1].p[0]>a?1:0):604); return [a,Math.max(a,b)]; }
-function hzView(){ loadSurahs&&loadSurahs(); document.querySelectorAll('.fam').forEach(x=>x.remove());
+function hzSurahs(){ return (SUR&&SUR.length)?SUR:[{n:1,name:'الفاتحة',p:[1,1]},{n:2,name:'البقرة',p:[2,49]}]; }
+function hzRange(sn){ const L=hzSurahs(), i=L.findIndex(s=>s.n===sn); if(i<0) return [2,49]; const s=L[i]; const a=s.p?s.p[0]:2; let b=s.p&&s.p[1]?s.p[1]:(L[i+1]&&L[i+1].p?Math.max(a,L[i+1].p[0]-(L[i+1].p[0]>a?1:0)):604); if(sn===114) b=604; return [a,Math.max(a,b)]; }
+function hzTarget(h){ // setzt p0,p1,label nach kind
+  if(h.kind==='s'){ const s=hzSurahs().find(x=>x.n===h.sn), r=hzRange(h.sn); h.name=s?s.name:''; h.p0=r[0]; h.p1=r[1]; h.label='سورة '+h.name; }
+  else if(h.kind==='j'){ const r=hzJuz(h.jz); h.p0=r[0]; h.p1=r[1]; h.label='الجزء '+ar(h.jz); }
+  else if(h.kind==='a'){ h.p0=1; h.p1=604; h.label='القرآن كله'; }
+  else { h.p0=Math.max(1,Math.min(604,h.p0)); h.p1=Math.max(h.p0,Math.min(604,h.p1)); h.label='من صفحة '+ar(h.p0)+' لـ '+ar(h.p1); }
+  h.done=Math.max(h.p0-1,Math.min(h.p1,h.done)); if(h.rv<h.p0||h.rv>h.p1) h.rv=h.p0; }
+function hzView(){ try{loadSurahs()}catch(e){} document.querySelectorAll('.fam').forEach(x=>x.remove());
   let h=hzGet(), isNew=!h; if(!h) h=HZdef();
-  const w=document.createElement('div'); w.className='fam'; document.body.appendChild(w);
-  const draw=()=>{ const tot=h.p1-h.p0+1, mem=hzMem(h), end=hzEnd(h);
+  const w=document.createElement('div'); w.className='fam hzv'; document.body.appendChild(w);
+  const rd=()=>{ const v=w.querySelector('#hzd'); if(v&&v.value!=='') h.done=+v.value; const a=w.querySelector('#hza'), b=w.querySelector('#hzb'); if(a) h.p0=+a.value||1; if(b) h.p1=+b.value||604; };
+  const draw=()=>{ const tot=h.p1-h.p0+1, mem=hzMem(h), end=hzEnd(h), pct=Math.round(100*mem/tot);
     const days=[...Array(14)].map((_,i)=>{const d=new Date(); d.setDate(d.getDate()+i); return d;});
-    const H2=JSON.parse(JSON.stringify(h)); // Vorschau simulieren
-    const prev=days.map(d=>{ const T=hzTask(H2,d), k=dk(d); const tag=T.t==='h'?'📖 '+T.txt:T.t==='r'?'🔁 '+T.txt:T.t==='x'?'🎉':'☕ راحة';
-      const done=!!h.log[k]; if(!(dk(d)===today()&&done)&&(T.t==='h'||T.t==='r')){ if(T.t==='h') H2.done=hzNext(H2,H2.done); else H2.rv=T.b+1>Math.floor(H2.done)?H2.p0:T.b+1; }
-      return `<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)${dk(d)===today()?';color:#f2b544':''}"><span style="min-width:96px">${HWD[d.getDay()]} ${hzD(d)}</span><span style="flex:1">${tag}</span><span>${done?'✅':''}</span></div>`; }).join('');
-    const opts=hzSurahs().map(s=>`<option value="${s.n}" ${s.n===h.sn?'selected':''}>${ar(s.n)}. ${esc(s.name)}</option>`).join('');
+    const H2=JSON.parse(JSON.stringify(h));
+    const prev=days.map(d=>{ const T=hzTask(H2,d), k=dk(d); const ic=T.t==='h'?'📖':T.t==='r'?'🔁':T.t==='x'?'🎉':'☕', tag=T.t==='h'||T.t==='r'?T.txt:T.t==='x'?'خلصت':'راحة';
+      const done=!!h.log[k]; if(!(k===today()&&done)&&(T.t==='h'||T.t==='r')){ if(T.t==='h') H2.done=hzNext(H2,H2.done); else H2.rv=T.b+1>Math.floor(H2.done)?H2.p0:T.b+1; }
+      return `<div class="hzday ${k===today()?'now':''} ${T.t==='h'?'h':T.t==='r'?'r':'o'}"><span class="d">${HWD[d.getDay()]}<small>${hzD(d)}</small></span><span class="i">${ic}</span><span class="x">${tag}</span><span>${done?'✅':''}</span></div>`; }).join('');
+    const sopts=hzSurahs().map(s=>`<option value="${s.n}" ${s.n===h.sn?'selected':''}>${ar(s.n)}. ${esc(s.name)}</option>`).join('');
+    const jopts=[...Array(30)].map((_,i)=>`<option value="${i+1}" ${i+1===h.jz?'selected':''}>الجزء ${ar(i+1)}</option>`).join('');
     const dch=(arr,key)=>HWD.map((n,i)=>`<button data-k="${key}" data-d="${i}" aria-pressed="${arr.includes(i)}">${n}</button>`).join('');
-    w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><button class="ghost" id="hzx">→ رجوع</button><b style="font-size:20px">🎯 خطة الحفظ</b><span></span></div>
-      <p style="font-family:Amiri,serif;font-size:21px;text-align:center;color:#f2b544;margin:14px 0 4px">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
-      ${!isNew?`<div class="card" style="background:rgba(255,255,255,.06);color:#fff"><b>سورة ${esc(h.name)}</b><div class="bar" style="margin:8px 0"><i style="width:${100*mem/tot}%"></i></div>
-        <p style="margin:0">محفوظ: ${ar(mem)} من ${ar(tot)} صفحة · فاضل ${ar(Math.max(0,h.p1-Math.floor(h.done)))}</p>
-        ${end?`<p style="margin:4px 0 0;opacity:.85">لو مشيت على الخطة هتختمها حوالي <b>${hzD(end)} ${ar(end.getFullYear())}</b> إن شاء الله</p>`:''}</div>
-      <div class="card" style="background:rgba(255,255,255,.06);color:#fff"><b>الأسبوعين الجايين</b>${prev}</div>`:''}
-      <div class="card" style="background:rgba(255,255,255,.06);color:#fff"><b>${isNew?'ابدأ خطتك':'إعدادات الخطة'}</b>
-        <p style="margin:10px 0 4px">السورة</p><select class="inp" id="hzs">${opts}</select>
-        <p style="margin:12px 0 4px">حافظ لحد صفحة كام؟ <span style="opacity:.7">(من ${ar(h.p0)} لـ ${ar(h.p1)}، اكتب ${ar(h.p0-1)} لو هتبدأ من الأول)</span></p><input class="inp" id="hzd" type="number" inputmode="numeric" value="${Math.floor(h.done)}">
-        <p style="margin:12px 0 4px">📖 أيام الحفظ <span style="opacity:.7">(خليها الأيام الأخف عليك)</span></p><div class="chips">${dch(h.hd,'hd')}</div>
-        <p style="margin:12px 0 4px">🔁 أيام المراجعة <span style="opacity:.7">(الأيام التقيلة)</span></p><div class="chips">${dch(h.rd,'rd')}</div>
-        <p style="margin:12px 0 4px">كمية الحفظ في اليوم</p><div class="chips"><button data-r="1" aria-pressed="${h.rate===1}">وجه كامل</button><button data-r="0.5" aria-pressed="${h.rate===0.5}">نص وجه</button></div>
-        <button class="big" id="hzsave" style="width:100%;margin-top:16px">${isNew?'ابدأ الخطة':'حفظ'}</button>
+    const K=[['s','سورة'],['j','جزء'],['p','من صفحة لصفحة'],['a','القرآن كله']];
+    w.innerHTML=`<div class="hzvh"><button class="ghost" id="hzx">→ رجوع</button><b>🎯 خطة الحفظ</b><span style="width:70px"></span></div>
+      <div class="hzhero">${HZART}<p class="hzay">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ ﴾</p><span class="hzsrc">القمر ١٧</span></div>
+      ${!isNew?`<div class="hzsum">${hzRing(pct)}<div><b>${esc(h.label)}</b><p>محفوظ ${ar(mem)} من ${ar(tot)} صفحة · فاضل ${ar(Math.max(0,h.p1-Math.floor(h.done)))}</p>${end?`<p>هتختم حوالي <b class="g">${hzD(end)} ${ar(end.getFullYear())}</b> إن شاء الله</p>`:''}</div></div>
+      <div class="hzbox"><b>الأسبوعين الجايين</b><div class="hzlist">${prev}</div></div>`:''}
+      <div class="hzbox"><b>${isNew?'✨ ابدأ خطتك':'⚙️ إعدادات الخطة'}</b>
+        <p class="q">عايز تحفظ إيه؟</p><div class="chips">${K.map(([k,n])=>`<button data-kind="${k}" aria-pressed="${h.kind===k}">${n}</button>`).join('')}</div>
+        ${h.kind==='s'?`<select class="inp" id="hzs" style="margin-top:10px;width:100%;appearance:auto">${sopts}</select>`:h.kind==='j'?`<select class="inp" id="hzj" style="margin-top:10px;width:100%;appearance:auto">${jopts}</select>`:h.kind==='p'?`<div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span>من</span><input class="inp" id="hza" type="number" inputmode="numeric" min="1" max="604" value="${h.p0}"><span>لـ</span><input class="inp" id="hzb" type="number" inputmode="numeric" min="1" max="604" value="${h.p1}"></div>`:''}
+        <p class="hint">الهدف: صفحة ${ar(h.p0)} لـ ${ar(h.p1)} (${ar(tot)} صفحة)</p>
+        <p class="q">حافظ لحد صفحة كام؟</p><input class="inp" id="hzd" type="number" inputmode="numeric" value="${Math.floor(h.done)}"><p class="hint">اكتب ${ar(h.p0-1)} لو هتبدأ من الأول. لو حافظ جزء ونسيته شوية، اكتب آخر صفحة فيه والمراجعة هترجّعه.</p>
+        <p class="q">كمية الحفظ في يوم الحفظ</p><div class="chips">${HZRATES.map(([r,n])=>`<button data-r="${r}" aria-pressed="${h.rate===r}">${n}</button>`).join('')}</div>
+        <p class="q">📖 أيام الحفظ <span class="hint">(الأيام الأخف عليك)</span></p><div class="chips">${dch(h.hd,'hd')}</div>
+        <p class="q">🔁 أيام المراجعة <span class="hint">(الأيام التقيلة)</span></p><div class="chips">${dch(h.rd,'rd')}</div>
+        <button class="big" id="hzsave" style="width:100%;margin-top:18px">${isNew?'بسم الله، ابدأ الخطة':'حفظ التعديلات'}</button>
         ${!isNew?'<p style="text-align:center;margin:12px 0 0"><button class="ghost" id="hzdel" style="font-size:13px">امسح الخطة</button></p>':''}</div>
-      <div class="card" style="background:rgba(255,255,255,.06);color:#fff;font-size:15px;line-height:1.8"><b>إزاي الخطة شغالة؟</b><br>
-        • <b>أيام الحفظ:</b> وجه جديد، وتكرّر آخر وجهين حفظتهم عشان يثبتوا.<br>
-        • <b>أيام المراجعة:</b> بتراجع المحفوظ القديم بالدور. الكمية بتتحسب بحيث تراجع كل المحفوظ <b>مرة كل أسبوع</b> (بحد أقصى ١٠ صفحات في اليوم).<br>
-        • لو فوّت يوم، الخطة مش بتضيع: الورد الجاي بيبدأ من آخر حاجة علّمت عليها ✓.<br>
-        • احفظ بعد الفجر لو تقدر، وراجع المحفوظ في الصلاة 🤍</div>`;
+      <div class="hzbox hzhow"><b>إزاي الخطة شغالة؟</b>
+        <p>📖 <b>يوم الحفظ:</b> الكمية الجديدة، وكمان تكرّر آخر وجهين حفظتهم عشان يثبتوا.</p>
+        <p>🔁 <b>يوم المراجعة:</b> بتراجع المحفوظ بالدور، والكمية محسوبة عشان تراجع المحفوظ كله <b>مرة كل أسبوع</b> (بحد أقصى ١٠ صفحات في اليوم).</p>
+        <p>⏭️ لو فوّت يوم الخطة مش بتبوظ، الورد الجاي بيكمّل من آخر ✓.</p>
+        <p>🌙 أحسن وقت للحفظ بعد الفجر، وراجع محفوظك في الصلاة 🤍</p></div>`;
     w.querySelector('#hzx').onclick=()=>{w.remove(); render();};
-    w.querySelector('#hzs').onchange=e=>{ const sn=+e.target.value, s=hzSurahs().find(x=>x.n===sn), r=hzRange(sn); h.sn=sn; h.name=s?s.name:''; h.p0=r[0]; h.p1=r[1]; h.done=r[0]-1; h.rv=r[0]; draw(); };
-    w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k, o=k==='hd'?'rd':'hd', d=+b.dataset.d; if(h[k].includes(d)) h[k]=h[k].filter(x=>x!==d); else { h[k].push(d); h[o]=h[o].filter(x=>x!==d); } h.done=Math.max(h.p0-1,Math.min(h.p1,+w.querySelector('#hzd').value||h.done)); draw(); });
-    w.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ h.rate=+b.dataset.r; draw(); });
-    w.querySelector('#hzsave').onclick=()=>{ const v=+w.querySelector('#hzd').value; if(!isNaN(v)) h.done=Math.max(h.p0-1,Math.min(h.p1,Math.floor(v))); if(h.rv<h.p0||h.rv>Math.max(h.p0,h.done)) h.rv=h.p0; if(!h.hd.length){ alertBox('اختار يوم حفظ واحد على الأقل'); return; } hzSet(h); isNew=false; h=hzGet(); draw(); };
-    const del=w.querySelector('#hzdel'); if(del) del.onclick=()=>{ if(del.dataset.c){ LS.set('hifz',null); try{localStorage.removeItem('ad_hifz')}catch(e){} w.remove(); render(); } else { del.dataset.c=1; del.textContent='متأكد؟ دوس تاني'; } };
+    w.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ rd(); h.kind=b.dataset.kind; hzTarget(h); draw(); });
+    const sS=w.querySelector('#hzs'); if(sS) sS.onchange=e=>{ h.sn=+e.target.value; h.done=-1; hzTarget(h); draw(); };
+    const sJ=w.querySelector('#hzj'); if(sJ) sJ.onchange=e=>{ h.jz=+e.target.value; h.done=-1; hzTarget(h); draw(); };
+    ['hza','hzb'].forEach(id=>{ const el=w.querySelector('#'+id); if(el) el.onchange=()=>{ rd(); hzTarget(h); draw(); }; });
+    w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ rd(); const k=b.dataset.k, o=k==='hd'?'rd':'hd', d=+b.dataset.d; if(h[k].includes(d)) h[k]=h[k].filter(x=>x!==d); else { h[k].push(d); h[o]=h[o].filter(x=>x!==d); } draw(); });
+    w.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ rd(); h.rate=+b.dataset.r; draw(); });
+    w.querySelector('#hzsave').onclick=()=>{ rd(); h.done=Math.floor(h.done); hzTarget(h); if(!h.hd.length){ alertBox('اختار يوم حفظ واحد على الأقل'); return; } hzSet(h); isNew=false; h=hzGet(); draw(); w.scrollTo(0,0); };
+    const del=w.querySelector('#hzdel'); if(del) del.onclick=()=>{ if(del.dataset.c){ try{localStorage.removeItem('ad_hifz')}catch(e){} w.remove(); render(); } else { del.dataset.c=1; del.textContent='متأكد؟ دوس تاني'; } };
   };
   draw();
 }
 function alertBox(t){ const p=document.createElement('p'); p.textContent=t; p.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#f2b544;color:#1b2a6b;padding:10px 16px;border-radius:999px;z-index:200;font-weight:700'; document.body.appendChild(p); setTimeout(()=>p.remove(),2500); }
+(function(){ const c=document.createElement('style'); c.textContent=`
+.hzc{all:unset;box-sizing:border-box;display:block;width:100%;position:relative;overflow:hidden;margin-top:14px;border-radius:22px;padding:16px;color:#fff;cursor:default;border:1px solid rgba(242,181,68,.45);background:radial-gradient(120% 90% at 85% 0%,rgba(242,181,68,.22),transparent 55%),linear-gradient(155deg,#0f5a5c 0%,#134a6b 45%,#1b2a6b 100%);box-shadow:0 10px 30px rgba(10,20,60,.35)}
+.hzc.hzrv{background:radial-gradient(120% 90% at 85% 0%,rgba(242,181,68,.2),transparent 55%),linear-gradient(155deg,#4a2f7a 0%,#2c2f7f 50%,#1b2a6b 100%)}
+.hzc.hzok{background:radial-gradient(120% 90% at 85% 0%,rgba(255,231,168,.35),transparent 60%),linear-gradient(155deg,#1f6b4a 0%,#175a63 50%,#1b2a6b 100%)}
+.hzc0{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:110px}
+.hzart{position:absolute;left:-14px;bottom:-14px;width:120px;opacity:.9;pointer-events:none}
+.hzc:not(.hzc0) .hzart{left:auto;right:-18px;top:-22px;bottom:auto;width:110px;opacity:.28}
+.hzc .hzt,.hzc .hztop,.hzc .hzrow,.hzc .hzbtns,.hzc .hzdone{position:relative;z-index:1}
+.hzc0 .hzt{margin-right:0;margin-left:120px;display:flex;flex-direction:column;gap:4px}.hzc0 b{font-size:21px}.hzc0 span{opacity:.85;font-size:15px}.hzgo{font-style:normal;color:#f2b544;font-weight:700;margin-top:4px}
+.hzglow{animation:hzg 4s ease-in-out infinite;transform-origin:60px 40px}@keyframes hzg{0%,100%{opacity:.75;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+.hzrays{animation:hzr 4s ease-in-out infinite}@keyframes hzr{0%,100%{opacity:.35}50%{opacity:1}}
+.hztop{display:flex;justify-content:space-between;align-items:center}.hzlbl{color:#ffd98a;font-weight:700;font-size:15px}
+.hzpl{all:unset;cursor:pointer;font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
+.hzrow{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.hzrow .hzt{flex:1;display:flex;flex-direction:column;gap:4px;margin-left:58px}
+.hzmain{font-size:23px;line-height:1.35}.hzrow span{font-size:14px;opacity:.85}.hzrow small{font-size:13px;opacity:.7;margin-top:2px}
+.hzring{width:64px;height:64px;flex:none}
+.hzbtns{display:flex;gap:8px;margin-top:12px}.hzbtns button{all:unset;cursor:pointer;text-align:center;border-radius:999px;padding:11px 10px;font-weight:700;font-size:16px}
+.hzopen{flex:1;border:1.5px solid rgba(255,255,255,.35)}.hzokb{flex:1.3;background:linear-gradient(90deg,#f2b544,#ffd98a);color:#1b2a6b;box-shadow:0 0 18px rgba(242,181,68,.55)}
+.hzdone{text-align:center;margin-top:12px;font-size:16px;color:#ffe7a8}.hzdone button{all:unset;cursor:pointer;font-size:12px;opacity:.7;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px 10px;margin-right:6px}
+.hzv .hzvh{display:flex;justify-content:space-between;align-items:center}.hzv .hzvh b{font-size:20px}
+.hzhero{position:relative;text-align:center;padding:96px 0 6px}.hzhero .hzart{position:absolute;left:50%;top:0;transform:translateX(-50%);width:150px;bottom:auto}
+.hzay{font-family:'Amiri Quran',Amiri,serif;font-size:22px;color:#f2b544;margin:6px 0 0}.hzsrc{font-size:13px;opacity:.6}
+.hzsum{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(242,181,68,.35);border-radius:18px;padding:14px;margin:14px 0}.hzsum .hzring{width:78px;height:78px}.hzsum p{margin:4px 0 0;opacity:.85}.hzsum .g{color:#f2b544}
+.hzbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;margin-bottom:14px}.hzbox>b{font-size:18px}
+.hzbox .q{margin:14px 0 6px;font-weight:700}.hzbox .hint{font-size:13px;opacity:.65;margin:6px 0 0;font-weight:400}
+.hzbox .chips{justify-content:flex-start}.hzbox .chips button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}.hzbox .chips button[aria-pressed=true]{background:#f2b544;color:#1b2a6b;border-color:#f2b544}
+.hzbox .inp{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}.hzbox select.inp option{color:#000}
+.hzlist{margin-top:8px}.hzday{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;margin:4px 0;background:rgba(255,255,255,.04)}
+.hzday.h{border-right:3px solid #3fc1a8}.hzday.r{border-right:3px solid #a58bff}.hzday.o{opacity:.55}.hzday.now{background:rgba(242,181,68,.14);border-color:#f2b544}
+.hzday .d{min-width:74px;display:flex;flex-direction:column;font-weight:700}.hzday .d small{font-weight:400;opacity:.65;font-size:12px}.hzday .x{flex:1}
+.hzhow p{margin:8px 0 0;line-height:1.7;opacity:.9}
+`; document.head.appendChild(c); })();
 
 /* ---------- Mushaf: Madinah-Layout (15 Zeilen), Schrift des King-Fahd-Komplexes (QCF V2) ---------- */
 let SUR=LS.get('surahs2',null), qPage=null, qData=null, qErr=false;
@@ -1116,7 +1173,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 02:05';
+const VER='02.12 – 02:30';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
