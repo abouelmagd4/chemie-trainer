@@ -1121,11 +1121,12 @@ async function rest(path,opt){
   return r.status===204?null:r.json().catch(()=>null);
 }
 let pushT=null, syncOk=false;
-function cloudSave(){ if(!sess) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),plan:getPlan(),lp:getLP(),lpd:getLPD()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+let cloudReady=false, CD={};
+function cloudSave(){ if(!sess||!cloudReady) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),plan:getPlan()||CD.plan||null,lp:getLP()||CD.lp||null,lpd:Object.assign({},CD.lpd||{},getLPD())},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
-    const d=rows&&rows[0]&&rows[0].data; syncOk=true;
+    const d=rows&&rows[0]&&rows[0].data; syncOk=true; cloudReady=true; CD=d||{};
     if(d){
       const ids=new Set(hist.map(h=>h.id)); (d.hist||[]).forEach(h=>{if(!ids.has(h.id))hist.push(h)}); hist.sort((a,b)=>a.d<b.d?-1:1);
       Object.entries(d.box||{}).forEach(([k,v])=>{ if(!box[k]||v.d>box[k].d) box[k]=v });
@@ -1286,7 +1287,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 2.12. 02:05</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 2.12. 03:25</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
