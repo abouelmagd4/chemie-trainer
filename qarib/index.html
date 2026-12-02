@@ -234,10 +234,10 @@ html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
 .hdcard .hisb{color:rgba(232,199,126,.75)}
 .orn{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:9.3/1;max-width:100%;margin:0 auto}
 .orn .ornsvg{position:absolute;inset:0;width:100%;height:100%}
-.orn .oO{fill:#1a2152;stroke:#d9b45a;stroke-width:2.2}
-.orn .oP{fill:#0c1236;stroke:#d9b45a;stroke-width:2}
-.orn .oL{fill:none;stroke:#d9b45a;stroke-width:2.1;stroke-linecap:round}
-.orn .oF{fill:#d9b45a}
+.orn .oO{fill:#1c2350;stroke:#cfae62;stroke-width:1.6}
+.orn .oP{fill:#0b1030;stroke:#cfae62;stroke-width:1.4}
+.orn .oL{fill:none;stroke:#cfae62;stroke-width:1.3;stroke-linecap:round}
+.orn .oF{fill:#cfae62}
 .orn span{position:relative;font-family:'Amiri Quran',Amiri,serif;color:#fff;white-space:nowrap}
 .sban.orn{height:84%;width:auto}.sban.orn span{font-size:.7em}
 .sban .snl{display:flex;flex-direction:row;direction:rtl;gap:.12em;align-items:center;font-family:qsname!important;font-size:1.45em!important;line-height:1;font-feature-settings:"liga" 1,"calt" 1}
@@ -1020,10 +1020,20 @@ const ORN=`<svg class="ornsvg" viewBox="0 0 1000 108" preserveAspectRatio="none"
   <path d="M138 12H862C878 12 884 22 888 30C894 42 904 50 916 54C904 58 894 66 888 78C884 86 878 96 862 96H138C122 96 116 86 112 78C106 66 96 58 84 54C96 50 106 42 112 30C116 22 122 12 138 12Z" class="oP"/>
   <g>${ORNEND}</g><g transform="translate(1000 0) scale(-1 1)">${ORNEND}</g></svg>`;
 let SNOK=false, SNICON='surah-icon';
-const banner=(name,sn)=>`<div class="orn sban" data-sn="${sn||''}" data-nm="${esc(name)}">${ORN}${SNOK&&sn?`<span class="snl"><i>surah${String(sn).padStart(3,'0')}</i></span>`:`<span>سُورَةُ ${esc(name)}</span>`}</div>`;
-try{ const F=new FontFace('qsname',"url('/api/quran?t=sname') format('woff2'), url('https://static-cdn.tarteel.ai/qul/fonts/surah-names/v4/surah-name-v4.woff2') format('woff2'), url('https://static-cdn.tarteel.ai/qul/fonts/surah-names/v4/surah-name-v4.ttf') format('truetype')"); F.load().then(f=>{ document.fonts.add(f); SNOK=true; try{ const m=(t,f)=>{ const e=document.createElement('span'); e.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:40px;font-family:'+f; e.textContent=t; document.body.appendChild(e); const w=e.getBoundingClientRect().width; e.remove(); return w; };
-      const ref=m('surah002','monospace'), nm=m('surah002','qsname'); SNICON='';
-      if(Math.abs(nm-ref)>4) for(const x of ['surah-icon','surahicon','surah_icon','icon-surah']){ const w=m(x,'qsname'), r=m(x,'monospace'); if(w>8&&Math.abs(w-r)>4){ SNICON=x; break; } } }catch(e){ SNICON=''; } document.querySelectorAll('.sban[data-sn]').forEach(b=>{ if(b.dataset.sn) b.outerHTML=banner(b.dataset.nm,+b.dataset.sn); }); }).catch(()=>{}); }catch(e){}
+const banner=(name,sn)=>`<div class="orn sban" data-sn="${sn||''}" data-nm="${esc(name)}">${ORN}${SNOK&&sn?`<span class="snl" style="font-family:${SNF} !important">${SNICON?'<i>surah-icon</i>':''}<i>surah${String(sn).padStart(3,'0')}</i></span>`:`<span>سُورَةُ ${esc(name)}</span>`}</div>`;
+let SNF='qsname';
+(async()=>{ try{
+  const CDN='https://static-cdn.tarteel.ai/qul/fonts/surah-names/';
+  const FS=[['qsn1',`url('${CDN}v1/surah-name-v1.ttf') format('truetype')`],['qsn2',`url('${CDN}v2/surah-name-v2.ttf') format('truetype')`],['qsname',`url('/api/quran?t=sname') format('woff2'), url('${CDN}v4/surah-name-v4.woff2') format('woff2'), url('${CDN}v4/surah-name-v4.ttf') format('truetype')`]];
+  const ok=await Promise.all(FS.map(async([n,src])=>{ try{ const f=await new FontFace(n,src).load(); document.fonts.add(f); return n; }catch(e){ return null; } }));
+  const m=(t,f)=>{ const e=document.createElement('span'); e.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:40px;font-feature-settings:"liga" 1;font-family:'+f+',monospace'; e.textContent=t; document.body.appendChild(e); const w=e.getBoundingClientRect().width; e.remove(); return w; };
+  const lig=(t,f)=>{ const a=m(t,f), b=m(t.slice(0,3)+'‌'+t.slice(3),f); return a>10&&Math.abs(a-b)>6; };
+  let best=null, nameOnly=null;
+  for(const n of ok){ if(!n||!lig('surah002',n)) continue; if(!nameOnly) nameOnly=n; if(lig('surah-icon',n)){ best=n; break; } }
+  if(!best&&!nameOnly) return;
+  SNF=best||nameOnly; SNICON=best?'surah-icon':''; SNOK=true;
+  document.querySelectorAll('.sban[data-sn]').forEach(b=>{ if(b.dataset.sn) b.outerHTML=banner(b.dataset.nm,+b.dataset.sn); });
+}catch(e){} })();
 function pageHTML(n,P){
   const L=layout(P);
   return L.map(x=>{ if(x.w) return `<div class="ql" data-l="${x.l}">${x.w.map(w=>`<span class="${w.e?'qe':'qw'}" data-s="${w.s}" data-a="${w.a}">${w.c}</span>`).join('')}</div>`;
@@ -1478,7 +1488,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 05:25';
+const VER='02.12 – 05:40';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
