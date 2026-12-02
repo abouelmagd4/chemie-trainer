@@ -167,6 +167,18 @@ html.dk .hedit{color:var(--gold)}
 .hdcard .lbl{color:#c48a12;font-weight:700}
 .hdcard .src{display:inline-block;background:rgba(242,181,68,.14);border-radius:999px;padding:3px 12px;color:#9a6b0c}
 html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
+.hdcard .htop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hchip{display:inline-block;background:rgba(242,181,68,.14);border:1px solid rgba(242,181,68,.3);border-radius:999px;padding:3px 12px;font-size:15px;margin-bottom:10px}
+.hdcard .hadith{font-size:22px;line-height:1.95}
+.hadith b{color:#b07a0c;font-weight:700}html.dk .hadith b{color:#ffd98a}
+.hadith .rd{opacity:.65;font-size:.85em}
+.hsec{margin-top:10px;border-radius:16px;background:rgba(127,127,127,.07);border:1px solid var(--line);overflow:hidden}
+.hsec summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.hsec summary::-webkit-details-marker{display:none}
+.hsec summary::after{content:'‹';opacity:.6;transition:transform .2s}.hsec[open] summary::after{transform:rotate(-90deg)}
+.hsec p{margin:0;padding:0 14px 12px;font-size:17px;line-height:1.8}
+.hsec.hdo{background:linear-gradient(90deg,rgba(242,181,68,.18),rgba(242,181,68,.05));border-color:rgba(242,181,68,.35)}
+.hnav{display:flex;gap:8px;margin-top:14px;justify-content:space-between}.hnav .ghost{flex:1}
 /* ===== Adhkar cards (calm) ===== */
 .hcard{border-radius:20px;border:1px solid var(--line);box-shadow:inset -4px 0 0 #f2b544}
 .hc{background:linear-gradient(180deg,#f7c766,#f2b544)!important;color:#1b2a6b!important;box-shadow:0 0 0 4px rgba(242,181,68,.18),0 6px 14px -6px rgba(242,181,68,.9)}
@@ -371,18 +383,58 @@ let celebrate=false;
 function hSave(){ if(hFull()&&!days.includes(hsn.d)){days.push(hsn.d);days=days.slice(-500);LS.set('days',days);celebrate=true} LS.set('hsn',hsn); }
 const flame=big=>`<span class="flame${days.includes(aday())?'':' cold'}${big?' big':''}">🔥 <span class="num">${streak()}</span></span>`;
 
-/* ---------- Hadith des Tages: nur Sahih al-Bukhari ---------- */
-const BUK_N=7563;
+/* ---------- Hadith des Tages: ausgewählte Ahadith aus Sahih al-Bukhari ---------- */
+// النص بيتجاب حرفيًا من المصدر، وبيتشال السند بس (من أول الصحابي في from). الشرح مكتوب هنا.
+const HL=[
+{topic:'😤 الغضب',n:6116,from:'عن ابي هريره',ct:'📍 الموقف',
+ ctx:'راجل طلب من النبي ﷺ وصية، وكرّر طلبه كذا مرة، وكل مرة النبي ﷺ يرد بنفس الكلمة. يعني الوصية دي لوحدها كفاية.',
+ learn:'الغضب مفتاح لمشاكل كتير: كلمة تجرح، أو قرار تندم عليه. لو مسكت نفسك، هتنجو من حاجات كتير.',
+ apply:'النهارده لما تتعصب: اسكت، وخد نفس عميق، وقول «أعوذ بالله من الشيطان الرجيم» قبل ما ترد.'},
+{topic:'🍽️ آداب الأكل',n:5376,from:'عمر بن ابي سلمه',ct:'📍 الموقف',
+ ctx:'عمر بن أبي سلمة كان طفل صغير بيتربّى في بيت النبي ﷺ، وكانت إيده بتلف في الطبق كله. النبي ﷺ علّمه بهدوء ومن غير ما يزعّق.',
+ learn:'ثلاث آداب بسيطة: بسم الله، وباليمين، ومن قدّامك. وكمان نتعلم إزاي نعلّم الأطفال بلطف.',
+ apply:'قبل الأكل النهارده قول «بسم الله»، وكُل بإيدك اليمين.'},
+{topic:'💪 القوة الحقيقية',n:6114,from:'عن ابي هريره',ct:'📖 المعنى',
+ ctx:'«الصُّرَعة» يعني اللي بيغلب الناس في المصارعة. النبي ﷺ غيّر معنى القوة اللي الناس فاكرينها.',
+ learn:'القوي بجد مش اللي عضلاته كبيرة، القوي هو اللي يقدر يمسك أعصابه.',
+ apply:'لو حد استفزّك النهارده، اعتبرها تمرين قوة: ما تردّش وانت متعصب.'},
+{topic:'🤝 حب الخير للناس',n:13,from:'عن انس',ct:'📖 المعنى',
+ ctx:'الإيمان مش كامل غير لما تتمنى لغيرك نفس الخير اللي بتتمناه لنفسك.',
+ learn:'الحسد والأنانية بيقلّلوا الإيمان، وفرحتك لنجاح غيرك بتزوّده.',
+ apply:'ادعي النهارده لصاحب ليك بنفس الحاجة اللي نفسك فيها، من غير ما يعرف.'},
+{topic:'🏠 الجار والضيف والكلام',n:6018,from:'عن ابي هريره',ct:'📖 المعنى',
+ ctx:'ثلاث حاجات النبي ﷺ ربطها بالإيمان بالله واليوم الآخر: ما تأذيش جارك، وتكرم ضيفك، وتحاسب على كلامك.',
+ learn:'الإيمان بيبان في المعاملة كل يوم، مش في العبادة بس.',
+ apply:'قبل ما تتكلم النهارده اسأل نفسك: الكلام ده خير؟ لو مش خير، اسكت.'}
+];
 const dayNo=()=>Math.floor((new Date(new Date().toDateString())-new Date(2026,0,1))/864e5);
-let hadOff=0, HADC=LS.get('bukc',{}), hadBusy=false;
-const hadNo=()=>(((dayNo()+hadOff)%BUK_N)+BUK_N)%BUK_N+1;
-async function getHadith(n){ if(HADC[n]) return HADC[n];
-  for(let k=0;k<6;k++){ const m=((n-1+k)%BUK_N)+1;
-    try{ const j=await (await fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/'+m+'.json')).json(); const h=j.hadiths&&j.hadiths[0];
-      if(h&&h.text&&h.text.trim().length>20){ const v={t:h.text.trim(),n:h.hadithnumber,b:h.reference&&h.reference.book}; const keys=Object.keys(HADC); if(keys.length>40) delete HADC[keys[0]]; HADC[n]=v; LS.set('bukc',HADC); return v; } }catch(e){ return null; } }
-  return null; }
+let hadOff=0, HADC=LS.get('bukc2',{}), hadBusy=false;
+const hadNo=()=>(((dayNo()+hadOff)%HL.length)+HL.length)%HL.length;
+function hNorm(t){let o='',m=[];for(let k=0;k<t.length;k++){let c=t[k];if(/[ً-ْٰـ]/.test(c))continue;c=c.replace(/[أإآ]/,'ا').replace('ة','ه').replace('ى','ي');o+=c;m.push(k)}return[o,m]}
+function hCut(t,from){const[nt,m]=hNorm(t);const k=nt.lastIndexOf(from);return k<0?t:t.slice(m[k])}
+function hFmt(t){t=esc(t.replace(/‏/g,'').replace(/\s+/g,' ').trim());let op=true;
+  t=t.replace(/&quot;/g,()=>{const r=op?'«<b>':'</b>»';op=!op;return r});if(!op)t+='</b>';
+  t=t.replace(/<b>\s+/g,'<b>').replace(/\s+<\/b>/g,'</b>');
+  return t.replace(/(رضى الله عنهما|رضي الله عنهما|رضى الله عنها|رضي الله عنها|رضى الله عنه|رضي الله عنه)/g,'<span class="rd">$1</span>')}
+async function getHadith(i){ const x=HL[i]; let t=HADC[x.n];
+  if(!t){ try{ const j=await (await fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/'+x.n+'.json')).json(); const h=j.hadiths&&j.hadiths[0];
+      if(!h||!h.text||h.text.trim().length<20) return null; t=h.text.trim(); HADC[x.n]=t; LS.set('bukc2',HADC); }catch(e){ return null; } }
+  return Object.assign({h:hFmt(hCut(t,x.from)),plain:hCut(t,x.from).replace(/‏/g,'').replace(/"/g,'').replace(/\s+/g,' ').trim()},x); }
 let HAD_CUR=null;
 async function loadHadith(){ const n=hadNo(); if(HAD_CUR&&HAD_CUR.key===n) return; if(hadBusy) return; hadBusy=true; const h=await getHadith(n); hadBusy=false; HAD_CUR=h?Object.assign({key:n},h):{key:n,err:1}; if(tab==='home') vHome(); }
+function hadCard(H){
+  const sec=(c,t,x,o)=>`<details class="hsec ${c}"${o?' open':''}><summary>${t}</summary><p>${esc(x)}</p></details>`;
+  const i=hadNo();
+  return `<div class="card hdcard" style="margin-top:14px"><div class="htop"><span class="lbl">📜 حديث اليوم</span><span class="muted num" style="font-size:13px">${ar(i+1)} / ${ar(HL.length)}</span></div>
+    <span class="hchip">${HL[i].topic}</span>
+    ${H?`<div class="hadith">${H.h}</div><div class="src">📚 صحيح البخاري – حديث رقم <span class="num">${ar(H.n)}</span></div>
+    ${sec('',H.ct,H.ctx,false)}${sec('','💡 نستفيد إيه؟',H.learn,false)}${sec('hdo','✅ طبّقها النهارده',H.apply,true)}
+    <div class="hnav"><button class="ghost" id="hp">→ اللي قبله</button>${navigator.share?'<button class="ghost" id="hs">↗ شارك</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>
+    ${hadOff?'<p style="text-align:center;margin:8px 0 0"><button class="ghost" id="h0">حديث النهارده</button></p>':''}`
+    :`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>`; }
+function hadBind(){ const hp=document.getElementById('hp'); if(!hp) return; hp.onclick=()=>{hadOff--;vHome()}; document.getElementById('hn').onclick=()=>{hadOff++;vHome()};
+  const h0=document.getElementById('h0'); if(h0) h0.onclick=()=>{hadOff=0;vHome()};
+  const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; navigator.share({text:H.plain+'\n\n📚 صحيح البخاري – حديث رقم '+H.n+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
 
 /* ---------- Views ---------- */
 let tab='home', adP=null;
@@ -421,15 +473,14 @@ function vHome(){
       <button class="tile" data-go="e"><b>🌙 أذكار المساء</b><span>${pe>=Le?'تقبّل الله ✓':ar(pe)+' من '+ar(Le)}</span><div class="bar"><i style="width:${100*pe/Le}%"></i></div></button>
     </div>
     ${hzCard()}
-    <div class="card hdcard" style="margin-top:14px"><div class="lbl">📜 حديث اليوم</div>
-      ${H?`<div class="hadith">${esc(H.t)}</div><div class="src">📚 المصدر: صحيح البخاري – حديث رقم <span class="num">${H.n}</span>${H.b?' (الكتاب '+ar(H.b)+')':''}</div><div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between"><button class="ghost" id="hp">→ اللي قبله</button>${hadOff?'<button class="ghost" id="h0">النهارده</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>`:`<p class="muted">${HAD_CUR&&HAD_CUR.err?'مقدرتش أحمّل الحديث. اتأكد من الإنترنت.':'بيتحمّل…'}</p>`}</div>
+    ${hadCard(H)}
     ${FAMAS.length?`<p class="muted" id="nacc" style="text-align:center;margin:18px 0 0;font-size:14px">${LS.get('nacc',null)?accTxt(LS.get('nacc',null).n):''}</p>`:''}
     <p style="text-align:center;margin-top:18px"><button class="ghost sylink" onclick="syView()">${SY&&SY.u?'👤 '+esc(SY.u)+' ✓':'👤 حسابي'}</button></p>
     <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">نسخة ${VER}</p>
     ${LS.get('qpos',null)&&LS.get('qpos').p?`<button class="tile" id="qcont" style="width:100%;box-sizing:border-box"><b>📖 كمّل قراءة</b><span>سورة ${esc(LS.get('qpos').name)} – صفحة ${ar(LS.get('qpos').p)}</span></button>`:''}
   </div>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{adP=b.dataset.go;setTab('adhkar')}); hzBind();
-  const hp=document.getElementById('hp'); if(hp){hp.onclick=()=>{hadOff--;vHome()};document.getElementById('hn').onclick=()=>{hadOff++;vHome()};const h0=document.getElementById('h0');if(h0)h0.onclick=()=>{hadOff=0;vHome()}}
+  hadBind();
   const qc=document.getElementById('qcont'); if(qc) qc.onclick=()=>{const q=LS.get('qpos');openPage(q.p)};
   clearInterval(cdT); const tick=()=>{const e=document.getElementById('cd'); if(!e){clearInterval(cdT);return} const n=nextPrayer(); const s=Math.max(0,Math.round(n.left*3600)); e.textContent=`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}; tick(); cdT=setInterval(tick,1000);
 }
@@ -1193,7 +1244,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 03:05';
+const VER='02.12 – 03:10';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
