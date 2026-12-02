@@ -1,0 +1,30 @@
+THEMA='Anatomie Vorlesung 4 · Drüsen- & Sinnesepithel'
+V=[
+('die Drüse, die Drüsen','Organ, das ein Sekret bildet','الغدة'),
+('das Sekret','abgegebener nützlicher Stoff','الإفراز'),
+('exokrin / endokrin','mit Gang nach außen / ins Blut','خارجي الإفراز / داخلي الإفراز'),
+('der Ausführungsgang','Kanal, der das Sekret ableitet','القناة الإخراجية'),
+('serös / mukös','dünnflüssig-proteinreich / schleimig','مصلي / مخاطي'),
+('die Speicheldrüse','bildet Speichel','الغدة اللعابية'),
+('die Ohrspeicheldrüse (Glandula parotis)','größte Speicheldrüse, rein serös','الغدة النكفية'),
+('die Talgdrüse','holokrine Drüse an den Haaren','الغدة الدهنية'),
+('die Schweißdrüse','bildet Schweiß','الغدة العرقية'),
+('der Schleim','zähes muköses Sekret','المخاط'),
+('die Sinneszelle','Zelle, die Reize aufnimmt','الخلية الحسية'),
+('die Geschmacksknospe','Geschmacksorgan der Zunge','برعم التذوق'),
+('der Reiz, die Reize','Signal aus der Umwelt','المنبّه'),
+]
+S=[
+('p','<b>Holokrin</b> sezernieren beim Menschen nur die Talgdrüsen.','الإفراز الكلّي عند الإنسان في الغدد الدهنية بس.'),
+('p','Die <b>Glandula parotis</b> ist eine rein seröse Drüse.','الغدة النكفية غدة مصلية بالكامل.'),
+('p','Muköse Zellen haben einen <b>abgeplatteten, basalen</b> Zellkern.','الخلايا المخاطية نواتها مفلطحة وفي القاع.'),
+('p','Endokrine Drüsen haben <b>keinen Ausführungsgang</b>.','الغدد الصماء ملهاش قناة إخراجية.'),
+('p','Riechzellen sind <b>primäre</b>, Geschmackszellen <b>sekundäre</b> Sinneszellen.','خلايا الشم حسية أولية، وخلايا التذوق ثانوية.'),
+('k','Die Parotis ist geschwollen – das spricht für eine <b>Parotitis</b>, z. B. bei Mumps.','النكفية وارمة — ده يرجّح التهاب نكفي، زي النكاف.'),
+('k','Der Patient klagt über <b>Mundtrockenheit</b> – wir prüfen die Speicheldrüsenfunktion.','المريض بيشتكي من نشفان البق — هنفحص وظيفة الغدد اللعابية.'),
+('k','Bei der Akne sind die <b>Talgdrüsen</b> entzündet.','في حب الشباب الغدد الدهنية بتبقى ملتهبة.'),
+('c','Ist das eine endokrine oder exokrine Funktionsstörung?','ده خلل في الوظيفة الصماء ولا الخارجية؟'),
+('c','Das Pankreas hat einen exokrinen und einen endokrinen Anteil.','البنكرياس ليه جزء خارجي الإفراز وجزء صمّ.'),
+('pa','„Haben Sie einen trockenen Mund oder Schmerzen beim Kauen?“','«بُقّك ناشف أو بيوجعك وانت بتمضغ؟»'),
+('pa','„Schmecken Sie noch alles normal?“','«بتدوق كل حاجة عادي؟»'),
+]
