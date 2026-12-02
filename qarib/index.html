@@ -441,7 +441,8 @@ const HL=[
  ctx:'ثلاث حاجات النبي ﷺ ربطها بالإيمان بالله واليوم الآخر: ما تأذيش جارك، وتكرم ضيفك، وتحاسب على كلامك.',
  learn:'الإيمان بيبان في المعاملة كل يوم، مش في العبادة بس.',
  apply:'قبل ما تتكلم النهارده اسأل نفسك: الكلام ده خير؟ لو مش خير، اسكت.'},
-{topic:'🎯 النية',n:5070,from:'عمر بن الخطاب',ct:'📖 المعنى',
+{topic:'🎯 النية',n:1,src:'متفق عليه (البخاري ١ ومسلم ١٩٠٧) – بلفظ الأربعين النووية',
+ txt:'عن أمير المؤمنين أبي حفص عمر بن الخطاب رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله، ومن كانت هجرته لدنيا يصيبها أو امرأة ينكحها فهجرته إلى ما هاجر إليه".',ct:'📖 المعنى',
  ctx:'النبي ﷺ بيقول إن قيمة أي عمل بالنية اللي وراه. اتنين ممكن يعملوا نفس الحاجة، وواحد ياخد أجر والتاني لأ.',
  learn:'ممكن تحوّل حاجات عادية لعبادة بالنية: أكلك علشان تقوى على الطاعة، وشغلك علشان تكفي أهلك.',
  apply:'قبل ما تبدأ مذاكرتك أو شغلك النهارده، انوي إنه لله ولخدمة الناس.'},
@@ -551,7 +552,7 @@ function hFmt(t){t=esc(t.replace(/‏/g,'').replace(/\s+/g,' ').trim());let op=t
   t=t.replace(/&quot;/g,()=>{const r=op?'«<b>':'</b>»';op=!op;return r});if(!op)t+='</b>';
   t=t.replace(/<b>\s+/g,'<b>').replace(/\s+<\/b>/g,'</b>');
   return t.replace(/(رضى الله عنهما|رضي الله عنهما|رضى الله عنها|رضي الله عنها|رضى الله عنه|رضي الله عنه)/g,'<span class="rd">$1</span>')}
-async function getHadith(i){ const x=HL[i]; let t=HADC[x.n];
+async function getHadith(i){ const x=HL[i]; if(x.txt) return Object.assign({h:hFmt(x.txt),plain:x.txt.replace(/"/g,'')},x); let t=HADC[x.n];
   if(!t){ try{ const j=await (await fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/'+x.n+'.json')).json(); const h=j.hadiths&&j.hadiths[0];
       if(!h||!h.text||h.text.trim().length<20) return null; t=h.text.trim(); HADC[x.n]=t; LS.set('bukc2',HADC); }catch(e){ return null; } }
   return Object.assign({h:hFmt(hCut(t,x.from)),plain:hCut(t,x.from).replace(/‏/g,'').replace(/"/g,'').replace(/\s+/g,' ').trim()},x); }
@@ -573,7 +574,7 @@ function hadCard(H){
   return `<div class="hdcard">${HDART}<div class="htop"><span class="lbl">📜 حديث اليوم</span><span class="hcnt">${ar(i+1)} من ${ar(HL.length)}</span></div>
     <div class="hprog"><i style="width:${100*(i+1)/HL.length}%"></i></div>
     <span class="hchip">${HL[i].topic}</span>
-    ${H?`<div class="hadith">${H.h}</div><div class="src">📚 صحيح البخاري – حديث رقم <span class="num">${ar(H.n)}</span></div>
+    ${H?`<div class="hadith">${H.h}</div><div class="src">📚 ${H.src?esc(H.src):'صحيح البخاري – حديث رقم <span class="num">'+ar(H.n)+'</span>'}</div>
     ${sec('',H.ct,H.ctx,false)}${sec('','💡 نستفيد إيه؟',H.learn,false)}${sec('hdo','✅ طبّقها النهارده',H.apply,true)}
     ${hRead(H.n)?`<div class="hrd">✨ قريته، جزاك الله خيرًا<small>قريت ${ar(HRD.n.length)} من ${ar(HL.length)} حديث</small></div>`:`<button class="hrbtn" id="hrd">✓ قريت الحديث</button>`}
     <div class="hnav"><button class="ghost" id="hp">→ اللي قبله</button>${navigator.share?'<button class="ghost" id="hs">↗ شارك</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>
@@ -582,7 +583,7 @@ function hadCard(H){
 function hadBind(){ const hp=document.getElementById('hp'); if(!hp) return; hp.onclick=()=>{hadOff--;vHome()}; document.getElementById('hn').onclick=()=>{hadOff++;vHome()};
   const h0=document.getElementById('h0'); if(h0) h0.onclick=()=>{hadOff=0;vHome()};
   const hr=document.getElementById('hrd'); if(hr) hr.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; hMark(H.n); vib(25); vHome(); const e=document.querySelector('.hrd'); if(e) e.classList.add('pop'); };
-  const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; navigator.share({text:H.plain+'\n\n📚 صحيح البخاري – حديث رقم '+H.n+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
+  const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; navigator.share({text:H.plain+'\n\n📚 '+(H.src||'صحيح البخاري – حديث رقم '+H.n)+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
 
 
 /* ---------- البروفايل ---------- */
@@ -1435,7 +1436,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 03:40';
+const VER='02.12 – 03:50';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
