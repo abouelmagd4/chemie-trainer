@@ -1213,7 +1213,7 @@ async function findNear(){
     const get=async r=>{ try{ const j=await (await tf(`/api/near?lat=${lat}&lng=${lng}&r=${r}`,null,32000)).json(); if(j.ok) return j.mosques; }catch(e){}
         const sel=`["amenity"="place_of_worship"]["religion"="muslim"](around:${r},${lat},${lng})`, q=`[out:json][timeout:20];(node${sel};way${sel};relation${sel};);out center 60;`;
         for(const m of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter']){
-          try{ const j=await (await tf(m,{method:'POST',body:'data='+encodeURIComponent(q)},10000)).json(); return j.elements.map(e=>{const g=e.tags||{};return{name:g['name:ar']||g.name||'',city:g['addr:city']||'',lat:e.lat??(e.center&&e.center.lat),lng:e.lon??(e.center&&e.center.lon)}}).filter(x=>x.lat!=null); }catch(e){} }
+          try{ const j=await (await tf(m,{method:'POST',body:'data='+encodeURIComponent(q)},10000)).json(); return j.elements.map(e=>{const g=e.tags||{};return{name:g['name:ar']||g.name||'',city:g['addr:city']||'',lat:(e.lat!=null?e.lat:(e.center&&e.center.lat)),lng:(e.lon!=null?e.lon:(e.center&&e.center.lon))}}).filter(x=>x.lat!=null); }catch(e){} }
         return null; };
     let L=await get(15000), wide=false; if(L&&!L.length){ nearMsg='ملقتش في 15 كم، بدوّر أبعد…'; vMasjid(); L=await get(40000); wide=true; }
     if(L==null) nearMsg='مقدرتش أجيب المساجد دلوقتي. جرّب تاني كمان شوية.';
@@ -1288,9 +1288,9 @@ const MSGSEEN=new Set();
 function famMsg(F,M){ const key=F.g+':'+M.t; if(MSGSEEN.has(key)) return; MSGSEEN.add(key);
   if(M.inst){ LS.set('instx',0); if(tab==='home') vHome(); }
   const w=document.createElement('div'); w.className='nudge fmsg'; w.innerHTML=`<div><div style="font-size:40px">💌</div><p class="fmsgt">${esc(M.t)}</p><button class="big">${M.inst&&!isStandalone()?'تمام 🤍 وريني التثبيت':'تمام 🤍'}</button></div>`;
-  const done=()=>{ w.remove(); famApi({op:'msgok',g:F.g,m:F.m,k:F.k}); if(M.inst&&!isStandalone()){ setTab('home'); setTimeout(()=>document.querySelector('.inst')?.scrollIntoView({block:'center',behavior:'smooth'}),250); } };
+  const done=()=>{ w.remove(); famApi({op:'msgok',g:F.g,m:F.m,k:F.k}); if(M.inst&&!isStandalone()){ setTab('home'); setTimeout(()=>(function(e){return e&&e.scrollIntoView.apply(e,[].slice.call(arguments,1))})(document.querySelector('.inst'),{block:'center',behavior:'smooth'}),250); } };
   w.querySelector('button').onclick=done; w.onclick=e=>{ if(e.target===w) done(); }; document.body.appendChild(w); }
-function famMsgSend(G,x){ document.querySelector('.fmsgw')?.remove(); const w=document.createElement('div'); w.className='nudge fmsgw syv';
+function famMsgSend(G,x){ (function(e){return e&&e.remove.apply(e,[].slice.call(arguments,1))})(document.querySelector('.fmsgw'),); const w=document.createElement('div'); w.className='nudge fmsgw syv';
   const first=String(x.n).split(' ')[0];
   w.innerHTML=`<div><button class="syx" aria-label="قفل">✕</button><b>💌 رسالة لـ${esc(x.n)}</b><p class="muted" style="font-size:14px">هتظهرله مرة واحدة أول ما يفتح قريب.</p>
     <textarea id="fmt" rows="3" maxlength="200" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;color:#fff;padding:10px;font:inherit;font-size:17px">نورت قريب يا ${esc(first)} 🤍</textarea>
@@ -1446,7 +1446,7 @@ async function syPush(){ clearTimeout(syT); syT=null; if(!SY||syBusy) return; le
 async function syPull(force){ if(!SY||syBusy||FOC||(!force&&Date.now()-syPulled<30000)) return; syPulled=Date.now();
   const g=await famApi({op:'sget',id:SY.id,k:SY.k}); if(!g.ok){ syDrop(g); return; } if(!g.d) return sySoon(2000);
   if(syHash(g.d)!==LS.get('syr','')){ if(await syMerge(g.d)) return; } if(syPayload()!==g.d) sySoon(3000); }
-function syView(mode){ document.querySelector('.syv')?.remove(); const w=document.createElement('div'); w.className='nudge syv';
+function syView(mode){ (function(e){return e&&e.remove.apply(e,[].slice.call(arguments,1))})(document.querySelector('.syv'),); const w=document.createElement('div'); w.className='nudge syv';
   const inp=(id,ph,type,extra)=>`<input id="${id}" type="${type||'text'}" placeholder="${ph}" autocomplete="${type==='password'?'current-password':'username'}" autocapitalize="none" spellcheck="false" ${extra||''}>`;
   const draw=(m,msg)=>{ const keep={au:(w.querySelector('#au')||{}).value,ap:(w.querySelector('#ap')||{}).value}; const same=m===mode; mode=m; let body='';
     if(m==='reg') body=`<b>اعمل حساب</b><p>اختياري. بيه تقدر تدخل من أي مكان أو تلفون جديد وكل حاجة ترجع.</p>${inp('au','اسم المستخدم')}${inp('ap','الباسورد (٦ حروف أو أكتر)','password','autocomplete="new-password"')}<button class="big" id="ago">اعمل الحساب</button><button class="ghost syb" data-m="">رجوع</button>`;
@@ -1481,7 +1481,7 @@ function syView(mode){ document.querySelector('.syv')?.remove(); const w=documen
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 06:30';
+const VER='02.12 – 10:00';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
