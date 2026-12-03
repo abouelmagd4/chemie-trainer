@@ -1113,7 +1113,7 @@ function getLPD(){try{return JSON.parse(localStorage.getItem(lpdK())||'{}')}catc
 function setLPD(p){try{localStorage.setItem(lpdK(),JSON.stringify(p))}catch(e){}}
 function lpHash(){ try{ if(location.hash==='#lernplan'){ sessionStorage.setItem('pendingLP','1'); history.replaceState(null,'',location.pathname+location.search); if(typeof sess!=='undefined'&&sess) importLP().then(()=>{ if(!F&&typeof faecher==='function') faecher(); }); } }catch(e){} }
 lpHash(); window.addEventListener('hashchange',lpHash);
-const LPVER=12;
+const LPVER=13;
 async function lpUpdate(){ const P=getLP(); if(!P||(P.ver||1)>=LPVER||!sess) return; try{ await token(); setAuthCookie(); const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); if(!r.ok) throw new Error('http '+r.status); const p=await r.json(); if(p&&p.days&&(p.ver||1)>=LPVER){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); } }catch(e){} }
 async function importLP(){ let f=null; try{f=sessionStorage.getItem('pendingLP')}catch(e){} if(!f||!sess) return; try{sessionStorage.removeItem('pendingLP')}catch(e){}
   try{ await token(); setAuthCookie(); const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); if(!r.ok) throw new Error('http '+r.status); const p=await r.json(); if(p&&p.days){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); setTimeout(()=>alert('📚 Dein Lernplan ist jetzt in deinem Konto – nur du siehst ihn.'),300); } }catch(e){ alert('Lernplan konnte nicht geladen werden.'); } }
