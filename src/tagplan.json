@@ -1,0 +1,114 @@
+{
+"days": {
+"2026-12-04": {
+"v": 1,
+"it": [
+{
+"s": "07:30",
+"e": "07:45",
+"t": "🕌 Fajr + Morgen-Adhkar"
+},
+{
+"s": "07:45",
+"e": "08:00",
+"t": "🚶 Weg zur Uni"
+},
+{
+"s": "08:00",
+"e": "10:30",
+"t": "📋 POL"
+},
+{
+"s": "10:30",
+"e": "10:45",
+"t": "☕ Pause + Snack, ruhigen Lernplatz suchen"
+},
+{
+"s": "10:45",
+"e": "12:15",
+"t": "🧬 Zellbio I (1/2): 8.1–8.6 Mikroskopie, Fluoreszenz, EM"
+},
+{
+"s": "12:15",
+"e": "12:35",
+"t": "🚶 Früh zur Moschee"
+},
+{
+"s": "12:50",
+"e": "13:30",
+"t": "🕌 Freitagsgebet"
+},
+{
+"s": "13:30",
+"e": "14:00",
+"t": "🍽️ Mittagessen + Weg zur Physik"
+},
+{
+"s": "14:00",
+"e": "17:30",
+"t": "🧪 Physik-Praktikum (Asr ~14:05 und Maghrib ~16:25 in der Pause beten)"
+},
+{
+"s": "17:30",
+"e": "18:20",
+"t": "🚶 Heimweg + Abendessen"
+},
+{
+"s": "18:20",
+"e": "18:30",
+"t": "🕌 Isha"
+},
+{
+"s": "18:30",
+"e": "19:30",
+"t": "🧬 Zellbio I (2/2): 8.7–8.9 Pro-/Eukaryonten, Membran"
+},
+{
+"s": "19:30",
+"e": "20:00",
+"t": "⭐ Zellbio I Altfragen (Druck-PDF)"
+},
+{
+"s": "20:00",
+"e": "20:10",
+"t": "☕ Pause"
+},
+{
+"s": "20:10",
+"e": "21:10",
+"t": "⚗️ Chemie Stunde 7 · Säuren & Basen (zum 1. Mal)"
+},
+{
+"s": "21:10",
+"e": "21:30",
+"t": "⭐ Chemie 7 Altfragen"
+},
+{
+"s": "21:30",
+"e": "21:40",
+"t": "☕ Pause"
+},
+{
+"s": "21:40",
+"e": "22:30",
+"t": "🧠 Psycho VL 1 + Übungsfragen (bei Müdigkeit → Samstag)"
+},
+{
+"s": "22:30",
+"e": "22:45",
+"t": "🔁 Fehler des Tages wiederholen"
+},
+{
+"s": "22:45",
+"e": "23:00",
+"t": "🌙 Abschalten, Abend-Adhkar"
+},
+{
+"s": "23:00",
+"e": "",
+"t": "😴 Schlafen"
+}
+]
+}
+}
+}
