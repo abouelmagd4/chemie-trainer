@@ -658,3 +658,21 @@ V['bio-endosporen']=mk('Biologie · VL 12','HK 15/16 – HK 24/25','r','Endospor
   ['5) Sauerstoffverbrauch',T,'Ja: kein Stoffwechsel → kein O₂-Verbrauch','أيوه: مفيش أيض ← مفيش استهلاك أكسجين']],'Sporen = Überlebenskapseln',
  [['Bilden v. a. Bacillus und Clostridium','بيعملها Bacillus و Clostridium'],['Wenig Wasser, viel Ca-Dipicolinat, kein Stoffwechsel','مية قليلة، Ca-Dipicolinat، مفيش أيض'],['Überleben Kochen → Sterilisation im Autoklav (121 °C)','بتستحمل الغلي ← تعقيم بالأوتوكلاف 121°']],
  'Alle Antworten sind richtig','Antwort: alle','الإجابة: الكل',['Spore: Ca-Dipicolinat, trocken, resistent, inaktiv'],'الجرثومة مختلفة في كل حاجة',n=4)
+V['bio-resistenz']=mk('Biologie · VL 12','HK 20/21 – HK 23/24','r','Antibiotika-Resistenz','مقاومة المضادات الحيوية',
+ 'Durch welche Mechanismen entsteht Antibiotika-Resistenz? (Kombination)',
+ [['1) enzymatische Spaltung',T,'Ja: z. B. β-Lactamase spaltet Penicillin','أيوه: زي β-Lactamase بتكسّر البنسلين'],
+  ['2) enzymatische Modifikation',T,'Ja: Antibiotikum wird chemisch verändert (z. B. Aminoglykoside)','أيوه: المضاد بيتعدّل كيميائيًا'],
+  ['3) aktiver Export',T,'Ja: Effluxpumpen pumpen es raus','أيوه: مضخات بتطرده برّه'],
+  ['4) Substitution empfindlicher Enzyme',T,'Ja: Ersatzenzym, das nicht gehemmt wird','أيوه: إنزيم بديل مش بيتأثر'],
+  ['5) Modifikation des Zielortes',T,'Ja: z. B. verändertes PBP bei MRSA','أيوه: زي PBP متغيّر في MRSA']],'Wie wehren sich Bakterien?',
+ [['Zerstören oder verändern das Antibiotikum','بتكسّر المضاد أو تغيّره'],['Pumpen es raus oder lassen es nicht rein','بتطرده أو تمنعه يدخل'],['Verändern oder ersetzen das Ziel (MRSA)','بتغيّر الهدف أو تبدّله (MRSA)']],
+ 'Alle sind richtig','Antwort: alle','الإجابة: الكل',['Spalten · Modifizieren · Export · Ersatz · Ziel ändern'],'البكتيريا عندها 5 حيل',n=3)
+V['bio-protisten']=mk('Biologie · VL 12','HK 15/16 – HK 23/24','r','Protisten','الطلائعيات',
+ 'Welche Aussagen zu den Protisten sind richtig? (Kombination)',
+ [['1) leben oft parasitisch',T,'Ja: z. B. Plasmodium (Malaria), Trypanosomen','أيوه: زي الملاريا'],
+  ['2) meist keine Zellwände',T,'Ja: die meisten sind wandlos','أيوه: أغلبها من غير جدار'],
+  ['3) enthalten nur DNA oder RNA',F_,'Falsch: Das gilt für Viren – Protisten sind Eukaryonten mit beidem','غلط: ده الفيروسات؛ الطلائعيات فيها الاتنين'],
+  ['4) meist ungeschlechtliche Zweiteilung',T,'Ja','أيوه: غالبًا انقسام لاتنين'],
+  ['5) unbeweglich',F_,'Falsch: viele bewegen sich (Geißeln, Zilien, Pseudopodien)','غلط: كتير بيتحركوا بأسواط وأهداب وأقدام كاذبة']],'Protisten in Kürze',
+ [['Einzellige Eukaryonten (mit Zellkern)','وحيدة الخلية بنواة'],['Oft beweglich: Geißeln, Zilien, Pseudopodien','غالبًا بتتحرك'],['Medizinisch: Malaria, Amöbenruhr, Toxoplasmose','طبيًا: الملاريا، الأميبا، التوكسوبلازما']],
+ '1, 2, 4 sind richtig','Antwort: 1, 2, 4','الإجابة: 1 و 2 و 4',['Protist = Eukaryont, oft Parasit, beweglich','„nur DNA oder RNA“ = Virus'],'«DNA أو RNA بس» دي الفيروسات',n=3)

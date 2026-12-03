@@ -704,7 +704,9 @@ const QVID=[{f:'anatomie',n:7,m:'Glanzstreifen (Disci intercalares) ist richtig'
   {f:'bio',n:12,m:'lag-Phase',src:'src/video/alt-bio-wachstum.mp4',poster:'src/video/alt-bio-wachstum.jpg',t:'Wachstumsphasen – Altfrage erklärt',d:'1:03'},
   {f:'bio',n:13,m:'Tonizität einer',src:'src/video/alt-bio-tonizitaet.mp4',poster:'src/video/alt-bio-tonizitaet.jpg',t:'Tonizität – Altfrage erklärt',d:'1:02'},
   {f:'bio',n:12,m:'Prionen sind richtig',src:'src/video/alt-bio-prionen.mp4',poster:'src/video/alt-bio-prionen.jpg',t:'Prionen – Altfrage erklärt',d:'1:02'},
-  {f:'bio',n:12,m:'Endosporen unterscheiden',src:'src/video/alt-bio-endosporen.mp4',poster:'src/video/alt-bio-endosporen.jpg',t:'Endosporen – Altfrage erklärt',d:'1:01'}];
+  {f:'bio',n:12,m:'Endosporen unterscheiden',src:'src/video/alt-bio-endosporen.mp4',poster:'src/video/alt-bio-endosporen.jpg',t:'Endosporen – Altfrage erklärt',d:'1:01'},
+  {f:'bio',n:12,m:'Antibiotika-Resistenz',src:'src/video/alt-bio-resistenz.mp4',poster:'src/video/alt-bio-resistenz.jpg',t:'Antibiotika-Resistenz – Altfrage erklärt',d:'1:01'},
+  {f:'bio',n:12,m:'Protisten',src:'src/video/alt-bio-protisten.mp4',poster:'src/video/alt-bio-protisten.jpg',t:'Protisten – Altfrage erklärt',d:'1:02'}];
 const qVid=q=>QVID.find(v=>(!F||v.f===F.id)&&q&&q.q&&(q.q+' '+(q.o||[]).join(' ')).includes(v.m));
 const qVidBtn=q=>{ const v=qVid(q); return v?`<button class="qvbtn" data-qv="${QVID.indexOf(v)}">🎬 Video-Erklärung <span>شرح بالفيديو</span></button>`:''; };
 function openQVid(i){ const v=QVID[i]; if(!v) return; const w=document.createElement('div'); w.className='qvmod';
@@ -1373,7 +1375,7 @@ function loginView(){
       ${T==='in'?`<p style="margin-top:14px"><button id="fg" style="background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0">Passwort vergessen?</button></p>`:''}
       ${T==='fg'?`<p style="margin-top:14px"><button class="ghost" id="bk" style="min-height:40px">← Zurück zur Anmeldung</button></p>`:''}
     </div>
-    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 2.12. 22:05</p>
+    <p class="foot">Ruhr-Universität Bochum · Vorklinik · Version 3.12. 01:40</p>
   </div></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{lv={t:b.dataset.t,msg:''};loginView()});
   const fg=document.getElementById('fg'); if(fg) fg.onclick=()=>{lv={t:'fg',msg:''};loginView()};
