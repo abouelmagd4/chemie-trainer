@@ -630,5 +630,7 @@ function close(){ stopAll(); DE.on=false; fc=null; ts=null; sp=null; gm=null; an
 function render(){ if(['fc','test','speak','game','anam','write'].includes(view)) return; draw(); }
 function tile(){ css(); const due=dueAll(), st=streak();
   return `<button class="tile de-tile" data-de="1"><span class="no">Neu · Deutsch A1 → C1 · <span style="font-family:Amiri,serif">الألماني</span></span><span class="nm">🇩🇪 Deutsch-Trainer</span><span class="sb">Vokabeln mit Aussprache, Grammatik-Fahrplan, Pläne & Quellen für jede Fertigkeit</span><span class="meta">${S.lvl?'Niveau '+S.lvl+' · ':''}🃏 ${due} fällig${st?' · 🔥 '+st+' Tage':''}${S.test?'':' · Einstufungstest wartet'}${S.days.includes(today())?' · ✓ heute gelernt':' · ⏰ heute noch offen'}</span></button>`; }
-window.DE = {on:false, open, close, render, tile, get:()=>S, merge, add:sheet};
+function addWord(art,w,ar){ const id='my_'+hsh(w.toLowerCase()); const ex=S.my.find(y=>y.id===id); if(ex&&!ex.del) return false;
+  if(ex) Object.assign(ex,{art,w,ar,del:false,t:Date.now()}); else S.my.push({id,art,w,ar,src:'Wissen',t:Date.now()}); buildCards(); save(); return true; }
+window.DE = {on:false, open, close, render, tile, get:()=>S, merge, add:sheet, addWord, css, say, toast};
 })();
