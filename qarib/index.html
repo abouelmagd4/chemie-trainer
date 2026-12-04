@@ -650,7 +650,7 @@ function hadBind(){ const hp=document.getElementById('hp'); if(!hp) return; hp.o
   const h0=document.getElementById('h0'); if(h0) h0.onclick=()=>{hadOff=0;vHome()};
   const hi=document.getElementById('his'); if(hi) hi.onclick=()=>{hIsnad=!hIsnad;vHome()};
   const hr=document.getElementById('hrd'); if(hr) hr.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; hMark(H.n); vib(25); vHome(); const e=document.querySelector('.hrd'); if(e) e.classList.add('pop'); };
-  const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; const HDs=DE&&window.HADITH_DE&&HADITH_DE[H.n]; navigator.share({text:(HDs?HDs.h+'\n\n— Sahih al-Bukhari Nr. '+H.n+(HDs.hid?' (Übersetzung: HadeethEnc.com)':' (sinngemäße Übersetzung)')\n\nQarib 🤍 https://qarib.pages.dev':0)||H.plain+'\n\n📚 '+(H.src||'صحيح البخاري – حديث رقم '+H.n)+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
+  const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; const HDs=DE&&window.HADITH_DE&&HADITH_DE[H.n]; navigator.share({text:(HDs?HDs.h+'\n\n— Sahih al-Bukhari Nr. '+H.n+(HDs.hid?' (Übersetzung: HadeethEnc.com)':' (sinngemäße Übersetzung)')+'\n\nQarib 🤍 https://qarib.pages.dev':0)||H.plain+'\n\n📚 '+(H.src||'صحيح البخاري – حديث رقم '+H.n)+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
 
 
 /* ---------- البروفايل ---------- */
