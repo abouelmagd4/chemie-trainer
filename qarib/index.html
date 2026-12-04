@@ -247,6 +247,7 @@ html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
 .fde{max-width:640px;margin:6px auto 0;padding:0 16px;max-height:30vh;overflow:auto}.fde .htr,.fde .hde{text-align:center}
 html[lang=de] body{font-family:Inter,system-ui,sans-serif}
 .hdde{direction:ltr;text-align:left;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border-inline-start:3px solid rgba(232,199,126,.5);color:#ece6d8}
+.hdde .hdsrc{display:block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none}
 .hdde small{display:block;font-size:11px;opacity:.6;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
 .ayde{display:block;direction:ltr;font-family:Inter,system-ui,sans-serif;font-size:13.5px;line-height:1.5;opacity:.85;margin-top:6px;font-style:italic}
 .ptr{all:unset;cursor:pointer;font-size:12px;font-weight:700;color:var(--gold);border:1px solid rgba(242,181,68,.5);border-radius:999px;padding:3px 8px;margin-inline-end:6px}
@@ -639,7 +640,7 @@ function hadCard(H){
   return `<div class="hdcard"><div class="htop"><span class="lbl">📜 حديث اليوم</span><span class="hcnt">${ar(i+1)} من ${ar(HL.length)}</span></div>
     <div class="hprog"><i style="width:${100*(i+1)/HL.length}%"></i></div>
     <span class="hchip">${HD?HD.t:HL[i].topic}</span>
-    ${H?`<div class="hadith">${hIsnad&&H.full?H.full:H.h}</div>${H.cut?`<button class="hisb" id="his">${hIsnad?'إخفاء السند':'📜 الحديث بالسند كامل'}</button>`:''}${HD?`<div class="hdde"><small>Sinngemäße Übersetzung</small>${esc(HD.h)}</div>`:''}<div class="src">📚 ${H.src?esc(H.src):'صحيح البخاري – حديث رقم <span class="num">'+ar(H.n)+'</span>'}</div>
+    ${H?`<div class="hadith">${hIsnad&&H.full?H.full:H.h}</div>${H.cut?`<button class="hisb" id="his">${hIsnad?'إخفاء السند':'📜 الحديث بالسند كامل'}</button>`:''}${HD?`<div class="hdde"><small>${HD.hid?'Übersetzung: HadeethEnc.com':'Sinngemäße Übersetzung (eigene, nicht offiziell)'}</small>${esc(HD.h)}${HD.hid?`<a class="hdsrc" href="https://hadeethenc.com/de/browse/hadith/${HD.hid}" target="_blank" rel="noopener">Quelle und Erklärung ↗</a>`:''}</div>`:''}<div class="src">📚 ${H.src?esc(H.src):'صحيح البخاري – حديث رقم <span class="num">'+ar(H.n)+'</span>'}</div>
     ${sec('',H.ct,HD?HD.c:H.ctx,false)}${sec('','💡 نستفيد إيه؟',HD?HD.l:H.learn,false)}${sec('hdo','✅ طبّقها النهارده',HD?HD.a:H.apply,true)}
     ${hRead(H.n)?`<div class="hrd">✨ قريته، جزاك الله خيرًا<small>قريت ${ar(HRD.n.length)} من ${ar(HL.length)} حديث</small></div>`:`<button class="hrbtn" id="hrd">✓ قريت الحديث</button>`}
     <div class="hnav"><button class="ghost" id="hp">→ اللي قبله</button>${navigator.share?'<button class="ghost" id="hs">↗ شارك</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>
@@ -649,7 +650,7 @@ function hadBind(){ const hp=document.getElementById('hp'); if(!hp) return; hp.o
   const h0=document.getElementById('h0'); if(h0) h0.onclick=()=>{hadOff=0;vHome()};
   const hi=document.getElementById('his'); if(hi) hi.onclick=()=>{hIsnad=!hIsnad;vHome()};
   const hr=document.getElementById('hrd'); if(hr) hr.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; hMark(H.n); vib(25); vHome(); const e=document.querySelector('.hrd'); if(e) e.classList.add('pop'); };
-  const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; const HDs=DE&&window.HADITH_DE&&HADITH_DE[H.n]; navigator.share({text:(HDs?HDs.h+'\n\n— Sahih al-Bukhari Nr. '+H.n+' (sinngemäße Übersetzung)\n\nQarib 🤍 https://qarib.pages.dev':0)||H.plain+'\n\n📚 '+(H.src||'صحيح البخاري – حديث رقم '+H.n)+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
+  const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; const HDs=DE&&window.HADITH_DE&&HADITH_DE[H.n]; navigator.share({text:(HDs?HDs.h+'\n\n— Sahih al-Bukhari Nr. '+H.n+(HDs.hid?' (Übersetzung: HadeethEnc.com)':' (sinngemäße Übersetzung)')\n\nQarib 🤍 https://qarib.pages.dev':0)||H.plain+'\n\n📚 '+(H.src||'صحيح البخاري – حديث رقم '+H.n)+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
 
 
 /* ---------- البروفايل ---------- */
@@ -1559,7 +1560,7 @@ function syView(mode){ (function(e){return e&&e.remove.apply(e,[].slice.call(arg
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='04.12 – 18:00';
+const VER='04.12 – 18:30';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
