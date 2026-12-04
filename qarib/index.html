@@ -242,6 +242,18 @@ html.dk .hdcard .lbl{color:#f2b544}html.dk .hdcard .src{color:#f7d58f}
 .sban.orn{width:min(100%,calc(var(--lh,2em)*7.6));height:auto;aspect-ratio:9.3/1;container-type:inline-size}.sban.orn span{font-size:4.4cqw}
 .sban .snl{display:flex;flex-direction:row;direction:rtl;gap:.04em;align-items:center;font-family:qsname!important;font-size:9.5cqw!important;color:#fbf7ec;line-height:1;font-feature-settings:"liga" 1,"calt" 1}
 .sban .snl i{font-style:normal}.sban .snl .snw{font-family:'Amiri Quran',Amiri,serif;font-size:.62em;margin-left:.15em}
+.htr,.hde{display:block;direction:ltr;text-align:left;font-family:Inter,system-ui,sans-serif;line-height:1.55;margin-top:8px}
+.htr{font-size:14px;font-style:italic;color:var(--gold)}.hde{font-size:14.5px;opacity:.9}
+.fde{max-width:640px;margin:6px auto 0;padding:0 16px;max-height:30vh;overflow:auto}.fde .htr,.fde .hde{text-align:center}
+html[lang=de] body{font-family:Inter,system-ui,sans-serif}
+.hdde{direction:ltr;text-align:left;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border-inline-start:3px solid rgba(232,199,126,.5);color:#ece6d8}
+.hdde small{display:block;font-size:11px;opacity:.6;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.ayde{display:block;direction:ltr;font-family:Inter,system-ui,sans-serif;font-size:13.5px;line-height:1.5;opacity:.85;margin-top:6px;font-style:italic}
+.ptr{all:unset;cursor:pointer;font-size:12px;font-weight:700;color:var(--gold);border:1px solid rgba(242,181,68,.5);border-radius:999px;padding:3px 8px;margin-inline-end:6px}
+.qdev .qdel{max-width:640px;margin:0 auto;padding:6px 18px 40px;font-family:Inter,system-ui,sans-serif;line-height:1.65;text-align:left;direction:ltr}
+.qdev .qdel p{margin:0 0 10px}.qdev .qdel b{color:var(--gold);font-weight:700;margin-right:4px}.qdev .qdel h3{color:var(--gold);font-size:17px;margin:14px 0 8px}
+html[lang=de] :is(.hadith,.ht,.fct,.ay,.hzay,.sban,.nightq,.qb,.mtxt){direction:rtl;unicode-bidi:isolate}
+html[lang=de] :is(.ht,.fct,.hadith){text-align:right}
 /* ===== Adhkar cards (calm) ===== */
 .hcard{border-radius:20px;border:1px solid var(--line);box-shadow:inset -4px 0 0 #f2b544}
 .hc{background:linear-gradient(180deg,#f7c766,#f2b544)!important;color:#1b2a6b!important;box-shadow:0 0 0 4px rgba(242,181,68,.18),0 6px 14px -6px rgba(242,181,68,.9)}
@@ -375,6 +387,9 @@ html.dk .hf{color:#f7d58f!important}
   <button data-t="masjid"><i>🕌</i>المسجد</button>
 </nav>
 <script src="hisn.js"></script>
+<script src="i18n-de.js"></script>
+<script src="hisn-de.js"></script>
+<script src="hadith-de.js"></script>
 <script>
 'use strict';
 const app=document.getElementById('app');
@@ -384,7 +399,30 @@ const QPAR=['https://medizin-trainer.pages.dev','https://chemie-1semester-abouel
 function qparPost(m){ try{ if(window.parent===window) return; QPAR.forEach(o=>{ try{ window.parent.postMessage(m,o); }catch(e){} }); }catch(e){} }
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); const today=()=>dk(new Date());
 const aDate=()=>{ const d=new Date(); try{ if(d.getHours()+d.getMinutes()/60<times(d).fajr) d.setDate(d.getDate()-1); }catch(e){} return d; }; const aday=()=>dk(aDate());
-const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const LANG=(function(){ try{ const v=localStorage.getItem('ad_lang'); return v?JSON.parse(v):'ar'; }catch(e){ return 'ar'; } })(), DE=LANG==='de';
+const ar=n=>DE?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+/* ---------- Deutsch: Oberfläche wird beim Anzeigen übersetzt; arabische Texte (Koran, Adhkar, Hadith) bleiben ---------- */
+const I18N_SKIP='.ht,.ay,.fct,.ql,.mtxt,.hadith,.hzay,.sban,.keepar,.qe,.qw';
+const I18N_MISS=new Set();
+let I18N_D=null;
+function trDE(t){ const I=window.I18N_DE||{}; const D=I18N_D||(I18N_D=Object.assign({},I.sur||{},I.dict||{})), P=I.pats||[]; t=t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const one=x=>{ if(D[x]!=null) return D[x]; const nums=[]; const k=x.replace(/\d+/g,m=>{ nums.push(m); return '#'; }); if(nums.length&&D[k]!=null){ let i=0; return D[k].replace(/#/g,()=>nums[i++]); }
+    for(const [re,rep] of P){ const R=new RegExp(re); if(R.test(x)){ const out=x.replace(R,rep); return out.replace(/[\u0600-\u06FF][\u0600-\u06FF ]*[\u0600-\u06FF]|[\u0600-\u06FF]/g,w=>D[w]!=null?D[w]:w); } } return null; };
+  let r=one(t); if(r!=null) return r;
+  const m=t.match(/^([^؀-ۿ]*?)([؀-ۿ][\s\S]*[؀-ۿ]|[؀-ۿ])([^؀-ۿ]*)$/);
+  if(m&&(m[1]||m[3])){ r=one(m[2].trim()); if(r!=null) return m[1]+r+m[3]; }
+  return null; }
+function i18nNode(n){ if(!DE) return; const v=n.nodeValue; if(!v||!/[؀-ۿ]/.test(v)) return; const pe=n.parentElement; if(!pe||pe.closest(I18N_SKIP)||pe.closest('script,style')) return;
+  const t=v.trim(), r=trDE(t); if(r!=null){ n.nodeValue=v.replace(t,r); } else I18N_MISS.add(t); }
+function i18nEl(root){ if(!DE||!root) return; if(root.nodeType===3) return i18nNode(root); if(root.nodeType!==1) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; const L=[]; while(n=w.nextNode()) L.push(n); L.forEach(i18nNode);
+  const els=root.querySelectorAll?[root,...root.querySelectorAll('[placeholder],[aria-label],[title]')]:[];
+  els.forEach(e=>{ if(!e.getAttribute) return; ['placeholder','aria-label','title'].forEach(a=>{ const v=e.getAttribute(a); if(v&&/[؀-ۿ]/.test(v)){ const r=trDE(v.trim()); if(r!=null) e.setAttribute(a,r); } }); }); }
+if(DE){ document.documentElement.lang='de'; document.documentElement.dir='ltr'; document.title='Qarib – Adhkar, Koran und Gebetszeiten';
+  const _al=window.alert.bind(window), _cf=window.confirm.bind(window); window.alert=m=>_al(trDE(String(m))||m); window.confirm=m=>_cf(trDE(String(m))||m);
+  document.addEventListener('DOMContentLoaded',()=>{ i18nEl(document.body); new MutationObserver(ms=>{ ms.forEach(m=>{ if(m.type==='characterData') i18nNode(m.target); else { m.addedNodes.forEach(i18nEl); if(m.type==='attributes') i18nEl(m.target); } }); }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']}); }); }
+function hDE(x,p){ const D=DE&&window.HISN_DE&&HISN_DE[x.n]; if(!D) return ''; const e=p==='e'&&D.trE; return `<span class="htr">${esc(e?D.trE:D.tr).replace(/\n/g,'<br>')}</span><span class="hde">${esc(e?D.deE:D.de).replace(/\n/g,'<br>')}</span>`; }
+function setLang(l){ LS.set('lang',l); location.reload(); }
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- Gebetszeiten ---------- */
@@ -597,12 +635,12 @@ const HDART=`<svg class="hdart" viewBox="0 0 100 150" aria-hidden="true"><defs><
   <path d="M42 112h16l-3 7h-10z" fill="#f2b544"/><circle cx="50" cy="124" r="3" fill="#f2b544"/></g></svg>`;
 function hadCard(H){
   const sec=(c,t,x,o)=>`<details class="hsec ${c}"${o?' open':''}><summary>${t}</summary><p>${esc(x)}</p></details>`;
-  const i=hadNo();
+  const i=hadNo(), HD=DE&&window.HADITH_DE&&HADITH_DE[HL[i].n];
   return `<div class="hdcard"><div class="htop"><span class="lbl">📜 حديث اليوم</span><span class="hcnt">${ar(i+1)} من ${ar(HL.length)}</span></div>
     <div class="hprog"><i style="width:${100*(i+1)/HL.length}%"></i></div>
-    <span class="hchip">${HL[i].topic}</span>
-    ${H?`<div class="hadith">${hIsnad&&H.full?H.full:H.h}</div>${H.cut?`<button class="hisb" id="his">${hIsnad?'إخفاء السند':'📜 الحديث بالسند كامل'}</button>`:''}<div class="src">📚 ${H.src?esc(H.src):'صحيح البخاري – حديث رقم <span class="num">'+ar(H.n)+'</span>'}</div>
-    ${sec('',H.ct,H.ctx,false)}${sec('','💡 نستفيد إيه؟',H.learn,false)}${sec('hdo','✅ طبّقها النهارده',H.apply,true)}
+    <span class="hchip">${HD?HD.t:HL[i].topic}</span>
+    ${H?`<div class="hadith">${hIsnad&&H.full?H.full:H.h}</div>${H.cut?`<button class="hisb" id="his">${hIsnad?'إخفاء السند':'📜 الحديث بالسند كامل'}</button>`:''}${HD?`<div class="hdde"><small>Sinngemäße Übersetzung</small>${esc(HD.h)}</div>`:''}<div class="src">📚 ${H.src?esc(H.src):'صحيح البخاري – حديث رقم <span class="num">'+ar(H.n)+'</span>'}</div>
+    ${sec('',H.ct,HD?HD.c:H.ctx,false)}${sec('','💡 نستفيد إيه؟',HD?HD.l:H.learn,false)}${sec('hdo','✅ طبّقها النهارده',HD?HD.a:H.apply,true)}
     ${hRead(H.n)?`<div class="hrd">✨ قريته، جزاك الله خيرًا<small>قريت ${ar(HRD.n.length)} من ${ar(HL.length)} حديث</small></div>`:`<button class="hrbtn" id="hrd">✓ قريت الحديث</button>`}
     <div class="hnav"><button class="ghost" id="hp">→ اللي قبله</button>${navigator.share?'<button class="ghost" id="hs">↗ شارك</button>':''}<button class="ghost" id="hn">اللي بعده ←</button></div>
     ${hadOff?'<p style="text-align:center;margin:8px 0 0"><button class="ghost" id="h0">حديث النهارده</button></p>':''}`
@@ -611,7 +649,7 @@ function hadBind(){ const hp=document.getElementById('hp'); if(!hp) return; hp.o
   const h0=document.getElementById('h0'); if(h0) h0.onclick=()=>{hadOff=0;vHome()};
   const hi=document.getElementById('his'); if(hi) hi.onclick=()=>{hIsnad=!hIsnad;vHome()};
   const hr=document.getElementById('hrd'); if(hr) hr.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; hMark(H.n); vib(25); vHome(); const e=document.querySelector('.hrd'); if(e) e.classList.add('pop'); };
-  const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; navigator.share({text:H.plain+'\n\n📚 '+(H.src||'صحيح البخاري – حديث رقم '+H.n)+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
+  const hs=document.getElementById('hs'); if(hs) hs.onclick=()=>{ const H=HAD_CUR; if(!H||H.err) return; const HDs=DE&&window.HADITH_DE&&HADITH_DE[H.n]; navigator.share({text:(HDs?HDs.h+'\n\n— Sahih al-Bukhari Nr. '+H.n+' (sinngemäße Übersetzung)\n\nQarib 🤍 https://qarib.pages.dev':0)||H.plain+'\n\n📚 '+(H.src||'صحيح البخاري – حديث رقم '+H.n)+'\n\nمن تطبيق «قريب» 🤍 https://qarib.pages.dev'}).catch(()=>{}); }; }
 
 
 /* ---------- البروفايل ---------- */
@@ -641,6 +679,7 @@ function pfView(){ document.querySelectorAll('.fam').forEach(x=>x.remove()); con
       <div class="pfsec"><div class="pflbl">📖 القرآن</div>${hz}
         ${q&&q.p?`<button class="pfrowb" id="pfq"><span>كمّل قراءة: سورة ${esc(q.name||'')}</span><em>صفحة ${ar(q.p)} ›</em></button>`:''}
         ${bm?`<button class="pfrowb" id="pfbm"><span>🔖 العلامة</span><em>صفحة ${ar(bm.p||bm)} ›</em></button>`:''}</div>
+      <div class="pfsec"><div class="pflbl">🌐 اللغة / Sprache</div><div class="chips keepar"><button aria-pressed="${!DE}" onclick="setLang('ar')">عربي</button><button aria-pressed="${DE}" onclick="setLang('de')">Deutsch</button></div></div>
       <div class="pfbtns">${famShow()?'<button class="ghost" id="pffam">🤝 الجروبات</button>':''}<button class="ghost" id="pfsy">👤 ${SY&&SY.u?'الحساب':'اعمل حساب أو ادخل'}</button></div>
     </div>`;
     const $=id=>w.querySelector('#'+id), go=fn=>()=>{ w.remove(); fn(); };
@@ -670,7 +709,7 @@ const AYAT={
 const AYI={};
 function ayDay(){ const d=new Date(); return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5); }
 function ayIdx(k){ const L=AYAT[k].length, d=ayDay(); if(!AYI[k]||AYI[k].d!==d) AYI[k]={d,i:d%L}; return AYI[k].i; }
-function ayHTML(k,cls){ const [t,r]=AYAT[k][ayIdx(k)]; return `<p class="ay ayr${cls?' '+cls:''}" data-k="${k}" onclick="ayNext(this)" role="button" aria-label="آية تانية">﴿ ${t} ﴾<small>${r}</small></p>`; }
+function ayHTML(k,cls){ const [t,r]=AYAT[k][ayIdx(k)]; return `<p class="ay ayr${cls?' '+cls:''}" data-k="${k}" onclick="ayNext(this)" role="button" aria-label="آية تانية">﴿ ${t} ﴾<small>${r}</small>${DE&&I18N_DE.ayde[r]?`<span class="ayde">${esc(I18N_DE.ayde[r])}</span>`:''}</p>`; }
 function ayNext(el){ const k=el.dataset.k; ayIdx(k); AYI[k].i=(AYI[k].i+1)%AYAT[k].length; el.style.opacity=0; setTimeout(()=>{ const n=document.createElement('div'); n.innerHTML=ayHTML(k); const ne=n.firstChild; ne.style.opacity=0; el.replaceWith(ne); requestAnimationFrame(()=>ne.style.opacity=1); },180); }
 function myName(){ const n=LS.get('myname',''); if(n) return n; const f=(typeof FAMS!=='undefined'&&FAMS.find(x=>x&&x.n)); return f?f.n:''; }
 const firstName=()=>myName().trim().split(/\s+/)[0]||'';
@@ -714,7 +753,7 @@ function vAdhkar(){
   app.innerHTML=`<header class="top"><h1>${p==='m'?'أذكار الصباح':'أذكار المساء'}</h1>${ayHTML('adhkar')}<div>${flame()}</div>
     <div class="seg"><button data-p="m" aria-pressed="${p==='m'}">☀️ الصباح</button><button data-p="e" aria-pressed="${p==='e'}">🌙 المساء</button></div>
     <div class="bar"><i style="width:${100*d/L.length}%"></i></div><p style="margin:0;font-weight:700">${ar(d)} من ${ar(L.length)}</p></header>
-  <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span><span class="hs">${x.c===100?`<span class="hedit" data-e="${x.n}">×${tgt(x)} ✎ غيّر العدد</span> · `:x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(x.f)}</span>`:''}${hLeft(p,x)>1?`<span class="hfoc"><span class="hfb" data-fm="v">🎙️ عدّ بصوتي</span><span class="hfb" data-fm="t">👆 اضغط في أي مكان</span></span>`:''}</button>`).join('')
+  <div class="wrap">${left.length?left.map(x=>`<button class="hcard" data-n="${x.n}"><span class="hc">${hLeft(p,x)}</span><span class="ht">${esc(txt(x)).replace(/\n/g,'<br>')}</span>${hDE(x,p)}<span class="hs">${x.c===100?`<span class="hedit" data-e="${x.n}">×${tgt(x)} ✎ غيّر العدد</span> · `:x.c>1?'×'+x.c+' · ':''}${esc(x.s)}</span>${x.f?`<span class="hf">${esc(DE&&window.HISN_DE&&HISN_DE[x.n]?HISN_DE[x.n].fde:x.f)}</span>`:''}${hLeft(p,x)>1?`<span class="hfoc"><span class="hfb" data-fm="v">🎙️ عدّ بصوتي</span><span class="hfb" data-fm="t">👆 اضغط في أي مكان</span></span>`:''}</button>`).join('')
     :`<div class="done">${celebrate?`<div class="fbig">🔥</div><b>${ar(streak())} ${streak()===1?'يوم':'أيام'} ورا بعض!</b><span>خلصت أذكار الصباح والمساء النهارده. كمّل بكرة علشان الشعلة تفضل منورة</span>`:`<b>تقبّل الله منك ✓</b><span>خلصت ${p==='m'?'أذكار الصباح':'أذكار المساء'}${hFull()?'':' – فاضل '+(p==='m'?'أذكار المساء':'أذكار الصباح')+' علشان الشعلة 🔥'}</span>`}</div>`}
     </div>${(UNDO[p]||[]).length?`<button class="undob" id="undo">↩ رجّع «${esc(undoName(p))}»</button>`:''}`;
   celebrate=false;
@@ -750,7 +789,7 @@ let FOC=null;
 function focusOpen(p,x,mode){ if(!x) return; focusClose(true);
   const txt=p==='e'&&x.te?x.te:x.t;
   const w=document.createElement('div'); w.className='foc'; w.innerHTML=`<div class="foch"><button id="fcx" aria-label="قفل">✕</button><span id="fmode">${mode==='v'?'🎙️ بيعدّ بصوتك':'👆 اضغط في أي مكان'}</span><span class="fcr"><button id="fun" aria-label="رجّع واحدة">↺</button><button id="fsw" aria-label="غيّر الطريقة">${mode==='v'?'👆':'🎙️'}</button></span></div>
-    <div class="fct">${esc(txt).replace(/\n/g,'<br>')}</div><div class="fcn" id="fcn">${hLeft(p,x)}</div><div class="fcs" id="fcs">${mode==='v'?'بجهّز الميكروفون…':'كل ضغطة = مرة'}</div>
+    <div class="fct">${esc(txt).replace(/\n/g,'<br>')}</div>${DE?`<div class="fde">${hDE(x,p)}</div>`:''}<div class="fcn" id="fcn">${hLeft(p,x)}</div><div class="fcs" id="fcs">${mode==='v'?'بجهّز الميكروفون…':'كل ضغطة = مرة'}</div>
     <div class="fch">↺ فوق = رجّع واحدة لو عدّ غلط</div>`;
   document.body.appendChild(w); document.body.style.overflow='hidden';
   FOC={p,x,mode,w,rec:null,on:true,base:0,lock:null};
@@ -925,7 +964,7 @@ const HZAY=[
 ['«اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ»','حديث · صحيح مسلم ٨٠٤',1],
 ['«تَعَاهَدُوا هَذَا الْقُرْآنَ، فَوَالَّذِي نَفْسُ مُحَمَّدٍ بِيَدِهِ لَهُوَ أَشَدُّ تَفَلُّتًا مِنَ الْإِبِلِ فِي عُقُلِهَا»','حديث · متفق عليه (البخاري ٥٠٣٣، مسلم ٧٩١)',1]];
 let hzAi=Math.floor(Date.now()/864e5)%HZAY.length;
-function hzAyH(){ const [t,src,hd]=HZAY[hzAi]; return `<button class="hzayb" id="hzat" aria-label="اللي بعدها"><p class="hzay ${hd?'hd':''}">${hd?esc(t):'﴿ '+esc(t)+' ﴾'}</p><span class="hzsrc">${esc(src)}</span><span class="hzdots">${HZAY.map((_,i)=>`<i class="${i===hzAi?'on':''}"></i>`).join('')}</span><span class="hzhint">دوس علشان تشوف اللي بعدها</span></button>`; }
+function hzAyH(){ const [t,src,hd]=HZAY[hzAi]; return `<button class="hzayb" id="hzat" aria-label="اللي بعدها"><p class="hzay ${hd?'hd':''}">${hd?esc(t):'﴿ '+esc(t)+' ﴾'}</p><span class="hzsrc">${esc(src)}</span>${DE?(()=>{ const g=I18N_DE.ayde[/وَلِيَتَذَكَّرَ/.test(t)?src+' full':src]; return g?`<span class="ayde">${esc(g)}</span>`:''; })():''}<span class="hzdots">${HZAY.map((_,i)=>`<i class="${i===hzAi?'on':''}"></i>`).join('')}</span><span class="hzhint">دوس علشان تشوف اللي بعدها</span></button>`; }
 function hzView(){ try{loadSurahs()}catch(e){} document.querySelectorAll('.fam').forEach(x=>x.remove());
   let h=hzGet(), isNew=!h; if(!h) h=HZdef();
   const w=document.createElement('div'); w.className='fam hzv'; document.body.appendChild(w);
@@ -1074,7 +1113,7 @@ function fitBox(box,txt,n){ if(!box||!txt) return;
 const pageHead=(n,P)=>{ const s=P&&P.w[0]?P.w[0].s:null; return {name:surName(s)||'',juz:P&&P.juz}; };
 function pageInner(n,P,err){
   const h=pageHead(n,P), bm=LS.get('qbm',null), isBm=bm&&bm.p===n;
-  return `<div class="pin ${n%2?'odd':'even'}"><div class="phd"><button class="pmn" data-idx="1"><span class="chev">‹</span> ${esc(h.name)}</button><button class="pgr" data-idx="1" aria-label="الفهرس"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button><span class="pjz">${h.juz?'الجزء '+ar(h.juz):''}<button class="pbm" data-bm="${n}" aria-label="علامة"><svg width="18" height="24" viewBox="0 0 22 28"><path d="M2 2h18v24l-9-7-9 7z" fill="${isBm?'currentColor':'none'}" stroke="currentColor" stroke-width="2"/></svg></button></span></div>
+  return `<div class="pin ${n%2?'odd':'even'}"><div class="phd"><button class="pmn" data-idx="1"><span class="chev">‹</span> ${esc(h.name)}</button>${DE?`<button class="ptr" data-tr="${n}" aria-label="Übersetzung">🌐 DE</button>`:''}<button class="pgr" data-idx="1" aria-label="الفهرس"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button><span class="pjz">${h.juz?'الجزء '+ar(h.juz):''}<button class="pbm" data-bm="${n}" aria-label="علامة"><svg width="18" height="24" viewBox="0 0 22 28"><path d="M2 2h18v24l-9-7-9 7z" fill="${isBm?'currentColor':'none'}" stroke="currentColor" stroke-width="2"/></svg></button></span></div>
     <div class="mbox"><div class="mtxt" style="font-family:'qp${n}'">${err?'<p class="merr">محتاج إنترنت علشان الصفحة تتحمّل</p>':P?pageHTML(n,P):'<p class="merr">…</p>'}</div></div>
     <div class="pft"><span class="mpn">${ar(n)}</span></div></div>`;
 }
@@ -1084,6 +1123,18 @@ async function fillPage(el,n){ if(!el||el.dataset.filled==='1'||el.dataset.busy=
   requestAnimationFrame(()=>fitBox(el.querySelector('.mbox'),el.querySelector('.mtxt'),n));
   setTimeout(()=>fitBox(el.querySelector('.mbox'),el.querySelector('.mtxt'),n),400);
 }
+
+/* ---------- Koran: deutsche Bedeutung der Seite (Bubenheim/Elyas) ---------- */
+let QDE=null;
+async function qdeLoad(){ if(QDE) return QDE; QDE=await (await fetch('de/quran-de.json')).json(); return QDE; }
+async function qdeShow(n){ document.querySelectorAll('.fam').forEach(x=>x.remove()); const w=document.createElement('div'); w.className='fam qdev';
+  w.innerHTML=`<div class="famh"><button id="qdx" aria-label="Schließen">✕</button><b>Seite ${n} – Bedeutung auf Deutsch</b><span></span></div><div class="qdel"><p class="muted">Lädt …</p></div>`;
+  document.body.appendChild(w); w.querySelector('#qdx').onclick=()=>w.remove();
+  try{ const [Q,P]=await Promise.all([qdeLoad(),fetchPage(n)]); const seen=[]; P.w.forEach(x=>{ const k=x.s+':'+x.a; if(!seen.includes(k)) seen.push(k); });
+    const I=window.I18N_DE||{}; let last=0;
+    w.querySelector('.qdel').innerHTML=seen.map(k=>{ const [s,a]=k.split(':').map(Number); const head=s!==last?`<h3>${esc((I.sur||{})[surName(s)]||('Sure '+s))}</h3>`:''; last=s; return head+`<p><b>${s}:${a}</b> ${esc((Q[s-1]||[])[a-1]||'')}</p>`; }).join('')+'<p class="muted" style="font-size:12px;margin-top:18px">Übersetzung der Bedeutungen: Frank Bubenheim und Nadeem Elyas (König-Fahd-Komplex). Eine Übersetzung ersetzt nicht den arabischen Koran.</p>';
+  }catch(e){ w.querySelector('.qdel').innerHTML='<p class="muted">Zum Laden wird Internet benötigt.</p>'; } }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.ptr'); if(b){ e.stopPropagation(); e.preventDefault(); qdeShow(+b.dataset.tr); } },true);
 /* ---------- Eigenes Umblättern: Blatt dreht sich um den Buchrücken und folgt dem Finger ---------- */
 async function prep(n){ if(n<1||n>604) return null; try{ const [P]=await Promise.all([fetchPage(n),fontFor(n)]); return P; }catch(e){ return null; } }
 function leafHTML(n){ return `<div class="face">${pageInner(n,pageCache[n]||null,!pageCache[n])}</div>`; }
@@ -1508,7 +1559,7 @@ function syView(mode){ (function(e){return e&&e.remove.apply(e,[].slice.call(arg
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='02.12 – 11:05';
+const VER='04.12 – 18:00';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
