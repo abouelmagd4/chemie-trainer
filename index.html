@@ -98,6 +98,10 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 .tdi.on .tt{text-decoration:line-through;color:var(--mute)}
 .tdi small{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
 .tdi .tt{display:flex;flex-direction:column;gap:2px}
+.tdi .tn{font-weight:600}
+.tdi .tps{display:flex;flex-direction:column;gap:1px;margin-top:3px;font-size:13px;color:var(--mute);text-decoration:none}
+.tdi .tps i{font-style:normal;color:var(--flame);font-weight:600}
+.tdi.on .tps,.tdi.on .tps i{color:var(--mute)}
 .tdi .ta{font-size:12.5px;color:var(--flame);font-weight:600;text-decoration:none}
 .tdi.on .ta{color:var(--mute)}
 .tdi.tdtop{border-color:color-mix(in srgb,var(--flame) 55%,var(--line))}
@@ -546,7 +550,7 @@ function tdSection(){
   const L=tdList(F.id); if(!L.length) return '';
   const st=tdStat(F.id), C=2*Math.PI*42, off=C*(1-st.p/100), rk=tdRanks(L), hasAlt=L.some(x=>x.n), srt=hasAlt&&tdSort==='alt';
   const item=x=>{ const v=(tdD[F.id]||{})[hsh(x.t)]||0, on=v>0, r=rk[x.t];
-    return `<button class="tdi ${on?'on':''} ${r&&r<=5?'tdtop':''}" data-td="${esc(x.t)}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="tt"><span>${esc(x.t)}</span>${tdBadge(x,rk)}</span>${on?`<small>${new Date(v).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</small>`:''}</button>`; };
+    return `<button class="tdi ${on?'on':''} ${r&&r<=5?'tdtop':''}" data-td="${esc(x.t)}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="tt"><span class="tn">${esc(x.t)}</span>${tdBadge(x,rk)}${(x.p&&x.p.length>1)||(x.p&&x.p[0]&&x.p[0].t!==x.t)?`<span class="tps">${x.p.map(y=>`<span>• ${esc(y.t)}${y.n?` <i>★ ${y.n}</i>`:''}</span>`).join('')}</span>`:''}</span>${on?`<small>${new Date(v).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</small>`:''}</button>`; };
   let rows='';
   if(srt){ L.slice().sort((a,b)=>(b.n||0)-(a.n||0)).forEach(x=>rows+=item(x)); }
   else { let g=null; L.forEach(x=>{
@@ -554,7 +558,7 @@ function tdSection(){
     rows+=item(x); }); }
   return `<section class="band" style="padding-bottom:0"><div class="wrap panel td">
     <div class="tdhead"><div class="tdring" aria-label="${st.p} Prozent geschafft"><svg viewBox="0 0 104 104"><circle class="rb" cx="52" cy="52" r="42"/><circle class="rf" cx="52" cy="52" r="42" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${st.p} %</b></div>
-      <div class="tdtx"><h2>✅ Mein Lernstand</h2><p><b>${st.n}</b> von ${st.all} Themen geschafft${st.all-st.n?` · noch ${st.all-st.n}`:' · alles erledigt! 🎉'}</p>
+      <div class="tdtx"><h2>✅ Mein Lernstand</h2><p><b>${st.n}</b> von ${st.all} Vorlesungen geschafft${st.all-st.n?` · noch ${st.all-st.n}`:' · alles erledigt! 🎉'}</p>
       <button class="ghost tdtog" id="tdtog">${tdOpen?'Liste ausblenden ▲':'Themen anzeigen ▼'}</button></div></div>
     ${tdOpen?`${hasAlt?`<p class="tdleg">★ = wie oft das Thema in ${esc((window.THEMEN_ALT||{})[F.id]||'Altklausuren')} gefragt wurde. ★★★ = Top 5, ★★ = Platz 6–12.</p><div class="tdsort"><button data-ts="plan" aria-pressed="${!srt}">Nach Vorlesung</button><button data-ts="alt" aria-pressed="${srt}">★ Nach Wichtigkeit</button></div>`:''}<div class="tdl">${rows}</div>`:''}
   </div></section>`;
