@@ -102,6 +102,9 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 .tdi .tps{display:flex;flex-direction:column;gap:1px;margin-top:3px;font-size:13px;color:var(--mute);text-decoration:none}
 .tdi .tps i{font-style:normal;color:var(--flame);font-weight:600}
 .tdi.on .tps,.tdi.on .tps i{color:var(--mute)}
+.tdgos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tdgo{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;text-decoration:none}
+.tdgo.off{background:var(--line);color:var(--mute);font-weight:600}
 .tdi .ta{font-size:12.5px;color:var(--flame);font-weight:600;text-decoration:none}
 .tdi.on .ta{color:var(--mute)}
 .tdi.tdtop{border-color:color-mix(in srgb,var(--flame) 55%,var(--line))}
@@ -542,6 +545,10 @@ const tdList=fid=>(window.THEMEN||{})[fid]||[];
 const tdOn=(fid,t)=>((tdD[fid]||{})[hsh(t)]||0)>0;
 const tdStat=fid=>{const L=tdList(fid), n=L.filter(x=>tdOn(fid,x.t)).length; return {n,all:L.length,p:L.length?Math.round(n*100/L.length):0};};
 let tdOpen=true; try{tdOpen=localStorage.getItem('tdOpen')!=='0'}catch(e){}
+function tdGo(x){ if(!x.s||!x.s.length) return '';
+  return `<span class="tdgos">${x.s.map(n=>{ const st=S.find(z=>z.n===n); if(!st) return ''; const k='s'+n, q=pool(k).length, pdf=F.pdf&&F.pdf(n);
+    if(!q&&!pdf) return `<span class="tdgo off">⏳ ${esc(st.name)} · kommt bald</span>`;
+    return `<span class="tdgo" role="button" tabindex="0" data-go="${k}">📖 ${x.s.length>1?esc(st.name)+' · ':''}${pdf?'Skript':''}${pdf&&q?' + ':''}${q?q+' Fragen':''} →</span>`; }).join('')}</span>`; }
 let tdSort='plan'; try{tdSort=localStorage.getItem('tdSort')||'plan'}catch(e){}
 function tdRanks(L){ const ns=[...new Set(L.filter(x=>x.n).map(x=>x.n))].sort((a,b)=>b-a); const r={}; L.forEach(x=>{ if(x.n) r[x.t]=1+L.filter(y=>y.n>x.n).length; }); return r; }
 function tdBadge(x,rk){ if(!x.n) return ''; const r=rk[x.t], med=r===1?'🥇 ':r===2?'🥈 ':r===3?'🥉 ':'', st=r<=5?'★★★':r<=12?'★★':'★';
@@ -550,7 +557,7 @@ function tdSection(){
   const L=tdList(F.id); if(!L.length) return '';
   const st=tdStat(F.id), C=2*Math.PI*42, off=C*(1-st.p/100), rk=tdRanks(L), hasAlt=L.some(x=>x.n), srt=hasAlt&&tdSort==='alt';
   const item=x=>{ const v=(tdD[F.id]||{})[hsh(x.t)]||0, on=v>0, r=rk[x.t];
-    return `<button class="tdi ${on?'on':''} ${r&&r<=5?'tdtop':''}" data-td="${esc(x.t)}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="tt"><span class="tn">${esc(x.t)}</span>${tdBadge(x,rk)}${(x.p&&x.p.length>1)||(x.p&&x.p[0]&&x.p[0].t!==x.t)?`<span class="tps">${x.p.map(y=>`<span>• ${esc(y.t)}${y.n?` <i>★ ${y.n}</i>`:''}</span>`).join('')}</span>`:''}</span>${on?`<small>${new Date(v).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</small>`:''}</button>`; };
+    return `<button class="tdi ${on?'on':''} ${r&&r<=5?'tdtop':''}" data-td="${esc(x.t)}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="tt"><span class="tn">${esc(x.t)}</span>${tdBadge(x,rk)}${tdGo(x)}${(x.p&&x.p.length>1)||(x.p&&x.p[0]&&x.p[0].t!==x.t)?`<span class="tps">${x.p.map(y=>`<span>• ${esc(y.t)}${y.n?` <i>★ ${y.n}</i>`:''}</span>`).join('')}</span>`:''}</span>${on?`<small>${new Date(v).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</small>`:''}</button>`; };
   let rows='';
   if(srt){ L.slice().sort((a,b)=>(b.n||0)-(a.n||0)).forEach(x=>rows+=item(x)); }
   else { let g=null; L.forEach(x=>{
@@ -564,6 +571,7 @@ function tdSection(){
   </div></section>`;
 }
 function bindTd(){
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation(); window.scrollTo(0,0); setup(b.dataset.go);});
   app.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{tdSort=b.dataset.ts; try{localStorage.setItem('tdSort',tdSort)}catch(e){} tdRedraw();});
   const tg=document.getElementById('tdtog'); if(tg) tg.onclick=()=>{tdOpen=!tdOpen; try{localStorage.setItem('tdOpen',tdOpen?'1':'0')}catch(e){} tdRedraw();};
   app.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{const k=hsh(b.dataset.td); tdD[F.id]=tdD[F.id]||{}; const on=(tdD[F.id][k]||0)>0; tdD[F.id][k]=on?-Date.now():Date.now(); tdSave(); tdRedraw();});
