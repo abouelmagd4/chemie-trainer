@@ -80,6 +80,24 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 .lbl{font-weight:600;font-size:15px}
 .big{border:0;background:var(--blue);color:#fff;border-radius:14px;padding:14px 22px;font-weight:700;font-size:17px;min-height:50px}
 .ghost{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 18px;font-weight:600;min-height:48px}
+.td{margin-top:4px}
+.tdhead{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tdring{position:relative;width:104px;height:104px;flex:none}
+.tdring svg{display:block;width:104px;height:104px;transform:rotate(-90deg)}
+.tdring circle{fill:none;stroke-width:10}
+.tdring .rb{stroke:var(--line)}.tdring .rf{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset .5s}
+.tdring b{position:absolute;top:0;left:0;width:104px;height:104px;margin:0;display:flex;align-items:center;justify-content:center;font:800 22px/1 Sora,sans-serif}
+.tdtx{flex:1;min-width:160px}.tdtx h2{margin:0 0 2px;font-size:20px}.tdtx p{margin:0;color:var(--mute)}
+.tdtog{margin-top:8px;min-height:40px;padding:6px 14px}
+.tdg{margin:16px 0 6px;font-weight:700;font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+.tdl{display:flex;flex-direction:column;gap:6px}
+.tdi{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:50px;font-size:15px}
+.tdi .ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-size:15px;color:#fff}
+.tdi.on{border-color:var(--ok);background:var(--okbg)}
+.tdi.on .ck{background:var(--ok);border-color:var(--ok)}
+.tdi.on .tt{text-decoration:line-through;color:var(--mute)}
+.tdi small{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
+.tdpct{display:inline-block;margin-left:6px;font-weight:700;color:var(--ok)}
 .chart{display:flex;align-items:flex-end;gap:6px;height:140px;position:relative;border-bottom:1px solid var(--line);margin:10px 0 4px;padding-top:8px}
 .chart .c{flex:1;max-width:38px;border-radius:6px 6px 0 0;background:var(--ok);position:relative}
 .chart .c.low{background:var(--bad)}
@@ -433,7 +451,7 @@ html.dark .grid .tile{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script src="ana/data.js"></script><script src="ana/rep.js"></script><script src="ana/kl.js"></script><script src="prob.js"></script>
-<script src="bio/data.js"></script><script src="bio/rep.js"></script>
+<script src="bio/data.js"></script><script src="bio/rep.js"></script><script src="themen.js"></script>
 <script src="physik/data.js"></script><script src="termi/data.js"></script><script src="psycho/data.js"></script>
 <script src="cards.js"></script>
 <script src="hisn.js"></script>
@@ -505,6 +523,36 @@ const best = k => {const a=att(k);return a.length?Math.max(...a.map(h=>h.p)):nul
 const fmtD = d => new Date(d).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+' '+new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
 function pool(k){ if(k.startsWith('x:')) return ((F.X||[]).find(x=>x.k===k)||{qs:[]}).qs; if(k==='bm'||k==='fl') return Q.filter(q=>isM(q.mk,k[0])); if(k==='mix') return Q; if(k.startsWith('c:')){const set=k.slice(2).split(',').map(Number);return Q.filter(q=>set.includes(q.s));} if(k==='alt') return Q.filter(q=>q.alt); const n=+k.slice(1); return Q.filter(q=>q.s===n); }
 
+/* ---------- Themen-Checkliste (Lernstand) ---------- */
+let tdD={}; try{tdD=JSON.parse(localStorage.getItem('themenDone')||'{}')}catch(e){}
+const tdSave=()=>{try{localStorage.setItem('themenDone',JSON.stringify(tdD))}catch(e){} cloudSave();};
+const tdList=fid=>(window.THEMEN||{})[fid]||[];
+const tdOn=(fid,t)=>((tdD[fid]||{})[hsh(t)]||0)>0;
+const tdStat=fid=>{const L=tdList(fid), n=L.filter(x=>tdOn(fid,x.t)).length; return {n,all:L.length,p:L.length?Math.round(n*100/L.length):0};};
+let tdOpen=true; try{tdOpen=localStorage.getItem('tdOpen')!=='0'}catch(e){}
+function tdSection(){
+  const L=tdList(F.id); if(!L.length) return '';
+  const st=tdStat(F.id), C=2*Math.PI*42, off=C*(1-st.p/100);
+  let g=null, rows='';
+  L.forEach(x=>{
+    if(x.g!==g){ g=x.g; const gl=L.filter(y=>y.g===g), gn=gl.filter(y=>tdOn(F.id,y.t)).length; rows+=`<div class="tdg"><span>${esc(g)}</span><span>${gn} / ${gl.length}</span></div>`; }
+    const v=(tdD[F.id]||{})[hsh(x.t)]||0, on=v>0;
+    rows+=`<button class="tdi ${on?'on':''}" data-td="${esc(x.t)}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="tt">${esc(x.t)}</span>${on?`<small>${new Date(v).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</small>`:''}</button>`;
+  });
+  return `<section class="band" style="padding-bottom:0"><div class="wrap panel td">
+    <div class="tdhead"><div class="tdring" aria-label="${st.p} Prozent geschafft"><svg viewBox="0 0 104 104"><circle class="rb" cx="52" cy="52" r="42"/><circle class="rf" cx="52" cy="52" r="42" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${st.p} %</b></div>
+      <div class="tdtx"><h2>✅ Mein Lernstand</h2><p><b>${st.n}</b> von ${st.all} Themen geschafft${st.all-st.n?` · noch ${st.all-st.n}`:' · alles erledigt! 🎉'}</p>
+      <button class="ghost tdtog" id="tdtog">${tdOpen?'Liste ausblenden ▲':'Themen anzeigen ▼'}</button></div></div>
+    ${tdOpen?`<div class="tdl">${rows}</div>`:''}
+  </div></section>`;
+}
+function bindTd(){
+  const tg=document.getElementById('tdtog'); if(tg) tg.onclick=()=>{tdOpen=!tdOpen; try{localStorage.setItem('tdOpen',tdOpen?'1':'0')}catch(e){} tdRedraw();};
+  app.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{const k=hsh(b.dataset.td); tdD[F.id]=tdD[F.id]||{}; const on=(tdD[F.id][k]||0)>0; tdD[F.id][k]=on?-Date.now():Date.now(); tdSave(); tdRedraw();});
+}
+function tdRedraw(){ const el=app.querySelector('.td'); if(!el) return; const y=window.scrollY; el.closest('section').outerHTML=tdSection(); bindTd(); window.scrollTo(0,y); }
+function tdMerge(d){ if(!d) return; Object.entries(d).forEach(([f,o])=>{ tdD[f]=tdD[f]||{}; Object.entries(o||{}).forEach(([k,v])=>{ if(tdD[f][k]==null||Math.abs(v)>Math.abs(tdD[f][k])) tdD[f][k]=v }); }); try{localStorage.setItem('themenDone',JSON.stringify(tdD))}catch(e){} }
+
 /* ---------- Startseite ---------- */
 function home(){
   const nAlt = Q.filter(q=>q.alt).length;
@@ -528,6 +576,7 @@ function home(){
       <div class="stat"><b>${last?last.p+' %':'–'}</b><span>Letztes Ergebnis</span></div>
     </div>
   </div></header>
+  ${tdSection()}
   <section class="band"><div class="wrap">
     <div class="sec"><h2>🎓 Prüfung & Altfragen</h2><p>Simulation, Altfragen, Wiederholungen und Problemfragen.</p></div>
     <div class="grid">
@@ -556,7 +605,7 @@ function home(){
   </div></section>
   <p class="foot">${esc(F.src)}</p>`;
   document.getElementById('backF').onclick=faecher;
-  bindDhikr();
+  bindDhikr(); bindTd();
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setup(b.dataset.k));
   const vt=document.getElementById('vidt'); if(vt) vt.onclick=videosPage; const ax=document.getElementById('altx'); if(ax) ax.onclick=()=>altPage();
   document.getElementById('pick').onclick=()=>picker();
@@ -1214,7 +1263,7 @@ function faecher(){
   const tiles = FA.map(f=>{
     if(f.soon) return `<div class="tile soon subj" style="--tc:${FCOL[f.id]||'#1b2a6b'}" aria-disabled="true"><span class="no">${f.no}${f.exam?' · Klausur '+f.exam:''}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="meta">kommt bald</span></div>`;
     const h=hist.filter(x=>fOf(x)===f.id), b=h.length?Math.max(...h.map(x=>x.p)):null, last=h.slice(-1)[0];
-    return `<button class="tile subj" style="--tc:${FCOL[f.id]||'#1b2a6b'}" data-f="${f.id}"><span class="no">${f.no} · Klausur ${f.exam}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="sb">${f.Q.length} Fragen · ★ ${f.Q.filter(q=>q.alt).length}</span><span class="meta">${last?'Zuletzt '+last.p+' %':''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
+    return `<button class="tile subj" style="--tc:${FCOL[f.id]||'#1b2a6b'}" data-f="${f.id}"><span class="no">${f.no} · Klausur ${f.exam}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="sb">${f.Q.length} Fragen · ★ ${f.Q.filter(q=>q.alt).length}${tdList(f.id).length?`<span class="tdpct">✅ ${tdStat(f.id).p} %</span>`:''}</span><span class="meta">${last?'Zuletzt '+last.p+' %':''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
   }).join('');
   app.innerHTML = `
   <header class="band top"><div class="wrap">
@@ -1262,7 +1311,7 @@ async function rest(path,opt){
 }
 let pushT=null, syncOk=false;
 let cloudReady=false, CD={};
-function cloudSave(){ if(!sess||!cloudReady) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),de:(window.DE?DE.get():(CD.de||null)),wi:(window.WI?WI.get():(CD.wi||null)),plan:getPlan()||CD.plan||null,lp:getLP()||CD.lp||null,lpd:Object.assign({},CD.lpd||{},getLPD()),tag:(()=>{const a=(CD.tag&&CD.tag.days)||{},b=getTag().days,o={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{o[k]=(!b[k]||(a[k]&&(a[k].m||0)>(b[k].m||0)))?a[k]:b[k]});return {days:o}})()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+function cloudSave(){ if(!sess||!cloudReady) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,td:tdD,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),de:(window.DE?DE.get():(CD.de||null)),wi:(window.WI?WI.get():(CD.wi||null)),plan:getPlan()||CD.plan||null,lp:getLP()||CD.lp||null,lpd:Object.assign({},CD.lpd||{},getLPD()),tag:(()=>{const a=(CD.tag&&CD.tag.days)||{},b=getTag().days,o={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{o[k]=(!b[k]||(a[k]&&(a[k].m||0)>(b[k].m||0)))?a[k]:b[k]});return {days:o}})()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
@@ -1275,6 +1324,7 @@ async function cloudLoad(){
       if(d.lp&&d.lp.v&&(!getLP()||d.lp.v>getLP().v)) setLP(d.lp);
       if(d.lpd){ const L=getLPD(); Object.entries(d.lpd).forEach(([k,v])=>{ if(L[k]==null||Math.abs(v)>Math.abs(L[k])) L[k]=v }); setLPD(L); }
       if(d.tag&&d.tag.days){ const T=getTag(); Object.entries(d.tag.days).forEach(([k,v])=>{ if(!T.days[k]||(v.m||0)>(T.days[k].m||0)) T.days[k]=v }); setTag(T); }
+      if(d.td) tdMerge(d.td);
       if(d.de&&window.DE) DE.merge(d.de);
       if(d.wi&&window.WI) WI.merge(d.wi);
       if(d.notes){ const n=getNotes(); Object.entries(d.notes).forEach(([k,v])=>{ if(!n[k]||(v&&v.d>n[k].d)) n[k]=v }); setNotes(n); }
