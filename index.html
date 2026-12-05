@@ -97,6 +97,14 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.0
 .tdi.on .ck{background:var(--ok);border-color:var(--ok)}
 .tdi.on .tt{text-decoration:line-through;color:var(--mute)}
 .tdi small{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
+.tdi .tt{display:flex;flex-direction:column;gap:2px}
+.tdi .ta{font-size:12.5px;color:var(--flame);font-weight:600;text-decoration:none}
+.tdi.on .ta{color:var(--mute)}
+.tdi.tdtop{border-color:color-mix(in srgb,var(--flame) 55%,var(--line))}
+.tdleg{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.tdsort{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.tdsort button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;min-height:38px}
+.tdsort button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
 .tdpct{display:inline-block;margin-left:6px;font-weight:700;color:var(--ok)}
 .chart{display:flex;align-items:flex-end;gap:6px;height:140px;position:relative;border-bottom:1px solid var(--line);margin:10px 0 4px;padding-top:8px}
 .chart .c{flex:1;max-width:38px;border-radius:6px 6px 0 0;background:var(--ok);position:relative}
@@ -530,23 +538,29 @@ const tdList=fid=>(window.THEMEN||{})[fid]||[];
 const tdOn=(fid,t)=>((tdD[fid]||{})[hsh(t)]||0)>0;
 const tdStat=fid=>{const L=tdList(fid), n=L.filter(x=>tdOn(fid,x.t)).length; return {n,all:L.length,p:L.length?Math.round(n*100/L.length):0};};
 let tdOpen=true; try{tdOpen=localStorage.getItem('tdOpen')!=='0'}catch(e){}
+let tdSort='plan'; try{tdSort=localStorage.getItem('tdSort')||'plan'}catch(e){}
+function tdRanks(L){ const ns=[...new Set(L.filter(x=>x.n).map(x=>x.n))].sort((a,b)=>b-a); const r={}; L.forEach(x=>{ if(x.n) r[x.t]=1+L.filter(y=>y.n>x.n).length; }); return r; }
+function tdBadge(x,rk){ if(!x.n) return ''; const r=rk[x.t], med=r===1?'🥇 ':r===2?'🥈 ':r===3?'🥉 ':'', st=r<=5?'★★★':r<=12?'★★':'★';
+  return `<span class="ta">${med}${st} Platz ${r} · ${x.n} Fragen in ${x.y} Klausuren</span>`; }
 function tdSection(){
   const L=tdList(F.id); if(!L.length) return '';
-  const st=tdStat(F.id), C=2*Math.PI*42, off=C*(1-st.p/100);
-  let g=null, rows='';
-  L.forEach(x=>{
+  const st=tdStat(F.id), C=2*Math.PI*42, off=C*(1-st.p/100), rk=tdRanks(L), hasAlt=L.some(x=>x.n), srt=hasAlt&&tdSort==='alt';
+  const item=x=>{ const v=(tdD[F.id]||{})[hsh(x.t)]||0, on=v>0, r=rk[x.t];
+    return `<button class="tdi ${on?'on':''} ${r&&r<=5?'tdtop':''}" data-td="${esc(x.t)}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="tt"><span>${esc(x.t)}</span>${tdBadge(x,rk)}</span>${on?`<small>${new Date(v).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</small>`:''}</button>`; };
+  let rows='';
+  if(srt){ L.slice().sort((a,b)=>(b.n||0)-(a.n||0)).forEach(x=>rows+=item(x)); }
+  else { let g=null; L.forEach(x=>{
     if(x.g!==g){ g=x.g; const gl=L.filter(y=>y.g===g), gn=gl.filter(y=>tdOn(F.id,y.t)).length; rows+=`<div class="tdg"><span>${esc(g)}</span><span>${gn} / ${gl.length}</span></div>`; }
-    const v=(tdD[F.id]||{})[hsh(x.t)]||0, on=v>0;
-    rows+=`<button class="tdi ${on?'on':''}" data-td="${esc(x.t)}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="tt">${esc(x.t)}</span>${on?`<small>${new Date(v).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</small>`:''}</button>`;
-  });
+    rows+=item(x); }); }
   return `<section class="band" style="padding-bottom:0"><div class="wrap panel td">
     <div class="tdhead"><div class="tdring" aria-label="${st.p} Prozent geschafft"><svg viewBox="0 0 104 104"><circle class="rb" cx="52" cy="52" r="42"/><circle class="rf" cx="52" cy="52" r="42" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${st.p} %</b></div>
       <div class="tdtx"><h2>✅ Mein Lernstand</h2><p><b>${st.n}</b> von ${st.all} Themen geschafft${st.all-st.n?` · noch ${st.all-st.n}`:' · alles erledigt! 🎉'}</p>
       <button class="ghost tdtog" id="tdtog">${tdOpen?'Liste ausblenden ▲':'Themen anzeigen ▼'}</button></div></div>
-    ${tdOpen?`<div class="tdl">${rows}</div>`:''}
+    ${tdOpen?`${hasAlt?`<p class="tdleg">★ = wie oft das Thema in ${esc((window.THEMEN_ALT||{})[F.id]||'Altklausuren')} gefragt wurde. ★★★ = Top 5, ★★ = Platz 6–12.</p><div class="tdsort"><button data-ts="plan" aria-pressed="${!srt}">Nach Vorlesung</button><button data-ts="alt" aria-pressed="${srt}">★ Nach Wichtigkeit</button></div>`:''}<div class="tdl">${rows}</div>`:''}
   </div></section>`;
 }
 function bindTd(){
+  app.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{tdSort=b.dataset.ts; try{localStorage.setItem('tdSort',tdSort)}catch(e){} tdRedraw();});
   const tg=document.getElementById('tdtog'); if(tg) tg.onclick=()=>{tdOpen=!tdOpen; try{localStorage.setItem('tdOpen',tdOpen?'1':'0')}catch(e){} tdRedraw();};
   app.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{const k=hsh(b.dataset.td); tdD[F.id]=tdD[F.id]||{}; const on=(tdD[F.id][k]||0)>0; tdD[F.id][k]=on?-Date.now():Date.now(); tdSave(); tdRedraw();});
 }
