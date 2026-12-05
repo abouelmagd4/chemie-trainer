@@ -265,9 +265,9 @@ h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:0;fo
 .pr-l{margin-top:8px}.pr-r{display:flex;justify-content:space-between;padding:5px 4px;border-top:1px solid rgba(255,255,255,.15);font:16px Amiri,serif}.pr-r b{font:600 14px system-ui,sans-serif}
 .pr-r.nx{background:rgba(242,181,68,.2);border-radius:8px;color:#f2b544}
 .lpw .pl-nx{font-size:14px}.lp-bk{color:#ff9b8a;font-weight:700}.lp{margin-top:8px}
-.lp-h{font-size:12.5px;color:var(--gold);font-weight:700;margin:10px 2px 4px}.lp-n{font-size:13px;opacity:.85;margin:4px 2px}
+.lp-h{font-size:16px;color:var(--gold);font-weight:800;margin:16px 2px 6px}.lp-h.lp-today{font-size:21px}.lp-n{font-size:13px;opacity:.85;margin:4px 2px}
 .lp-r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 10px;margin:5px 0;color:#fff;font-size:14px;min-height:0;cursor:pointer}
-.lp-r.ok{background:rgba(63,207,134,.28);border-color:#3fcf86}.lp-r{flex-wrap:wrap}.lp-t{font-size:15.5px;line-height:1.4;flex:1 1 210px}.lp-t b{font-size:16.5px}.lp-c{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-weight:800;color:#1b2a6b}
+.lp-r.ok{background:rgba(63,207,134,.28);border-color:#3fcf86}.lp-r{flex-wrap:wrap}.lp-t{font-size:15px;line-height:1.35;flex:1 1 210px}.lp-s{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#f2b544;margin-bottom:2px}.lp-m{display:block;font-size:19px;font-weight:800;line-height:1.3}.lp-t i{display:block;margin-top:4px;opacity:1!important;color:#ffd27a;font-size:14.5px!important;font-weight:700}.lp-c{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-weight:800;color:#1b2a6b}
 .lp-r.ok .lp-c{background:#3fcf86;border-color:#3fcf86;color:#fff}.lp-dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.lp-r .lp-dot{margin:0}.lp-t i{opacity:.7;font-style:normal;font-size:12.5px}
 .lp-sk{flex:none;margin-left:auto;background:#3a4a8a;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:5px 10px;text-decoration:none}
 .lp-sk+.lp-sk,.lp-sk+.lp-go{margin-left:6px}
@@ -1200,7 +1200,7 @@ function getLPD(){try{return JSON.parse(localStorage.getItem(lpdK())||'{}')}catc
 function setLPD(p){try{localStorage.setItem(lpdK(),JSON.stringify(p))}catch(e){}}
 function lpHash(){ try{ if(location.hash==='#lernplan'){ sessionStorage.setItem('pendingLP','1'); history.replaceState(null,'',location.pathname+location.search); if(typeof sess!=='undefined'&&sess) importLP().then(()=>{ if(!F&&typeof faecher==='function') faecher(); }); } }catch(e){} }
 lpHash(); window.addEventListener('hashchange',lpHash);
-const LPVER=16;
+const LPVER=17;
 async function lpUpdate(){ const P=getLP(); if(!P||(P.ver||1)>=LPVER||!sess) return; try{ await token(); setAuthCookie(); const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); if(!r.ok) throw new Error('http '+r.status); const p=await r.json(); if(p&&p.days&&(p.ver||1)>=LPVER){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); } }catch(e){} }
 async function importLP(){ let f=null; try{f=sessionStorage.getItem('pendingLP')}catch(e){} if(!f||!sess) return; try{sessionStorage.removeItem('pendingLP')}catch(e){}
   try{ await token(); setAuthCookie(); const r=await fetch('src/lernplan.json',{cache:'no-store',credentials:'same-origin'}); if(!r.ok) throw new Error('http '+r.status); const p=await r.json(); if(p&&p.days){ p.v=Date.now(); setLP(p); cloudSave(); if(!F) faecher(); setTimeout(()=>alert('📚 Dein Lernplan ist jetzt in deinem Konto – nur du siehst ihn.'),300); } }catch(e){ alert('Lernplan konnte nicht geladen werden.'); } }
@@ -1215,7 +1215,7 @@ function lpBox(){ const P=getLP(); if(!P) return ''; const D=getLPD(), now=new D
   const isD=k=>(D[k]||0)>0, WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
   const td=P.days.find(x=>x.d===today), tm=P.days.find(x=>x.d===tom);
   const back=[]; P.days.forEach(x=>{ if(x.d<today) x.t.forEach((t,i)=>{ if(t[0]!=='buf'&&t[0]!=='te'&&t[0]!=='rv'&&!isD(x.d+':'+i)) back.push([x,t,i]) }) });
-  const row=(x,t,i,lab)=>{const k=x.d+':'+i, c=t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888'); return `<button class="lp-r${isD(k)?' ok':''}" data-lp="${k}"><span class="lp-c">${isD(k)?'✓':''}</span><span class="lp-dot" style="background:${c}"></span><span class="lp-t"><b>${esc(t[0]==='buf'?'Puffer':P.N[t[0]]||'')}</b> ${esc(t[1])}${t[2]?' <i>· '+esc(t[2])+'</i>':''}${lab?' <i>· '+lab+'</i>':''}</span>${lpSk(t)}${lpGo(t)}</button>`};
+  const row=(x,t,i,lab)=>{const k=x.d+':'+i, c=t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888'); return `<button class="lp-r${isD(k)?' ok':''}" data-lp="${k}" style="border-left:5px solid ${c}"><span class="lp-c">${isD(k)?'✓':''}</span><span class="lp-dot" style="background:${c}"></span><span class="lp-t"><small class="lp-s" style="color:${c};filter:brightness(2.2) saturate(.9)">${esc(t[0]==='buf'?'Puffer':P.N[t[0]]||'')}</small><b class="lp-m">${esc(t[1])}</b>${t[2]||lab?'<i>⏱ '+esc(t[2]||'')+(lab?' · '+lab:'')+'</i>':''}</span>${lpSk(t)}${lpGo(t)}</button>`};
   const dl=x=>{const d=new Date(x.d+'T12:00');return WD[d.getDay()]+' '+x.d.slice(8,10)+'.'+x.d.slice(5,7)+'.'};
   const nT=td?td.t.length:0, nD=td?td.t.filter((t,i)=>isD(today+':'+i)).length:0;
   // Wochenfortschritt (Mo–So)
@@ -1225,7 +1225,7 @@ function lpBox(){ const P=getLP(); if(!P) return ''; const D=getLPD(), now=new D
   const sub=`Woche ${wd}/${wt}${back.length?' · <span class="lp-bk">Rückstand '+back.length+'</span>':''} · nur für dich ▾`;
   return `<details class="plw lpw" id="lpw"><summary><b>📚 Lernplan</b><span class="pl-nx">${head}</span><span>${sub}</span></summary><div class="lp">
    ${td&&td.n?`<div class="lp-n">📌 ${esc(td.n)}</div>`:''}
-   ${td&&td.t.length?`<div class="lp-h">Heute</div>`+td.t.map((t,i)=>row(td,t,i)).join(''):''}
+   ${td&&td.t.length?`<div class="lp-h lp-today">Heute · ${dl(td)}</div>`+td.t.map((t,i)=>row(td,t,i)).join(''):''}
    ${back.length?`<details class="lp-bkl"><summary>⚠️ Rückstand (${back.length}) – im Puffer nachholen</summary>${back.slice(0,30).map(([x,t,i])=>row(x,t,i,dl(x))).join('')}</details>`:''}
    ${tm?`<div class="lp-h">Morgen · ${dl(tm)}${tm.n?' · '+esc(tm.n):''}</div><div class="lp-pv">${tm.t.map(t=>`<div><span class="lp-dot" style="background:${t[0]==='buf'?'#f2b544':(FCOL[LPC[t[0]]]||'#888')}"></span>${esc(t[0]==='buf'?'Puffer':P.N[t[0]])} ${esc(t[1])}</div>`).join('')||'frei'}</div>`:''}
    <details class="lp-all"><summary>Ganzer Plan anzeigen</summary>${P.days.filter(x=>x.d>=today).map(x=>`<div class="lp-h">${dl(x)}${x.n?' · '+esc(x.n):''}</div>`+x.t.map((t,i)=>row(x,t,i)).join('')).join('')}</details>
