@@ -23,7 +23,7 @@ dict: {
 'وريني التثبيت':'Zeig mir die Installation',
 '🕌 محسوب لـ':'🕌 Berechnet für','محسوب لـ':'Berechnet für',
 // Hadith des Tages
-'📜 حديث اليوم':'📜 Hadith des Tages','حديث اليوم':'Hadith des Tages','📍 الموقف':'📍 Die Situation','📖 المعنى':'📖 Bedeutung','💡 نستفيد إيه؟':'💡 Was lernen wir?','✅ طبّقها النهارده':'✅ Heute umsetzen',
+'اسحب الكارت يمين أو شمال علشان تنتقل بين الأحاديث':'Wische die Karte nach links oder rechts, um zwischen den Hadithen zu wechseln','📜 حديث اليوم':'📜 Hadith des Tages','حديث اليوم':'Hadith des Tages','📍 الموقف':'📍 Die Situation','📖 المعنى':'📖 Bedeutung','💡 نستفيد إيه؟':'💡 Was lernen wir?','✅ طبّقها النهارده':'✅ Heute umsetzen',
 '✓ قريت الحديث':'✓ Hadith gelesen','✨ قريته، جزاك الله خيرًا':'✨ Gelesen – möge Allah dich belohnen','قريت # من # حديث':'# von # Hadithen gelesen',
 '→ اللي قبله':'← Vorheriger','اللي بعده ←':'Nächster →','حديث النهارده':'Heutiger Hadith','📜 الحديث بالسند كامل':'📜 Hadith mit vollständiger Überlieferungskette','إخفاء السند':'Überlieferungskette ausblenden',
 '📚 صحيح البخاري – حديث رقم':'📚 Sahih al-Bukhari – Hadith Nr.','صحيح البخاري':'Sahih al-Bukhari','حديث رقم':'Hadith Nr.',
