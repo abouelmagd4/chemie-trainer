@@ -1059,16 +1059,19 @@ function fontFor(n){ if(fontReady[n]) return fontReady[n];
   const f=new FontFace('qp'+n,`url(/api/quran?t=font&n=${n})`,{display:'block'}); document.fonts.add(f);
   return fontReady[n]=f.load().catch(()=>{ delete fontReady[n]; throw new Error('font'); }); }
 async function fetchPage(n){ if(pageCache[n]) return pageCache[n];
-  try{ const c=sessionStorage.getItem('qp'+n); if(c) return pageCache[n]=JSON.parse(c);}catch(e){}
-  const j=await (await fetch('/api/quran?t=page&n='+n)).json(); if(!j.ok) throw new Error('page');
-  try{sessionStorage.setItem('qp'+n,JSON.stringify(j))}catch(e){} return pageCache[n]=j; }
+  try{ const c=sessionStorage.getItem('qv3_'+n); if(c) return pageCache[n]=JSON.parse(c);}catch(e){}
+  const j=await (await fetch('/api/quran?t=page&v=3&n='+n)).json(); if(!j.ok) throw new Error('page');
+  try{sessionStorage.setItem('qv3_'+n,JSON.stringify(j))}catch(e){} return pageCache[n]=j; }
 function layout(P){
   const lines={}; P.w.forEach(w=>{ (lines[w.l]=lines[w.l]||[]).push(w); });
   const used=Object.keys(lines).map(Number); const max=15, min=1;
   const out=[]; const starts={}; P.w.forEach(w=>{ if(w.a===1&&starts[w.s]==null) starts[w.s]=w.l; });
   const special={};
   Object.entries(starts).forEach(([sn,fl])=>{ sn=+sn; const miss=[]; for(let l=fl-1;l>=min&&!lines[l];l--) miss.unshift(l);
-    if(miss.length){ if(sn!==1&&sn!==9&&miss.length>=2){ special[miss[miss.length-1]]={t:'b'}; miss.slice(0,-1).forEach(l=>special[l]={t:'h',s:sn}); } else if(sn!==1&&sn!==9&&miss.length===1&&P.n>2){ special[miss[0]]={t:'h',s:sn,b:1}; } else miss.forEach(l=>special[l]={t:'h',s:sn}); } });
+    if(!miss.length) return;
+    // Sure 1 und 9: nur Titel. Eine Leerzeile vor dem Anfang = Basmala (Titel steht unten auf der Vorseite). Zwei = Titel + Basmala.
+    if(sn===1||sn===9){ special[miss[miss.length-1]]={t:'h',s:sn}; return; }
+    special[miss[miss.length-1]]={t:'b'}; if(miss.length>=2) special[miss[miss.length-2]]={t:'h',s:sn}; });
   const last=Math.max(...used), lastS=P.w[P.w.length-1].s;
   if(P.n>2&&last<max){ const ns=lastS+1; const miss=[]; for(let l=last+1;l<=max;l++) miss.push(l);
     if(ns<=114){ special[miss[0]]={t:'h',s:ns}; if(miss[1]&&ns!==9) special[miss[1]]={t:'b'}; } }
@@ -1560,7 +1563,7 @@ function syView(mode){ (function(e){return e&&e.remove.apply(e,[].slice.call(arg
 function syCard(){ return EMB&&!(SY&&SY.u)?`<div class="card sycard"><b>👤 ادخل بحساب قريب بتاعك</b><p>علشان الأذكار والمسبحة والجروبات تتحفظ هنا وفي تطبيق قريب مع بعض.</p><button class="big" onclick="syView()">ادخل / اعمل حساب</button></div>`:''; }
 
 /* ---------- Auto-Update ---------- */
-const VER='04.12 – 18:30';
+const VER='09.12 – 05:00';
 let updChk=0, updPending=false;
 async function checkUpdate(force){ if(!force&&Date.now()-updChk<45000) return; updChk=Date.now();
   try{ const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VER='([^']+)'/);
