@@ -76,7 +76,7 @@ window.HISN_DE = {
  fde:"Wer es zehnmal spricht, ist wie jemand, der vier Seelen aus den Nachkommen Ismaels befreit hat."},
 22:{tr:"Subḥāna-llāhi wa bi-ḥamdih.",
  de:"Gepriesen sei Allah und Lob sei Ihm.",
- fde:"Wer es morgens und abends hundertmal spricht, mit dem kommt am Tag der Auferstehung niemand mit Besserem – außer jemand, der dasselbe oder mehr gesagt hat."},
+ fde:"„Subhanallahi wa bihamdihi“ hundertmal am Tag zu sagen hat einen großen Vorzug: Die Sünden werden getilgt, auch wenn sie so viel wären wie der Schaum des Meeres. Und wer es morgens und abends hundertmal sagt, mit dem kommt am Tag der Auferstehung niemand mit Besserem – außer jemand, der dasselbe oder mehr gesagt hat."},
 23:{tr:"Astaghfiru-llāha wa atūbu ilayh.",
  de:"Ich bitte Allah um Vergebung und wende mich reumütig zu Ihm.",
  fde:"«Ich bitte Allah am Tag hundertmal um Vergebung.» – Muslim"},
