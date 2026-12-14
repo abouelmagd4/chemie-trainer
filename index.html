@@ -575,6 +575,11 @@ html.dark .grid .tile{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .dx .oa b{color:var(--ok)}.dx .oi.ok .oa b{color:var(--ok)}
 .dx .oa bdi,.dx .gi bdi{font-family:system-ui,sans-serif;font-size:15px}
 .srs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.srs span{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--card)}
+.deb{border-color:#14b8a6}.dew summary{cursor:pointer;font-weight:700;margin-top:10px;color:#0f766e}
+.dw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dw small{color:var(--mute)}.dwa{direction:rtl;text-align:right;font-family:Amiri,serif;font-size:17px;color:var(--mute)}
+.a-der{color:#2563eb}.a-die{color:#dc2626}.a-das{color:#16a34a}
+@media(max-width:560px){.dw{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1003,6 +1008,11 @@ function bindVideo(k){
   document.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{ vSel[F.id+n]=+b.dataset.vi; const box=document.querySelector('.vbox'); box.outerHTML=videoBox(k); bindVideo(k); });
 }
 function xsBtns(n){ const x=(S.find(s=>s.n===n)||{}).xs||[]; return x.map(([l,u])=>`<a class="pdfbtn" href="${u}" target="_blank" rel="noopener" style="border-color:#f5b800">📕 ${esc(l)}</a>`).join(''); }
+function deBox(k){ if(!/^s\d+$/.test(k)) return ''; const n=+k.slice(1), d=(S.find(s=>s.n===n)||{}).de; if(!d||!d.length) return '';
+  const ws=d.flatMap(x=>x.w);
+  return `<div class="panel deb"><div class="lbl">🇩🇪 Deutsch stärken · <span class="arw">تقوية الألماني</span></div><p class="muted" style="margin:0 0 8px;font-size:14px">Kein Lernstoff für die Klausur – ${ws.length} Alltagswörter aus dieser Vorlesung, mit Satz fürs echte Leben.</p>
+    ${d.map(x=>`<a class="pdfbtn" href="${x.u}" target="_blank" rel="noopener" style="border-color:#14b8a6">📗 Wörter als PDF${d.length>1?' · '+esc(x.t):''}</a>`).join('')}
+    <details class="dew"><summary>Wörter hier anzeigen · <span class="arw">اعرض الكلمات</span></summary>${ws.map(w=>`<div class="dw"><div><b>${w[0]?`<span class="a-${w[0]}">${w[0]}</span> `:''}${esc(w[1])}</b>${w[2]?` <small>· ${esc(w[2])}</small>`:''}<div class="dwa">${esc(w[3])}</div></div><div><i>${esc(w[4])}</i><div class="dwa">${esc(w[5])}</div></div></div>`).join('')}</details></div>`; }
 function skriptBox(k){
   if(!/^s\d+$/.test(k)) return '';
   const n=+k.slice(1), base=F.pdf&&F.pdf(n);
@@ -1028,7 +1038,7 @@ function setup(k){
   <header class="band top"><div class="wrap"><button class="ghost" id="back" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Übersicht</button>
     <h1 style="margin-top:14px">${esc(keyName(k))}${k[0]==='s'?' – '+esc(S.find(s=>'s'+s.n===k).name):''}</h1>
     <p>${(k==='bm'||k==='fl')?'Deine '+(k==='bm'?'gespeicherten':'markierten')+' Fragen und Karten aus allen '+F.units+'. ':''}${qs.length} Fragen · ${qs.filter(q=>q.alt).length} Altfragen ★ · ${qs.filter(q=>!q.alt).length} neue Varianten</p></div></header>
-  <section class="band"><div class="wrap">${choiceBox(k)}${videoBox(k)}${skriptBox(k)}${cardBox(k)}</div><div class="wrap setup" id="testset">
+  <section class="band"><div class="wrap">${choiceBox(k)}${videoBox(k)}${skriptBox(k)}${deBox(k)}${cardBox(k)}</div><div class="wrap setup" id="testset">
     <div class="panel">
       <div class="lbl">Modus</div>
       <div class="seg" data-o="m"><button data-v="pruef">Prüfung – Lösung am Ende</button><button data-v="lern">Lernen – Lösung sofort</button></div>
