@@ -740,6 +740,8 @@ function home(){
     </div>
   </div></header>
   <section class="band" style="padding-bottom:0"><div class="wrap">
+    <div class="sec"><h2>🔁 Wiederholen</h2><p>Jeden Tag kurz: fällige Fragen wie Anki, deine Fehler, gespeicherte Fragen.</p></div>
+    <div class="grid" style="margin-bottom:22px">${srsTiles()}${markTiles()}${repTiles()}</div>
     <div class="sec"><h2>${F.units}</h2><p>${ready} von ${S.length} ${F.units} sind fertig. Die anderen folgen.</p></div>
     <div class="grid">
       ${tiles}
@@ -752,14 +754,12 @@ function home(){
       <button class="tile alt" id="simt" style="border-color:var(--gold,#f2b544)"><span class="no">Wie in der Klausur</span><span class="sym">🎓</span><span class="nm">Klausur-Simulation</span><span class="sb">${simN()} Fragen · ${simMin()} Min · ab ${SIMPASS} %</span><span class="meta">${simForms().length} Modelle · zufällig · nach Jahr</span></button>
       ${nAlt?`<button class="tile alt" data-k="alt"><span class="no">Nur Klausur</span><span class="sym">★</span><span class="nm">Nur Altfragen</span><span class="sb">alle ${F.units}</span><span class="meta">${nAlt} Fragen${best('alt')!==null?' · Bestes '+best('alt')+' %':''}</span></button>`:''}
       ${nAlt?`<button class="tile altx" id="altx"><span class="no">Zum Lernen</span><span class="sym">★</span><span class="nm">Altfragen erklärt</span><span class="sb">${nAlt} Fragen mit Lösung${QVID.some(v=>v.f===F.id)?' · 🎬':''}</span></button>`:''}
-      ${repTiles()}
     </div>
     ${xSection()}
     <div class="sec" style="margin-top:22px"><h2>Üben</h2><p>Alles gemischt oder eigene Auswahl.</p></div>
     <div class="grid">
       <button class="tile mix" data-k="mix"><span class="no">Gemischt</span><span class="sym">∑</span><span class="nm">Alle ${F.units}</span><span class="sb">alle Fragen üben</span><span class="meta">${Q.length} Fragen${best('mix')!==null?' · Bestes '+best('mix')+' %':''}</span></button>
       <button class="tile pick" id="pick"><span class="no">Eigene Auswahl</span><span class="sym">+</span><span class="nm">Mehrere ${F.units}</span><span class="sb">z. B. 3 + 5 + 6</span><span class="meta">selbst zusammenstellen</span></button>
-      ${srsTiles()}${markTiles()}
     </div>
     ${allVids().length?`<div class="sec" style="margin-top:22px"><h2>▶ Erklärvideos</h2><p>Kurze Videos zu einzelnen Themen.</p></div><div class="grid">${allVids().length?`<button class="tile vidt" id="vidt"><span class="no">Themen</span><span class="sym">▶</span><span class="nm">Erklärvideos</span><span class="sb">${allVids().length} Video${allVids().length>1?'s':''} · nach Thema</span></button>`:''}</div>`:''}
   
