@@ -553,6 +553,28 @@ html.dark .grid .tile{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 :root[data-skin=onyx] .toprow>*:hover,:root[data-skin=onyx] .mrow>*:hover{border-color:rgba(227,200,143,.55)!important}
 :root[data-skin=onyx] .grid .tile:hover{border-color:rgba(227,200,143,.6)}
 :root[data-skin=onyx] .sec h2::after{background:linear-gradient(90deg,#e3c88f,rgba(227,200,143,0))}
+
+.orow{display:flex;gap:8px;align-items:stretch}.orow .opt{flex:1;min-width:0}
+.trd{flex:none;align-self:center;width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;background:transparent}
+.trd i{display:block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a6,#f5b800 60%,#d49500);box-shadow:0 0 0 3px color-mix(in srgb,#f5b800 22%,transparent),0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.trd:hover i{transform:scale(1.15)}.trd.on i{background:radial-gradient(circle at 35% 35%,#ffb3b3,#e23b3b 60%,#b71c1c);box-shadow:0 0 0 3px color-mix(in srgb,#e23b3b 22%,transparent),0 1px 3px rgba(0,0,0,.25)}
+.qtr{display:flex;gap:6px;align-items:flex-start}.qtr .qt{flex:1}.qtr .trd{margin-top:12px}
+.tra{direction:rtl;text-align:right;font-family:Amiri,serif;font-size:18px;line-height:1.7;color:var(--mute);margin:4px 0 0}
+.qt + .tra{margin:-10px 0 14px}.opt .tra{font-size:17px;margin-top:4px}
+.dx{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.dx h4{margin:0;padding:10px 14px;font-size:15px;background:color-mix(in srgb,var(--blue) 10%,var(--bg))}
+.dx .gi{direction:rtl;text-align:right;white-space:pre-line;font-family:Amiri,serif;font-size:18px;line-height:1.8;padding:10px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,#f5b800 9%,var(--bg))}
+.dx .oi{padding:10px 14px;border-bottom:1px solid var(--line)}.dx .oi:last-child{border-bottom:0}
+.dx .oh{display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:15px}
+.dx .oh .L{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:800;background:var(--card)}
+.dx .sol{display:inline-block;margin-left:6px;font-size:12px;color:#fff;background:var(--ok);border-radius:999px;padding:1px 8px;vertical-align:1px}
+.dx .oi.ok{background:color-mix(in srgb,var(--ok) 7%,var(--bg))}
+.dx .oi.ok .oh .L{background:var(--ok);color:#fff}
+.dx .od{font-size:14px;color:var(--mute);margin:5px 0 0 34px;white-space:pre-line}
+.dx .oa{direction:rtl;text-align:right;white-space:pre-line;font-family:Amiri,serif;font-size:18px;line-height:1.8;margin-top:5px}
+.dx .oa b{color:var(--ok)}.dx .oi.ok .oa b{color:var(--ok)}
+.dx .oa bdi,.dx .gi bdi{font-family:system-ui,sans-serif;font-size:15px}
+.srs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.srs span{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--card)}
 </style>
 </head>
 <body>
@@ -564,7 +586,7 @@ html.dark .grid .tile{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 <script src="ana/data.js"></script><script src="ana/rep.js"></script><script src="ana/kl.js"></script><script src="prob.js"></script>
 <script src="bio/data.js"></script><script src="bio/rep.js"></script><script src="bio/kl.js"></script><script src="themen.js"></script>
 <script src="physik/data.js"></script><script src="termi/data.js"></script><script src="psycho/data.js"></script>
-<script src="cards.js"></script>
+<script src="cards.js"></script><script src="ana/cards_ana.js"></script>
 <script src="hisn.js"></script>
 <script src="deutsch/data.js"></script><script src="deutsch/de.js"></script><script src="wissen/data.js"></script><script src="wissen/wi.js"></script>
 <script>
@@ -621,18 +643,36 @@ async function pushDb(){ if(!dbRef) return; try{await dbRef.set({attempts:hist.s
 const isOk = (q,i)=> Array.isArray(q.a) ? q.a.includes(i) : q.a===i;
 const corr = q => Array.isArray(q.a) ? q.a : [q.a];
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const arB2 = t => arF(String(t).replace(/<b>/g,'\u0003').replace(/<\/b>/g,'\u0004')).replace(/\u0003/g,'<b>').replace(/\u0004/g,'</b>');
+function dxBlock(q,ord){ if(!q.x) return '';
+  return `<div class="dx"><h4>📚 Ausführliche Erklärung · <span class="arw">الشرح بالتفصيل</span></h4>${q.g?`<div class="gi">${arB2(q.g)}</div>`:''}${(ord||q.o.map((_,i)=>i)).map((oi,pos)=>{const ok=isOk(q,oi),x=q.x[oi]||['',''];
+    return `<div class="oi ${ok?'ok':''}"><div class="oh"><span class="L">${L[pos]}</span><span>${esc(q.o[oi])}${ok?' <span class="sol">✓ Lösung</span>':''}</span></div>${x[0]?`<div class="od">${esc(x[0])}</div>`:''}${x[1]?`<div class="oa">${arB2(x[1])}</div>`:''}</div>`}).join('')}</div>`; }
+/* Fragen-Wiederholung wie Anki (Leitner) */
+let qbox={}; try{qbox=JSON.parse(localStorage.getItem('qBox')||'{}')}catch(e){}
+const QIV=[0,1,3,7,16,35];
+const saveQB=()=>{try{localStorage.setItem('qBox',JSON.stringify(qbox))}catch(e){} cloudSave();};
+function qbUpdate(items){ const now=Date.now(); items.forEach(x=>{ const q=x.q; if(!q||!q.mk||x.ans===null) return; const o=qbox[q.mk]||{b:0,w:0};
+  if(isOk(q,x.ans)){ o.b=Math.min((o.b||0)+1,5); o.d=now+QIV[o.b]*864e5-36e5; if(o.w&&o.b>=3) o.w=0; }
+  else { o.b=1; o.d=now; o.w=(o.w||0)+1; }
+  o.t=now; qbox[q.mk]=o; }); saveQB(); }
+const qDue = q => { const o=qbox[q.mk]; return !!o && o.d<=Date.now(); };
+const qWrong = q => { const o=qbox[q.mk]; return !!o && o.w>0; };
+function srsTiles(){ const nd=Q.filter(qDue).length, nw=Q.filter(qWrong).length, seen=Q.filter(q=>qbox[q.mk]).length;
+  return `<button class="tile" data-k="due" style="border-color:#f5b800"><span class="no">Wie Anki · كل يوم</span><span class="sym">🧠</span><span class="nm">Heute fällig</span><span class="sb">richtig → kommt nach 1, 3, 7, 16, 35 Tagen wieder</span><span class="meta">${nd} fällig · ${seen} schon gesehen</span></button>
+  <button class="tile" data-k="wr" style="border-color:var(--bad)"><span class="no">Fehler-Sammlung</span><span class="sym">❌</span><span class="nm">Meine Fehler</span><span class="sb">verschwinden nach 3× richtig in Folge</span><span class="meta">${nw} Fragen</span></button>`; }
 function repTiles(){ if(!F.X) return ''; const t=x=>{const b=best(x.k);return `<button class="tile xs${x.k==='x:prob'?' xprob':''}" data-k="${x.k}"><span class="no">${esc(x.no)}</span><span class="sym">${esc(x.sym)}</span><span class="nm">${esc(x.name)}</span><span class="sb">${esc(x.sub)}</span><span class="meta">${x.qs.length} Fragen${b!==null?' · Bestes '+b+' %':''}</span></button>`}; return F.X.filter(x=>x.k==='x:rep'||x.k==='x:prob').map(t).join(''); }
 function xSection(){ if(!F.X) return '';
   const t=x=>{const b=best(x.k),new_=x.k==='x:y2526';return `<button class="tile xs${new_?' xnew':''}" data-k="${x.k}"><span class="no">${esc(x.no)}</span><span class="sym">${esc(x.sym)}</span><span class="nm">${esc(x.name)}${new_?' <span class="xbadge">neu</span>':''}</span><span class="sb">${esc(x.sub)}</span><span class="meta">${x.qs.length} Fragen${b!==null?' · Bestes '+b+' %':''}</span></button>`};
   const src=F.X.filter(x=>x.k==='x:impp'||x.k==='x:quiz'), kl=F.X.filter(x=>x.k.startsWith('x:y'));
   return (src.length?`<div class="sec" style="margin-top:22px"><h2>Nach Quelle</h2><p>IMPP-Fragen und Quizze des Prüfers.</p></div><div class="grid">${src.map(t).join('')}</div>`:'')+(kl.length?`<div class="sec" style="margin-top:22px"><h2>Altklausuren</h2><p>Jede Klausur als eigenes Modell – die neueste zuerst.</p></div><div class="grid">${kl.map(t).join('')}</div>`:''); }
 const altLbl = a => /^[A-Za-zÄÖÜ]/.test(a)?'★ Altfrage · '+esc(a):esc(a);
-const keyName = k => k.startsWith('lp:')?'📚 Lernplan-Fragen':k.startsWith('x:')?(((F.X||[]).find(x=>x.k===k)||{}).name||k):k.startsWith('sim:')?simName(k):k==='bm'?'🔖 Gespeichert':k==='fl'?'🚩 Markiert':k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
+const keyName = k => k.startsWith('lp:')?'📚 Lernplan-Fragen':k.startsWith('x:')?(((F.X||[]).find(x=>x.k===k)||{}).name||k):k.startsWith('sim:')?simName(k):k==='due'?'🧠 Heute fällig':k==='wr'?'❌ Meine Fehler':k==='bm'?'🔖 Gespeichert':k==='fl'?'🚩 Markiert':k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
 const fh = () => hist.filter(h=>fOf(h)===F.id);
 const att = k => fh().filter(h=>h.k===k);
 const best = k => {const a=att(k);return a.length?Math.max(...a.map(h=>h.p)):null};
 const fmtD = d => new Date(d).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+' '+new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-function pool(k){ if(k.startsWith('x:')) return ((F.X||[]).find(x=>x.k===k)||{qs:[]}).qs; if(k==='bm'||k==='fl') return Q.filter(q=>isM(q.mk,k[0])); if(k==='mix') return Q; if(k.startsWith('c:')){const set=k.slice(2).split(',').map(Number);return Q.filter(q=>set.includes(q.s));} if(k==='alt') return Q.filter(q=>q.alt); const n=+k.slice(1); return Q.filter(q=>q.s===n); }
+function pool(k){ if(k.startsWith('x:')) return ((F.X||[]).find(x=>x.k===k)||{qs:[]}).qs; if(k==='bm'||k==='fl') return Q.filter(q=>isM(q.mk,k[0])); if(k==='due') return Q.filter(qDue); if(k==='wr') return Q.filter(qWrong); if(k==='mix') return Q; if(k.startsWith('c:')){const set=k.slice(2).split(',').map(Number);return Q.filter(q=>set.includes(q.s));} if(k==='alt') return Q.filter(q=>q.alt); const n=+k.slice(1); return Q.filter(q=>q.s===n); }
 
 /* ---------- Themen-Checkliste (Lernstand) ---------- */
 let tdD={}; try{tdD=JSON.parse(localStorage.getItem('themenDone')||'{}')}catch(e){}
@@ -719,7 +759,7 @@ function home(){
     <div class="grid">
       <button class="tile mix" data-k="mix"><span class="no">Gemischt</span><span class="sym">∑</span><span class="nm">Alle ${F.units}</span><span class="sb">alle Fragen üben</span><span class="meta">${Q.length} Fragen${best('mix')!==null?' · Bestes '+best('mix')+' %':''}</span></button>
       <button class="tile pick" id="pick"><span class="no">Eigene Auswahl</span><span class="sym">+</span><span class="nm">Mehrere ${F.units}</span><span class="sb">z. B. 3 + 5 + 6</span><span class="meta">selbst zusammenstellen</span></button>
-      ${markTiles()}
+      ${srsTiles()}${markTiles()}
     </div>
     ${allVids().length?`<div class="sec" style="margin-top:22px"><h2>▶ Erklärvideos</h2><p>Kurze Videos zu einzelnen Themen.</p></div><div class="grid">${allVids().length?`<button class="tile vidt" id="vidt"><span class="no">Themen</span><span class="sym">▶</span><span class="nm">Erklärvideos</span><span class="sb">${allVids().length} Video${allVids().length>1?'s':''} · nach Thema</span></button>`:''}</div>`:''}
   
@@ -962,18 +1002,22 @@ function bindVideo(k){
   document.getElementById('vdone').onclick=()=>{ const b=document.getElementById('vdone'); mark(!b.classList.contains('on')); };
   document.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{ vSel[F.id+n]=+b.dataset.vi; const box=document.querySelector('.vbox'); box.outerHTML=videoBox(k); bindVideo(k); });
 }
+function xsBtns(n){ const x=(S.find(s=>s.n===n)||{}).xs||[]; return x.map(([l,u])=>`<a class="pdfbtn" href="${u}" target="_blank" rel="noopener" style="border-color:#f5b800">📕 ${esc(l)}</a>`).join(''); }
 function skriptBox(k){
   if(!/^s\d+$/.test(k)) return '';
-  const n=+k.slice(1), base=F.pdf&&F.pdf(n); if(!base) return '';
+  const n=+k.slice(1), base=F.pdf&&F.pdf(n);
+  if(!base){ const xb=xsBtns(n); return xb?`<div class="panel skript"><div class="lbl">📘 Skript zu ${F.unit} ${n}</div>${xb}${noteBox(k)}</div>`:''; }
   return `<div class="panel skript"><div class="lbl">📘 Skript zu ${F.unit} ${n}</div>
-    <a class="pdfbtn" href="${base}de.pdf" target="_blank" rel="noopener">📄 Deutsch</a>
+    ${xsBtns(n)}<a class="pdfbtn" href="${base}de.pdf" target="_blank" rel="noopener">📄 Deutsch</a>
     ${F.bi&&F.bi(n)?'':`<a class="pdfbtn pa" href="${base}ar.pdf" target="_blank" rel="noopener">📄 بالعربي</a>`}${F.bi&&F.bi(n)?`<a class="pdfbtn bi" href="${base}bi.pdf" target="_blank" rel="noopener">📄 Deutsch + <span style="font-family:Amiri,serif">عربي</span> <small>neu</small></a>`:''}
     ${F.k0?`<div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالعربي</a></div>`:''}
     <div class="pshare"><span>✍️ Zum Reinschreiben (GoodNotes, Notability, Dateien):</span>${[['de','Deutsch'],...(F.bi&&F.bi(n)?[['bi','Deutsch + Arabisch']]:[['ar','Arabisch']])].map(([v,l])=>`<button class="ghost" data-share="${base}${v}.pdf" data-fn="${F.name.replace(/\W+/g,'_')}_${F.unit}_${n}_${v}.pdf">⬆️ ${l}</button>`).join('')}</div>${noteBox(k)}</div>`;
 }
 function choiceBox(k){
   if(!/^s\d+$/.test(k)) return '';
-  const n=+k.slice(1), base=F.pdf&&F.pdf(n), q=pool(k).length; if(!base) return '';
+  const n=+k.slice(1), q=pool(k).length, xs=(S.find(s=>s.n===n)||{}).xs; let base=F.pdf&&F.pdf(n);
+  if(!base&&xs&&xs.length) return `<div class="chz"><a class="chb chs pdfbtn-x" href="${xs[0][1]}" data-pdf="${xs[0][1]}"><span class="chi">📖</span><b>Skript lernen</b><small>${esc(xs[0][0])}</small></a><button class="chb chq" id="chq"><span class="chi">✍️</span><b>Fragen üben</b><small>${q} Altfragen · Test starten</small></button></div>`;
+  if(!base) return '';
   const bi=F.bi&&F.bi(n);
   return `<div class="chz"><a class="chb chs pdfbtn-x" href="${base}${bi?'bi':'de'}.pdf" data-pdf="${base}${bi?'bi':'de'}.pdf"><span class="chi">📖</span><b>Skript lernen</b><small>${bi?'Deutsch + Arabisch':'Deutsch'} · in Ruhe lesen</small></a><button class="chb chq" id="chq"><span class="chi">✍️</span><b>Fragen üben</b><small>${q} Fragen · Test starten</small></button></div>`;
 }
@@ -1046,17 +1090,18 @@ function quiz(){
     let c='';
     if(locked){ if(isOk(q,oi)) c='ok'; else if(it.ans===oi) c='bad'; }
     else if(it.ans===oi) c='sel';
-    return `<button class="opt ${c}" data-oi="${oi}" ${locked?'disabled':''}><span class="L">${L[pos]}</span><span>${esc(q.o[oi])}</span></button>`;
+    const hasA=!!(q.oa&&q.oa[oi]), on=it.tro&&it.tro.includes(oi);
+    return `<div class="orow"><button class="opt ${c}" data-oi="${oi}" ${locked?'disabled':''}><span class="L">${L[pos]}</span><span>${esc(q.o[oi])}${on?`<span class="tra" style="display:block">${arF(q.oa[oi])}</span>`:''}</span></button>${hasA?`<button class="trd ${on?'on':''}" data-tro="${oi}" aria-label="Übersetzen" title="عربي"><i></i></button>`:''}</div>`;
   }).join('');
   const arB = it.ar ? `<div class="ar"><p>${esc(q.qa||'')}</p><ul>${it.ord.map((oi,pos)=>`<li><b>${L[pos]}</b> ${esc((q.oa||[])[oi]||q.o[oi])}</li>`).join('')}</ul></div>` : '';
-  const ex = locked ? `<div class="expl"><b style="color:${isOk(q,it.ans)?'var(--ok)':'var(--bad)'}">${isOk(q,it.ans)?'Richtig!':'Leider falsch.'}</b>${esc(q.e)}${q.ea?`<div class="arx">${arF(q.ea)}</div>`:''}${qVidBtn(q)}</div>` : '';
+  const ex = locked ? `<div class="expl"><b style="color:${isOk(q,it.ans)?'var(--ok)':'var(--bad)'}">${isOk(q,it.ans)?'Richtig!':'Leider falsch.'}</b>${esc(q.e)}${q.ea?`<div class="arx">${arF(q.ea)}</div>`:''}${qVidBtn(q)}</div>${dxBlock(q,it.ord)}` : '';
   app.innerHTML = `
   <div class="qtop"><div class="row"><button class="ghost" id="x" style="min-height:40px;padding:6px 12px">✕</button><div class="prog"><i style="width:${done/n*100}%"></i></div>${st.end?`<b id="tmr" class="tmr">⏱ ${fmtT(st.end-Date.now())}</b>`:''}<b style="white-space:nowrap">${st.i+1} / ${n}</b></div></div>
   <section class="band" style="padding-top:8px"><div class="qwrap">
     <div class="dots">${st.items.map((x,j)=>{let c=x.ans!==null?'done':'';if(lern&&x.ans!==null)c=isOk(x.q,x.ans)?'rok':'rbad';return `<button data-j="${j}" class="${c} ${j===st.i?'cur':''} ${x.q.alt?'st':''}" aria-label="Frage ${j+1}">${j+1}</button>`}).join('')}</div>
     <article class="card">
       ${st.m==='sim'?`<span class="badge">Frage ${st.i+1}</span>`:`${q.alt?`<span class="badge a">${altLbl(q.alt)}</span>`:`<span class="badge">Neue Variante</span>`} ${q.s?`<span class="badge">${F.unit} ${q.s}</span>`:''}`}${mkBtns(q.mk,'qm')}
-      <div class="qt">${esc(q.q)}</div>${q.img?`<img class="qimg" src="${q.img}" alt="Abbildung zur Frage">`:''}
+      <div class="qtr"><div class="qt">${esc(q.q)}</div>${q.qa?`<button class="trd ${it.trq?'on':''}" id="trq" aria-label="Frage übersetzen" title="عربي"><i></i></button>`:''}</div>${it.trq&&q.qa?`<div class="tra">${arF(q.qa)}</div>`:''}${q.img?`<img class="qimg" src="${q.img}" alt="Abbildung zur Frage">`:''}
       <div class="opts">${opts}</div>
       <button class="tr" id="tr">${it.ar?'Arabisch ausblenden':'Auf Arabisch übersetzen · <span class="arw">ترجم للعربي</span>'}</button>
       ${arB}${ex}
@@ -1070,6 +1115,8 @@ function quiz(){
   app.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{st.i=+b.dataset.j;quiz()});
   bindMk(quiz);
   document.getElementById('tr').onclick=()=>{it.ar=!it.ar;quiz()};
+  const tq=document.getElementById('trq'); if(tq) tq.onclick=e=>{e.stopPropagation();it.trq=!it.trq;quiz()};
+  app.querySelectorAll('[data-tro]').forEach(b=>b.onclick=e=>{e.stopPropagation();const oi=+b.dataset.tro;it.tro=it.tro||[];it.tro=it.tro.includes(oi)?it.tro.filter(v=>v!==oi):[...it.tro,oi];quiz()});
   document.getElementById('x').onclick=()=>{ if(st.end&&!confirm('Simulation abbrechen? Der Versuch wird nicht gewertet.')) return; if(st.tm)clearInterval(st.tm); const sim=st.m==='sim'; st=null; sim?simPage():home()};
   const p=document.getElementById('prev'); if(p) p.onclick=()=>{if(st.i>0){st.i--;quiz()}};
   const nx=document.getElementById('next'); if(nx) nx.onclick=()=>{st.i++;quiz();window.scrollTo(0,0)};
@@ -1081,7 +1128,7 @@ function finish(){
   if(st.tm){clearInterval(st.tm);st.tm=null}
   const n=st.items.length, r=st.items.filter(x=>x.ans!==null&&isOk(x.q,x.ans)).length, p=Math.round(r/n*100);
   const h={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), k:st.k, f:F.id, d:new Date().toISOString(), r, n, p, m:st.m};
-  hist.push(h); saveLocal(); pushDb();
+  hist.push(h); saveLocal(); pushDb(); qbUpdate(st.items);
   result(h);
 }
 function result(h){
@@ -1104,7 +1151,7 @@ function result(h){
       <div class="q">${esc(x.q.q)}</div>${x.q.img?`<img class="qimg" src="${x.q.img}" alt="">`:''}
       ${!g&&x.ans!==null?`<div class="you" style="color:var(--bad)">Deine Antwort: ${esc(x.q.o[x.ans])}</div>`:''}
       <div class="you" style="color:var(--ok)">Richtig: ${corr(x.q).map(i=>esc(x.q.o[i])).join(' / ')}</div>
-      <div class="expl">${esc(x.q.e)}${x.q.ea?`<div class="arx">${arF(x.q.ea)}</div>`:''}${qVidBtn(x.q)}</div></div>`}).join('')}
+      <div class="expl">${esc(x.q.e)}${x.q.ea?`<div class="arx">${arF(x.q.ea)}</div>`:''}${qVidBtn(x.q)}</div>${dxBlock(x.q,x.ord)}</div>`}).join('')}
   </div></section>`;
   document.getElementById('home').onclick=h.m==='sim'?simPage:home;
   document.getElementById('again').onclick=()=>h.m==='sim'?simPage():start(h.k, st.items.map(x=>x.q));
@@ -1444,7 +1491,7 @@ async function rest(path,opt){
 }
 let pushT=null, syncOk=false;
 let cloudReady=false, CD={};
-function cloudSave(){ if(!sess||!cloudReady) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,marks,td:tdD,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),de:(window.DE?DE.get():(CD.de||null)),wi:(window.WI?WI.get():(CD.wi||null)),plan:getPlan()||CD.plan||null,lp:getLP()||CD.lp||null,lpd:Object.assign({},CD.lpd||{},getLPD()),tag:(()=>{const a=(CD.tag&&CD.tag.days)||{},b=getTag().days,o={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{o[k]=(!b[k]||(a[k]&&(a[k].m||0)>(b[k].m||0)))?a[k]:b[k]});return {days:o}})()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+function cloudSave(){ if(!sess||!cloudReady) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,qbox,marks,td:tdD,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),de:(window.DE?DE.get():(CD.de||null)),wi:(window.WI?WI.get():(CD.wi||null)),plan:getPlan()||CD.plan||null,lp:getLP()||CD.lp||null,lpd:Object.assign({},CD.lpd||{},getLPD()),tag:(()=>{const a=(CD.tag&&CD.tag.days)||{},b=getTag().days,o={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{o[k]=(!b[k]||(a[k]&&(a[k].m||0)>(b[k].m||0)))?a[k]:b[k]});return {days:o}})()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
@@ -1453,6 +1500,7 @@ async function cloudLoad(){
       const ids=new Set(hist.map(h=>h.id)); (d.hist||[]).forEach(h=>{if(!ids.has(h.id))hist.push(h)}); hist.sort((a,b)=>a.d<b.d?-1:1);
       Object.entries(d.box||{}).forEach(([k,v])=>{ if(!box[k]||v.d>box[k].d) box[k]=v });
       marks=Object.assign({},marks,d.marks||{});
+      Object.entries(d.qbox||{}).forEach(([k,v])=>{ if(!qbox[k]||(v.t||0)>(qbox[k].t||0)) qbox[k]=v }); try{localStorage.setItem('qBox',JSON.stringify(qbox))}catch(e){}
       if(d.plan&&d.plan.v&&(!getPlan()||d.plan.v>getPlan().v)) setPlan(d.plan);
       if(d.lp&&d.lp.v&&(!getLP()||d.lp.v>getLP().v)) setLP(d.lp);
       if(d.lpd){ const L=getLPD(); Object.entries(d.lpd).forEach(([k,v])=>{ if(L[k]==null||Math.abs(v)>Math.abs(L[k])) L[k]=v }); setLPD(L); }
