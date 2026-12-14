@@ -672,7 +672,7 @@ function xSection(){ if(!F.X) return '';
   const src=F.X.filter(x=>x.k==='x:impp'||x.k==='x:quiz'), kl=F.X.filter(x=>x.k.startsWith('x:y'));
   return (src.length?`<div class="sec" style="margin-top:22px"><h2>Nach Quelle</h2><p>IMPP-Fragen und Quizze des Prüfers.</p></div><div class="grid">${src.map(t).join('')}</div>`:'')+(kl.length?`<div class="sec" style="margin-top:22px"><h2>Altklausuren</h2><p>Jede Klausur als eigenes Modell – die neueste zuerst.</p></div><div class="grid">${kl.map(t).join('')}</div>`:''); }
 const altLbl = a => /^[A-Za-zÄÖÜ]/.test(a)?'★ Altfrage · '+esc(a):esc(a);
-const keyName = k => k.startsWith('lp:')?'📚 Lernplan-Fragen':k.startsWith('x:')?(((F.X||[]).find(x=>x.k===k)||{}).name||k):k.startsWith('sim:')?simName(k):k==='due'?'🧠 Heute fällig':k==='wr'?'❌ Meine Fehler':k==='bm'?'🔖 Gespeichert':k==='fl'?'🚩 Markiert':k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
+const keyName = k => k.startsWith('lp:')?'📚 Lernplan-Fragen':k.startsWith('x:')?(((F.X||[]).find(x=>x.k===k)||{}).name||k):k.startsWith('sim:')?simName(k):k.startsWith('dew:')?'🇩🇪 Deutsch stärken · '+F.unit+' '+k.slice(4):k==='due'?'🧠 Heute fällig':k==='wr'?'❌ Meine Fehler':k==='bm'?'🔖 Gespeichert':k==='fl'?'🚩 Markiert':k==='mix'?'Alle '+F.units:k==='alt'?'Nur Altfragen':k.startsWith('c:')?F.units+' '+k.slice(2).split(',').join(', '):F.unit+' '+k.slice(1);
 const fh = () => hist.filter(h=>fOf(h)===F.id);
 const att = k => fh().filter(h=>h.k===k);
 const best = k => {const a=att(k);return a.length?Math.max(...a.map(h=>h.p)):null};
@@ -1008,10 +1008,28 @@ function bindVideo(k){
   document.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{ vSel[F.id+n]=+b.dataset.vi; const box=document.querySelector('.vbox'); box.outerHTML=videoBox(k); bindVideo(k); });
 }
 function xsBtns(n){ const x=(S.find(s=>s.n===n)||{}).xs||[]; return x.map(([l,u])=>`<a class="pdfbtn" href="${u}" target="_blank" rel="noopener" style="border-color:#f5b800">📕 ${esc(l)}</a>`).join(''); }
+function deQuiz(n){
+  const d=(S.find(s=>s.n===n)||{}).de||[], ws=d.flatMap(x=>x.w); if(!ws.length) return;
+  const all=S.flatMap(s=>(s.de||[]).flatMap(x=>x.w)), nm=w=>(w[0]?w[0]+' ':'')+w[1];
+  const pick=(w,f)=>shuffle(all.filter(x=>x[1]!==w[1]&&f(x)!==f(w))).filter((x,i,a)=>a.findIndex(y=>f(y)===f(x))===i).slice(0,4);
+  const ex=w=>`${nm(w)}${w[2]?' ('+w[2]+')':''} = ${w[3]}\nBeispiel: ${w[4]}`;
+  const qs=[];
+  ws.forEach(w=>{
+    const d1=pick(w,x=>x[3]), o1=shuffle([w,...d1]);
+    qs.push({alt:'🇩🇪 Deutsch stärken',q:`Was bedeutet „${nm(w)}“?`,o:o1.map(x=>x[3]),a:o1.indexOf(w),e:ex(w),qa:`يعني إيه «${w[1]}»؟`,ea:w[5]});
+    const re=new RegExp('\\b'+w[1].replace(/^sich /,'').split(' ')[0]+'\\b','i');
+    if(re.test(w[4])){ const d2=pick(w,x=>x[1]), o2=shuffle([w,...d2]);
+      qs.push({alt:'🇩🇪 Deutsch stärken · Lückensatz',q:`Welches Wort passt? „${w[4].replace(re,'_____')}“`,o:o2.map(nm),a:o2.indexOf(w),e:ex(w),qa:`أنهي كلمة تكمّل الجملة؟ «${w[5]}»`,oa:o2.map(x=>x[3]),ea:w[5]}); }
+    else { const d3=pick(w,x=>x[1]), o3=shuffle([w,...d3]);
+      qs.push({alt:'🇩🇪 Deutsch stärken',q:`Wie sagt man auf Deutsch: „${w[3]}“?`,o:o3.map(nm),a:o3.indexOf(w),e:ex(w),qa:`إزاي تقول «${w[3]}» بالألماني؟`,oa:o3.map(x=>x[3]),ea:w[5]}); }
+  });
+  const om=opt.m, osh=opt.sh; opt.m='lern'; opt.sh=true; start('dew:'+n, qs); opt.m=om; opt.sh=osh;
+}
 function deBox(k){ if(!/^s\d+$/.test(k)) return ''; const n=+k.slice(1), d=(S.find(s=>s.n===n)||{}).de; if(!d||!d.length) return '';
   const ws=d.flatMap(x=>x.w);
   return `<div class="panel deb"><div class="lbl">🇩🇪 Deutsch stärken · <span class="arw">تقوية الألماني</span></div><p class="muted" style="margin:0 0 8px;font-size:14px">Kein Lernstoff für die Klausur – ${ws.length} Alltagswörter aus dieser Vorlesung, mit Satz fürs echte Leben.</p>
     ${d.map(x=>`<a class="pdfbtn" href="${x.u}" target="_blank" rel="noopener" style="border-color:#14b8a6">📗 Wörter als PDF${d.length>1?' · '+esc(x.t):''}</a>`).join('')}
+    <button class="big" data-deq="${n}" style="min-height:44px;padding:10px 18px;margin:6px 0 0">🧠 Wörter testen <span class="arw">اختبر نفسك</span></button>
     <details class="dew"><summary>Wörter hier anzeigen · <span class="arw">اعرض الكلمات</span></summary>${ws.map(w=>`<div class="dw"><div><b>${w[0]?`<span class="a-${w[0]}">${w[0]}</span> `:''}${esc(w[1])}</b>${w[2]?` <small>· ${esc(w[2])}</small>`:''}<div class="dwa">${esc(w[3])}</div></div><div><i>${esc(w[4])}</i><div class="dwa">${esc(w[5])}</div></div></div>`).join('')}</details></div>`; }
 function skriptBox(k){
   if(!/^s\d+$/.test(k)) return '';
@@ -1061,6 +1079,7 @@ function setup(k){
   sync();
   bindVideo(k); document.getElementById('back').onclick=k.startsWith('c:')?picker:home;
   bindCardBox(k);
+  app.querySelectorAll('[data-deq]').forEach(b=>b.onclick=()=>deQuiz(+b.dataset.deq));
   const cq=document.getElementById('chq'); if(cq) cq.onclick=()=>document.getElementById('testset').scrollIntoView({behavior:'smooth'});
   app.querySelectorAll('.chs').forEach(a=>a.onclick=e=>{e.preventDefault(); e.stopPropagation(); openPdf(a.dataset.pdf, keyName(k)+' – Skript');});
   document.getElementById('go').onclick=()=>{
@@ -1110,7 +1129,7 @@ function quiz(){
   <section class="band" style="padding-top:8px"><div class="qwrap">
     <div class="dots">${st.items.map((x,j)=>{let c=x.ans!==null?'done':'';if(lern&&x.ans!==null)c=isOk(x.q,x.ans)?'rok':'rbad';return `<button data-j="${j}" class="${c} ${j===st.i?'cur':''} ${x.q.alt?'st':''}" aria-label="Frage ${j+1}">${j+1}</button>`}).join('')}</div>
     <article class="card">
-      ${st.m==='sim'?`<span class="badge">Frage ${st.i+1}</span>`:`${q.alt?`<span class="badge a">${altLbl(q.alt)}</span>`:`<span class="badge">Neue Variante</span>`} ${q.s?`<span class="badge">${F.unit} ${q.s}</span>`:''}`}${mkBtns(q.mk,'qm')}
+      ${st.m==='sim'?`<span class="badge">Frage ${st.i+1}</span>`:`${q.alt?`<span class="badge a">${altLbl(q.alt)}</span>`:`<span class="badge">Neue Variante</span>`} ${q.s?`<span class="badge">${F.unit} ${q.s}</span>`:''}`}${q.mk?mkBtns(q.mk,'qm'):''}
       <div class="qtr"><div class="qt">${esc(q.q)}</div>${q.qa?`<button class="trd ${it.trq?'on':''}" id="trq" aria-label="Frage übersetzen" title="عربي"><i></i></button>`:''}</div>${it.trq&&q.qa?`<div class="tra">${arF(q.qa)}</div>`:''}${q.img?`<img class="qimg" src="${q.img}" alt="Abbildung zur Frage">`:''}
       <div class="opts">${opts}</div>
       <button class="tr" id="tr">${it.ar?'Arabisch ausblenden':'Auf Arabisch übersetzen · <span class="arw">ترجم للعربي</span>'}</button>
@@ -1137,7 +1156,7 @@ function quiz(){
 function finish(){
   if(st.tm){clearInterval(st.tm);st.tm=null}
   const n=st.items.length, r=st.items.filter(x=>x.ans!==null&&isOk(x.q,x.ans)).length, p=Math.round(r/n*100);
-  const h={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), k:st.k, f:F.id, d:new Date().toISOString(), r, n, p, m:st.m};
+  const h={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), k:st.k, f:st.k.startsWith('dew:')?'deutsch':F.id, d:new Date().toISOString(), r, n, p, m:st.m};
   hist.push(h); saveLocal(); pushDb(); qbUpdate(st.items);
   result(h);
 }
@@ -1150,7 +1169,7 @@ function result(h){
       <svg class="ring" viewBox="0 0 180 180" role="img" aria-label="${h.p} Prozent"><circle cx="90" cy="90" r="78" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="90" cy="90" r="78" fill="none" stroke="${ok?'var(--ok)':'var(--bad)'}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 90 90)"/><text x="90" y="100" text-anchor="middle" font-family="Sora, Inter, system-ui, sans-serif" font-weight="800" font-size="38" fill="var(--ink)">${h.p}%</text></svg>
       <div><h2 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'Bestanden!':'Noch nicht bestanden'}</h2>
         <p class="muted" style="font-size:16px;margin:6px 0 0">${esc(keyName(h.k))} · ${h.m==='lern'?'Lernmodus':h.m==='sim'?'Klausur-Simulation':'Prüfungsmodus'} · Grenze ${hPass(h)} %</p>
-        <div class="kpis"><div class="kpi"><b style="color:var(--ok)">${h.r}</b>richtig · ${h.p} %</div><div class="kpi"><b style="color:var(--bad)">${h.n-h.r}</b>falsch · ${100-h.p} %</div><div class="kpi"><b>${att(h.k).length}.</b>Versuch</div></div>
+        <div class="kpis"><div class="kpi"><b style="color:var(--ok)">${h.r}</b>richtig · ${h.p} %</div><div class="kpi"><b style="color:var(--bad)">${h.n-h.r}</b>falsch · ${100-h.p} %</div><div class="kpi"><b>${hist.filter(x=>x.k===h.k).length}.</b>Versuch</div></div>
       </div>
     </div>
     <div class="nav" style="margin-top:22px"><button class="ghost" id="home">Übersicht</button>
