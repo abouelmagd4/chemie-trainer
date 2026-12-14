@@ -460,6 +460,13 @@ html.dark .grid .tile{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .sec h2{position:relative;padding-bottom:8px}.sec h2::after{content:'';position:absolute;left:0;bottom:0;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,#f2b544,rgba(242,181,68,0))}
 
 
+.chz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.chb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;text-decoration:none;border-radius:20px;padding:18px 20px;min-height:110px;border:2px solid var(--blue);font:inherit;cursor:pointer}
+.chb .chi{font-size:30px;line-height:1}.chb b{font-size:19px}.chb small{font-size:13.5px;opacity:.85}
+.chs{background:var(--blue);color:#fff}.chq{background:var(--card);color:var(--ink)}
+.chb:active{transform:scale(.98)}
+:root[data-skin=onyx] .chs{color:#141416}
+@media (max-width:520px){.chb{min-height:96px;padding:14px 16px}.chb b{font-size:17px}}
 /* ===== Stil „Onyx“: Schwarz + Champagner-Gold + Sternenhimmel (umschaltbar) ===== */
 :root[data-skin=onyx]{color-scheme:dark;--bg:#0c0c0d;--card:rgba(23,23,26,.92);--line:#2c2c31;--ink:#f2efe8;--mute:#a7a195;--blue:#d4b878;--blue2:#1b1b1f;--flame:#b8762a;--gold:#e3c88f;--royal:#141416}
 :root[data-skin=onyx] body{background-color:#0c0c0d;background-image:radial-gradient(60% 45% at 85% 8%,rgba(70,90,170,.22),transparent 70%),radial-gradient(55% 40% at 5% 85%,rgba(227,200,143,.10),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Ccircle cx='190' cy='235' r='0.9' fill='%23e3c88f' fill-opacity='0.65'/%3E%3Ccircle cx='247' cy='78' r='1.2' fill='%23e3c88f' fill-opacity='0.73'/%3E%3Ccircle cx='333' cy='40' r='0.7' fill='%23fff' fill-opacity='0.40'/%3E%3Ccircle cx='340' cy='291' r='0.5' fill='%23e3c88f' fill-opacity='0.93'/%3E%3Ccircle cx='275' cy='259' r='0.6' fill='%23fff' fill-opacity='0.85'/%3E%3Ccircle cx='27' cy='15' r='0.6' fill='%23fff' fill-opacity='0.82'/%3E%3Ccircle cx='137' cy='248' r='0.6' fill='%23fff' fill-opacity='0.73'/%3E%3Ccircle cx='210' cy='278' r='0.9' fill='%23fff' fill-opacity='0.59'/%3E%3Ccircle cx='232' cy='391' r='0.5' fill='%23fff' fill-opacity='0.54'/%3E%3Ccircle cx='96' cy='121' r='0.5' fill='%23fff' fill-opacity='0.59'/%3E%3Ccircle cx='356' cy='162' r='0.5' fill='%23fff' fill-opacity='0.48'/%3E%3Ccircle cx='389' cy='22' r='0.9' fill='%23e3c88f' fill-opacity='0.60'/%3E%3Ccircle cx='238' cy='83' r='0.7' fill='%23fff' fill-opacity='0.40'/%3E%3Ccircle cx='140' cy='405' r='0.5' fill='%23fff' fill-opacity='0.50'/%3E%3Ccircle cx='42' cy='25' r='0.9' fill='%23fff' fill-opacity='0.76'/%3E%3Ccircle cx='79' cy='214' r='0.6' fill='%23e3c88f' fill-opacity='0.74'/%3E%3Ccircle cx='49' cy='177' r='0.6' fill='%23fff' fill-opacity='0.51'/%3E%3Ccircle cx='408' cy='337' r='0.7' fill='%23fff' fill-opacity='0.48'/%3E%3Ccircle cx='166' cy='359' r='1.2' fill='%23fff' fill-opacity='0.38'/%3E%3Ccircle cx='61' cy='185' r='0.5' fill='%23fff' fill-opacity='0.85'/%3E%3Ccircle cx='162' cy='31' r='0.6' fill='%23fff' fill-opacity='0.36'/%3E%3Ccircle cx='155' cy='261' r='0.6' fill='%23e3c88f' fill-opacity='0.85'/%3E%3Ccircle cx='57' cy='162' r='0.6' fill='%23fff' fill-opacity='0.90'/%3E%3Ccircle cx='343' cy='105' r='0.6' fill='%23fff' fill-opacity='0.79'/%3E%3Ccircle cx='395' cy='83' r='0.9' fill='%23e3c88f' fill-opacity='0.71'/%3E%3Ccircle cx='177' cy='44' r='0.5' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='296' cy='108' r='1.2' fill='%23e3c88f' fill-opacity='0.53'/%3E%3Ccircle cx='74' cy='303' r='0.5' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='235' cy='358' r='1.2' fill='%23fff' fill-opacity='0.52'/%3E%3Ccircle cx='385' cy='86' r='0.5' fill='%23fff' fill-opacity='0.51'/%3E%3Ccircle cx='187' cy='25' r='0.6' fill='%23fff' fill-opacity='0.57'/%3E%3Ccircle cx='240' cy='55' r='0.7' fill='%23fff' fill-opacity='0.88'/%3E%3Ccircle cx='412' cy='276' r='1.2' fill='%23fff' fill-opacity='0.70'/%3E%3Ccircle cx='388' cy='199' r='0.7' fill='%23fff' fill-opacity='0.93'/%3E%3Ccircle cx='9' cy='267' r='0.9' fill='%23fff' fill-opacity='0.79'/%3E%3Ccircle cx='134' cy='420' r='0.5' fill='%23e3c88f' fill-opacity='0.68'/%3E%3Ccircle cx='310' cy='378' r='0.6' fill='%23fff' fill-opacity='0.56'/%3E%3Ccircle cx='288' cy='378' r='0.9' fill='%23fff' fill-opacity='0.87'/%3E%3Ccircle cx='241' cy='262' r='0.9' fill='%23e3c88f' fill-opacity='0.70'/%3E%3Ccircle cx='256' cy='34' r='0.5' fill='%23fff' fill-opacity='0.88'/%3E%3Ccircle cx='306' cy='163' r='1.2' fill='%23e3c88f' fill-opacity='0.61'/%3E%3Ccircle cx='352' cy='35' r='1.2' fill='%23fff' fill-opacity='0.54'/%3E%3Ccircle cx='37' cy='9' r='0.5' fill='%23e3c88f' fill-opacity='0.82'/%3E%3Ccircle cx='277' cy='204' r='0.5' fill='%23fff' fill-opacity='0.53'/%3E%3Ccircle cx='285' cy='85' r='0.6' fill='%23fff' fill-opacity='0.75'/%3E%3Ccircle cx='186' cy='375' r='0.7' fill='%23e3c88f' fill-opacity='0.75'/%3E%3Ccircle cx='83' cy='181' r='0.6' fill='%23fff' fill-opacity='0.58'/%3E%3Ccircle cx='245' cy='133' r='0.6' fill='%23fff' fill-opacity='0.65'/%3E%3Ccircle cx='352' cy='356' r='0.5' fill='%23fff' fill-opacity='0.84'/%3E%3Ccircle cx='47' cy='198' r='0.6' fill='%23e3c88f' fill-opacity='0.58'/%3E%3Ccircle cx='218' cy='282' r='1.2' fill='%23e3c88f' fill-opacity='0.54'/%3E%3Ccircle cx='348' cy='117' r='1.2' fill='%23fff' fill-opacity='0.76'/%3E%3Ccircle cx='118' cy='149' r='1.2' fill='%23fff' fill-opacity='0.73'/%3E%3Ccircle cx='170' cy='80' r='0.7' fill='%23fff' fill-opacity='0.82'/%3E%3Ccircle cx='335' cy='413' r='0.5' fill='%23e3c88f' fill-opacity='0.42'/%3E%3Ccircle cx='225' cy='269' r='0.7' fill='%23fff' fill-opacity='0.76'/%3E%3Ccircle cx='84' cy='200' r='0.6' fill='%23fff' fill-opacity='0.80'/%3E%3Ccircle cx='225' cy='15' r='0.6' fill='%23fff' fill-opacity='0.82'/%3E%3Ccircle cx='227' cy='398' r='1.2' fill='%23fff' fill-opacity='0.59'/%3E%3Ccircle cx='333' cy='381' r='0.5' fill='%23e3c88f' fill-opacity='0.91'/%3E%3Ccircle cx='303' cy='55' r='0.9' fill='%23fff' fill-opacity='0.73'/%3E%3Ccircle cx='382' cy='158' r='1.2' fill='%23fff' fill-opacity='0.63'/%3E%3Ccircle cx='274' cy='86' r='0.5' fill='%23fff' fill-opacity='0.50'/%3E%3Ccircle cx='164' cy='37' r='0.7' fill='%23fff' fill-opacity='0.51'/%3E%3Ccircle cx='302' cy='7' r='1.2' fill='%23fff' fill-opacity='0.37'/%3E%3Ccircle cx='144' cy='177' r='0.7' fill='%23e3c88f' fill-opacity='0.90'/%3E%3Ccircle cx='92' cy='364' r='0.9' fill='%23fff' fill-opacity='0.45'/%3E%3Ccircle cx='141' cy='331' r='0.6' fill='%23e3c88f' fill-opacity='0.44'/%3E%3Ccircle cx='217' cy='304' r='0.9' fill='%23e3c88f' fill-opacity='0.70'/%3E%3Ccircle cx='289' cy='318' r='0.9' fill='%23fff' fill-opacity='0.85'/%3E%3Ccircle cx='236' cy='69' r='1.2' fill='%23fff' fill-opacity='0.54'/%3E%3Ccircle cx='160' cy='355' r='1.2' fill='%23fff' fill-opacity='0.53'/%3E%3Ccircle cx='59' cy='229' r='0.7' fill='%23e3c88f' fill-opacity='0.47'/%3E%3Ccircle cx='225' cy='211' r='1.2' fill='%23e3c88f' fill-opacity='0.37'/%3E%3Ccircle cx='407' cy='217' r='0.9' fill='%23fff' fill-opacity='0.64'/%3E%3Ccircle cx='290' cy='28' r='1.2' fill='%23e3c88f' fill-opacity='0.60'/%3E%3Ccircle cx='402' cy='388' r='0.7' fill='%23fff' fill-opacity='0.63'/%3E%3Ccircle cx='53' cy='182' r='0.9' fill='%23fff' fill-opacity='0.42'/%3E%3Ccircle cx='176' cy='12' r='0.7' fill='%23fff' fill-opacity='0.77'/%3E%3Ccircle cx='410' cy='15' r='0.6' fill='%23fff' fill-opacity='0.36'/%3E%3Ccircle cx='119' cy='304' r='0.6' fill='%23e3c88f' fill-opacity='0.41'/%3E%3Ccircle cx='307' cy='52' r='1.2' fill='%23fff' fill-opacity='0.78'/%3E%3Ccircle cx='295' cy='369' r='0.5' fill='%23e3c88f' fill-opacity='0.73'/%3E%3Ccircle cx='347' cy='259' r='1.2' fill='%23fff' fill-opacity='0.87'/%3E%3Ccircle cx='224' cy='92' r='0.6' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='311' cy='340' r='0.6' fill='%23fff' fill-opacity='0.71'/%3E%3Ccircle cx='374' cy='82' r='0.6' fill='%23fff' fill-opacity='0.43'/%3E%3Ccircle cx='101' cy='305' r='0.7' fill='%23e3c88f' fill-opacity='0.41'/%3E%3Ccircle cx='350' cy='177' r='0.6' fill='%23fff' fill-opacity='0.59'/%3E%3Ccircle cx='288' cy='7' r='0.6' fill='%23fff' fill-opacity='0.90'/%3E%3Ccircle cx='407' cy='48' r='1.2' fill='%23fff' fill-opacity='0.65'/%3E%3Ccircle cx='288' cy='79' r='0.5' fill='%23e3c88f' fill-opacity='0.41'/%3E%3Ccircle cx='16' cy='232' r='1.2' fill='%23e3c88f' fill-opacity='0.44'/%3E%3Ccircle cx='78' cy='86' r='0.6' fill='%23fff' fill-opacity='0.91'/%3E%3Ccircle cx='40' cy='26' r='0.9' fill='%23fff' fill-opacity='0.81'/%3E%3Ccircle cx='137' cy='196' r='1.2' fill='%23fff' fill-opacity='0.61'/%3E%3Ccircle cx='252' cy='6' r='0.5' fill='%23fff' fill-opacity='0.46'/%3E%3Ccircle cx='191' cy='311' r='0.9' fill='%23fff' fill-opacity='0.71'/%3E%3Ccircle cx='40' cy='333' r='0.7' fill='%23fff' fill-opacity='0.83'/%3E%3Ccircle cx='296' cy='362' r='0.9' fill='%23fff' fill-opacity='0.65'/%3E%3Ccircle cx='413' cy='338' r='0.7' fill='%23fff' fill-opacity='0.90'/%3E%3Ccircle cx='313' cy='327' r='0.9' fill='%23fff' fill-opacity='0.89'/%3E%3Ccircle cx='370' cy='292' r='0.9' fill='%23fff' fill-opacity='0.59'/%3E%3Ccircle cx='304' cy='30' r='0.7' fill='%23fff' fill-opacity='0.63'/%3E%3Ccircle cx='4' cy='149' r='1.2' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='397' cy='280' r='0.7' fill='%23fff' fill-opacity='0.75'/%3E%3Ccircle cx='239' cy='224' r='0.9' fill='%23e3c88f' fill-opacity='0.74'/%3E%3Ccircle cx='295' cy='320' r='1.2' fill='%23fff' fill-opacity='0.42'/%3E%3Ccircle cx='45' cy='100' r='0.9' fill='%23e3c88f' fill-opacity='0.65'/%3E%3Ccircle cx='320' cy='272' r='0.5' fill='%23fff' fill-opacity='0.51'/%3E%3C/svg%3E");background-attachment:fixed;background-size:auto,auto,420px 420px}
@@ -633,7 +640,7 @@ const tdSave=()=>{try{localStorage.setItem('themenDone',JSON.stringify(tdD))}cat
 const tdList=fid=>(window.THEMEN||{})[fid]||[];
 const tdOn=(fid,t)=>((tdD[fid]||{})[hsh(t)]||0)>0;
 const tdStat=fid=>{const L=tdList(fid), n=L.filter(x=>tdOn(fid,x.t)).length; return {n,all:L.length,p:L.length?Math.round(n*100/L.length):0};};
-let tdOpen=true; try{tdOpen=localStorage.getItem('tdOpen')!=='0'}catch(e){}
+let tdOpen=false; let tdFid=null;
 function tdGo(x){ if(!x.s||!x.s.length) return '';
   return `<span class="tdgos">${x.s.map(n=>{ const st=S.find(z=>z.n===n); if(!st) return ''; const k='s'+n, q=pool(k).length, pdf=F.pdf&&F.pdf(n);
     if(!q&&!pdf) return `<span class="tdgo off">⏳ ${esc(st.name)} · kommt bald</span>`;
@@ -662,7 +669,7 @@ function tdSection(){
 function bindTd(){
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation(); window.scrollTo(0,0); setup(b.dataset.go);});
   app.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{tdSort=b.dataset.ts; try{localStorage.setItem('tdSort',tdSort)}catch(e){} tdRedraw();});
-  const tg=document.getElementById('tdtog'); if(tg) tg.onclick=()=>{tdOpen=!tdOpen; try{localStorage.setItem('tdOpen',tdOpen?'1':'0')}catch(e){} tdRedraw();};
+  const tg=document.getElementById('tdtog'); if(tg) tg.onclick=()=>{tdOpen=!tdOpen; tdRedraw();};
   app.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{const k=hsh(b.dataset.td); tdD[F.id]=tdD[F.id]||{}; const on=(tdD[F.id][k]||0)>0; tdD[F.id][k]=on?-Date.now():Date.now(); tdSave(); tdRedraw();});
 }
 function tdRedraw(){ const el=app.querySelector('.td'); if(!el) return; const y=window.scrollY; el.closest('section').outerHTML=tdSection(); bindTd(); window.scrollTo(0,y); }
@@ -670,6 +677,7 @@ function tdMerge(d){ if(!d) return; Object.entries(d).forEach(([f,o])=>{ tdD[f]=
 
 /* ---------- Startseite ---------- */
 function home(){
+  if(tdFid!==F.id){ tdFid=F.id; tdOpen=false; }
   const nAlt = Q.filter(q=>q.alt).length;
   const last = fh().slice(-1)[0];
   const tiles = S.map(s=>{
@@ -691,6 +699,12 @@ function home(){
       <div class="stat"><b>${last?last.p+' %':'–'}</b><span>Letztes Ergebnis</span></div>
     </div>
   </div></header>
+  <section class="band" style="padding-bottom:0"><div class="wrap">
+    <div class="sec"><h2>${F.units}</h2><p>${ready} von ${S.length} ${F.units} sind fertig. Die anderen folgen.</p></div>
+    <div class="grid">
+      ${tiles}
+    </div>
+  </div></section>
   ${tdSection()}
   <section class="band"><div class="wrap">
     <div class="sec"><h2>🎓 Prüfung & Altfragen</h2><p>Simulation, Altfragen, Wiederholungen und Problemfragen.</p></div>
@@ -706,10 +720,6 @@ function home(){
       <button class="tile mix" data-k="mix"><span class="no">Gemischt</span><span class="sym">∑</span><span class="nm">Alle ${F.units}</span><span class="sb">alle Fragen üben</span><span class="meta">${Q.length} Fragen${best('mix')!==null?' · Bestes '+best('mix')+' %':''}</span></button>
       <button class="tile pick" id="pick"><span class="no">Eigene Auswahl</span><span class="sym">+</span><span class="nm">Mehrere ${F.units}</span><span class="sb">z. B. 3 + 5 + 6</span><span class="meta">selbst zusammenstellen</span></button>
       ${markTiles()}
-    </div>
-    <div class="sec" style="margin-top:22px"><h2>${F.units}</h2><p>${ready} von ${S.length} ${F.units} sind fertig. Die anderen folgen.</p></div>
-    <div class="grid">
-      ${tiles}
     </div>
     ${allVids().length?`<div class="sec" style="margin-top:22px"><h2>▶ Erklärvideos</h2><p>Kurze Videos zu einzelnen Themen.</p></div><div class="grid">${allVids().length?`<button class="tile vidt" id="vidt"><span class="no">Themen</span><span class="sym">▶</span><span class="nm">Erklärvideos</span><span class="sb">${allVids().length} Video${allVids().length>1?'s':''} · nach Thema</span></button>`:''}</div>`:''}
   
@@ -961,6 +971,12 @@ function skriptBox(k){
     ${F.k0?`<div class="k0">Grundlagen (Kapitel 0): <a href="pdf/k0_de.pdf" target="_blank" rel="noopener">Deutsch</a> · <a href="pdf/k0_ar.pdf" target="_blank" rel="noopener" style="font-family:Amiri,serif;font-size:15px">بالعربي</a></div>`:''}
     <div class="pshare"><span>✍️ Zum Reinschreiben (GoodNotes, Notability, Dateien):</span>${[['de','Deutsch'],...(F.bi&&F.bi(n)?[['bi','Deutsch + Arabisch']]:[['ar','Arabisch']])].map(([v,l])=>`<button class="ghost" data-share="${base}${v}.pdf" data-fn="${F.name.replace(/\W+/g,'_')}_${F.unit}_${n}_${v}.pdf">⬆️ ${l}</button>`).join('')}</div>${noteBox(k)}</div>`;
 }
+function choiceBox(k){
+  if(!/^s\d+$/.test(k)) return '';
+  const n=+k.slice(1), base=F.pdf&&F.pdf(n), q=pool(k).length; if(!base) return '';
+  const bi=F.bi&&F.bi(n);
+  return `<div class="chz"><a class="chb chs pdfbtn-x" href="${base}${bi?'bi':'de'}.pdf" data-pdf="${base}${bi?'bi':'de'}.pdf"><span class="chi">📖</span><b>Skript lernen</b><small>${bi?'Deutsch + Arabisch':'Deutsch'} · in Ruhe lesen</small></a><button class="chb chq" id="chq"><span class="chi">✍️</span><b>Fragen üben</b><small>${q} Fragen · Test starten</small></button></div>`;
+}
 function setup(k){
   const qs = pool(k), a = att(k);
   const chart = a.length ? `<div class="chart">${a.slice(-14).map(h=>`<div class="c ${h.p<PASS?'low':''}" style="height:${Math.max(h.p,2)}%"><span>${h.p}</span></div>`).join('')}<div class="pass" style="bottom:${PASS}%"><b>60 %</b></div></div><p class="muted">Deine letzten ${Math.min(a.length,14)} Versuche · gestrichelt = Bestehensgrenze</p>` : `<p class="muted">Noch keine Versuche in diesem Bereich.</p>`;
@@ -968,7 +984,7 @@ function setup(k){
   <header class="band top"><div class="wrap"><button class="ghost" id="back" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">← Übersicht</button>
     <h1 style="margin-top:14px">${esc(keyName(k))}${k[0]==='s'?' – '+esc(S.find(s=>'s'+s.n===k).name):''}</h1>
     <p>${(k==='bm'||k==='fl')?'Deine '+(k==='bm'?'gespeicherten':'markierten')+' Fragen und Karten aus allen '+F.units+'. ':''}${qs.length} Fragen · ${qs.filter(q=>q.alt).length} Altfragen ★ · ${qs.filter(q=>!q.alt).length} neue Varianten</p></div></header>
-  <section class="band"><div class="wrap">${videoBox(k)}${skriptBox(k)}${cardBox(k)}</div><div class="wrap setup">
+  <section class="band"><div class="wrap">${choiceBox(k)}${videoBox(k)}${skriptBox(k)}${cardBox(k)}</div><div class="wrap setup" id="testset">
     <div class="panel">
       <div class="lbl">Modus</div>
       <div class="seg" data-o="m"><button data-v="pruef">Prüfung – Lösung am Ende</button><button data-v="lern">Lernen – Lösung sofort</button></div>
@@ -991,6 +1007,8 @@ function setup(k){
   sync();
   bindVideo(k); document.getElementById('back').onclick=k.startsWith('c:')?picker:home;
   bindCardBox(k);
+  const cq=document.getElementById('chq'); if(cq) cq.onclick=()=>document.getElementById('testset').scrollIntoView({behavior:'smooth'});
+  app.querySelectorAll('.chs').forEach(a=>a.onclick=e=>{e.preventDefault(); e.stopPropagation(); openPdf(a.dataset.pdf, keyName(k)+' – Skript');});
   document.getElementById('go').onclick=()=>{
     let list = qs.filter(q=>opt.f==='alle'||(opt.f==='alt'?q.alt:!q.alt));
     if(!list.length){list=qs} if(!list.length) return;
