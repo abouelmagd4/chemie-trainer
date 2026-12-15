@@ -575,7 +575,7 @@ html.dark .grid .tile{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .dx .oa b{color:var(--ok)}.dx .oi.ok .oa b{color:var(--ok)}
 .dx .oa bdi,.dx .gi bdi{font-family:system-ui,sans-serif;font-size:15px}
 .srs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.srs span{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--card)}
-.deb{border-color:#14b8a6}.dew summary{cursor:pointer;font-weight:700;margin-top:10px;color:#0f766e}
+.deb{border-color:#14b8a6}.lwb{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.lwr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.lwr .t{flex:1;min-width:0}.lwr .ar{font-family:Amiri,serif;font-size:17px;color:var(--mute);direction:rtl;text-align:left}.lwr button{min-height:40px;min-width:40px}.dew summary{cursor:pointer;font-weight:700;margin-top:10px;color:#0f766e}
 .dw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .dw small{color:var(--mute)}.dwa{direction:rtl;text-align:right;font-family:Amiri,serif;font-size:17px;color:var(--mute)}
 .a-der{color:#2563eb}.a-die{color:#dc2626}.a-das{color:#16a34a}
@@ -721,7 +721,7 @@ function tdRedraw(){ const el=app.querySelector('.td'); if(!el) return; const y=
 function tdMerge(d){ if(!d) return; Object.entries(d).forEach(([f,o])=>{ tdD[f]=tdD[f]||{}; Object.entries(o||{}).forEach(([k,v])=>{ if(tdD[f][k]==null||Math.abs(v)>Math.abs(tdD[f][k])) tdD[f][k]=v }); }); try{localStorage.setItem('themenDone',JSON.stringify(tdD))}catch(e){} }
 
 /* ---------- Startseite ---------- */
-function home(){
+function home(){ curK=null;
   if(tdFid!==F.id){ tdFid=F.id; tdOpen=false; }
   const nAlt = Q.filter(q=>q.alt).length;
   const last = fh().slice(-1)[0];
@@ -1008,11 +1008,26 @@ function bindVideo(k){
   document.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{ vSel[F.id+n]=+b.dataset.vi; const box=document.querySelector('.vbox'); box.outerHTML=videoBox(k); bindVideo(k); });
 }
 function xsBtns(n){ const x=(S.find(s=>s.n===n)||{}).xs||[]; return x.map(([l,u])=>`<a class="pdfbtn" href="${u}" target="_blank" rel="noopener" style="border-color:#f5b800">📕 ${esc(l)}</a>`).join(''); }
+function getLW(){ try{return JSON.parse(localStorage.getItem('lw')||'{}')}catch(e){return {}} }
+function setLW(o){ try{localStorage.setItem('lw',JSON.stringify(o))}catch(e){} }
+function lwOf(key){ return (getLW()[key]||[]).filter(x=>!x.del); }
+var curK=null;
+window.curLec=()=>{ if(!F||!curK||!/^s\d+$/.test(curK)) return null; const n=+curK.slice(1), s=S.find(x=>x.n===n); return {key:F.id+':'+n,label:F.name+' · '+F.unit+' '+n+(s?' – '+s.name:'')}; };
+function lwRefresh(){ const b=app.querySelector('.deb'); if(b&&curK){ const t=document.createElement('div'); t.innerHTML=deBox(curK); b.replaceWith(t.firstElementChild); bindDe(); } }
+window.lwAdd=(key,o)=>{ const L=getLW(), a=L[key]||(L[key]=[]), i=a.findIndex(x=>x.w.toLowerCase()===o.w.toLowerCase()); if(i>=0) Object.assign(a[i],o,{del:false,t:Date.now()}); else a.push(Object.assign({},o,{t:Date.now()})); setLW(L); cloudSave(); if(window.curLec&&curLec()&&curLec().key===key) lwRefresh(); };
+function lwMerge(r){ if(!r) return; const L=getLW(); Object.entries(r).forEach(([k,arr])=>{ const a=L[k]||(L[k]=[]); (arr||[]).forEach(o=>{ const i=a.findIndex(x=>x.w.toLowerCase()===o.w.toLowerCase()); if(i<0) a.push(o); else if((o.t||0)>(a[i].t||0)) a[i]=o; }); }); setLW(L); }
+function bindDe(){
+  app.querySelectorAll('[data-deq]').forEach(b=>b.onclick=()=>deQuiz(+b.dataset.deq));
+  app.querySelectorAll('[data-lwadd]').forEach(b=>b.onclick=()=>DE.add({w:'',src:F.name,lec:curLec(),only:true}));
+  app.querySelectorAll('[data-lwe]').forEach(b=>b.onclick=()=>{ const x=lwOf(curLec().key).find(y=>y.w===b.dataset.lwe); if(x) DE.add({w:x.w,art:x.art,ar:x.ar,src:F.name,lec:curLec(),only:true,ed:true}); });
+  app.querySelectorAll('[data-lwd]').forEach(b=>b.onclick=()=>{ if(!confirm('„'+b.dataset.lwd+'“ löschen?')) return; const L=getLW(), a=L[curLec().key]||[], x=a.find(y=>y.w===b.dataset.lwd); if(x){ x.del=true; x.t=Date.now(); } setLW(L); cloudSave(); lwRefresh(); });
+}
 function deQuiz(n){
-  const d=(S.find(s=>s.n===n)||{}).de||[], ws=d.flatMap(x=>x.w); if(!ws.length) return;
-  const all=S.flatMap(s=>(s.de||[]).flatMap(x=>x.w)), nm=w=>(w[0]?w[0]+' ':'')+w[1];
+  const myW=key=>lwOf(key).filter(x=>x.ar).map(x=>[x.art||'',x.w,'',x.ar,'','']);
+  const d=(S.find(s=>s.n===n)||{}).de||[], ws=[...d.flatMap(x=>x.w),...myW(F.id+':'+n)]; if(!ws.length) return;
+  const all=[...S.flatMap(s=>(s.de||[]).flatMap(x=>x.w)),...S.flatMap(s=>myW(F.id+':'+s.n))], nm=w=>(w[0]?w[0]+' ':'')+w[1];
   const pick=(w,f)=>shuffle(all.filter(x=>x[1]!==w[1]&&f(x)!==f(w))).filter((x,i,a)=>a.findIndex(y=>f(y)===f(x))===i).slice(0,4);
-  const ex=w=>`${nm(w)}${w[2]?' ('+w[2]+')':''} = ${w[3]}\nBeispiel: ${w[4]}`;
+  const ex=w=>`${nm(w)}${w[2]?' ('+w[2]+')':''} = ${w[3]}${w[4]?'\nBeispiel: '+w[4]:''}`;
   const qs=[];
   ws.forEach(w=>{
     const d1=pick(w,x=>x[3]), o1=shuffle([w,...d1]);
@@ -1025,12 +1040,16 @@ function deQuiz(n){
   });
   const om=opt.m, osh=opt.sh; opt.m='lern'; opt.sh=true; start('dew:'+n, qs); opt.m=om; opt.sh=osh;
 }
-function deBox(k){ if(!/^s\d+$/.test(k)) return ''; const n=+k.slice(1), d=(S.find(s=>s.n===n)||{}).de; if(!d||!d.length) return '';
-  const ws=d.flatMap(x=>x.w);
-  return `<div class="panel deb"><div class="lbl">🇩🇪 Deutsch stärken · <span class="arw">تقوية الألماني</span></div><p class="muted" style="margin:0 0 8px;font-size:14px">Kein Lernstoff für die Klausur – ${ws.length} Alltagswörter aus dieser Vorlesung, mit Satz fürs echte Leben.</p>
+function lwBlock(n){ const my=lwOf(F.id+':'+n);
+  return `<div class="lwb"><div class="lbl" style="margin:0 0 4px">⭐ Meine Wörter aus dieser ${F.unit} (${my.length}) · <span class="arw">كلماتي</span></div>
+    ${my.length?my.map(x=>`<div class="lwr"><div class="t"><b>${x.art?`<span class="a-${x.art}">${x.art}</span> `:''}${esc(x.w)}</b><div class="ar">${x.ar?esc(x.ar):'<i style="font-family:Inter;font-size:13px">Bedeutung fehlt – tippe ✎</i>'}</div></div><button class="ghost" data-lwe="${esc(x.w)}" aria-label="Bearbeiten">✎</button><button class="ghost" data-lwd="${esc(x.w)}" aria-label="Löschen">✕</button></div>`).join(''):'<p class="muted" style="margin:0;font-size:14px">Noch leer. Wort in einer Frage oder Karte markieren → „＋“ tippen – oder in Anki auf „＋ Wort“.</p>'}
+    <button class="ghost" data-lwadd="${n}" style="margin-top:8px;min-height:44px">＋ Wort hinzufügen <span class="arw">ضيف كلمة</span></button></div>`; }
+function deBox(k){ if(!/^s\d+$/.test(k)) return ''; const n=+k.slice(1), d=(S.find(s=>s.n===n)||{}).de||[];
+  const ws=d.flatMap(x=>x.w), myN=lwOf(F.id+':'+n).filter(x=>x.ar).length;
+  return `<div class="panel deb"><div class="lbl">🇩🇪 Deutsch stärken · <span class="arw">تقوية الألماني</span></div>${ws.length?`<p class="muted" style="margin:0 0 8px;font-size:14px">Kein Lernstoff für die Klausur – ${ws.length} Alltagswörter aus dieser Vorlesung, mit Satz fürs echte Leben.</p>`:''}
     ${d.map(x=>`<a class="pdfbtn" href="${x.u}" target="_blank" rel="noopener" style="border-color:#14b8a6">📗 Wörter als PDF${d.length>1?' · '+esc(x.t):''}</a>`).join('')}
-    <button class="big" data-deq="${n}" style="min-height:44px;padding:10px 18px;margin:6px 0 0">🧠 Wörter testen <span class="arw">اختبر نفسك</span></button>
-    <details class="dew"><summary>Wörter hier anzeigen · <span class="arw">اعرض الكلمات</span></summary>${ws.map(w=>`<div class="dw"><div><b>${w[0]?`<span class="a-${w[0]}">${w[0]}</span> `:''}${esc(w[1])}</b>${w[2]?` <small>· ${esc(w[2])}</small>`:''}<div class="dwa">${esc(w[3])}</div></div><div><i>${esc(w[4])}</i><div class="dwa">${esc(w[5])}</div></div></div>`).join('')}</details></div>`; }
+    ${ws.length+myN?`<button class="big" data-deq="${n}" style="min-height:44px;padding:10px 18px;margin:6px 0 0">🧠 Wörter testen <span class="arw">اختبر نفسك</span></button>`:''}
+    ${ws.length?`<details class="dew"><summary>Wörter hier anzeigen · <span class="arw">اعرض الكلمات</span></summary>${ws.map(w=>`<div class="dw"><div><b>${w[0]?`<span class="a-${w[0]}">${w[0]}</span> `:''}${esc(w[1])}</b>${w[2]?` <small>· ${esc(w[2])}</small>`:''}<div class="dwa">${esc(w[3])}</div></div><div><i>${esc(w[4])}</i><div class="dwa">${esc(w[5])}</div></div></div>`).join('')}</details>`:''}${lwBlock(n)}</div>`; }
 function skriptBox(k){
   if(!/^s\d+$/.test(k)) return '';
   const n=+k.slice(1), base=F.pdf&&F.pdf(n);
@@ -1079,7 +1098,7 @@ function setup(k){
   sync();
   bindVideo(k); document.getElementById('back').onclick=k.startsWith('c:')?picker:home;
   bindCardBox(k);
-  app.querySelectorAll('[data-deq]').forEach(b=>b.onclick=()=>deQuiz(+b.dataset.deq));
+  bindDe(); curK=k;
   const cq=document.getElementById('chq'); if(cq) cq.onclick=()=>document.getElementById('testset').scrollIntoView({behavior:'smooth'});
   app.querySelectorAll('.chs').forEach(a=>a.onclick=e=>{e.preventDefault(); e.stopPropagation(); openPdf(a.dataset.pdf, keyName(k)+' – Skript');});
   document.getElementById('go').onclick=()=>{
@@ -1107,6 +1126,7 @@ function spread(list,n){
   return out;
 }
 function start(k, list, sim){
+  if(/^s\d+$/.test(k)) curK=k;
   const qs = (opt.sh||sim) ? shuffle(list) : list.slice();
   st = {k, m:sim?'sim':opt.m, end:sim&&sim.min?Date.now()+sim.min*60000:0, items: qs.map(q=>({q, ord: (opt.sh||sim)?shuffle(q.o.map((_,i)=>i)):q.o.map((_,i)=>i), ans:null, ar:false})), i:0, warn:false};
   if(st.end){ st.tm=setInterval(()=>{ if(!st||!st.end) return; const left=st.end-Date.now(), el=document.getElementById('tmr'); if(el){el.textContent='⏱ '+fmtT(left); el.classList.toggle('low',left<5*60000)} if(left<=0){ clearInterval(st.tm); st.tm=null; alert('Die Zeit ist um – der Test wird abgegeben.'); finish(); } },1000); }
@@ -1368,6 +1388,11 @@ const fIcon=f=>{ const x=FICON[f.id]; return x?`<span class="ficon" style="backg
 /* ---------- Meine Termine (privat, nur im eigenen Konto) ---------- */
 function planHash(){ try{ if(location.hash.startsWith('#plan=')){ sessionStorage.setItem('pendingPlan',location.hash.slice(6)); history.replaceState(null,'',location.pathname+location.search); if(typeof sess!=='undefined'&&sess&&typeof importPlan==='function'){ importPlan(); if(!F&&typeof faecher==='function') faecher(); } } }catch(e){} }
 planHash(); window.addEventListener('hashchange',planHash);
+function addwHash(){ try{ if(!/^#addw[=&]/.test(location.hash)) return; const h=new URLSearchParams(location.hash.slice(1)); history.replaceState(null,'',location.pathname+location.search);
+  const w=(h.get('addw')||'').replace(/\s+/g,' ').trim().replace(/^[^\p{L}]+|[^\p{L}]+$/gu,''), key=h.get('lec')||'', [fid,n]=key.split(':'), f=FA.find(x=>x.id===fid), s=f&&f.S.find(x=>x.n===+n);
+  const lec=f?{key,label:f.name+' · '+f.unit+' '+n+(s?' – '+s.name:'')}:null;
+  setTimeout(()=>{ if(window.DE) DE.add({w,src:'Anki',lec,only:!!lec}); },500); }catch(e){} }
+addwHash(); window.addEventListener('hashchange',addwHash);
 const pKey=()=>'plan_'+((typeof sess!=='undefined'&&sess&&sess.uid)||'x');
 function getPlan(){try{return JSON.parse(localStorage.getItem(pKey())||'null')}catch(e){return null}}
 function setPlan(p){try{localStorage.setItem(pKey(),JSON.stringify(p))}catch(e){}}
@@ -1520,7 +1545,7 @@ async function rest(path,opt){
 }
 let pushT=null, syncOk=false;
 let cloudReady=false, CD={};
-function cloudSave(){ if(!sess||!cloudReady) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,qbox,marks,td:tdD,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),de:(window.DE?DE.get():(CD.de||null)),wi:(window.WI?WI.get():(CD.wi||null)),plan:getPlan()||CD.plan||null,lp:getLP()||CD.lp||null,lpd:Object.assign({},CD.lpd||{},getLPD()),tag:(()=>{const a=(CD.tag&&CD.tag.days)||{},b=getTag().days,o={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{o[k]=(!b[k]||(a[k]&&(a[k].m||0)>(b[k].m||0)))?a[k]:b[k]});return {days:o}})()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+function cloudSave(){ if(!sess||!cloudReady) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,qbox,marks,td:tdD,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),lw:getLW(),de:(window.DE?DE.get():(CD.de||null)),wi:(window.WI?WI.get():(CD.wi||null)),plan:getPlan()||CD.plan||null,lp:getLP()||CD.lp||null,lpd:Object.assign({},CD.lpd||{},getLPD()),tag:(()=>{const a=(CD.tag&&CD.tag.days)||{},b=getTag().days,o={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{o[k]=(!b[k]||(a[k]&&(a[k].m||0)>(b[k].m||0)))?a[k]:b[k]});return {days:o}})()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
@@ -1535,6 +1560,7 @@ async function cloudLoad(){
       if(d.lpd){ const L=getLPD(); Object.entries(d.lpd).forEach(([k,v])=>{ if(L[k]==null||Math.abs(v)>Math.abs(L[k])) L[k]=v }); setLPD(L); }
       if(d.tag&&d.tag.days){ const T=getTag(); Object.entries(d.tag.days).forEach(([k,v])=>{ if(!T.days[k]||(v.m||0)>(T.days[k].m||0)) T.days[k]=v }); setTag(T); }
       if(d.td) tdMerge(d.td);
+      if(d.lw) lwMerge(d.lw);
       if(d.de&&window.DE) DE.merge(d.de);
       if(d.wi&&window.WI) WI.merge(d.wi);
       if(d.notes){ const n=getNotes(); Object.entries(d.notes).forEach(([k,v])=>{ if(!n[k]||(v&&v.d>n[k].d)) n[k]=v }); setNotes(n); }

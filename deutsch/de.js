@@ -589,10 +589,11 @@ function sheet(m){
   const mm=/^(der|die|das)\s+(.+)$/i.exec(w); if(mm&&!isEdit){ art=mm[1].toLowerCase(); w=mm[2]; }
   const el=document.createElement('div'); el.id='deSheet';
   el.innerHTML=`<div class="in" role="dialog" aria-modal="true" aria-label="Wort speichern">
-    <b style="font-size:18px">${isEdit?'Wort bearbeiten':'⭐ Zum Deutsch-Trainer'}</b>
+    <b style="font-size:18px">${isEdit?'Wort bearbeiten':m&&m.only?'📚 Wort zur '+esc(m.lec.label.split(' – ')[0].split(' · ').pop()):'⭐ Zum Deutsch-Trainer'}</b>
     <div><label for="dsW">Wort</label><input id="dsW" value="${esc(w)}" autocomplete="off"></div>
     <div><label>Artikel</label><div class="de-seg" role="group" style="display:flex;width:max-content">${['der','die','das',''].map(x=>`<button data-sa="${x}" class="${x===art?'on':''}">${x||'– kein'}</button>`).join('')}</div></div>
     <div><label for="dsA">Bedeutung auf Arabisch (optional)</label><input id="dsA" dir="rtl" value="${esc((m&&m.ar)||'')}" autocomplete="off"></div>
+    ${m&&m.lec&&!isEdit?`<label style="display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;cursor:pointer"><input type="checkbox" id="dsL" checked style="width:22px;height:22px;flex:none">📚 In „${esc(m.lec.label)}“ speichern</label>`:''}
     <a id="dsT" href="${trUrl(w)}" target="_blank" rel="noopener" style="font-weight:600">Bedeutung nachschlagen ↗</a>
     <div style="display:flex;gap:10px;flex-wrap:wrap">${isEdit?'<button class="de-btn sec" id="dsD" style="color:var(--bad)">Löschen</button>':''}<button class="de-btn sec" id="dsC">Abbrechen</button><button class="de-btn gold" id="dsS" style="flex:1">Speichern</button></div>
   </div>`;
@@ -607,7 +608,9 @@ function sheet(m){
     if(isEdit){ Object.assign(S.my.find(y=>y.id===m.id),{w:ww,art,ar:A.value.trim(),t:Date.now()}); }
     else { const id='my_'+hsh(ww.toLowerCase()); const ex=S.my.find(y=>y.id===id);
       if(ex){ Object.assign(ex,{w:ww,art,ar:A.value.trim()||ex.ar,del:false,t:Date.now()}); } else S.my.push({id,w:ww,art,ar:A.value.trim(),src:(m&&m.src)||'',t:Date.now()}); }
-    buildCards(); save(); closeSheet(); toast(isEdit?'Gespeichert ✓':'„'+ww+'“ ist im Trainer ⭐'); if(DE.on) draw(); };
+    const L=el.querySelector('#dsL'), toLec=!!(L&&L.checked&&window.lwAdd);
+    if(toLec){ if(m.ed&&m.w&&m.w.toLowerCase()!==ww.toLowerCase()){ const LW=JSON.parse(localStorage.getItem('lw')||'{}'), o=(LW[m.lec.key]||[]).find(y=>y.w===m.w); if(o){ o.del=true; o.t=Date.now(); localStorage.setItem('lw',JSON.stringify(LW)); } } lwAdd(m.lec.key,{w:ww,art,ar:A.value.trim()}); }
+    buildCards(); save(); closeSheet(); toast(isEdit?'Gespeichert ✓':toLec?'„'+ww+'“ gespeichert 📚':'„'+ww+'“ ist im Trainer ⭐'); if(DE.on) draw(); };
   setTimeout(()=>{ (A.value||!w?W:A).focus(); },50);
 }
 function closeSheet(){ const s=document.getElementById('deSheet'); if(s) s.remove(); }
@@ -622,7 +625,7 @@ document.addEventListener('selectionchange',()=>{ clearTimeout(selT); selT=setTi
   if(!t){ hideAdd(); return; } css();
   if(!addBtn){ addBtn=document.createElement('button'); addBtn.id='deAdd'; document.body.appendChild(addBtn);
     addBtn.addEventListener('mousedown',e=>e.preventDefault()); addBtn.addEventListener('touchstart',e=>{},{passive:true}); }
-  addBtn.textContent='＋ „'+t+'“ zum Deutsch-Trainer'; addBtn.onclick=()=>{ const tt=selText()||t; try{ window.getSelection().removeAllRanges(); }catch(e){} sheet({w:tt,src:'Fach-Frage'}); };
+  addBtn.textContent='＋ „'+t+'“ '+(window.curLec&&curLec()?'zu meinen Wörtern':'zum Deutsch-Trainer'); addBtn.onclick=()=>{ const tt=selText()||t; try{ window.getSelection().removeAllRanges(); }catch(e){} sheet({w:tt,src:'Fach-Frage',lec:window.curLec?curLec():null}); };
  },250); });
 
 /* ---------- Öffnen / Schließen ---------- */
