@@ -1496,7 +1496,9 @@ function bindTag(){ const w=document.getElementById('tgw'); if(!w) return; const
 }
 setInterval(()=>{ const w=document.getElementById('tgw'); if(w&&!w.contains(document.activeElement)) tgRerender(); },60000);
 /* ---------- Chemie neu: Lernbuch (pdf/chemie-neu/, Update: bash src/chemie_neu/update.sh) ---------- */
-function chNeuTile(){ return `<a class="tile subj" href="pdf/chemie-neu/" style="--tc:#316B7A;text-decoration:none"><span class="no">Fach 1 · Lernbuch · <span style="font-family:Amiri,serif">بالعربي</span></span><span class="sym">Ch</span><span class="nm">Chemie neu</span><span class="sb">Buch von Null: Erklärung + jede Altfrage mit Lösung</span><span class="meta">📖 Lesen · PDF</span></a>`; }
+function chnAll(){ let a=[]; try{a=JSON.parse(localStorage.getItem('chnQ')||'[]')}catch(e){} const ids=new Set(a.map(x=>x.id)); (((typeof CD!=='undefined')&&CD&&CD.chn)||[]).forEach(x=>{if(!ids.has(x.id))a.push(x)}); return a.sort((x,y)=>x.d<y.d?-1:1).slice(-500); }
+function chNeuMeta(){ const R=chnAll().filter(r=>!r.w); if(!R.length) return '📖 Lesen · 📝 Prüfung pro Kapitel'; const l=R[R.length-1], p=Math.round(100*l.r/l.n), ch=new Set(R.map(r=>r.c)).size; return `📝 ${ch} Kapitel geprüft · zuletzt ${p} %<span class="bar"><i class="${p<60?'low':''}" style="width:${p}%"></i></span>`; }
+function chNeuTile(){ return `<a class="tile subj" href="pdf/chemie-neu/" style="--tc:#316B7A;text-decoration:none"><span class="no">Fach 1 · Lernbuch · <span style="font-family:Amiri,serif">بالعربي</span></span><span class="sym">Ch</span><span class="nm">Chemie neu</span><span class="sb">Buch von Null: Erklärung + jede Altfrage mit Lösung</span><span class="meta">${chNeuMeta()}</span></a>`; }
 function faecher(){
   F=null; window.scrollTo(0,0); importPlan(); importLP(); lpUpdate(); tagUpdate();
   const tiles = FA.map(f=>{
@@ -1550,7 +1552,7 @@ async function rest(path,opt){
 }
 let pushT=null, syncOk=false;
 let cloudReady=false, CD={};
-function cloudSave(){ if(!sess||!cloudReady) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,qbox,marks,td:tdD,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),lw:getLW(),de:(window.DE?DE.get():(CD.de||null)),wi:(window.WI?WI.get():(CD.wi||null)),plan:getPlan()||CD.plan||null,lp:getLP()||CD.lp||null,lpd:Object.assign({},CD.lpd||{},getLPD()),tag:(()=>{const a=(CD.tag&&CD.tag.days)||{},b=getTag().days,o={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{o[k]=(!b[k]||(a[k]&&(a[k].m||0)>(b[k].m||0)))?a[k]:b[k]});return {days:o}})()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
+function cloudSave(){ if(!sess||!cloudReady) return; clearTimeout(pushT); pushT=setTimeout(async()=>{ try{ await rest('user_data',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.uid,data:{name:sess.name||'',hist:hist.slice(-600),box,qbox,marks,td:tdD,dhC:(typeof dhC!=='undefined'?dhC:{}),hsn:(typeof hsn!=='undefined'?hsn:null),hsnDays:(typeof hsnDays!=='undefined'?hsnDays:[]),notes:getNotes(),lw:getLW(),de:(window.DE?DE.get():(CD.de||null)),wi:(window.WI?WI.get():(CD.wi||null)),plan:getPlan()||CD.plan||null,lp:getLP()||CD.lp||null,lpd:Object.assign({},CD.lpd||{},getLPD()),chn:chnAll(),tag:(()=>{const a=(CD.tag&&CD.tag.days)||{},b=getTag().days,o={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{o[k]=(!b[k]||(a[k]&&(a[k].m||0)>(b[k].m||0)))?a[k]:b[k]});return {days:o}})()},updated_at:new Date().toISOString()})}); syncOk=true;}catch(e){syncOk=false} },1200); }
 async function cloudLoad(){
   try{
     const rows=await rest('user_data?select=data&user_id=eq.'+sess.uid);
@@ -1564,6 +1566,7 @@ async function cloudLoad(){
       if(d.lp&&d.lp.v&&(!getLP()||d.lp.v>getLP().v)) setLP(d.lp);
       if(d.lpd){ const L=getLPD(); Object.entries(d.lpd).forEach(([k,v])=>{ if(L[k]==null||Math.abs(v)>Math.abs(L[k])) L[k]=v }); setLPD(L); }
       if(d.tag&&d.tag.days){ const T=getTag(); Object.entries(d.tag.days).forEach(([k,v])=>{ if(!T.days[k]||(v.m||0)>(T.days[k].m||0)) T.days[k]=v }); setTag(T); }
+      try{localStorage.setItem('chnQ',JSON.stringify(chnAll()))}catch(e){}
       if(d.td) tdMerge(d.td);
       if(d.lw) lwMerge(d.lw);
       if(d.de&&window.DE) DE.merge(d.de);
