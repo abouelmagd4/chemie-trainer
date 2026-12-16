@@ -24,7 +24,8 @@ document.querySelectorAll('main h1, main div.q').forEach(el=>{
   parts.forEach(x=>{ const t=clean(x.replace(/<[^>]+>/g,'')).trim(); const o=t.match(/^\(([A-E])\)\s*/);
     if(o&&!multi) opts.push({l:o[1],h:x.replace(/^\s*(<\/?p>)?\s*/,'').replace(/<\/p>\s*$/,'').replace(/[⁦-⁩]?\(([A-E])\)[⁦-⁩]?\s*/,'')}); else stem.push(x); });
   const auto=ans&&opts.length>=2&&opts.some(o=>o.l===ans);
-  cur.qs.push({i:cur.qs.length, stem:auto?stem.join('<br>'):html, opts:auto?opts:[], ans:auto?ans:null, sol:solHTML});
+  const fm=txt.match(/\bF(\d+)\b/); el.dataset.k=cur.n+'|F'+(fm?fm[1]:'?');
+  cur.qs.push({k:el.dataset.k, i:cur.qs.length, stem:auto?stem.join('<br>'):html, opts:auto?opts:[], ans:auto?ans:null, sol:solHTML});
 });
 if(!CH.length) return;
 
@@ -60,6 +61,21 @@ function spark(c){
   const R=runsOf(c.n).slice(-10); if(R.length<2) return '';
   return `<div class="cq-sp" aria-label="آخر الدرجات">${R.map(r=>`<i style="height:${Math.max(6,pct(r))}%" class="${pct(r)>=60?'ok':'low'}" title="${pct(r)} %"></i>`).join('')}</div>`;
 }
+
+/* ---- Original aus der Altklausur (Bilder: alt/*.webp, Zuordnung: alt/map.json) ---- */
+let ALT={};
+const altBtn=k=>{ const a=ALT[k]; return a&&a.length?`<button class="cq-alt" data-k="${esc(k)}">📄 السؤال الأصلي من الامتحان${a.length>1?` (${a.length})`:''}</button>`:''; };
+function bindAlt(root){ root.querySelectorAll('.cq-alt').forEach(b=>b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); altShow(b.dataset.k); }); }
+function altShow(k){
+  let w=document.getElementById('cqa');
+  if(!w){ w=document.createElement('div'); w.id='cqa'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); document.body.appendChild(w); }
+  w.innerHTML=`<div class="cq-top"><button class="cq-x" aria-label="اقفل">✕</button><b>📄 السؤال زي ما جه في الامتحان</b><span></span></div><div class="cq-body">${ALT[k].map(([l,f])=>`<figure><figcaption>${esc(l)}</figcaption><img src="alt/${encodeURIComponent(f)}" alt="${esc(l)}" loading="lazy"></figure>`).join('')}<p class="cq-hint">الصورة مقصوصة من ملف الامتحان الأصلي. ترتيب الاختيارات ممكن يكون مختلف عن الكتاب، فقارن بالكلام مش بالحرف.</p></div>`;
+  w.hidden=false; document.documentElement.classList.add('cq-on');
+  const x=()=>{ w.hidden=true; if(!ov||ov.hidden) document.documentElement.classList.remove('cq-on'); };
+  w.querySelector('.cq-x').onclick=x; w.onkeydown=e=>{ if(e.key==='Escape'){ e.stopPropagation(); x(); } }; w.querySelector('.cq-x').focus();
+}
+function altBook(){ document.querySelectorAll('main div.q[data-k]').forEach(q=>{ const h=altBtn(q.dataset.k); if(!h||q.querySelector('.cq-alt')) return; q.insertAdjacentHTML('beforeend',`<div class="cq-altw">${h}</div>`); bindAlt(q); }); }
+fetch('alt/map.json').then(r=>r.ok?r.json():{}).then(m=>{ ALT=m||{}; altBook(); }).catch(()=>{});
 
 /* ---- Knopf unter jeder Kapitelüberschrift ---- */
 function boxes(){
@@ -98,7 +114,7 @@ let endAsk=false;
 function confirmEnd(){ // kein window.confirm (blockiert in manchen Web-Apps): zweites Tippen auf ✕ beendet
   if(endAsk) return true; endAsk=true; const x=ov.querySelector('.cq-x'); x.textContent='اقفل من غير حفظ؟'; x.classList.add('warn'); setTimeout(()=>{endAsk=false},4000); return false;
 }
-function reveal(){ const s=ov.querySelector('.cq-sol'); s.hidden=false; s.innerHTML=S.qs[S.k].sol; }
+function reveal(){ const s=ov.querySelector('.cq-sol'); s.hidden=false; s.innerHTML=S.qs[S.k].sol+altBtn(S.qs[S.k].k); bindAlt(s); }
 function record(ok){ S.res.push({q:S.qs[S.k],ok}); }
 function pick(l){
   const q=S.qs[S.k], ok=l===q.ans; record(ok);
@@ -138,7 +154,7 @@ function overview(fresh){
   ov.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{ close(); });
   if(!fresh) sync().then(ok=>{ if(ok&&ov&&!ov.hidden&&!S) overview(true); });   // frische Daten von anderen Geräten
 }
-document.addEventListener('keydown',e=>{ if(!S||!ov||ov.hidden) return; if(e.key==='Escape'){ close(); return; }
+document.addEventListener('keydown',e=>{ if(!S||!ov||ov.hidden) return; const A=document.getElementById('cqa'); if(A&&!A.hidden) return; if(e.key==='Escape'){ close(); return; }
   const b=ov.querySelector(`.cq-o[data-l="${e.key.toUpperCase()}"]:not([disabled])`); if(b) b.click(); else if(e.key==='Enter'){ const n=ov.querySelector('.cq-next'); if(n) n.click(); } });
 boxes(); sync().then(ok=>{ if(ok) boxes(); });
 })();

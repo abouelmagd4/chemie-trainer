@@ -12,6 +12,7 @@ Live: https://chemie-1semester-abouelmagd.pages.dev
 
 Web-Buch unter `pdf/chemie-neu/` (nur mit Anmeldung, wie alle Skripte), Kachel „Chemie neu“ neben Chemie.
 Prüfungsmodus pro Kapitel (`src/chemie_neu/quiz.js` + `quiz.css`, von `patch.py` eingebaut): liest die Altfragen beim Laden aus dem Buch, Ergebnisse in `localStorage.chnQ` und in der Cloud unter `user_data.data.chn`.
+Originalfragen: `src/chemie_neu/altshots.py` schneidet jede zitierte Altfrage aus dem Klausur-PDF aus (`pdf/chemie-neu/alt/*.webp` + `map.json`, Scans per tesseract). Braucht `pip install pymupdf` und `apt install tesseract-ocr-deu`.
 Aktualisieren, wenn neue Kapitel fertig sind:
 
 ```bash
