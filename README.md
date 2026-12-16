@@ -7,3 +7,13 @@ Quiz-Website für das 1. Semester Medizin (RUB, WS 2026/27): mehrere Fächer, Al
 - Terminologie für die Klausur: ganzes Lernbuch unter `/termi-klausur/` (offline, eigener Home-Bildschirm-Eintrag)
 
 Live: https://chemie-1semester-abouelmagd.pages.dev
+
+## Chemie neu (Lernbuch)
+
+Web-Buch unter `pdf/chemie-neu/` (nur mit Anmeldung, wie alle Skripte), Kachel „Chemie neu“ neben Chemie.
+Aktualisieren, wenn neue Kapitel fertig sind:
+
+```bash
+bash src/chemie_neu/update.sh          # kopiert web/index.html + Chemie_Buch.pdf aus /mnt/project-files/chemie
+bash src/chemie_neu/update.sh --build  # baut das Buch vorher neu
+```
