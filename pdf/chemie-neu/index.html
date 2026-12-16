@@ -46,6 +46,7 @@ td{padding:7px 9px;border-top:1px solid var(--line)}
 .quiz{border:2px dashed var(--teal)}
 .q p,.quiz p{margin:.4em 0}
 .q ol,.quiz ol{margin:.3em 0;padding-left:1.4em}
+.praktikum{background:light-dark(#fbf6ea,#2a2516);border:2px solid #c9a24a;border-radius:10px;padding:6px 16px;margin:1.2em 0}.praktikum th{background:#9a7a2e}
 .star{color:var(--red);font-weight:700}
 .src{color:var(--mute);font-size:13px}
 .hl{background:var(--hl);border-radius:3px;box-shadow:0 0 0 2px var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -66,7 +67,7 @@ details[open]{padding-bottom:6px}
 <div id="bar"></div>
 <header><a class="mt" href="/" aria-label="رجوع لـ Medizin-Trainer">⌂<span class="tx">&nbsp;Trainer</span></a><a class="mt" href="Chemie_Buch.pdf" target="_blank" rel="noopener" aria-label="الكتاب PDF">PDF</a><button id="menu" aria-label="الفهرس">☰ الفهرس</button><b id="cur">Chemie für Mediziner</b><button id="all" aria-label="افتح كل الحلول">الحلول</button></header>
 <div id="shade"></div>
-<nav id="nav" aria-label="الفصول"><a class="t1" href="#k2">إزاي تستخدم الكتاب ده</a><a class="t1" href="#k3">إحصائية الـ ⁦Altfragen⁩</a><a class="t1" href="#k4">خطة المذاكرة: ⁦16⁩ يوم × ⁦3⁩ ساعات</a><a class="t1" href="#k5">الفصل ⁦1 · Stunde 1 + 2: Atomaufbau und Elektronenhülle⁩</a><a class="t2" href="#k5-1">⁦1.1⁩ الذرة متكونة من إيه؟</a><a class="t2" href="#k5-2">1.2 Ordnungszahl und Massenzahl</a><a class="t2" href="#k5-3">1.3 Element, Isotope, Atommasse</a><a class="t2" href="#k5-4">1.4 Radioaktivität</a><a class="t2" href="#k5-5">1.5 Stoffmenge, Mol und Molmasse</a><a class="t2" href="#k5-6">⁦1.6 Stunde 2⁩: الإلكترونات فين بالظبط؟ (⁦Orbitale⁩)</a><a class="t2" href="#k5-7">⁦1.7⁩ اختبر نفسك (⁦Stunde 1 + 2⁩)</a><a class="t1" href="#k6">الفصل ⁦2 · Stunde 3 + 4: Periodensystem und chemische Bindungen⁩</a><a class="t2" href="#k6-1">⁦2.1⁩ الـ ⁦PSE⁩ متبني إزاي؟</a><a class="t2" href="#k6-2">⁦2.2⁩ الـ ⁦Trends⁩ (أهم جزء في ⁦Stunde 3⁩)</a><a class="t2" href="#k6-3">⁦2.3 Stunde 4⁩: الذرات بتربط في بعض ليه؟ (⁦Oktettregel⁩)</a><a class="t2" href="#k6-4">2.4 Ionenbindung und Salze</a><a class="t2" href="#k6-5">2.5 Metallbindung</a><a class="t2" href="#k6-6">2.6 Atombindung (kovalente Bindung)</a><a class="t2" href="#k6-7">⁦2.7⁩ مقارنة أنواع الروابط</a><a class="t2" href="#k6-8">⁦2.8⁩ اختبر نفسك (⁦Stunde 3 + 4⁩)</a></nav>
+<nav id="nav" aria-label="الفصول"><a class="t1" href="#k2">إزاي تستخدم الكتاب ده</a><a class="t1" href="#k3">إحصائية الـ ⁦Altfragen⁩</a><a class="t1" href="#k4">خطة المذاكرة: ⁦16⁩ يوم × ⁦3⁩ ساعات</a><a class="t1" href="#k5">الفصل ⁦1 · Stunde 1 + 2: Atomaufbau und Elektronenhülle⁩</a><a class="t2" href="#k5-1">⁦1.1⁩ الذرة متكونة من إيه؟</a><a class="t2" href="#k5-2">1.2 Ordnungszahl und Massenzahl</a><a class="t2" href="#k5-3">1.3 Element, Isotope, Atommasse</a><a class="t2" href="#k5-4">1.4 Radioaktivität</a><a class="t2" href="#k5-5">1.5 Stoffmenge, Mol und Molmasse</a><a class="t2" href="#k5-6">⁦1.6 Stunde 2⁩: الإلكترونات فين بالظبط؟ (⁦Orbitale⁩)</a><a class="t2" href="#k5-7">⁦1.7⁩ اختبر نفسك (⁦Stunde 1 + 2⁩)</a><a class="t1" href="#k6">الفصل ⁦2 · Stunde 3 + 4: Periodensystem und chemische Bindungen⁩</a><a class="t2" href="#k6-1">⁦2.1⁩ الـ ⁦PSE⁩ متبني إزاي؟</a><a class="t2" href="#k6-2">⁦2.2⁩ الـ ⁦Trends⁩ (أهم جزء في ⁦Stunde 3⁩)</a><a class="t2" href="#k6-3">⁦2.3 Stunde 4⁩: الذرات بتربط في بعض ليه؟ (⁦Oktettregel⁩)</a><a class="t2" href="#k6-4">2.4 Ionenbindung und Salze</a><a class="t2" href="#k6-5">2.5 Metallbindung</a><a class="t2" href="#k6-6">2.6 Atombindung (kovalente Bindung)</a><a class="t2" href="#k6-7">⁦2.7⁩ مقارنة أنواع الروابط</a><a class="t2" href="#k6-8">⁦2.8⁩ اختبر نفسك (⁦Stunde 3 + 4⁩)</a><a class="t1" href="#k7">الفصل ⁦3 · Stunde 5 + 6: Molekülorbitale, Hybridisierung und Wechselwirkungen⁩</a><a class="t2" href="#k7-1">⁦3.1⁩ الـ ⁦MO-Theorie⁩: الرابطة جوه بتحصل إزاي؟</a><a class="t2" href="#k7-2">3.2 Bindungsordnung, Sauerstoff und Radikale</a><a class="t2" href="#k7-3">⁦3.3 Hybridisierung⁩: ليه الكربون بيعمل ⁦4⁩ روابط متساوية؟</a><a class="t2" href="#k7-4">3.4 Stunde 6: polare Bindung und Dipol</a><a class="t2" href="#k7-5">⁦3.5 Nicht-kovalente Wechselwirkungen⁩ (القوى بين الجزيئات)</a><a class="t2" href="#k7-6">3.6 Zusammenfassung Stunde 4 + 5 + 6</a><a class="t2" href="#k7-7">⁦3.7⁩ اختبر نفسك (⁦Stunde 5 + 6⁩)</a><a class="t1" href="#k8">الفصل ⁦4 · Stunde 7 (+8): Säuren, Basen, pH, Titration und Puffer⁩</a><a class="t2" href="#k8-1">4.1 Säuren und Basen nach Brønsted</a><a class="t2" href="#k8-2">4.2 Säurestärke, Ks und pKs</a><a class="t2" href="#k8-3">4.3 Autoprotolyse, Ionenprodukt und pH-Wert</a><a class="t2" href="#k8-4">4.4 Neutralisation und Titration</a><a class="t2" href="#k8-5">4.5 Puffer</a><a class="t2" href="#k8-6">⁦4.6⁩ اختبر نفسك (⁦Säuren, Basen, Puffer⁩)</a><a class="t1" href="#k9">الفصل ⁦5 · Stunde 9 + 10: Wasser, Aggregatzustände und Phasendiagramme⁩</a><a class="t2" href="#k9-1">5.1 Das Wassermolekül</a><a class="t2" href="#k9-2">5.2 Die Dichteanomalie des Wassers</a><a class="t2" href="#k9-3">5.3 Aggregatzustände und Gase</a><a class="t2" href="#k9-4">5.4 Flüssigkeiten und Feststoffe</a><a class="t2" href="#k9-5">5.5 Phasenumwandlungen und Phasendiagramme</a><a class="t2" href="#k9-6">⁦5.6⁩ اختبر نفسك (⁦Stunde 9 + 10⁩)</a><a class="t1" href="#k10">الفصل ⁦6 · Stunde 11 + 12: Stoffgemische, Verteilung, Osmose und Stofftrennung⁩</a><a class="t2" href="#k10-1">6.1 Reinstoffe und Stoffgemische</a><a class="t2" href="#k10-2">6.2 Lösungen, Partialdruck und Gase in Flüssigkeiten</a><a class="t2" href="#k10-3">6.3 Verteilung und Adsorption</a><a class="t2" href="#k10-4">6.4 Diffusion, Osmose und Tonizität</a><a class="t2" href="#k10-5">6.5 Donnan-Gleichgewicht</a><a class="t2" href="#k10-6">6.6 Stofftrennungen (Labor und Körper)</a><a class="t2" href="#k10-7">⁦6.7⁩ اختبر نفسك (⁦Stunde 11 + 12⁩)</a></nav>
 <main>
 <h1 id="k1" class="title">
 ⁦Chemie für Mediziner⁩<br><span style="font-size:18pt">كتاب المذاكرة من الصفر</span>
@@ -1678,7 +1679,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 <div class="merke">
 <p><strong>Merke Stunde 4:</strong></p>
 <ul>
-<li>الـ ⁦Ionen⁩- والـ ⁦Atombindung⁩ الاتنين <span class="hl"><strong>أقوى بكتير من ⁦Wasserstoffbrücken</strong></span><sup class="cnt">×3⁩</sup> (حوالي ⁦400 kJ/mol⁩ مقابل حوالي ⁦20 kJ/mol⁩).</li>
+<li>الـ ⁦Ionen⁩- والـ ⁦Atombindung⁩ الاتنين <span class="hl"><strong>أقوى بكتير من ⁦Wasserstoffbrücken</strong></span><sup class="cnt">×3⁩</sup> (حوالي ⁦400 kJ/mol⁩، مقابل ⁦15⁩ لـ ⁦160 kJ/mol⁩ للـ ⁦H-Brücken⁩ حسب المحاضرة).</li>
 <li>“⁦elektrostatisch” + “ungerichtet” = <strong>Ionenbindung⁩</strong>. و”⁦gemeinsame Elektronenpaare” + “gerichtet” = <strong>Atombindung⁩</strong>.</li>
 <li><strong>⁦Koordinativ⁩</strong> = الزوج كله من طرف واحد (⁦Donor = Lewis-Base⁩، و⁦Akzeptor = Lewis-Säure⁩).</li>
 <li><span class="hl">أقل عنصر <strong>بيميل يكوّن أيونات</strong></span><sup class="cnt">×⁦4⁩</sup> = اللي في نص الـ ⁦Periode (<strong>C⁩</strong>، وكمان ⁦N⁩) أو الـ <strong>⁦Edelgase⁩</strong>، لأن ⁦C⁩ صعب عليه يدي ⁦4⁩ أو ياخد ⁦4⁩.</li>
@@ -1717,6 +1718,2257 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 <li><strong>⁦falsch⁩:</strong> الـ ⁦Akzeptor = Lewis-<strong>Säure⁩</strong>، والـ ⁦Donor = Lewis-Base⁩.</li>
 <li><strong>⁦richtig⁩:</strong> محتاج يدي أو ياخد ⁦4⁩ إلكترونات، فبيعمل ⁦Atombindungen⁩.</li>
 <li><strong>⁦falsch:</strong> Atombindung = <strong>gerichtet⁩</strong>. والـ ⁦Ionen⁩- والـ ⁦Metallbindung⁩ هما اللي ⁦ungerichtet⁩.</li>
+</ol>
+</details>
+<h1 id="k7">الفصل ⁦3 · Stunde 5 + 6: Molekülorbitale, Hybridisierung und Wechselwirkungen⁩</h1>
+<p><strong>اليوم ⁦3⁩ في الخطة.</strong> في الفصل اللي فات عرفت إن الـ ⁦Atombindung⁩ هي زوج إلكترونات مشترك. النهارده هنشوف <strong>الزوج ده قاعد فين بالظبط</strong> (⁦Molekülorbitale⁩)، وليه الكربون بيعمل ⁦4⁩ روابط متساوية (⁦Hybridisierung⁩). وفي ⁦Stunde 6⁩ هنشوف إن الرابطة ممكن تكون “مايلة” لناحية ذرة (⁦polar⁩)، وده بيخلي الجزيئات تشد بعض (⁦Wasserstoffbrücken⁩ و⁦van der Waals⁩). الجزء ده بالذات هو أساس فهم البروتينات والـ ⁦DNA⁩ والأغشية في البيوكيمي.</p>
+<h2 id="k7-1">⁦3.1⁩ الـ ⁦MO-Theorie⁩: الرابطة جوه بتحصل إزاي؟</h2>
+<p>لما ذرتين يقربوا من بعض، الـ <strong>⁦Atomorbitale (AO)⁩</strong> بتاعتهم <strong>بتتداخل (⁦Überlappung⁩)</strong> وبتكوّن <strong>⁦Molekülorbitale (MO)⁩</strong> بتاعة الجزيء كله.</p>
+<ul>
+<li>كل ما الذرتين يقربوا، الطاقة بتقل لحد <strong>⁦Minimum⁩</strong>. النقطة دي هي <strong>طول الرابطة المثالي</strong>، وده الوضع الأكثر استقرارًا. (الأنظمة دايمًا بتدور على أقل طاقة.)</li>
+<li>لما ⁦2 AO⁩ يتداخلوا، بيطلع <strong>⁦2 MO⁩</strong>:
+<ul>
+<li><strong>⁦bindendes MO⁩:</strong> الإلكترونات بتتجمع <strong>بين</strong> النواتين، فتشدهم لبعض. طاقته <strong>أقل</strong> من الـ ⁦AO⁩ الأصلية، يعني بيثبّت الجزيء.</li>
+<li><strong>⁦antibindendes MO (*)⁩:</strong> فيه <strong>⁦Knoten⁩</strong> (مكان احتمال وجود الإلكترون فيه صفر) بين النواتين. طاقته <strong>أعلى</strong>، يعني بيضعّف الرابطة.</li>
+</ul></li>
+</ul>
+<p><strong>أنواع التداخل:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>النوع</th>
+<th>بيحصل إزاي</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>σ-Bindung (sigma)</strong></td>
+<td>تداخل <strong>على المحور</strong> اللي بين النواتين (⁦s+s⁩، أو ⁦s+p⁩، أو ⁦p+p⁩ رأسًا لرأس)</td>
+<td>كل ⁦Einfachbindung: H–H⁩، ⁦C–H⁩</td>
+</tr>
+<tr class="even">
+<td><strong>π-Bindung (pi)</strong></td>
+<td>تداخل <strong>جانبي</strong> بين ⁦2 p-Orbitale⁩ متوازيين، <strong>فوق وتحت</strong> المحور</td>
+<td>الرابطة التانية في ⁦C=C⁩، والتانية والتالتة في ⁦N≡N⁩</td>
+</tr>
+</tbody>
+</table></div>
+<div class="merke">
+<p><strong>Merke:</strong></p>
+<ul>
+<li>Einfachbindung = 1 σ · Doppelbindung = 1 σ + 1 π · Dreifachbindung = 1 σ + 2 π</li>
+<li>الـ π-⁦Bindung⁩ <strong>بتيجي من ⁦p-Orbitale⁩ بس</strong>، عمرها ما تيجي من ⁦s⁩.</li>
+<li>الـ π-⁦Bindung⁩ <strong>بتمنع الدوران</strong> حوالين الرابطة. عشان كده فيه ⁦cis/trans⁩ في الـ ⁦Alkene⁩.</li>
+</ul>
+</div>
+<h2 id="k7-2">3.2 Bindungsordnung, Sauerstoff und Radikale</h2>
+<p><strong><span class="hl">Bindungsordnung = (bindende Elektronen − antibindende Elektronen) / 2</span></strong><sup class="cnt">×3</sup></p>
+<p>يعني الرابطة “الفعلية” كام. وبنحسب <strong>إلكترونات التكافؤ بس</strong>، لأن إلكترونات الـ ⁦Schalen⁩ الداخلية مش بتشارك في الرابطة.</p>
+<ul>
+<li><strong><span class="hl">الإلكترونات الـ ⁦antibindend⁩ بتقلل الـ ⁦Bindungsordnung⁩</span></strong>، يعني بتضعّف الرابطة.</li>
+<li>⁦Bindungsordnung 0⁩ = مفيش رابطة (زي ⁦He₂⁩، وعشان كده مش موجود).</li>
+</ul>
+<p><strong>ترتيب الـ ⁦MOs⁩ لـ ⁦O₂⁩ (اللي بيتسأل عنه أكتر حاجة):</strong></p>
+<div class="ltr">
+<p>σ2s (bindend) → σ*2s (antibindend) → σ2p (bindend) → π2p ×2 (bindend) → <strong>π*2p ×2 (antibindend)</strong> → σ*2p</p>
+</div>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الجزيء</th>
+<th>Valenz-e⁻</th>
+<th>bindend</th>
+<th>antibindend</th>
+<th>Bindungsordnung</th>
+<th>ملحوظة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H₂</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>H–H</td>
+</tr>
+<tr class="even">
+<td>N₂</td>
+<td>10</td>
+<td>8</td>
+<td>2</td>
+<td><strong>3</strong></td>
+<td>⁦N≡N⁩، ثابت جدًا</td>
+</tr>
+<tr class="odd">
+<td><strong>O₂</strong></td>
+<td>12</td>
+<td><strong>8</strong></td>
+<td><strong>4</strong></td>
+<td><strong>2</strong></td>
+<td>⁦O=O⁩، فيه <strong>⁦2⁩ إلكترون مفردين</strong> في π*</td>
+</tr>
+<tr class="even">
+<td>F₂</td>
+<td>14</td>
+<td>8</td>
+<td>6</td>
+<td>1</td>
+<td>F–F</td>
+</tr>
+<tr class="odd">
+<td><strong>NO</strong></td>
+<td>11</td>
+<td>8</td>
+<td>3</td>
+<td><strong>2,5</strong></td>
+<td><strong>إلكترون واحد مفرد</strong> في π*، يعني ⁦Radikal⁩</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bsp">
+<p><strong>إزاي تملا ⁦O₂⁩ بإيدك:</strong> ⁦O⁩ فيه ⁦6 Valenzelektronen⁩، يعني ⁦O₂⁩ فيه ⁦12⁩. املا بالترتيب: σ⁦2s² ← σ*2s² ← σ2p² ← π2p⁴⁩ ← فاضل ⁦2⁩ إلكترون، يروحوا لـ π*⁦2p⁩. وهنا <strong>قاعدة ⁦Hund⁩</strong>: الـ π* اتنين ⁦Orbitale⁩ متساويين، فكل إلكترون بيقعد في ⁦Orbital⁩ لوحده <strong>بنفس الـ ⁦Spin⁩</strong>.</p>
+<p>bindend = 2 + 2 + 4 = <strong>8</strong> · antibindend = 2 + 2 = <strong>4</strong> · Bindungsordnung = (8 − 4) / 2 = <strong>2</strong></p>
+</div>
+<p><strong>Triplett- und Singulett-Sauerstoff:</strong></p>
+<ul>
+<li><strong><span class="hl">⁦Triplett-Sauerstoff ³O₂ = Grundzustand</span></strong><sup class="cnt">×4⁩</sup> (الحالة العادية اللي بنتنفسها): الإلكترونين المفردين في π* <strong>بنفس الـ ⁦Spin</strong> (↑ ↑)⁩. ده بيخلي ⁦O₂⁩ عبارة عن <strong>⁦Diradikal⁩</strong>، وهو <strong>⁦paramagnetisch⁩</strong> (بيتشد للمغناطيس).</li>
+<li><strong>⁦Singulett-Sauerstoff ¹O₂ = angeregter Zustand⁩</strong> (طاقته أعلى): الإلكترونين <strong>⁦Spin⁩ عكس بعض</strong> (↑↓). <strong>أنشط بكتير</strong> وبيأذي الخلايا (من الـ ⁦Reactive Oxygen Species⁩).</li>
+</ul>
+<p><strong><span class="hl">⁦Radikale = Atome oder Moleküle mit mindestens einem ungepaarten Elektron</span></strong><sup class="cnt">×3⁩</sup>، وغالبًا <strong>⁦reaktiv⁩ جدًا</strong>. أمثلة: <strong>⁦NO</strong> (11⁩ إلكترون، رقم فردي، يبقى أكيد ⁦Radikal⁩)، و⁦O₂ (Diradikal)⁩، و⁦Cl⁩· اللي بيطلع لما ⁦Cl₂⁩ يتكسر بالضوء.</p>
+<p><strong>قاعدة سريعة:</strong> لو مجموع الإلكترونات في الجزيء <strong>فردي</strong>، يبقى أكيد ⁦Radikal. HCl (18)⁩، و⁦N₂ (14)⁩، و⁦Cl₂ (34)⁩، و⁦H₂ (2)⁩ كلهم زوجي ومش ⁦Radikale⁩.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="star">★ ×4</span> <span class="src">(HK22/23 Nr. 38, HK14/15, NK17/18, HK20/21)</span></p>
+<p>Welche der folgenden Aussagen zum Sauerstoff trifft zu?<br />
+(A) Der Triplett-Zustand ist der angeregte Zustand des O₂.<br />
+(B) ¹⁶₈O besitzt 8 Elektronen, 8 Protonen und 16 Neutronen.<br />
+(C) Bei O₂ besetzen 8 Elektronen die bindenden und 4 Elektronen die antibindenden Molekülorbitale.<br />
+(D) ¹⁶₈O besitzt 8 Valenzelektronen.<br />
+(E) ¹⁶₈O ist elektronegativer als ¹⁹₉F.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩</strong> (الحل الرسمي). ده نفس العدّ اللي فوق: ⁦8 bindend⁩ و⁦4 antibindend. <strong>A⁩</strong> عكس الصح: الـ ⁦Triplett⁩ هو الـ <strong>⁦Grundzustand⁩</strong>، والـ ⁦Singulett⁩ هو المثار. <strong>⁦B⁩</strong> غلط: النيوترونات = ⁦16 − 8 = <strong>8⁩</strong>، و⁦16⁩ دي الـ ⁦Massenzahl. <strong>D⁩</strong> غلط: ⁦O⁩ فيه <strong>⁦6</strong> Valenzelektronen (2s² 2p⁴)⁩، و⁦8⁩ دي كل الإلكترونات. <strong>⁦E⁩</strong> غلط: ⁦F⁩ هو أعلى ⁦EN⁩.</p>
+</details>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(HK25/26 Nr. 27)</span></p>
+<p>Welche Aussage ist richtig?<br />
+(A) Pi-Bindungen entstehen aus Überlappungen von s-Orbitalen.<br />
+(B) Antibindende Elektronen wirken stabilisierend.<br />
+(C) Antibindende Elektronen und bindende Elektronen haben unterschiedliche Energieniveaus.<br />
+(D) Die Bindungsordnung wird durch eine höhere Zahl antibindender Elektronen herabgesetzt.<br />
+(E) Die Bindungsordnung steigt mit zunehmender Zahl antibindender Elektronen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦D⁩</strong> (من القانون على طول). <strong>⁦A⁩</strong> غلط: π من <strong>⁦p⁩</strong> بس. <strong>⁦B⁩</strong> عكس الصح: الـ ⁦antibindend⁩ بيضعّف. <strong>⁦E⁩</strong> عكس ⁦D⁩. ملحوظة: <strong>⁦C⁩</strong> كمان صح علميًا (الـ ⁦antibindend⁩ طاقته أعلى)، بس الحل الرسمي ⁦D⁩. لو جه السؤال ده تاني، اختار <strong>⁦D⁩</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F3</strong> <span class="src">(NK22/23 Nr. 38)</span></p>
+<p>Welche Aussage zu NO trifft zu?<br />
+(A) NO besitzt 6 antibindende Valenzelektronen.<br />
+(B) NO besitzt 10 bindende Valenzelektronen.<br />
+(C) Ein Elektron besetzt das antibindende π*-Orbital.<br />
+(D) Insgesamt 4 Elektronen besetzen die bindenden und antibindenden π-Orbitale.<br />
+(E) Die Bindungsordnung ist 1.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> NO = 5 + 6 = <strong>11</strong> Valenzelektronen⁩. املا زي ⁦O₂⁩ بس ناقص واحد: σ⁦2s² σ*2s² σ2p² π2p⁴ <strong>π*¹⁩</strong>. يعني ⁦bindend = 8⁩ (مش ⁦10⁩، فـ ⁦B⁩ غلط)، و⁦antibindend = <strong>3⁩</strong> (مش ⁦6⁩، فـ ⁦A⁩ غلط). وفي الـ π والـ π* فيه ⁦4 + 1 = <strong>5⁩</strong> (فـ ⁦D⁩ غلط). والـ ⁦Bindungsordnung = (8 − 3)/2 = <strong>2,5⁩</strong> (فـ ⁦E⁩ غلط).</p>
+</details>
+<div class="q">
+<p><strong>F4</strong> <span class="src">(HK20/21 Nr. 28)</span></p>
+<p>Bei welcher der folgenden Verbindungen handelt es sich um ein Radikal?<br />
+(A) Chlorwasserstoff (HCl)<br />
+(B) Stickstoff (N₂)<br />
+(C) Stickstoffmonooxid (NO)<br />
+(D) Chlor (Cl₂)<br />
+(E) Wasserstoff (H₂)</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩.</strong> استخدم قاعدة العدد الفردي: ⁦NO = 7 + 8 = 15⁩ إلكترون (فردي)، يبقى ⁦Radikal⁩. باقي الجزيئات كلها عدد إلكتروناتها زوجي ومقفولة.</p>
+</details>
+<h2 id="k7-3">⁦3.3 Hybridisierung⁩: ليه الكربون بيعمل ⁦4⁩ روابط متساوية؟</h2>
+<p><strong>المشكلة:</strong> ⁦C⁩ في الـ ⁦Grundzustand⁩ شكله ⁦2s² 2p²⁩. يعني فيه <strong>إلكترونين مفردين بس</strong> في ⁦p⁩، فالمفروض يعمل <strong>رابطتين</strong>. بس في الحقيقة، في ⁦CH₄⁩ مثلًا، بيعمل <strong>⁦4⁩ روابط متساوية تمامًا</strong>.</p>
+<p><strong>الحل بخطوتين:</strong></p>
+<ol type="1">
+<li><strong>⁦Anregung⁩:</strong> إلكترون من ⁦2s⁩ بيطلع لـ ⁦2p⁩ الفاضي، فيبقى ⁦2s¹ 2p³⁩، يعني ⁦4⁩ إلكترونات مفردة.</li>
+<li><strong>⁦Hybridisierung⁩:</strong> الـ ⁦s⁩ والـ ⁦3 p⁩ بيتخلطوا مع بعض ويعملوا <strong>⁦4 Orbitale⁩ جديدة متساوية</strong> اسمها <strong>⁦sp³⁩</strong>.</li>
+</ol>
+<p><strong><span class="hl">⁦Hybridisierung = Vermischen von (einfach besetzten) s- und p-Orbitalen</span></strong><sup class="cnt">×2⁩</sup> عشان يطلع ⁦Orbitale⁩ جديدة متساوية في الطاقة والشكل.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>النوع</th>
+<th>بيتخلط إيه</th>
+<th>عدد الـ ⁦Hybridorbitale⁩</th>
+<th>الشكل والزاوية</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>sp³</strong></td>
+<td>s + 3 p</td>
+<td>4</td>
+<td><strong>⁦Tetraeder⁩، ⁦109,5°⁩</strong></td>
+<td>⁦CH₄⁩، ⁦Alkane⁩، ⁦C⁩ اللي فيه ⁦4⁩ روابط مفردة</td>
+</tr>
+<tr class="even">
+<td><strong>sp²</strong></td>
+<td>s + 2 p</td>
+<td>⁦3 (+ 1 p⁩ فاضل للـ π)</td>
+<td><strong>مستوي (⁦trigonal-planar⁩)، ⁦120°⁩</strong></td>
+<td>⁦C=C (Alkene)⁩، ⁦C=O⁩، البنزين، <strong>⁦Carbokation⁩</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>sp</strong></td>
+<td>s + 1 p</td>
+<td>⁦2 (+ 2 p⁩ للـ ⁦2 π⁩)</td>
+<td><strong>خطي، ⁦180°⁩</strong></td>
+<td>⁦C≡C (Alkine)⁩، ⁦CO₂⁩</td>
+</tr>
+</tbody>
+</table></div>
+<p>(المحاضرة شرحت ⁦sp³⁩ بس، بس ⁦sp²⁩ و⁦sp⁩ بيتسألوا كتير في أسئلة الأورجانيك، فاحفظ الجدول كله.)</p>
+<p><strong>مش الكربون بس:</strong> ⁦N⁩ في ⁦NH₃⁩ كمان <strong>⁦sp³⁩</strong>. فيه ⁦3⁩ روابط و<strong>زوج حر</strong> في الـ ⁦Hybridorbital⁩ الرابع. فالشكل <strong>⁦trigonal-pyramidal⁩</strong>، والزاوية <strong>⁦107,3°⁩</strong> (أقل من ⁦109,5°⁩ لأن الزوج الحر بياخد مساحة أكبر وبيزق الروابط). وفي ⁦H₂O⁩، الـ ⁦O⁩ برضه ⁦sp³⁩ وفيه زوجين حرين، فالزاوية بتقل أكتر لـ <strong>⁦104,5°⁩</strong>، والشكل <strong>⁦gewinkelt⁩</strong> (زاوية).</p>
+<p><strong>⁦Bindigkeit⁩ بعد الـ ⁦Oktett⁩:</strong> عناصر ⁦Periode 3⁩ (زي ⁦S⁩ و⁦P⁩) ممكن تعمل روابط <strong>أكتر من الـ ⁦Oktett⁩</strong>، لأن عندها ⁦d-Orbitale⁩ فاضية. مثلًا في <strong>⁦H₂SO₃ = O=S(OH)₂⁩</strong>، الـ ⁦S⁩ عامل رابطة مزدوجة مع ⁦O⁩ (تتحسب ⁦2⁩) ورابطتين مفردتين مع ⁦OH (2)⁩، يعني <strong><span class="hl">⁦Bindigkeit von S in H₂SO₃ = 4</span></strong><sup class="cnt">×3⁩</sup>. وفي ⁦H₂SO₄ = (HO)₂SO₂⁩، الـ ⁦S⁩ بقى ⁦6-bindig⁩.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F5</strong> <span class="star">★ ×3</span> <span class="src">(NK24/25 Nr. 33, HK16/17 Nr. 30, NK13/14 Nr. 33)</span></p>
+<p>Die Bindigkeit des Schwefels in H₂SO₃ ist<br />
+(A) 2<br />
+(B) 3<br />
+(C) 4<br />
+(D) 5<br />
+(E) 6</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩.</strong> ارسم الـ ⁦Strukturformel: O=S(–OH)–OH⁩. عدّ الروابط اللي طالعة من ⁦S⁩: رابطة مزدوجة (⁦2) + 2⁩ مفردة = <strong>⁦4⁩</strong>. والزوج الحر اللي على ⁦S⁩ مش بيتحسب. <strong>⁦A⁩</strong> دي ⁦Bindigkeit S⁩ في ⁦H₂S⁩، و<strong>⁦E⁩</strong> دي ⁦Bindigkeit S⁩ في ⁦H₂SO₄⁩.</p>
+</details>
+<div class="q">
+<p><strong>F6</strong> <span class="src">(HK24/25 Nr. 20)</span></p>
+<p>Welche Aussage zu Orbitalen trifft zu?<br />
+(A) Die Orbitale sind (nach Energieniveaus) angeordnet: 1s, 2s, 3s, 4s, 2p, 3p, 4p<br />
+(B) p-Orbitale können mit maximal 8 Elektronen besetzt werden.<br />
+(C) Jedes Molekül besitzt bindende und antibindende Orbitale.<br />
+(D) Entartete Orbitale besitzen unterschiedliche Energieniveaus.<br />
+(E) Unter Hybridisierung versteht man die Doppelbesetzung von p-Orbitalen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩.</strong> أي تداخل بيطلّع ⁦bindend + antibindend⁩ مع بعض. <strong>⁦A⁩</strong> غلط: الترتيب الصح ⁦1s 2s 2p 3s 3p 4s 3d⁩ (الفصل ⁦1). <strong>B⁩</strong> غلط: الـ ⁦p⁩ كلها ⁦3 Orbitale⁩، يعني <strong>⁦6⁩</strong> بالكتير. <strong>⁦D⁩</strong> عكس التعريف: ⁦entartet⁩ = <strong>نفس</strong> الطاقة. <strong>⁦E⁩</strong> غلط: الـ ⁦Hybridisierung⁩ = <strong>خلط</strong> ⁦s⁩ مع ⁦p⁩.</p>
+</details>
+<h2 id="k7-4">3.4 Stunde 6: polare Bindung und Dipol</h2>
+<p><strong><span class="hl">Elektronegativität = Maß für die Fähigkeit eines Atoms, gemeinsame Bindungselektronen anzuziehen</span></strong><sup class="cnt">×2</sup></p>
+<p>لو ذرتين <strong>مختلفين</strong> في الـ ⁦EN⁩، الزوج المشترك بيتشد ناحية الأعلى ⁦EN⁩. فالذرة دي بيبقى عليها <strong>شحنة جزئية سالبة ⁦δ⁩−</strong>، والتانية <strong>⁦δ⁩+</strong>. ودي اسمها <strong>⁦polare (polarisierte) Atombindung⁩</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>⁦ΔEN⁩ (حسب المحاضرة)</th>
+<th>نوع الرابطة</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>⁦0⁩ لـ ⁦0,4⁩</td>
+<td>unpolare Elektronenpaarbindung</td>
+<td>⁦O₂ (ΔEN = 0)⁩، ⁦C–H⁩</td>
+</tr>
+<tr class="even">
+<td>⁦0,5⁩ لـ ⁦1,7⁩</td>
+<td><strong>polare</strong> Elektronenpaarbindung</td>
+<td>⁦H–Cl⁩، ⁦O–H⁩، ⁦N–H⁩، ⁦C=O⁩، ⁦C–Cl⁩</td>
+</tr>
+<tr class="odd">
+<td>أكتر من ⁦1,7⁩</td>
+<td>Ionenbindung</td>
+<td>NaCl</td>
+</tr>
+</tbody>
+</table></div>
+<div class="ltr">
+<p>δ+ H–Cl δ− · δ+ C=O δ− · δ− O–H δ+ · δ− N–H δ+ · δ+ C–N δ−</p>
+</div>
+<p><strong>⁦Dipol⁩:</strong> جسم <strong>مركز الشحنة الموجبة ومركز الشحنة السالبة فيه مش في نفس النقطة</strong>. ولو الجزيء ⁦Dipol⁩، يبقى عنده <strong>⁦Dipolmoment ≠ 0⁩</strong>.</p>
+<p><strong>الشرط المهم جدًا:</strong> عشان الجزيء كله يبقى ⁦Dipol⁩ لازم حاجتين:</p>
+<ol type="1">
+<li>يكون فيه <strong>روابط ⁦polar⁩</strong>، و</li>
+<li><strong>الشكل مش متماثل (⁦unsymmetrisch⁩)</strong>، يعني الـ ⁦Dipole⁩ الصغيرة ما تلغيش بعض.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الجزيء</th>
+<th>الشكل</th>
+<th>⁦Dipolmoment⁩؟</th>
+<th>ليه</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>⁦H₂⁩، ⁦O₂⁩، ⁦N₂⁩</td>
+<td>–</td>
+<td>لأ</td>
+<td>مفيش ⁦ΔEN⁩</td>
+</tr>
+<tr class="even">
+<td><strong>CO₂</strong></td>
+<td>خطي ⁦O=C=O⁩</td>
+<td><strong>لأ</strong></td>
+<td>الاتنين ⁦C=O polar⁩ بس عكس بعض، فبيلغوا بعض</td>
+</tr>
+<tr class="odd">
+<td><strong>⁦CH₄⁩، ⁦CCl₄⁩</strong></td>
+<td>⁦Tetraeder⁩ متماثل</td>
+<td><strong>لأ</strong></td>
+<td>بيلغوا بعض</td>
+</tr>
+<tr class="even">
+<td>NH₄⁺</td>
+<td>⁦Tetraeder⁩ متماثل</td>
+<td>لأ</td>
+<td>متماثل</td>
+</tr>
+<tr class="odd">
+<td><strong>⁦H₂O⁩، ⁦H₂S⁩، ⁦H₂Se⁩</strong></td>
+<td><strong>⁦gewinkelt⁩</strong> (زاوية)</td>
+<td><strong>أيوه</strong></td>
+<td>الزاوية بتخلي الـ ⁦Dipole⁩ تتجمع</td>
+</tr>
+<tr class="even">
+<td>NH₃</td>
+<td>pyramidal</td>
+<td>أيوه</td>
+<td>مش متماثل</td>
+</tr>
+<tr class="odd">
+<td>HCl</td>
+<td>–</td>
+<td>أيوه</td>
+<td>رابطة ⁦polar⁩ واحدة</td>
+</tr>
+<tr class="even">
+<td>CHCl₃</td>
+<td>⁦Tetraeder⁩ <strong>مش</strong> متماثل</td>
+<td>أيوه</td>
+<td>فيه ⁦H⁩ مكان ⁦Cl⁩</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ترتيب ⁦Polarität⁩ المذيبات (بيتسأل كتير):</strong></p>
+<div class="ltr">
+<p><strong>Alkane (Pentan, Heptan) &lt; Toluol &lt; Ethylacetat &lt; Aceton &lt; Ethanol &lt; Methanol &lt; Wasser</strong></p>
+</div>
+<p><span class="hl">القاعدة: كل ما الجزيء فيه ⁦OH⁩ أكتر وسلسلة كربون أقصر، كل ما يبقى ⁦polar⁩ أكتر.</span><sup class="cnt">×⁦3</sup> Methanol (C⁩ واحد) أكثر ⁦Polarität⁩ من ⁦Ethanol (2 C)⁩، و⁦Ethanol⁩ أكثر من ⁦Propanol⁩. والـ ⁦Alkane⁩ مفيهاش أي رابطة ⁦polar⁩ تقريبًا، فهي أقل حاجة.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F7</strong> <span class="star">★ ×2</span> <span class="src">(HK21/22 Nr. 37, NK15/16)</span></p>
+<p>Welches der folgenden Moleküle weist auch ohne Induktion durch ein äußeres elektrisches Feld ein Dipolmoment (≠ 0) auf?<br />
+(A) CH₄<br />
+(B) CO₂<br />
+(C) H₂<br />
+(D) H₂O<br />
+(E) O₂</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> H₂O gewinkelt⁩ وروابطه ⁦polar. <strong>A⁩ و⁦B⁩:</strong> فيهم روابط ⁦polar⁩، بس الشكل متماثل فالـ ⁦Dipole⁩ بتلغي بعض. <strong>⁦C⁩ و⁦E⁩:</strong> مفيش ⁦ΔEN⁩ أصلًا.</p>
+</details>
+<div class="q">
+<p><strong>F8</strong> <span class="src">(HK22/23 Nr. 40)</span></p>
+<p>Welches der folgenden Moleküle besitzt ein Dipolmoment ungleich 0?<br />
+(A) CO₂<br />
+(B) CCl₄<br />
+(C) H₂Se<br />
+(D) CH₄<br />
+(E) NH₄⁺</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩</strong> (الحل الرسمي). ⁦Se⁩ في نفس ⁦Gruppe O⁩، فـ ⁦H₂Se⁩ شكله <strong>⁦gewinkelt⁩</strong> زي ⁦H₂O⁩، فعنده ⁦Dipol⁩ (حتى لو صغير). الباقي كلهم متماثلين: ⁦CO₂⁩ خطي، و⁦CCl₄⁩ و⁦CH₄⁩ و⁦NH₄⁺ Tetraeder⁩.</p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="star">★ ×2</span> <span class="src">(NK24/25 Nr. 30, NK14/15)</span></p>
+<p>Ordnen Sie die Lösungsmittel nach steigender Polarität:<br />
+(A) Ethanol, Ethylacetat, Wasser, Pentan<br />
+(B) Pentan, Ethanol, Wasser, Ethylacetat<br />
+(C) Ethylacetat, Ethanol, Wasser, Pentan<br />
+(D) Pentan, Ethylacetat, Ethanol, Wasser<br />
+(E) Ethylacetat, Pentan, Ethanol, Wasser</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> “steigend”⁩ يعني من الأقل للأكتر. ⁦Pentan (Alkan)⁩ هو الأقل، فالاختيارات اللي مش بادئة بيه (⁦A⁩ و⁦C⁩ و⁦E⁩) غلط على طول. وفي ⁦B⁩ الـ ⁦Ethylacetat⁩ جه في الآخر بعد الماء، وده غلط لأن الماء هو أعلى ⁦Polarität⁩.</p>
+</details>
+<div class="q">
+<p><strong>F10</strong> <span class="src">(HK13/14 Nr. 11)</span></p>
+<p>Lösungsmittel nach steigender Polarität (beginnend mit der geringsten)?<br />
+(A) Ethanol &lt; Toluol &lt; n-Heptan &lt; Methanol &lt; Aceton<br />
+(B) Aceton &lt; Ethanol &lt; Toluol &lt; n-Heptan &lt; Methanol<br />
+(C) n-Heptan &lt; Aceton &lt; Ethanol &lt; Toluol &lt; Methanol<br />
+(D) Toluol &lt; n-Heptan &lt; Ethanol &lt; Aceton &lt; Methanol<br />
+(E) n-Heptan &lt; Toluol &lt; Aceton &lt; Ethanol &lt; Methanol</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩.</strong> نفس الترتيب اللي فوق. أول خطوة: دوّر على الاختيار اللي بيبدأ بالـ ⁦Alkan (n-Heptan)⁩، هتلاقي ⁦C⁩ و⁦E⁩ بس. وفي ⁦C⁩ الـ ⁦Toluol⁩ جه بعد ⁦Ethanol⁩، وده غلط لأن ⁦Toluol⁩ هيدروكربون تقريبًا ⁦unpolar⁩.</p>
+</details>
+<h2 id="k7-5">⁦3.5 Nicht-kovalente Wechselwirkungen⁩ (القوى بين الجزيئات)</h2>
+<p>لحد دلوقتي كنا بنتكلم عن روابط <strong>جوه</strong> الجزيء. دلوقتي هنتكلم عن قوى <strong>بين</strong> الجزيئات وبعض. القوى دي أضعف بكتير، بس هي اللي بتحدد <strong>درجة الغليان، والذوبان، وشكل البروتين، وتزاوج الـ ⁦DNA⁩، وتكوين الأغشية</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>النوع</th>
+<th>بين إيه وإيه</th>
+<th>القوة (حسب المحاضرة)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>⁦Elektrostatisch</strong> (Ion-Dipol⁩، ⁦Dipol-Dipol⁩)</td>
+<td>أيونات أو ⁦Dipole⁩</td>
+<td>حوالي ⁦10 kJ/mol⁩</td>
+</tr>
+<tr class="even">
+<td><strong>Wasserstoffbrücken</strong></td>
+<td>⁦H⁩ على ⁦N/O/F⁩ + زوج حر على ⁦N/O/F⁩</td>
+<td>حوالي ⁦15⁩ لـ ⁦160 kJ/mol⁩</td>
+</tr>
+<tr class="odd">
+<td><strong>van-der-Waals</strong></td>
+<td><strong>كل</strong> الجزيئات، حتى اللي ⁦unpolar⁩</td>
+<td>حوالي ⁦0,5⁩ لـ ⁦5 kJ/mol⁩ (الأضعف)</td>
+</tr>
+<tr class="even">
+<td><strong>hydrophob</strong></td>
+<td>الأجزاء الـ ⁦unpolar⁩ في الماء</td>
+<td>مالهاش رقم محدد</td>
+</tr>
+<tr class="odd">
+<td>للمقارنة: ⁦Atombindung⁩</td>
+<td>–</td>
+<td>حوالي ⁦400 kJ/mol⁩</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="hl"><strong>كل القوى دي أضعف من الـ ⁦Atombindung (kovalent).</strong></span><sup class="cnt">×5⁩</sup></p>
+<h3 id="wasserstoffbrücken-h-brücken">Wasserstoffbrücken (H-Brücken)</h3>
+<p><strong>الشرط:</strong></p>
+<ul>
+<li><strong>⁦Donor:</strong> H⁩ مربوط بذرة <strong>عالية ⁦EN⁩ جدًا (⁦N⁩ أو ⁦O⁩ أو ⁦F⁩)</strong>، فالـ ⁦H⁩ يبقى ⁦δ⁩+ قوي (زي ⁦O–H⁩ و⁦N–H⁩).</li>
+<li><strong>⁦Akzeptor⁩:</strong> ذرة فيها <strong>زوج حر</strong> (⁦N⁩ أو ⁦O⁩ أو ⁦F⁩) في جزيء تاني.</li>
+</ul>
+<div class="bsp">
+<p><strong>فين بتلاقيها:</strong> بين جزيئات الماء (وعشان كده الماء سائل وبيغلي عند ⁦100°C⁩)، وفي الكحولات والأحماض الكربوكسيلية، و<strong>في الـ ⁦DNA⁩ (تزاوج القواعد ⁦A–T⁩ و⁦G–C⁩)</strong>، و<strong>في البروتينات</strong>: الـ <strong>⁦Sekundärstruktur (α-Helix⁩ و⁦β-Faltblatt⁩)</strong> متثبتة بـ ⁦H-Brücken⁩ بين الـ ⁦C=O⁩ والـ ⁦N–H⁩ في الـ ⁦Hauptkette⁩.</p>
+<p><strong>مش موجودة في:</strong> ⁦H₂⁩ (مفيش ذرة ⁦EN⁩ عالية)، والـ ⁦Alkane (C–H⁩ مش ⁦polar⁩ كفاية)، و⁦H₂S⁩ بشكل ضعيف جدًا (⁦S⁩ مش ⁦EN⁩ كفاية وأكبر). عشان كده <strong>⁦H₂S⁩ غاز عند حرارة الغرفة</strong> (بيغلي عند −⁦60°C⁩)، والماء سائل.</p>
+</div>
+<p><span class="hl"><strong>⁦H-Brücken⁩ بترفع درجة الغليان والذوبان في الماء.</strong></span><sup class="cnt">×⁦4⁩</sup> مثلًا الإيثانول بيدوب في الماء بأي نسبة لأن الاتنين بيعملوا ⁦H-Brücken⁩ مع بعض.</p>
+<h3 id="van-der-waals-kräfte">van-der-Waals-Kräfte</h3>
+<p>حتى الجزيء الـ ⁦unpolar⁩، الإلكترونات فيه بتتحرك، فممكن للحظة يبقى فيه <strong>⁦Dipol⁩ مؤقت (⁦temporärer Dipol⁩)</strong>. الـ ⁦Dipol⁩ ده <strong>بيحرّض (⁦induziert)</strong> Dipol⁩ في الجزيء اللي جنبه، فيشدوا بعض شدة ضعيفة.</p>
+<ul>
+<li><span class="hl"><strong>هي القوة الوحيدة بين جزيئات الـ ⁦Alkane⁩</strong></span>، وعشان كده خواصها الفيزيائية (درجة الغليان) معتمدة عليها.</li>
+<li>كل ما الجزيء أكبر (سلسلة أطول)، كل ما الـ ⁦vdW⁩ أقوى، ودرجة الغليان أعلى.</li>
+</ul>
+<h3 id="hydrophobe-wechselwirkungen">Hydrophobe Wechselwirkungen</h3>
+<p>الأجزاء الـ <strong>⁦unpolar⁩</strong> (زي سلاسل الهيدروكربون) <strong>ما بتحبش الماء</strong>. فلما تكون في الماء، بتتجمع مع بعض وتستخبى جوه.</p>
+<ul>
+<li><strong>السبب الحقيقي هو الـ ⁦Entropie⁩:</strong> جزيئات الماء اللي حوالين أي جزء ⁦unpolar⁩ بتبقى مرصوصة ومنظمة (⁦Entropie⁩ قليلة). لما الأجزاء الـ ⁦unpolar⁩ تتجمع، الماء ده بيتحرر ويبقى حر، فالـ <strong>⁦Entropie⁩ الكلية بتزيد</strong>. وعشان كده العملية بتحصل لوحدها.</li>
+<li><strong>فين بتشوفها:</strong> <span class="hl"><strong>⁦Mizellen⁩</strong> (الصابون)، و<strong>⁦Lipid-Doppelschicht⁩</strong> (أغشية الخلايا)، و<strong>⁦Tertiärstruktur⁩</strong> البروتين (الأحماض الأمينية الـ ⁦unpolar⁩ بتتطبق جوه)</span><sup class="cnt">×⁦4⁩</sup>.</li>
+<li><strong>مش مسؤولة عن:</strong> الـ <strong>⁦Primärstruktur⁩</strong> (دي روابط ببتيد ⁦kovalent⁩)، ولا <strong>⁦Dichteanomalie⁩</strong> الماء ولا درجة غليانه العالية (دول بسبب ⁦H-Brücken⁩).</li>
+</ul>
+<div class="merke">
+<p><strong>Merke Stunde 6:</strong></p>
+<ul>
+<li>⁦Dipol⁩ = روابط ⁦polar⁩ + شكل مش متماثل. <strong>⁦CO₂⁩ و⁦CH₄⁩ و⁦CCl₄⁩ = مفيش ⁦Dipol.</strong> H₂O⁩ و⁦NH₃⁩ و⁦HCl⁩ = فيه.</li>
+<li>ترتيب القوة: ⁦kovalent / ionisch ≫ H-Brücken &gt; Dipol-Dipol &gt; van der Waals⁩</li>
+<li>⁦H-Brücken: H⁩ على ⁦N/O/F⁩ + زوج حر. <strong>مش في ⁦H₂⁩ ولا الـ ⁦Alkane⁩.</strong></li>
+<li>الماء: درجة الغليان العالية والـ ⁦Dichteanomalie = <strong>H-Brücken⁩</strong>.</li>
+<li>⁦Sekundärstruktur = H-Brücken (Hauptkette) · Tertiärstruktur⁩ = كل الأنواع (خصوصًا ⁦hydrophob) · Primärstruktur = Peptidbindung (kovalent⁩)</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F11</strong> <span class="src">(HK20/21 Nr. 32)</span></p>
+<p>Welche Aussage zu Wasserstoffbrückenbindungen trifft <strong>nicht</strong> zu?<br />
+(A) In Proteinen treten Wasserstoffbrückenbindungen auf.<br />
+(B) Wasserstoffbrückenbindungen bedingen die hohen Schmelz- und Siedepunkte nicht-substituierter Kohlenwasserstoffe.<br />
+(C) Die Basenpaarung in der DNA erfolgt durch Wasserstoffbrückenbindungen.<br />
+(D) OH- und NH-Gruppen sind gute Wasserstoffbrücken-Donoren.<br />
+(E) Wasserstoffbrückenbindungen sind schwächer als kovalente Bindungen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩ (غلط).</strong> الهيدروكربونات (⁦Alkane⁩) مفيهاش ⁦H-Brücken⁩ خالص، لأن ⁦C–H⁩ مش ⁦polar⁩ كفاية. والقوة اللي بينهم هي ⁦van der Waals⁩ بس، ودرجات غليانهم <strong>واطية</strong> مش عالية.</p>
+</details>
+<div class="q">
+<p><strong>F12</strong> <span class="src">(HK24/25 Nr. 39)</span></p>
+<p>Welche Aussage zu Wasserstoffbrückenbindungen trifft <strong>nicht</strong> zu?<br />
+(A) Wenn sie sich ausbilden, erhöht sich der Siedepunkt einer Substanz.<br />
+(B) Molekularer Wasserstoff ist durch sie assoziiert.<br />
+(C) Sie sind schwächer als Atombindungen.<br />
+(D) Voraussetzung ist das Vorliegen eines H-Donators und eines Akzeptors.<br />
+(E) Sie sind bei Raumtemperatur zwischen Wassermolekülen wirksam.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩ (غلط).</strong> الفخ هنا إن الاسم “⁦Wasserstoff<strong>brücken</strong>”⁩ مش معناه إنها في ⁦H₂⁩. في ⁦H₂⁩ مفيش ⁦N/O/F⁩، ومفيش ⁦δ⁩+ ولا زوج حر. والـ ⁦H₂⁩ غاز بيغلي عند −⁦253°C⁩ بسبب ⁦vdW⁩ الضعيفة جدًا.</p>
+</details>
+<div class="q">
+<p><strong>F13</strong> <span class="src">(HK19/20 Nr. 16)</span></p>
+<p>Vergleichen Sie Wasser und Schwefelwasserstoff:<br />
+(1) Der Siedepunkt von H₂S ist niedriger als der von H₂O.<br />
+(2) Die S–H-Bindung ist länger und weniger polarisiert als die O–H-Bindung.<br />
+(3) Die Wassermoleküle sind stärker assoziiert als die H₂S-Moleküle.<br />
+(4) Das O-Atom ist größer als das S-Atom.<br />
+(5) Schwefel ist elektronegativer als Sauerstoff.<br />
+(A) Nur 1 und 2 · (B) Nur 1, 2 und 3 · (C) Nur 3 und 4 · (D) Nur 4 und 5 · (E) Alle</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> S⁩ تحت ⁦O⁩ في نفس الـ ⁦Gruppe⁩، يعني الذرة أكبر (فـ <strong>⁦4⁩ غلط</strong>) والـ ⁦EN⁩ أقل (فـ <strong>⁦5⁩ غلط</strong>). وعشان ⁦S⁩ أكبر، الرابطة أطول (⁦2 ✓⁩)، وعشان الـ ⁦EN⁩ أقل، الرابطة أقل ⁦polar (2 ✓)⁩. وأقل ⁦polar⁩ معناها ⁦H-Brücken⁩ أضعف بكتير، يعني الجزيئات أقل ارتباطًا ببعض (⁦3 ✓⁩)، ودرجة الغليان أقل (⁦1 ✓⁩).</p>
+</details>
+<div class="q">
+<p><strong>F14</strong> <span class="star">★ ×2</span> <span class="src">(HK23/24 Nr. 28, HK20/21)</span></p>
+<p>Ethanol und Wasser sind (in flüssiger Phase) gut mischbar, weil<br />
+(A) beide Verbindungen ähnliche Siedepunkte aufweisen.<br />
+(B) die beiden Verbindungen spontan zu Ethanal reagieren.<br />
+(C) die beiden Verbindungen spontan zu Ethen reagieren.<br />
+(D) beide Verbindungen Wasserstoffbrücken ausbilden.<br />
+(E) beide Verbindungen Etherbrücken ausbilden.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩.</strong> الـ ⁦OH⁩ في الإيثانول بيعمل ⁦H-Brücken⁩ مع الماء (⁦similia similibus solvuntur: “⁩الشبيه بيدوب في الشبيه”). <strong>⁦A⁩</strong> مش سبب للذوبان أصلًا. <strong>⁦B⁩ و⁦C⁩</strong> تفاعلات تانية خالص، ومش بتحصل لوحدها. <strong>⁦E⁩</strong> مفيش حاجة اسمها كده هنا.</p>
+</details>
+<div class="q">
+<p><strong>F15</strong> <span class="src">(HK21/22 Nr. 31)</span></p>
+<p>Welche Art der Wechselwirkung ist für die physikalischen Eigenschaften der Alkane verantwortlich?<br />
+(A) Van-der-Waals-Kräfte<br />
+(B) Wasserstoffbrückenbindungen<br />
+(C) Polare Wechselwirkungen<br />
+(D) Hydrophile Wechselwirkungen<br />
+(E) Ionische Wechselwirkungen</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩.</strong> الـ ⁦Alkane unpolar⁩ تمامًا، فالقوة الوحيدة بينهم ⁦vdW⁩. وكل الاختيارات التانية محتاجة ⁦polar⁩ أو شحنات.</p>
+</details>
+<div class="q">
+<p><strong>F16</strong> <span class="star">★ ×2</span> <span class="src">(NK15/16 Nr. 34, ähnlich HK23/24 Nr. 18)</span></p>
+<p>Welche Bindungskräfte stabilisieren die Sekundärstrukturen (α-Helix und β-Faltblatt) eines Proteins?<br />
+(A) Ionische Wechselwirkungen<br />
+(B) van-der-Waals-Kräfte<br />
+(C) Wasserstoffbrücken<br />
+(D) Hydrophobe Wechselwirkungen<br />
+(E) Disulfidbrücken</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> H-Brücken⁩ بين الـ ⁦C=O⁩ والـ ⁦N–H⁩ في الـ ⁦Hauptkette⁩. وفي نسخة ⁦HK23/24⁩ الإجابة الصح كانت “⁦H-Brücken zwischen Carbonyl- und Amid-Gruppen der Hauptkette”⁩. أما ⁦A⁩ و⁦D⁩ و⁦E⁩ فبيثبّتوا الـ <strong>⁦Tertiärstruktur⁩</strong> (بين الـ ⁦Seitenketten⁩). هتشوف ده تاني في ⁦Stunde 44⁩.</p>
+</details>
+<div class="q">
+<p><strong>F17</strong> <span class="src">(HK15/16 Nr. 6)</span></p>
+<p>Welche Aussage zur hydrophoben Wechselwirkung ist <strong>falsch</strong>?<br />
+(A) Sie ist zwischen den unpolaren Enden von Seifenmolekülen in einer Mizelle wirksam.<br />
+(B) Für ihre Erklärung sind Entropie-Änderungen wichtig.<br />
+(C) Sie ist schwächer als eine kovalente Bindung.<br />
+(D) Sie beeinflusst die Ausbildung von Proteinstrukturen.<br />
+(E) Sie ist für die Ausbildung der Primärstruktur von Proteinen verantwortlich.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩ (غلط).</strong> الـ ⁦Primärstruktur⁩ = ترتيب الأحماض الأمينية، ومتثبتة بروابط ببتيد <strong>⁦kovalent⁩</strong>. وعبارة <strong>⁦B⁩</strong> صح: السبب الأساسي هو زيادة ⁦Entropie⁩ الماء.</p>
+</details>
+<div class="q">
+<p><strong>F18</strong> <span class="src">(NK18/19 Teil 17)</span></p>
+<p>Welche Aussage trifft <strong>nicht</strong> zu? Hydrophobe Wechselwirkungen …<br />
+(a) spielen bei der Mizellen-Bildung von Seifen eine Rolle.<br />
+(b) spielen beim Aufbau von Bilayer-Membranen durch Phospholipide eine Rolle.<br />
+(c) spielen bei der Ausbildung der Tertiärstruktur von Proteinen eine Rolle.<br />
+(d) sind schwächer als kovalente Bindungen.<br />
+(e) sind für den vergleichsweise hohen Siedepunkt des Wassers verantwortlich.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦e⁩ (غلط).</strong> درجة غليان الماء العالية سببها <strong>⁦H-Brücken⁩</strong>. والماء نفسه ⁦polar⁩ جدًا، فمفيش أي ⁦hydrophob⁩ فيه.</p>
+</details>
+<div class="q">
+<p><strong>F19</strong> <span class="src">(NK17/18 Nr. 30)</span></p>
+<p>Welche der folgenden Aussagen zu hydrophoben Wechselwirkungen ist <strong>falsch</strong>?<br />
+(A) Sie bilden sich zwischen unpolaren Molekülen.<br />
+(B) Die Bindung geht mit einer Entropie-Abnahme einher.<br />
+(C) Sie sind schwächer als kovalente Bindungen.<br />
+(D) Sie sind für die Dichteanomalie des Wassers verantwortlich.<br />
+(E) Sie sind u.a. für die Ausbildung der Proteinkonformation ursächlich verantwortlich.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة المقصودة: ⁦D⁩ (غلط).</strong> الـ ⁦Dichteanomalie⁩ (الثلج أخف من الماء) سببها شبكة الـ <strong>⁦H-Brücken⁩</strong> في الثلج (⁦Stunde 9⁩). <strong>ملحوظة مهمة:</strong> عبارة <strong>⁦B⁩</strong> كمان غلط علميًا، لأن الـ ⁦Entropie⁩ الكلية <strong>بتزيد</strong> لما الماء يتحرر. بس ⁦D⁩ هو الغلط الصريح اللي الدكتور قاصده. في الامتحان اختار ⁦D⁩.</p>
+</details>
+<h2 id="k7-6">3.6 Zusammenfassung Stunde 4 + 5 + 6</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>القوة</th>
+<th>بين إيه</th>
+<th>بيحدد إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Atombindung (σ/π)</td>
+<td>حوالي ⁦400 kJ/mol⁩</td>
+<td>ذرات لافلزية (جوه الجزيء)</td>
+<td>شكل الجزيء</td>
+</tr>
+<tr class="even">
+<td>Ionenbindung</td>
+<td>قوية</td>
+<td>Kation + Anion</td>
+<td>الأملاح، وانصهارها العالي</td>
+</tr>
+<tr class="odd">
+<td>Metallbindung</td>
+<td>قوية</td>
+<td>ذرات فلز</td>
+<td>التوصيل الكهربي</td>
+</tr>
+<tr class="even">
+<td>H-Brücken</td>
+<td>⁦15⁩ لـ ⁦160 kJ/mol⁩</td>
+<td>⁦N/O/F–H⁩ ··· زوج حر</td>
+<td>غليان الماء، ⁦DNA⁩، ⁦Sekundärstruktur⁩</td>
+</tr>
+<tr class="odd">
+<td>Elektrostatisch (Dipol)</td>
+<td>حوالي ⁦10 kJ/mol⁩</td>
+<td>⁦Dipole⁩ وأيونات</td>
+<td>ذوبان الأملاح في الماء</td>
+</tr>
+<tr class="even">
+<td>van der Waals</td>
+<td>⁦0,5⁩ لـ ⁦5 kJ/mol⁩</td>
+<td>كل الجزيئات</td>
+<td>خواص الـ ⁦Alkane⁩</td>
+</tr>
+<tr class="odd">
+<td>hydrophob</td>
+<td>–</td>
+<td>الأجزاء الـ ⁦unpolar⁩ في الماء</td>
+<td>الأغشية، الـ ⁦Mizellen⁩، ⁦Tertiärstruktur⁩</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="k7-7">⁦3.7⁩ اختبر نفسك (⁦Stunde 5 + 6⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>.</p>
+<div class="quiz">
+<ol type="1">
+<li>Der Singulett-Sauerstoff ist der Grundzustand von O₂.</li>
+<li>CO₂ besitzt kein Dipolmoment, obwohl die C=O-Bindungen polar sind.</li>
+<li>Die Bindungsordnung von N₂ ist 3.</li>
+<li>Molekularer Wasserstoff bildet Wasserstoffbrücken aus.</li>
+<li>In CH₄ ist das C-Atom sp³-hybridisiert (Tetraeder, 109,5°).</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦3⁩</strong></p>
+<ol type="1">
+<li><strong>⁦falsch⁩:</strong> الـ <strong>⁦Triplett⁩</strong> هو الـ ⁦Grundzustand⁩، والـ ⁦Singulett⁩ هو المثار والأنشط.</li>
+<li><strong>⁦richtig⁩:</strong> الشكل خطي، فالـ ⁦Dipole⁩ بتلغي بعض.</li>
+<li><strong>⁦richtig:</strong> (8 − 2)/2 = 3⁩، يعني ⁦N≡N⁩.</li>
+<li><strong>⁦falsch⁩:</strong> محتاج ⁦H⁩ على ⁦N/O/F⁩ + زوج حر.</li>
+<li><strong>richtig.</strong></li>
+</ol>
+</details>
+<h1 id="k8">الفصل ⁦4 · Stunde 7 (+8): Säuren, Basen, pH, Titration und Puffer⁩</h1>
+<p><strong>اليوم ⁦4⁩ في الخطة.</strong> ده <strong>أهم فصل في الكتاب كله</strong>: ⁦Säure-Base⁩ بيجي منه في كل امتحان من ⁦5⁩ لـ ⁦8⁩ أسئلة، بين المحاضرة والـ ⁦Praktikum (Versuchstag 1⁩ و⁦2⁩). وكمان هو أساس فهم الدم والـ ⁦Puffer⁩ في الفسيولوجي والبيوكيمي. المحاضرة جاية في ملفين (“⁦Säuren und Basen 1⁩ و⁦2”⁩)، وأسئلة الامتحان عليهم متعلّم عليها “⁦Stunde 7”⁩ و”⁦Stunde 8”⁩. خد الفصل ده على مرتين لو احتجت، <strong>وما تعديش أي جزء فيه من غير ما تفهمه</strong>.</p>
+<h2 id="k8-1">4.1 Säuren und Basen nach Brønsted</h2>
+<p><strong>قبلها: تكسير الرابطة.</strong> فيه طريقتين:</p>
+<ul>
+<li><strong>⁦homolytisch⁩:</strong> كل ذرة بتاخد إلكترون واحد، فبيطلع <strong>⁦Radikale⁩</strong>. مثال: ⁦Cl₂⁩ بالضوء بيبقى ⁦2 Cl⁩·.</li>
+<li><strong>⁦heterolytisch⁩:</strong> ذرة واحدة بتاخد الزوج كله، فبيطلع <strong>⁦Ionen⁩</strong>. وده اللي بيحصل في الأملاح والأحماض.</li>
+</ul>
+<p><strong>تعريف ⁦Brønsted⁩ (ده اللي بنستخدمه):</strong></p>
+<ul>
+<li><span class="hl"><strong>⁦Säure = Protonendonator⁩</strong>: بتدي ⁦H⁺. <strong>Base = Protonenakzeptor⁩</strong>: بتاخد ⁦H⁺.</span><sup class="cnt">×4⁩</sup></li>
+<li>نقل البروتون اسمه <strong>⁦Protolyse</strong>: HA + B ⇌ A⁻ + HB⁺⁩</li>
+<li><strong>مفيش ⁦H⁺⁩ حر في الماء!</strong> البروتون دايمًا بيروح لحد. في الماء بيروح لجزيء ماء ويكوّن <strong>⁦H₃O⁺ (Hydronium-Ion)</strong>: HCl + H₂O → Cl⁻ + H₃O⁺⁩</li>
+</ul>
+<p><strong>Konjugierte (korrespondierende) Säure-Base-Paare:</strong></p>
+<p>لما الحمض يدي بروتون، الباقي منه بيبقى <strong>قاعدة</strong> (لأنه يقدر ياخده تاني). <span class="hl"><strong>الزوج المترافق بيختلف عن بعض في بروتون واحد بالظبط.</strong></span><sup class="cnt">×⁦6⁩</sup></p>
+<div class="ltr">
+<p>HCl + H₂O ⇌ Cl⁻ + H₃O⁺ → Paare: <strong>HCl / Cl⁻</strong> und <strong>H₃O⁺ / H₂O</strong></p>
+</div>
+<div class="bsp">
+<p><strong>إزاي تحل أسئلة “أي زوج مش ⁦konjugiert⁩؟”:</strong> اطرح الاتنين من بعض. لو الفرق <strong>⁦H⁺⁩ واحد بالظبط</strong>، يبقى زوج صح.</p>
+<ul>
+<li>✓ HPO₄²⁻ / PO₄³⁻ · ✓ H₂PO₄⁻ / HPO₄²⁻ · ✓ NH₄⁺ / NH₃ · ✓ HSO₄⁻ / SO₄²⁻ · ✓ H₂CO₃ / HCO₃⁻</li>
+<li>✗ <strong>⁦H₂SO₄ / SO₄²⁻⁩</strong> (فرق ⁦2 H⁺) · ✗ <strong>H₂PO₄⁻ / PO₄³⁻⁩</strong> (فرق ⁦2) · ✗ <strong>H₃PO₄ / HPO₄²⁻⁩</strong> (فرق ⁦2) · ✗ <strong>H₃O⁺ / OH⁻⁩</strong> (فرق ⁦2⁩)</li>
+</ul>
+</div>
+<p><strong>⁦Ampholyte⁩:</strong> مواد تقدر تبقى حمض <strong>و</strong>قاعدة، حسب مين قصادها. أهم أمثلة: <strong>⁦H₂O⁩</strong> (يبقى ⁦H₃O⁺⁩ أو ⁦OH⁻⁩)، و<strong>⁦HCO₃⁻⁩</strong>، و<strong>⁦HSO₄⁻⁩</strong>، و<strong>⁦H₂PO₄⁻⁩ و⁦HPO₄²⁻⁩</strong>، و<strong>الأحماض الأمينية</strong> (فيها ⁦COOH⁩ حامضية و⁦NH₂⁩ قاعدية، وفي المحلول بتبقى <strong>⁦Zwitterion⁩</strong>).</p>
+<p><strong>⁦Mehrprotonige Säuren⁩:</strong> بتدي بروتوناتها <strong>واحدة واحدة</strong>، وكل خطوة ليها ⁦pKs⁩ بتاعها (والتانية أضعف من الأولى). أمثلة: ⁦H₂SO₄ (2)⁩، و⁦H₂CO₃ (2)⁩، و⁦H₃PO₄ (3)⁩.</p>
+<p><strong>أحماض وقواعد مهمة:</strong> ⁦Säuren: HCl⁩، و⁦HF⁩، و⁦HBr⁩، و⁦H₂SO₄⁩، و⁦HNO₃⁩، و⁦H₂CO₃⁩، و⁦CH₃COOH (HAc)⁩، و⁦HCN · Basen: NaOH⁩، و⁦KOH⁩، و⁦NH₃⁩، و⁦Na₂CO₃⁩. وكمان الأحماض العضوية (⁦Carbonsäuren⁩، فيها <strong>⁦COOH</strong>): Ameisensäure⁩، و⁦Milchsäure⁩، و⁦Zitronensäure⁩.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="src">(HK23/24 Nr. 32)</span></p>
+<p>Welche Komponenten bilden <strong>kein</strong> korrespondierendes Säure-Base-Paar?<br />
+(A) HPO₄²⁻ / H₂PO₄⁻<br />
+(B) HNO₃ / NO₃⁻<br />
+(C) HSO₄⁻ / H₂SO₄<br />
+(D) HCl / Cl⁻<br />
+(E) H₃O⁺ / OH⁻</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E.</strong> H₃O⁺⁩ ناقص ⁦2 H⁺⁩ يبقى ⁦OH⁻⁩، يعني الفرق بروتونين. والزوج الصح هو ⁦H₃O⁺/H₂O⁩، أو ⁦H₂O/OH⁻⁩. الباقي كله فرقه ⁦H⁺⁩ واحد. (مش مهم مين مكتوب الأول.)</p>
+</details>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(HK15/16 Nr. 32)</span></p>
+<p>Konjugierte Säure-Base-Paare sind: (1) HPO₄²⁻/PO₄³⁻ (2) H₃O⁺/H₂O (3) H₂SO₄/SO₄²⁻ (4) NH₄⁺/NH₃ (5) HNO₃/NO₃⁻<br />
+(A) Alle · (B) nur 1, 2, 4 und 5 · (C) nur 1, 4 und 5 · (D) nur 2, 4 und 5 · (E) nur 2 und 5</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> الغلط الوحيد هو <strong>⁦3</strong>: H₂SO₄⁩ لـ ⁦SO₄²⁻⁩ فرقها ⁦2 H⁺⁩. والزوج الصح هو ⁦H₂SO₄/HSO₄⁻⁩.</p>
+</details>
+<div class="q">
+<p><strong>F3</strong> <span class="src">(HK16/17 Nr. 13)</span></p>
+<p>Richtige Zuordnungen zu konjugierten Säure-Base-Paaren? 1) H₂SO₄/SO₄²⁻ 2) NH₄⁺/NH₃ 3) HSO₄⁻/SO₄²⁻ 4) H₂PO₄⁻/PO₄³⁻ 5) HCO₃⁻/CO₃²⁻<br />
+(A) 1 und 4 · (B) 2 und 5 · (C) 3 und 4 · (D) 2, 3 und 5 · (E) Alle</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> 1⁩ و⁦4⁩ غلط لأن كل واحد فيهم فرقه بروتونين.</p>
+</details>
+<h2 id="k8-2">4.2 Säurestärke, Ks und pKs</h2>
+<ul>
+<li><strong>⁦starke Säure</strong> (HCl⁩، و⁦HNO₃⁩، و⁦H₂SO₄⁩، و⁦HClO₄⁩): في الماء <strong>بتتفكك كلها تقريبًا ⁦100 %</strong> (vollständig protolysiert)⁩. السهم في المعادلة → بس.</li>
+<li><strong>⁦schwache Säure</strong> (CH₃COOH⁩، و⁦H₂CO₃⁩، و⁦NH₄⁺⁩، و⁦HCN⁩): <strong>جزء صغير بس</strong> بيتفكك، وفيه <strong>توازن</strong> ⇌.</li>
+<li><strong><span class="hl">قوة الحمض حاجة وتركيزه حاجة تانية!</span></strong> حمض ضعيف مركز ممكن يكون ⁦pH⁩ بتاعه أقل من حمض قوي مخفف جدًا.</li>
+</ul>
+<p><strong>⁦Säurekonstante Ks⁩</strong> (من الـ ⁦MWG⁩، ⁦Stunde 18⁩):</p>
+<div class="ltr">
+<p><strong>Ks = [A⁻] · [H₃O⁺] / [HA] · pKs = −log Ks</strong></p>
+</div>
+<p><span class="hl"><strong>كل ما الـ ⁦pKs⁩ أصغر، كل ما الحمض أقوى.</strong></span><sup class="cnt">×⁦5</sup> (Ks⁩ كبير = ⁦pKs⁩ صغير = تفكك أكتر.) أمثلة: ⁦HCl⁩ حوالي −⁦7⁩، و⁦H₂SO₄⁩ حوالي −⁦3⁩، و⁦CH₃COOH = <strong>4,76⁩</strong>، و⁦H₂CO₃ = 6,5⁩، و⁦NH₄⁺ = 9,25⁩.</p>
+<p><span class="hl"><strong>كل ما الحمض أقوى، كل ما الـ ⁦konjugierte Base⁩ بتاعته أضعف</strong></span><sup class="cnt">×⁦5⁩</sup> (والعكس). ⁦HCl⁩ قوي جدًا، فـ ⁦Cl⁻⁩ قاعدة ضعيفة جدًا وتقريبًا مش بتاخد بروتون. و⁦CH₃COOH⁩ ضعيف، فـ ⁦CH₃COO⁻ (Acetat)⁩ <strong>قاعدة “قوية نسبيًا”</strong>، وده اللي بيخلي محلول ⁦Natriumacetat⁩ قاعدي.</p>
+<p><strong>حاجة بتلخبط:</strong> ⁦HClO₄⁩ أقوى من ⁦HCl⁩، و⁦HCl⁩ أقوى من ⁦HNO₃⁩. بس <strong>⁦1 M⁩ من أي واحد فيهم في الماء ليه نفس الـ ⁦pH (= 0)⁩</strong>، لأن التلاتة بيتفككوا ⁦100 %⁩، فبيدوا ⁦1 M H₃O⁺⁩. الماء “بيساوي” بين الأحماض القوية (⁦Nivellierender Effekt⁩).</p>
+<p><strong>إيه اللي بيحدد قوة الحمض؟</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>النوع</th>
+<th>العامل</th>
+<th>الترتيب</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Nicht-Oxo-Säuren</strong> (H–X)</td>
+<td>⁦1) EN⁩ في نفس الـ ⁦Periode 2⁩) <strong>حجم الذرة</strong> في نفس الـ ⁦Gruppe⁩ (وده الأهم)</td>
+<td>NH₃ &lt; H₂O &lt; HF · <strong>HF &lt; HCl &lt; HBr &lt; HI</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Oxo-Säuren</strong> (HO–Z–Oₙ)</td>
+<td>⁦1) EN⁩ بتاعة ⁦Z 2⁩) <strong>عدد ⁦O (n)⁩</strong></td>
+<td>HOI &lt; HOBr &lt; HOCl · <strong>HClO &lt; HClO₂ &lt; HClO₃ &lt; HClO₄</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Carbonsäuren</strong> (R–COOH)</td>
+<td>ذرات بتشد إلكترونات (⁦Cl⁩، و⁦Br⁩، و⁦F⁩) <strong>قريبة</strong> من ⁦COOH (−I-Effekt)⁩</td>
+<td>CH₃COOH &lt; ClCH₂COOH &lt; Cl₂CHCOOH &lt; <strong>Cl₃CCOOH</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="merke">
+<p><strong>⁦Merke Carbonsäuren⁩ (بيتسأل ⁦4⁩ مرات!):</strong></p>
+<ul>
+<li>كل ما <strong>ذرات هالوجين أكتر</strong> → حمض أقوى → ⁦pKs⁩ أصغر.</li>
+<li>كل ما الهالوجين <strong>أقرب</strong> للـ ⁦COOH (α⁩ أقرب من ⁦β⁩، و⁦β⁩ أقرب من ⁦γ⁩) → حمض أقوى.</li>
+<li>كل ما الهالوجين <strong>⁦EN⁩ أعلى</strong> (⁦F &gt; Cl &gt; Br &gt; I⁩) → حمض أقوى.</li>
+<li>يعني: ⁦pKs (γ-Brom) &gt; pKs (β-Brom) &gt; pKs (α-Brom)⁩، و⁦pKs (Iodessigsäure) &gt; pKs (Bromessigsäure) &gt; pKs (Chloressigsäure)⁩.</li>
+<li>مجموعات الألكيل (+⁦I⁩) <strong>بتضعف</strong> الحمض.</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F4</strong> <span class="star">★ ×4</span> <span class="src">(HK16/17 Nr. 40, HK13/14, HK14/15, NK15/16)</span></p>
+<p>Welche Antwort hinsichtlich der pKs-Werte ist richtig?<br />
+(A) pKs (Essigsäure) &lt; pKs (Chloressigsäure) &lt; pKs (Dichloressigsäure)<br />
+(B) pKs (Propionsäure) &gt; pKs (α-Brompropionsäure) &gt; pKs (β-Brompropionsäure)<br />
+(C) pKs (Essigsäure) &gt; pKs (Bromessigsäure) &gt; pKs (Iodessigsäure)<br />
+(D) pKs (γ-Brombuttersäure) &gt; pKs (β-Brombuttersäure) &gt; pKs (α-Brombuttersäure)<br />
+(E) pKs (γ-Brombuttersäure) &lt; pKs (β-Brombuttersäure) &lt; pKs (β-Iodbuttersäure)</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> γ⁩ هو الأبعد، فتأثيره أقل، فالحمض أضعف و⁦pKs⁩ أكبر. و⁦α⁩ الأقرب، فهو الأقوى و⁦pKs⁩ أصغر. <strong>⁦A⁩</strong> معكوسة: الكلور بيقلل الـ ⁦pKs. <strong>B⁩</strong> غلط في آخرها: ⁦α⁩ أقوى من ⁦β⁩، يعني ⁦pKs(α)⁩ <strong>أصغر</strong> من ⁦pKs(β). <strong>C⁩</strong> غلط في آخرها: ⁦Br⁩ أعلى ⁦EN⁩ من ⁦I⁩، فـ ⁦Bromessigsäure⁩ أقوى، يعني ⁦pKs⁩ أصغر من ⁦Iod. <strong>E⁩</strong> أول جزء غلط: ⁦γ pKs⁩ <strong>أكبر</strong> من ⁦β⁩.</p>
+</details>
+<div class="q">
+<p><strong>F5</strong> <span class="src">(HK23/24 Nr. 19)</span></p>
+<p>Ordnen Sie nach pKs-Wert (vom größten zum kleinsten): A: Buttersäure, B: α-Chlorbuttersäure, C: β-Chlorbuttersäure, D: Trichloressigsäure<br />
+(A) A, B, C, D · (B) A, C, B, D · (C) B, A, D, C · (D) D, A, B, C · (E) D, C, B, A</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> الأضعف (من غير ⁦Cl) pKs⁩ بتاعه الأكبر: ⁦Buttersäure⁩. بعده ⁦β-Chlor⁩ (الـ ⁦Cl⁩ بعيد)، بعده ⁦α-Chlor⁩ (الـ ⁦Cl⁩ قريب)، وآخر حاجة ⁦Trichlor (3 Cl⁩، الأقوى).</p>
+</details>
+<div class="q">
+<p><strong>F6</strong> <span class="star">★ ×2</span> <span class="src">(NK22/23 Nr. 29, ähnlich HK18/19 Nr. 5)</span></p>
+<p>Nach <strong>ansteigender</strong> Säurestärke ordnen: 1. HClO 2. HClO₂ 3. HClO₃ 4. HClO₄<br />
+(A) 1, 2, 3, 4 · (B) 4, 3, 2, 1 · (C) 2, 3, 4, 1 · (D) 1, 4, 3, 2 · (E) 3, 4, 2, 1</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩.</strong> كل ما ⁦O⁩ أكتر، الحمض أقوى. ولو السؤال <strong>⁦absteigend⁩</strong> (زي ⁦HK18/19⁩) تبقى الإجابة ⁦4⁩، ⁦3⁩، ⁦2⁩، ⁦1⁩. <strong>اقرا كلمة “⁦steigend/absteigend”⁩ كويس!</strong></p>
+</details>
+<div class="q">
+<p><strong>F7</strong> <span class="star">★ ×2</span> <span class="src">(NK22/23 Nr. 7, HK17/18)</span></p>
+<p>Welche Aussage trifft zu?<br />
+(A) Starke Basen sind schwache Protonenakzeptoren.<br />
+(B) Je größer der pKs-Wert, desto stärker die Säure.<br />
+(C) Der pH-Wert der wässrigen Lösung einer schwachen Säure hängt von der Konzentration der Säure und deren pKs-Wert ab.<br />
+(D) Eine starke Säure besitzt eine starke konjugierte Base.<br />
+(E) Für die pH-Berechnung von 1 M Salzsäure und 1 M Essigsäure gilt die gleiche Näherungsformel.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩</strong> (القانون: ⁦pH = ½ (pKs − log c)). <strong>A⁩</strong> تناقض: القاعدة القوية = بتاخد بروتون بسهولة. <strong>⁦B⁩</strong> عكس الصح. <strong>⁦D⁩</strong> عكس الصح: القاعدة المترافقة بتبقى <strong>ضعيفة</strong>. <strong>⁦E⁩</strong> غلط: ⁦HCl⁩ قوي، فـ ⁦pH = −log c⁩. والخل ضعيف، فبيستخدم المعادلة التانية.</p>
+</details>
+<div class="q">
+<p><strong>F8</strong> <span class="src">(HK25/26 Nr. 16, ähnlich NK14/15 Nr. 2)</span></p>
+<p>Welche Aussage trifft zu?<br />
+(A) Je höher der pKs, desto stärker die Säure.<br />
+(B) Je niedriger der pKs, desto stärker die Säure.<br />
+(C) Starke Säuren besitzen eine starke konjugierte Base.<br />
+(D) Der pKs-Wert ist unabhängig von der Säurestärke.<br />
+(E) Schwache Säuren dissoziieren in Wasser vollständig.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> وفي ⁦NK14/15⁩ جه نفس الكلام بس “⁦falsch”: “Eine schwache Säure besitzt eine <strong>schwache</strong> korrespondierende Base”⁩ ← دي الغلط، لأن الحمض الضعيف قاعدته المترافقة <strong>قوية نسبيًا</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="src">(HK22/23 Nr. 3)</span></p>
+<p>Unterscheiden sich die Säurestärken von wässrigen Lösungen von 1 M HClO₄, HCl und HNO₃? (HNO₃ &lt; HCl &lt; HClO₄; alle drei sind starke Säuren)<br />
+(A) Ja, denn HClO₄ ist vierwertig.<br />
+(B) Nein, denn starke Säuren dissoziieren vollständig, so dass in allen drei Lösungen 1 mol/L H₃O⁺ vorliegt.<br />
+(C) Ja, es gilt die angegebene Reihenfolge.<br />
+(D) Nicht beantwortbar, da HClO₄ nicht wasserlöslich ist.<br />
+(E) Nein, denn Säuren werden durch den Ionendruck des Wassers neutralisiert.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> ده نفس سؤال المحاضرة بالظبط. <strong>⁦A⁩</strong> غلط: ⁦HClO₄⁩ فيه ⁦H⁩ واحد بس، يعني ⁦einprotonig⁩، وعدد الـ ⁦O⁩ مش “⁦Wertigkeit”. <strong>D⁩</strong> غلط لأن ⁦HClO₄⁩ بيدوب كويس. <strong>⁦E⁩</strong> كلام مالوش معنى.</p>
+</details>
+<h2 id="k8-3">4.3 Autoprotolyse, Ionenprodukt und pH-Wert</h2>
+<p>الماء ⁦Ampholyt⁩، فبيتفاعل مع نفسه شوية صغيرين جدًا: <strong>⁦H₂O + H₂O ⇌ H₃O⁺ + OH⁻</strong> (Autoprotolyse)⁩. عشان كده حتى الماء المقطر فيه أيونات قليلة جدًا، وبيوصّل الكهربا <strong>بشكل ضعيف جدًا</strong> (مش “كويس” ومش “صفر”).</p>
+<p><span class="hl"><strong>⁦Ionenprodukt des Wassers: Kw = [H₃O⁺] · [OH⁻] = 10⁻¹⁴ mol²/L²</strong></span><sup class="cnt">×3⁩</sup> (عند ⁦25°C⁩). وفي الماء النقي، [⁦H₃O⁺] = [OH⁻] = 10⁻⁷ mol/L⁩ بالظبط (متساويين).</p>
+<p><span class="hl"><strong>pH = −log [H₃O⁺]</strong></span><sup class="cnt">×3</sup> · <strong>pOH = −log [OH⁻]</strong> · <span class="hl"><strong>pH + pOH = 14</strong></span><sup class="cnt">×2</sup></p>
+<ul>
+<li>⁦pH &lt; 7⁩ حمضي · ⁦pH = 7⁩ متعادل · ⁦pH &gt; 7⁩ قاعدي</li>
+<li><strong>كل درجة ⁦pH = 10⁩ أضعاف في التركيز.</strong> ⁦pH 6⁩ يعني [⁦H₃O⁺] = 10⁻⁶ mol/L = <strong>1 µmol/L⁩</strong>.</li>
+<li>لو [⁦H₃O⁺⁩] زاد، الـ ⁦pH⁩ <strong>بيقل</strong>.</li>
+</ul>
+<p><strong>الأربع قوانين اللي لازم تحفظهم:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الحالة</th>
+<th>القانون</th>
+<th>إمتى؟</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>حمض قوي</strong></td>
+<td><strong>pH = −log c(HA)</strong></td>
+<td>مفيش ⁦pKs⁩ في السؤال، أو ⁦pKs⁩ أقل من ⁦0 (HCl⁩، و⁦HNO₃⁩)</td>
+</tr>
+<tr class="even">
+<td>حمض قوي <strong>⁦2-protonig</strong> (H₂SO₄)⁩</td>
+<td><strong>pH = −log (2 · c)</strong></td>
+<td>كل جزيء بيدي ⁦2 H⁺⁩</td>
+</tr>
+<tr class="odd">
+<td><strong>حمض ضعيف</strong></td>
+<td><strong>pH = ½ (pKs − log c(HA))</strong></td>
+<td>فيه ⁦Ks⁩ أو ⁦pKs⁩ موجب (الخل، و⁦HNO₂⁩)</td>
+</tr>
+<tr class="even">
+<td><strong>قاعدة قوية</strong></td>
+<td>pOH = −log c(OH⁻) ← pH = 14 − pOH</td>
+<td>⁦NaOH⁩، و⁦KOH⁩. و⁦Ba(OH)₂⁩ بيدي <strong>⁦2</strong> OH⁻⁩</td>
+</tr>
+<tr class="odd">
+<td>قاعدة ضعيفة</td>
+<td>pOH = ½ (pKb − log c(B))</td>
+<td>NH₃</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bsp">
+<p><strong>أمثلة محلولة:</strong></p>
+<ul>
+<li>0,01 M HClO₄ → pH = −log 0,01 = <strong>2</strong></li>
+<li>0,05 M HCl → pH = −log 0,05 = <strong>1,3</strong></li>
+<li>0,026 M H₂SO₄ → [H₃O⁺] = 0,052 → pH = <strong>1,28</strong></li>
+<li>0,5 M Essigsäure (pKs 4,76) → pH = ½ (4,76 − log 0,5) = ½ (4,76 + 0,30) = <strong>2,53</strong></li>
+<li>⁦0,1 M HNO₂ (Ks = 4,5·10⁻⁴⁩، يعني ⁦pKs = 3,35) → pH = ½ (3,35 + 1) = <strong>2,17⁩</strong></li>
+<li>0,005 M NaOH + 0,01 M Ba(OH)₂ → [OH⁻] = 0,005 + 2·0,01 = 0,025 → pOH = 1,6 → pH = <strong>12,4</strong></li>
+</ul>
+<p><strong>حيلة الـ ⁦log⁩ من غير آلة حاسبة:</strong> ⁦log 2 = 0,3 · log 3 = 0,48 · log 5 = 0,7⁩. يعني ⁦log 0,5 = −0,3⁩، و⁦log 0,05 = −1,3⁩.</p>
+</div>
+<p><strong>قياس الـ ⁦pH:</strong> <strong>pH-Papier⁩</strong> (سهل ورخيص بس مش دقيق) · <strong>⁦Glaselektrode / pH-Meter⁩</strong> (دقيق جدًا، بس محتاج ⁦Kalibrierung) · <strong>Indikator + Titration⁩</strong>.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F10</strong> <span class="src">(HK15/16 Nr. 19)</span></p>
+<p>Wie ist der pH-Wert definiert?<br />
+(A) Als negativer dekadischer Logarithmus der Säurekonstanten.<br />
+(B) Als Maß für die Säurestärke.<br />
+(C) Als Maß für die Anzahl der abgegebenen Protonen.<br />
+(D) Als negativer dekadischer Logarithmus der Hydroniumionenkonzentration.<br />
+(E) Als Produkt der Konzentrationen der Ionen in der Lösung.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> <strong>A⁩</strong> دي تعريف الـ <strong>⁦pKs</strong>. <strong>B⁩</strong> الـ ⁦pKs⁩ هو اللي بيقيس قوة الحمض، والـ ⁦pH⁩ بيقيس الحموضة الفعلية للمحلول. <strong>⁦E⁩</strong> ده شبه الـ ⁦Ionenprodukt⁩.</p>
+</details>
+<div class="q">
+<p><strong>F11</strong> <span class="src">(HK24/25 Nr. 28)</span></p>
+<p>Welche Aussage zu Wasser trifft zu?<br />
+(A) Das Ionenprodukt des Wassers hat (25 °C) einen Zahlenwert von etwa 10⁻¹⁴ mol²/L².<br />
+(B) Destilliertes Wasser enthält keine Ionen.<br />
+(C) Destilliertes Wasser leitet sehr gut den elektrischen Strom.<br />
+(D) Neutrales Wasser enthält doppelt so viele Hydroniumionen wie Hydroxidionen.<br />
+(E) Wasser hat in festem Aggregatzustand die größte Dichte.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> <strong>B⁩</strong> غلط لأن فيه ⁦10⁻⁷ M⁩ من كل نوع (⁦Autoprotolyse). <strong>C⁩</strong> غلط لأنه موصل <strong>ضعيف جدًا</strong>. <strong>⁦D⁩</strong> غلط لأنهم <strong>متساويين</strong>. <strong>⁦E⁩</strong> غلط: أعلى كثافة عند <strong>⁦4°C⁩</strong> وهو سائل، والثلج أخف (⁦Dichteanomalie⁩، ⁦Stunde 9⁩).</p>
+</details>
+<div class="q">
+<p><strong>F12</strong> <span class="src">(NK24/25 Nr. 15)</span></p>
+<p>Welche Aussage über das Hydronium-Ion (H₃O⁺) trifft <strong>nicht</strong> zu?<br />
+(A) Es ist ein protoniertes Wassermolekül.<br />
+(B) Die Konzentration an H₃O⁺ steigt, wenn eine starke Säure in Wasser gelöst wird.<br />
+(C) H₃O⁺ ist eine Base, da es Protonen aufnehmen kann.<br />
+(D) Die Konzentration an H₃O⁺ im Wasser ist konstant.<br />
+(E) Wenn die Konzentration von H₃O⁺ zunimmt, sinkt der pH-Wert.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> H₃O⁺⁩ هو <strong>حمض</strong> (بيدي بروتون ويرجع ⁦H₂O⁩). والتبرير اللي في العبارة نفسه غلط. وعبارة ⁦D⁩ المقصود بيها الماء النقي (⁦10⁻⁷ M⁩ عند درجة حرارة ثابتة).</p>
+</details>
+<div class="q">
+<p><strong>F13</strong> <span class="src">(HK20/21 Nr. 34)</span></p>
+<p>Etwa wie groß ist die H₃O⁺-Konzentration einer Lösung mit dem pH-Wert 6,0?<br />
+(A) 6 µmol/L · (B) 1 µmol/L · (C) 10⁶ µmol/L · (D) 0,6 µmol/L · (E) 10 µmol/L</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> 10⁻⁶ mol/L⁩، و⁦1 µmol = 10⁻⁶ mol. <strong>A⁩</strong> فخ: الـ ⁦6⁩ هي الأُس، مش الرقم نفسه.</p>
+</details>
+<div class="q">
+<p><strong>F14</strong> <span class="src">(NK14/15 Nr. 15)</span></p>
+<p>Welchen pH-Wert besitzt eine 0,05 molare Salzsäure (pKs = −7,0)?<br />
+(A) −2,9 · (B) 1,3 · (C) 0,05 · (D) 2,9 · (E) −1,3</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> pKs⁩ سالب، يعني حمض قوي، فـ ⁦pH = −log 0,05 = 1,3⁩. والـ ⁦pKs⁩ هنا معلومة للتشتيت بس. <strong>⁦D⁩</strong> هي النتيجة لو حد استخدم معادلة الحمض الضعيف غلط: ½(−⁦7 + 1,3)…⁩ ما تستخدمهاش مع حمض قوي.</p>
+</details>
+<div class="q">
+<p><strong>F15</strong> <span class="src">(HK13/14 Nr. 34)</span></p>
+<p>Welchen pH-Wert hat eine 0,026 mol/L Schwefelsäure?<br />
+(A) 1,89 · (B) 2,60 · (C) 1,59 · (D) 0,58 · (E) 1,28</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E.</strong> H₂SO₄ zweiprotonig⁩، فـ [⁦H₃O⁺] = 2 · 0,026 = 0,052⁩، و⁦pH = −log 0,052 = 1,28. <strong>C⁩</strong> هي الإجابة لو نسيت تضرب في ⁦2 (−log 0,026 = 1,59)⁩، وده الفخ.</p>
+</details>
+<div class="q">
+<p><strong>F16</strong> <span class="src">(NK13/14 Nr. 8)</span></p>
+<p>Welchen pH-Wert hat eine Lösung, die 0,005 mol/L NaOH und 0,01 mol/L Ba(OH)₂ enthält?<br />
+(A) 12,2 · (B) 1,6 · (C) 12,3 · (D) 12,4 · (E) 1,8</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> Ba(OH)₂⁩ بيدي <strong>⁦2 OH⁻⁩</strong>، فـ [⁦OH⁻] = 0,005 + 0,02 = 0,025⁩، و⁦pOH = 1,6⁩، و⁦pH = 14 − 1,6 = 12,4. <strong>B⁩</strong> هي الـ ⁦pOH⁩، وده فخ إنك تنسى تطرح من ⁦14⁩.</p>
+</details>
+<div class="q">
+<p><strong>F17</strong> <span class="star">★ ×2</span> <span class="src">(NK24/25 Nr. 27, NK17/18 Nr. 1)</span></p>
+<p>Wie viel beträgt der pH-Wert einer 0,5 molaren Essigsäure-Lösung? (pKs = 4,76)<br />
+(A) 0,3 · (B) 2,5 · (C) 5 · (D) 0,8 · (E) 0,25</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> حمض ضعيف: ½ (⁦4,76 − log 0,5) = ½ (4,76 + 0,3) = 2,53. <strong>A⁩</strong> هو −⁦log 0,5⁩، يعني لو اعتبرته حمض قوي غلط.</p>
+</details>
+<div class="q">
+<p><strong>F18</strong> <span class="src">(HK21/22 Nr. 27)</span></p>
+<p>Wie ist der pH-Wert einer <strong>500 mM</strong> HNO₂-Lösung? (Ks = 4,5·10⁻⁴ M; Tipp: Einheiten beachten)<br />
+(A) 1,82 · (B) 2,17 · (C) 1,28 · (D) 0,56 · (E) 14,23</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> 500 mM = <strong>0,5 M</strong>. pKs = −log 4,5·10⁻⁴ = 3,35⁩، و⁦pH = ½ (3,35 + 0,30) = 1,82. <strong>B⁩</strong> هي إجابة مثال المحاضرة (⁦0,1 M⁩)، والدكتور حاططها فخ لو ما خدتش بالك من التركيز.</p>
+</details>
+<div class="q">
+<p><strong>F19</strong> <span class="src">(NK22/23 Nr. 1)</span></p>
+<p>Welche Aussage zum pOH-Wert trifft <strong>nicht</strong> zu?<br />
+(A) Der pOH ist der negative dekadische Logarithmus der OH⁻-Konzentration.<br />
+(B) Der pOH kann einfach aus dem pH bestimmt werden.<br />
+(C) Die Summe aus pH und pOH ist 14.<br />
+(D) Ein pOH von 13,75 zeigt eine basische Lösung an.<br />
+(E) pOH einer schwachen Base: pOH = 0,5 · (pKb − log [Base]).</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> pOH 13,75⁩ يعني ⁦pH = 0,25⁩، وده <strong>حمضي جدًا</strong>. (ده سؤال “⁦Zwischenfrage”⁩ من المحاضرة بالظبط.)</p>
+</details>
+<h2 id="k8-4">4.4 Neutralisation und Titration</h2>
+<p><strong>⁦Neutralisation:</strong> H₃O⁺ + OH⁻ → 2 H₂O⁩. حمض + قاعدة → ملح + ماء. <strong>اوزن المعادلة!</strong></p>
+<div class="ltr">
+<p>H₂SO₄ + <strong>2</strong> NaOH → Na₂SO₄ + 2 H₂O · H₂SO₄ + Ca(OH)₂ → CaSO₄ + 2 H₂O · <strong>2</strong> HCl + Ca(OH)₂ → CaCl₂ + 2 H₂O · H₃PO₄ + <strong>3</strong> NaOH → Na₃PO₄ + 3 H₂O</p>
+</div>
+<p><strong>⁦Titration⁩:</strong> طريقة نعرف بيها <strong>تركيز</strong> حمض مجهول. بنضيف من <strong>⁦Bürette⁩</strong> قاعدة تركيزها معروف (⁦Maßlösung⁩)، لحد ما الـ <strong>⁦Indikator⁩</strong> يغير لونه عند <strong>⁦Äquivalenzpunkt⁩</strong>.</p>
+<p><span class="hl"><strong>⁦Äquivalenzpunkt = alle Protonen der Säure haben mit der Base reagiert</strong></span><sup class="cnt">×3⁩</sup>، يعني ⁦n(Base) = z · n(Säure)⁩. <strong>وده مش دايمًا ⁦pH 7⁩!</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>بنعاير إيه بإيه</th>
+<th>الملح الناتج</th>
+<th>⁦pH⁩ عند الـ ⁦Äquivalenzpunkt⁩</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>حمض قوي + قاعدة قوية (⁦HCl + NaOH⁩)</td>
+<td>⁦NaCl⁩ متعادل</td>
+<td><strong>= 7</strong></td>
+</tr>
+<tr class="even">
+<td><strong>حمض ضعيف + قاعدة قوية</strong> (⁦CH₃COOH + NaOH⁩)</td>
+<td>⁦Acetat⁩ = قاعدة</td>
+<td><span class="hl"><strong>&gt; 7 (basisch)</strong></span><sup class="cnt">×4</sup></td>
+</tr>
+<tr class="odd">
+<td>قاعدة ضعيفة + حمض قوي (⁦NH₃ + HCl⁩)</td>
+<td>⁦NH₄⁺⁩ = حمض</td>
+<td><strong>&lt; 7 (sauer)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>قانون الحسابات (أهم معادلة في الـ ⁦Praktikum⁩):</strong></p>
+<div class="ltr">
+<p><strong>z · c(Säure) · V(Säure) = c(Base) · V(Base)</strong> · bei Titerfaktor t: c(real) = t · c(Nenn)</p>
+</div>
+<p><strong>⁦z = Äquivalenzzahl⁩</strong> = عدد البروتونات اللي الحمض بيديها: ⁦HCl = 1⁩، و⁦CH₃COOH = 1⁩ (الـ ⁦H⁩ بتاع الـ ⁦CH₃⁩ مش حمضي!)، و⁦H₂SO₄ = <strong>2⁩</strong>، و⁦H₃PO₄ = <strong>3⁩</strong>.</p>
+<p><strong>⁦Indikatoren:</strong> <span class="hl"><strong>Indikatoren sind schwache Säuren/Basen, deren protonierte (HIn) und deprotonierte (In⁻) Form unterschiedliche Farben haben</strong></span><sup class="cnt">×3⁩</sup>. وبيغيّروا لونهم في حدود <strong>⁦pH = pKs(Indikator) ± 1⁩</strong>.</p>
+<p><span class="hl"><strong>القاعدة الذهبية: الـ ⁦Umschlagsbereich⁩ بتاع الإندكيتور لازم يكون عند الـ ⁦Äquivalenzpunkt</strong></span><sup class="cnt">×5⁩</sup> (مش عند الـ ⁦pKs⁩ بتاع الحمض!).</p>
+<div class="praktikum">
+<p><strong>🧪 Praktikum · Versuchstag 1: Säure-Base-Titration</strong></p>
+<ul>
+<li><strong>⁦Indikatoren⁩ اللي في السكريبت</strong> (اعرف مدى كل واحد):</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Indikator</th>
+<th>Umschlag (pH)</th>
+<th>pKs</th>
+<th>sauer → basisch</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Methylorange</td>
+<td>3,1–4,4</td>
+<td>3,5</td>
+<td>rot → orangegelb</td>
+</tr>
+<tr class="even">
+<td>Methylrot</td>
+<td>4,4–6,2</td>
+<td>5,3</td>
+<td>rot → gelb</td>
+</tr>
+<tr class="odd">
+<td><strong>Bromthymolblau</strong></td>
+<td><strong>6,0–7,6</strong></td>
+<td><strong>7,0</strong></td>
+<td>gelb → blau</td>
+</tr>
+<tr class="even">
+<td><strong>Phenolphthalein</strong></td>
+<td><strong>8,2–10,0</strong></td>
+<td><strong>9,7</strong></td>
+<td>farblos → rot(pink)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>قاعدة الاختيار:</strong> حمض قوي مع قاعدة قوية: أي واحد ينفع تقريبًا (القفزة كبيرة جدًا)، و⁦Bromthymolblau⁩ مثالي. <strong>حمض ضعيف (⁦Essigsäure⁩، و⁦Ameisensäure⁩) مع ⁦NaOH: Phenolphthalein⁩</strong> (لأن الـ ⁦ÄP⁩ قاعدي). أما ⁦Bromthymolblau⁩ فمش مناسب هنا.</li>
+<li><strong>⁦Phenolphthalein⁩ مش مناسب</strong> لحمض ⁦pKs⁩ بتاعه عالي جدًا زي <strong>⁦NH₄⁺ (9,25)⁩</strong>: القفزة صغيرة وفي نفس مكان تغير اللون.</li>
+<li><strong>⁦Titerfaktor t = c(real) / c(Nenn)⁩.</strong> الـ ⁦NaOH⁩ بتتغير مع الوقت لأنها بتمتص <strong>⁦CO₂⁩ من الهوا</strong> (⁦2 NaOH + CO₂ → Na₂CO₃ + H₂O⁩)، فلازم يتحسب الـ ⁦t⁩ قبل كل مرة. ⁦t &gt; 1⁩ يعني المحلول أركز من المكتوب، و⁦t &lt; 1⁩ يعني أخف.</li>
+<li><strong>⁦Titrationskurve⁩ حمض قوي:</strong> الـ ⁦pH⁩ بيفضل واطي، وبعدين <strong>قفزة كبيرة</strong> عند الـ ⁦ÄP⁩. ومع الحمض الضعيف، أول الكورفة فيه <strong>منطقة ⁦Puffer⁩</strong> مسطحة، ونصها عند ⁦pH = pKs⁩.</li>
+<li><strong>⁦Neutralpunkt (pH 7) ≠ Äquivalenzpunkt⁩</strong> إلا في حالة حمض قوي مع قاعدة قوية.</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F20</strong> <span class="star">★ ×3</span> <span class="src">(HK23/24 Nr. 38, HK16/17, HK21/22)</span></p>
+<p>Welche der folgenden Neutralisationsreaktionen ist korrekt?<br />
+(A) H₂SO₄ + KOH → K₂SO₄ + 2 H₂O<br />
+(B) CH₃COOH + 2 NaOH → 2 CH₃COONa + H₂O<br />
+(C) HCl + Ca(OH)₂ → CaCl₂ + 2 H₂O<br />
+(D) H₃PO₄ + NaOH → Na₃PO₄ + 3 H₂O<br />
+(E) H₂SO₄ + Ca(OH)₂ → CaSO₄ + 2 H₂O</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩</strong> (موزونة: ⁦2 H⁩، و⁦1 S⁩، و⁦6 O⁩، و⁦1 Ca⁩، و⁦H⁩ على الناحيتين). <strong>⁦A⁩</strong> ناقص <strong>⁦2</strong> KOH. <strong>B⁩</strong> الخل ⁦einprotonig⁩، فمحتاج ⁦NaOH⁩ واحد بس، والمعادلة كمان مش موزونة. <strong>⁦C⁩</strong> ناقص <strong>⁦2</strong> HCl. <strong>D⁩</strong> ناقص <strong>⁦3</strong> NaOH⁩.</p>
+</details>
+<div class="q">
+<p><strong>F21</strong> <span class="src">(HK25/26 Nr. 11)</span></p>
+<p>Was passiert beim Äquivalenzpunkt einer Titration?<br />
+(A) pH = 7 · (B) Alle Basen zerfallen · (C) Die maximale Konzentration der Säure ist erreicht · (D) Alle Säuren sind durch Basen neutralisiert · (E) Die Lösung ist neutral</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> <strong>A⁩ و⁦E⁩</strong> صح بس لحمض قوي مع قاعدة قوية، مش دايمًا. وده <strong>أكتر فخ في الموضوع ده</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F22</strong> <span class="src">(HK25/26 Nr. 12, ähnlich HK18/19 Nr. 17)</span></p>
+<p>Welche Aussage zur Titration trifft zu?<br />
+(A) Bromthymolblau (pKs = 7) ist ein geeigneter Indikator für Essigsäure + NaOH.<br />
+(B) Bei einer Titration wird eine starke Säure zu einer starken Base.<br />
+(C) Die Säure oder Base wird neutralisiert.<br />
+(D) Eine starke Säure wird zu ihrer konjugierten starken Base deprotoniert.<br />
+(E) Indikatoren sind schwache Basen/Säuren, deren protonierte und deprotonierte Form unterschiedliche Farben besitzen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦E.</strong> <strong>A⁩</strong> غلط: الـ ⁦ÄP⁩ بتاع الخل قاعدي (حوالي ⁦8,7⁩)، فلازم ⁦Phenolphthalein. <strong>D⁩</strong> غلط لأن القاعدة المترافقة <strong>ضعيفة</strong>. <strong>⁦B⁩</strong> كلام مالوش معنى. وعبارة <strong>⁦C⁩</strong> صح ككلام عام، بس الإجابة الرسمية هي التعريف اللي في ⁦E⁩.</p>
+</details>
+<div class="q">
+<p><strong>F23</strong> <span class="star">★ ×2</span> <span class="src">(HK20/21 Nr. 31, HK19/20)</span></p>
+<p>Titration von Essigsäure (pKs = 4,7) mit Natronlauge: Welche Aussage trifft <strong>nicht</strong> zu?<br />
+(A) Bei gleichen Konzentrationen wird das gleiche Volumen an Base verbraucht.<br />
+(B) Als Indikator kann Phenolphthalein (pKs = 9,7) verwendet werden.<br />
+(C) Essigsäure ist eine schwache Säure und Acetat die korrespondierende (relativ) starke Base.<br />
+(D) Die Äquivalenzzahl für diese Titration beträgt 3.<br />
+(E) Der Äquivalenzpunkt liegt im basischen Bereich, weil Acetat eine relativ starke Base ist.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> CH₃COOH⁩ فيه ⁦H⁩ حمضي <strong>واحد بس</strong> (بتاع ⁦COOH⁩)، فـ ⁦z = 1⁩. والـ ⁦3 H⁩ بتوع ⁦CH₃⁩ مش حمضية. وكل الباقي صح.</p>
+</details>
+<div class="q">
+<p><strong>F24</strong> <span class="src">(NK14/15 Nr. 1)</span></p>
+<p>Welche Aussage ist <strong>falsch</strong>?<br />
+(A) Titrationen beruhen auf der Neutralisation von Säuren und Basen.<br />
+(B) Für die Zugabe wird meist eine Bürette benutzt.<br />
+(C) Am Äquivalenzpunkt entspricht die Stoffmenge der Säure der Stoffmenge der Base.<br />
+(D) Bei der Titration von Essigsäure mit Natronlauge liegt der Äquivalenzpunkt bei pH = 7.<br />
+(E) Der Umschlagsbereich des Indikators sollte dem Äquivalenzpunkt entsprechen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩ (غلط).</strong> الـ ⁦ÄP⁩ <strong>قاعدي</strong>، لأن ⁦Acetat⁩ قاعدة.</p>
+</details>
+<div class="q">
+<p><strong>F25</strong> <span class="star">★ ×2</span> <span class="src">(HK21/22 Nr. 17, HK20/21)</span></p>
+<p>Für die Titration mit NaOH von welcher Säure ist Phenolphthalein (pKs = 9,7) <strong>nicht</strong> geeignet?<br />
+(A) Essigsäure (4,76) · (B) Kohlensäure (6,52) · (C) Schwefelsäure (−3) · (D) Ammoniumchlorid (9,25) · (E) Zitronensäure (3,13)</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> NH₄⁺⁩ حمض ضعيف جدًا (⁦pKs 9,25⁩)، فالـ ⁦ÄP⁩ بتاعه عالي جدًا (فوق ⁦11⁩) والقفزة صغيرة. والإندكيتور هيغير لونه في نص منطقة الـ ⁦Puffer⁩ (حوالي ⁦9,25⁩)، قبل الـ ⁦ÄP⁩ بكتير.</p>
+</details>
+<div class="q">
+<p><strong>F26</strong> <span class="src">(HK22/23 Nr. 18)</span></p>
+<p>Für die Titration welcher Säure mit NaOH ist Phenolphthalein (pKs = 9,7) am <strong>besten</strong> geeignet?<br />
+(A) Schwefelsäure (−3) · (B) Salpetersäure (−1,37) · (C) Ameisensäure (3,8) · (D) Oxalsäure (1,46) · (E) Perchlorsäure (−10)</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩.</strong> هو الحمض <strong>الضعيف</strong> الوحيد فعلًا، فالـ ⁦ÄP⁩ بتاعه قاعدي، وده المكان اللي ⁦Phenolphthalein⁩ بيغير لونه فيه. أما الأحماض القوية (⁦A⁩ و⁦B⁩ و⁦E⁩) فالـ ⁦ÄP⁩ بتاعها ⁦7⁩، و⁦Bromthymolblau⁩ الأنسب ليها.</p>
+</details>
+<div class="q">
+<p><strong>F27</strong> <span class="src">(NK24/25 Nr. 14)</span></p>
+<p>Welche Aussage zu Indikatoren trifft zu?<br />
+(A) Der pKs des Indikators muss dem pKs der Säure entsprechen.<br />
+(B) Der Umschlagsbereich des Indikators muss dem Äquivalenzpunkt der Titration entsprechen.<br />
+(C) Der Indikator muss sowohl im basischen als auch im sauren Bereich eine Farbe aufweisen.<br />
+(D) Für Säure (pKs 4,7) + NaOH ist ein Indikator mit pKs 5 am besten geeignet.<br />
+(E) Bromthymolblau (pKs 7) ist für schwache Säure + starke Base am besten geeignet.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> <strong>A⁩ و⁦D⁩</strong> نفس الغلطة: لو اخترت إندكيتور ⁦pKs⁩ بتاعه زي الحمض، هيغير لونه في <strong>نص</strong> التعاير (نقطة نص التعادل) مش في الآخر. <strong>⁦C⁩</strong> غلط لأن ⁦Phenolphthalein <strong>farblos⁩</strong> في الحمضي. <strong>⁦E⁩</strong> غلط لأن المناسب ⁦Phenolphthalein⁩.</p>
+</details>
+<div class="q">
+<p><strong>F28</strong> <span class="src">(HK19/20 Nr. 39)</span></p>
+<p>Wie viel mL NaOH (0,4 mol/L) werden für die Titration von 10 mL H₂SO₄ (0,2 mol/L) verbraucht?<br />
+(A) 10 mL · (B) 20 mL · (C) 40 mL · (D) 5 mL · (E) 15 mL</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> n(H₂SO₄) = 0,2 · 10 = 2 mmol⁩، فمحتاج ⁦n(NaOH) = <strong>2 ·</strong> 2 = 4 mmol⁩، يعني ⁦V = 4 / 0,4 = <strong>10 mL</strong>. <strong>D</strong> = 5 mL⁩ هي الإجابة لو نسيت الـ ⁦z = 2⁩.</p>
+</details>
+<div class="q">
+<p><strong>F29</strong> <span class="src">(HK24/25 Nr. 11)</span></p>
+<p>Für die Neutralisation von 30 mL Magensaft benötigt man 90 mL NaOH (0,1 mol/L). Wie groß ist die Molarität der HCl im Magensaft?<br />
+(A) 0,1 · (B) 0,2 · (C) 0,3 · (D) 0,6 · (E) 0,9</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> n(NaOH) = 90 · 0,1 = 9 mmol = n(HCl)⁩، يعني ⁦c = 9 / 30 = <strong>0,3 mol/L</strong> (pH ≈ 0,5)⁩.</p>
+</details>
+<div class="q">
+<p><strong>F30</strong> <span class="star">★ ×2</span> <span class="src">(NK22/23 Nr. 8, ähnlich NK15/16 Nr. 10)</span></p>
+<p>Welche Konzentration hat Schwefelsäure, wenn man für die Titration von 10 mL Probe 12,5 mL NaOH (0,1 M, Titerfaktor 0,97) verbraucht?<br />
+(A) 0,03 mol/L · (B) 0,06 mol/L · (C) 1,2 mol/L · (D) 0,12 mol/L · (E) 0,6 mol/L</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> خطوة بخطوة: ⁦c(real) = 0,97 · 0,1 = 0,097 M⁩، و⁦n(NaOH) = 12,5 · 0,097 = 1,21 mmol⁩، و⁦n(H₂SO₄) = 1,21 / <strong>2</strong> = 0,606 mmol⁩، يعني ⁦c = 0,606 / 10 = <strong>0,061 M</strong>. <strong>D</strong> = 0,12⁩ لو نسيت تقسم على ⁦2⁩. (وفي ⁦NK15/16: 15,5 mL KOH 0,1 M⁩، ⁦t = 0,98 → 0,0759 M → <strong>7,59·10⁻² mol/L⁩</strong>.)</p>
+</details>
+<div class="q">
+<p><strong>F31</strong> <span class="star">★ ×2</span> <span class="src">(HK14/15 Nr. 7, NK13/14)</span></p>
+<p>50 mL Schwefelsäure, Verbrauch: 21 mL NaOH (0,5 mol/L). Wieviel Gramm H₂SO₄ enthielt die Lösung? (H 1, O 16, S 32 g/mol)<br />
+(A) 2,570 g · (B) 0,257 g · (C) 0,026 g · (D) 5,150 g · (E) 0,515 g</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E.</strong> n(NaOH) = 21 · 0,5 = 10,5 mmol⁩، و⁦n(H₂SO₄) = 10,5 / 2 = 5,25 mmol⁩. والكتلة = ⁦5,25 mmol · 98 g/mol = 514,5 mg = <strong>0,515 g⁩</strong>. والـ ⁦50 mL⁩ معلومة مالهاش لازمة هنا، لأن السؤال عن الكمية الكلية مش التركيز.</p>
+</details>
+<h2 id="k8-5">4.5 Puffer</h2>
+<p><strong>⁦Puffer⁩ = محلول بيقاوم تغير الـ ⁦pH⁩</strong> لما تضيف عليه شوية حمض أو قاعدة. <span class="hl"><strong>⁦Ein Puffer besteht aus einer schwachen Säure und ihrer konjugierten Base</strong></span><sup class="cnt">×5⁩</sup> (أو قاعدة ضعيفة وحمضها المترافق)، <strong>وبكميات قريبة من بعض</strong>.</p>
+<p><strong>إزاي بيشتغل (مثال ⁦Essigsäure/Acetat⁩):</strong></p>
+<ul>
+<li><strong>لو ضفت حمض (⁦H₃O⁺⁩):</strong> الـ <strong>⁦Acetat⁩</strong> (القاعدة) بيمسكه: ⁦CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O⁩. يعني نسبة الـ ⁦Essigsäure⁩ بتزيد.</li>
+<li><strong>لو ضفت قاعدة (⁦OH⁻⁩):</strong> الـ <strong>⁦Essigsäure⁩</strong> (الحمض) بتعادلها: ⁦CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O⁩. يعني نسبة الـ ⁦Acetat⁩ بتزيد.</li>
+</ul>
+<p><span class="hl"><strong>الحمض في البفر بيمسك القاعدة، والقاعدة في البفر بتمسك الحمض.</strong></span><sup class="cnt">×⁦6⁩</sup> ونفس الكلام في ⁦NH₄⁺/NH₃⁩: لو ضفت ⁦HCl⁩، الـ <strong>⁦NH₃⁩</strong> هو اللي بيمسكه ويبقى ⁦NH₄⁺⁩، فـ ⁦NH₃⁩ بيقل.</p>
+<p><strong><span class="hl">Henderson-Hasselbalch-Gleichung</span></strong><sup class="cnt">×7</sup>:</p>
+<div class="ltr">
+<p><strong>pH = pKs + log ( c(Base) / c(Säure) ) = pKs + log ( [A⁻] / [HA] )</strong></p>
+</div>
+<ul>
+<li>لو ⁦Base = Säure (1:1)⁩، يبقى ⁦log 1 = 0⁩، يعني <strong>⁦pH = pKs⁩</strong>. وده <strong>أحسن ⁦Puffer⁩</strong> (أعلى ⁦Pufferkapazität⁩).</li>
+<li>⁦Base : Säure = 10 : 1⁩ يعني ⁦pH = pKs + 1⁩، و⁦1 : 10⁩ يعني ⁦pH = pKs − 1⁩.</li>
+<li><strong>⁦Pufferbereich = pKs ± 1⁩.</strong> بره المدى ده البفر بيبقى ضعيف.</li>
+<li><strong>⁦Pufferkapazität⁩</strong> = قد إيه حمض أو قاعدة البفر يقدر يستحمل. بتعتمد على <strong>كمية المواد (التركيز × الحجم)</strong>، مش على الـ ⁦pH⁩. يعني ⁦1 M⁩ أقوى من ⁦0,5 M⁩. <strong>والـ ⁦Verdünnung⁩ مش بتغير الـ ⁦pH⁩</strong> (لأن النسبة ثابتة)، بس بتقلل الـ ⁦Kapazität⁩.</li>
+<li><strong>مش أي مخلوط يبقى ⁦Puffer⁩:</strong> <strong>حمض قوي + قاعدته</strong> (⁦HCl/Cl⁻⁩) <strong>مش</strong> ⁦Puffer⁩، لأن ⁦Cl⁻⁩ مش بتاخد بروتون. ولازم الاتنين يكونوا <strong>زوج مترافق</strong> فعلًا.</li>
+</ul>
+<p><strong>البفرات المهمة:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Puffer</th>
+<th>pKs</th>
+<th>فين</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CH₃COOH / CH₃COO⁻</td>
+<td>4,76</td>
+<td>المعمل</td>
+</tr>
+<tr class="even">
+<td><strong>H₂CO₃ (CO₂) / HCO₃⁻</strong></td>
+<td><strong>⁦6,1⁩</strong> (في الدم)</td>
+<td><strong>الدم (أهم بفر)</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>H₂PO₄⁻ / HPO₄²⁻</strong></td>
+<td><strong>7,2</strong></td>
+<td>جوه الخلايا، والبول</td>
+</tr>
+<tr class="even">
+<td>NH₄⁺ / NH₃</td>
+<td>9,25</td>
+<td>الكلى، والمعمل</td>
+</tr>
+<tr class="odd">
+<td>البروتينات (<strong>⁦Histidin⁩</strong>، ⁦pKs⁩ حوالي ⁦6⁩)</td>
+<td>–</td>
+<td>الدم (الهيموجلوبين)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bsp">
+<p><strong>بفر الدم (من المحاضرة):</strong> ⁦CO₂ + 2 H₂O ⇌ HCO₃⁻ + H₃O⁺⁩</p>
+<p>pH = 6,1 + log (24 / 1,2) = 6,1 + log 20 = 6,1 + 1,3 = <strong>7,40</strong> ✓</p>
+<p>لو ضفت ⁦1 mmol HCl⁩، الـ ⁦HCO₃⁻⁩ بيقل لـ ⁦23⁩ والـ ⁦CO₂⁩ بيزيد لـ ⁦2,2⁩، فالـ ⁦pH⁩ ينزل لـ ⁦7,12⁩. بس <strong>الرئة بتطلّع الـ ⁦CO₂⁩ الزيادة</strong>، فالـ ⁦CO₂⁩ يرجع ⁦1,2⁩ والـ ⁦pH⁩ يرجع ⁦7,38⁩. يعني <strong>البفر والتنفس بيشتغلوا مع بعض</strong>. ولو المريض بيتنفس ضعيف (⁦CO₂⁩ بيتجمع)، الـ ⁦pH⁩ بينزل، وده اسمه <strong>⁦respiratorische Azidose⁩</strong>.</p>
+</div>
+<div class="praktikum">
+<p><strong>🧪 Praktikum · Versuchstag 2: Puffer und Ionentauscher</strong></p>
+<ul>
+<li><strong>البفرات اللي في السكريبت:</strong> ⁦Kohlensäure/Hydrogencarbonat⁩، و⁦H₂PO₄⁻/HPO₄²⁻⁩، و⁦NH₃/NH₄⁺⁩، و⁦Essigsäure/Acetat⁩، و<strong>⁦Aminosäure-Puffer⁩</strong>.</li>
+<li><strong>⁦Aminosäure (Glycin)⁩ = بفرين:</strong> ⁦pKs1⁩ حوالي ⁦2,4 (COOH ⇌ COO⁻)⁩ و⁦pKs2⁩ حوالي ⁦9,8 (NH₃⁺ ⇌ NH₂)⁩. يعني بتبفّر عند ⁦pH 2,4⁩ وعند ⁦9,8⁩. والـ <strong>⁦Zwitterion</strong> ⁺NH₃–CH₂–COO⁻⁩ ممكن ياخد ⁦H⁺⁩ (يبقى ⁦Kation⁩) أو يدي ⁦H⁺⁩ (يبقى ⁦Anion⁩).</li>
+<li><strong>⁦Pufferungskurve⁩:</strong> لما تضيف ⁦NaOH⁩ لحمض ضعيف، الكورفة بتبقى <strong>مسطحة حوالين ⁦pH = pKs⁩</strong>، ودي منطقة البفر.</li>
+<li><strong>⁦Ionentauscher (Ionenaustauschchromatographie):</strong> Matrix⁩ (راتنج) مش بيدوب، وفيه مجموعات مشحونة ثابتة (⁦SO₃⁻⁩ أو ⁦COO⁻⁩ أو ⁦NR₃⁺⁩)، وعليها أيونات “سايبة” بتتبادل مع أيونات من المحلول <strong>ليها نفس الشحنة</strong>.
+<ul>
+<li><strong>⁦Kationentauscher⁩:</strong> فيه مجموعات <strong>سالبة</strong> (⁦SO₃⁻⁩)، وبيبدّل <strong>الكاتيونات</strong> (زي ما بيشيل ⁦Ca²⁺⁩ ويحط مكانه ⁦Na⁺⁩ أو ⁦H⁺⁩، وده مبدأ تحلية الماء).</li>
+<li><strong>⁦Anionentauscher⁩:</strong> فيه مجموعات <strong>موجبة</strong> (⁦NR₃⁺⁩)، وبيبدّل <strong>الأنيونات</strong>.</li>
+<li>العملية <strong>⁦reversibel⁩</strong>، يعني ينفع نرجّع الراتنج تاني.</li>
+</ul></li>
+</ul>
+</div>
+<div class="merke">
+<p><strong>Merke Puffer:</strong></p>
+<ul>
+<li>⁦Puffer = schwache Säure + <strong>ihre</strong> konjugierte Base⁩ (فرق ⁦H⁺⁩ واحد) · ⁦1:1 ← pH = pKs ← Optimum⁩</li>
+<li>pH = pKs + log (Base/Säure) · Bereich pKs ± 1</li>
+<li>Säure dazu ← Base-Komponente bindet sie ← Anteil <strong>Säure</strong> steigt</li>
+<li>Base dazu ← Säure-Komponente bindet sie ← Anteil <strong>Base</strong> steigt</li>
+<li>Kapazität ∝ Stoffmenge · Verdünnung ändert pH nicht</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F32</strong> <span class="star">★ ×2</span> <span class="src">(HK24/25 Nr. 8, Test14/15)</span></p>
+<p>pKs einer schwachen Säure = 6,5. In einer Pufferlösung ist [A⁻] : [HA] = 10 : 1. Welchen pH-Wert hat die Lösung?<br />
+(A) 9,5 · (B) 7,5 · (C) 6,5 · (D) 5,5 · (E) 4,0</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> 6,5 + log 10 = 6,5 + 1 = 7,5. <strong>D</strong> = 5,5⁩ هي الإجابة لو قلبت النسبة. افتكر: <strong>الـ ⁦Base⁩ فوق</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F33</strong> <span class="src">(HK25/26 Nr. 33 und Nr. 26)</span></p>
+<ol type="a">
+<li>pH eines Puffers aus Essigsäure und Natriumacetat im Verhältnis 1:1 (pKs = 4,76)?<br />
+</li>
+</ol>
+<ol type="A">
+<li>4,8 · (B) 9 · (C) 12 · (D) 6 · (E) 7<br />
+</li>
+</ol>
+<ol start="2" type="a">
+<li>Was ist richtig (Henderson-Hasselbalch)?<br />
+</li>
+</ol>
+<ol type="A">
+<li>pKa + log(cBase/cSäure) · (B) pKa − log(cBase/cSäure) · (C) pKb − log(cBase/cSäure) · (D) pKb + log(cBase/cSäure) · (E) Der pH lässt sich so nicht ermitteln</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) A</strong> (1:1⁩ يعني ⁦pH = pKs⁩) و<strong>(⁦b) A⁩.</strong> سؤالين ببلاش في نفس الامتحان، يعني القانون ده لازم يكون محفوظ.</p>
+</details>
+<div class="q">
+<p><strong>F34</strong> <span class="star">★ ×2</span> <span class="src">(HK23/24 Nr. 4, HK22/23)</span></p>
+<p>In welchem Verhältnis muss man Acetat und Essigsäure mischen, um pH 4,3 zu erhalten? (pKs = 4,76)<br />
+(A) 0,34 Essigsäure : 1 Acetat · (B) 0,34 Acetat : 1 Essigsäure · (C) 2,8 Acetat : 1 Essigsäure · (D) 1 Essigsäure : 3,4 Acetat · (E) 1 Acetat : 4,3 Essigsäure</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> 4,3 = 4,76 + log(A⁻/HA)⁩، يعني ⁦log(A⁻/HA) = −0,46⁩، والنسبة = ⁦10⁻⁰·⁴⁶ ≈ 0,35⁩. <strong>فكّر من غير حساب:</strong> الـ ⁦pH⁩ المطلوب <strong>أقل</strong> من الـ ⁦pKs⁩، يعني محتاج <strong>حمض أكتر من القاعدة</strong>. فشيل كل الاختيارات اللي فيها ⁦Acetat⁩ أكتر (⁦A⁩ و⁦C⁩ و⁦D⁩).</p>
+</details>
+<div class="q">
+<p><strong>F35</strong> <span class="src">(HK17/18 Nr. 6)</span></p>
+<p>pH eines Essigsäure/Acetat-Puffers mit Komponenten im Verhältnis 4:5 (Säure : Base)? (pKs = 4,76)<br />
+(A) 4,85 · (B) 5,56 · (C) 3,96 · (D) 3,51 · (E) 4,66</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> 4,76 + log(5/4) = 4,76 + 0,097 = 4,86⁩. (لو كانت النسبة بالعكس، يعني ⁦Base : Säure = 4:5⁩، تبقى <strong>⁦E</strong> = 4,66⁩.) ونصيحة: الاختيارين دول بس هم اللي قريبين من الـ ⁦pKs⁩، لأن النسبة قريبة من ⁦1⁩.</p>
+</details>
+<div class="q">
+<p><strong>F36</strong> <span class="star">★ ×2</span> <span class="src">(HK21/22 Nr. 5, NK14/15)</span></p>
+<p>Welches Säure-Base-Paar ist <strong>nicht</strong> zur Herstellung einer Pufferlösung geeignet?<br />
+(A) H₂CO₃ / HCO₃⁻ · (B) H₃PO₄ / HPO₄²⁻ · (C) NH₄⁺ / NH₃ · (D) CH₃COOH / CH₃COO⁻ · (E) H₂PO₄⁻ / HPO₄²⁻</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> H₃PO₄⁩ و⁦HPO₄²⁻⁩ <strong>مش زوج مترافق</strong> (فرق ⁦2 H⁺⁩). لو خلطتهم هيتفاعلوا مع بعض ويطلّعوا ⁦H₂PO₄⁻⁩.</p>
+</details>
+<div class="q">
+<p><strong>F37</strong> <span class="src">(HK24/25 Nr. 13)</span></p>
+<p>Welche Aussage zu Puffern trifft zu?<br />
+(A) NH₄⁺ kann zugesetzte HCl neutralisieren.<br />
+(B) Nach Zugabe von NaOH zu einem NH₄⁺/NH₃-Puffer sinkt der Anteil an Ammoniak.<br />
+(C) Im H₂PO₄⁻/HPO₄²⁻-Puffer ist HPO₄²⁻ die Säurekomponente.<br />
+(D) Eine starke Säure (z.B. HCl) und deren konjugierte Base können als Pufferkomponenten fungieren.<br />
+(E) Ist die Pufferkapazität überschritten, ändert die Zugabe von Säure oder Base den pH-Wert merklich.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E.</strong> <strong>A⁩</strong> غلط: ⁦NH₄⁺⁩ نفسه <strong>حمض</strong>، والـ ⁦NH₃⁩ هو اللي بيمسك ⁦HCl. <strong>B⁩</strong> عكس الصح: الـ ⁦NaOH⁩ بتتعادل بالـ ⁦NH₄⁺⁩ وبتحوله لـ ⁦NH₃⁩، يعني ⁦NH₃⁩ <strong>بيزيد</strong>. <strong>⁦C⁩</strong> غلط: الحمض هو ⁦H₂PO₄⁻⁩ (فيه ⁦H⁩ أكتر). <strong>⁦D⁩</strong> غلط: ⁦Cl⁻⁩ مش بياخد بروتون.</p>
+</details>
+<div class="q">
+<p><strong>F38</strong> <span class="star">★ ×2</span> <span class="src">(HK16/17 Nr. 16, ähnlich HK15/16 Nr. 3)</span></p>
+<p>Welche Aussage zu Puffern ist <strong>falsch</strong>?<br />
+(A) Im Essigsäure/Acetat-Puffer neutralisiert Acetat die zugesetzte Säure und der Anteil an Essigsäure steigt.<br />
+(B) Für alle Puffer gilt der Pufferbereich pH = pKs ± 1.<br />
+(C) Ein Puffer mit 1 mol/L hat eine höhere Pufferkapazität als einer mit 0,5 mol/L.<br />
+(D) Nach Zugabe von Säure zu einem NH₄⁺/NH₃-Puffer steigt der Anteil an Ammoniak.<br />
+(E) Ein Puffer hat sein Optimum bei einem Verhältnis Säure : Base = 1:1.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩ (غلط).</strong> الحمض بيتمسك بالـ ⁦NH₃⁩، فالـ ⁦NH₃⁩ <strong>بيقل</strong> والـ ⁦NH₄⁺⁩ بيزيد. (ونفس العبارة دي كانت هي الغلط في ⁦HK15/16 Nr. 3⁩.)</p>
+</details>
+<div class="q">
+<p><strong>F39</strong> <span class="src">(NK15/16 Nr. 5)</span></p>
+<p>Warum ändert sich der pH-Wert eines Essigsäure/Acetat-Puffers nach Zugabe von wenig NaOH nicht?<br />
+(A) Weil der Puffer mit den Natriumionen reagiert.<br />
+(B) Weil Acetat ein Proton auf die Lauge überträgt.<br />
+(C) Weil die Essigsäure ein Proton aufnehmen kann.<br />
+(D) Weil die Essigsäure mit den Hydroxidionen reagiert und selbst in Acetat umgewandelt wird.<br />
+(E) Weil ein unlösliches neutrales Salz ausfällt.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> <strong>B⁩</strong> غلط: الـ ⁦Acetat⁩ قاعدة، يعني ماعندوش بروتون يديه. <strong>⁦C⁩</strong> غلط: الحمض <strong>بيدي</strong> بروتون، مش بياخد. <strong>⁦A⁩</strong> غلط لأن ⁦Na⁺⁩ أيون متفرج (⁦Zuschauer-Ion⁩).</p>
+</details>
+<div class="q">
+<p><strong>F40</strong> <span class="src">(HK23/24 Nr. 12)</span></p>
+<p>10 mL Phosphatpuffer (0,1 mol/L) und 100 mL Phosphatpuffer (0,01 mol/L), beide aus gleichen Teilen KH₂PO₄ und K₂HPO₄. Die Pufferlösungen …<br />
+(A) können dieselbe Menge Base abpuffern. · (B) können unterschiedliche Mengen Säure abpuffern. · (C) enthalten unterschiedliche Elektrolytmengen in Gramm. · (D) unterscheiden sich im pH-Wert. · (E) stimmen in der Konzentration überein.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩.</strong> احسب الكمية: ⁦10 mL · 0,1 = <strong>1 mmol⁩</strong> و⁦100 mL · 0,01 = <strong>1 mmol⁩</strong>، يعني نفس الكمية بالظبط، فنفس الـ ⁦Kapazität⁩ (فـ ⁦B⁩ و⁦C⁩ غلط). والنسبة ⁦1:1⁩ في الاتنين، فنفس الـ ⁦pH = pKs⁩ (فـ ⁦D⁩ غلط). والتركيز مختلف (فـ ⁦E⁩ غلط).</p>
+</details>
+<div class="q">
+<p><strong>F41</strong> <span class="src">(NK24/25 Nr. 17, ähnlich HK21/22 Nr. 18)</span></p>
+<p>Welche Reaktion einer Pufferkomponente mit zugesetzter Säure bzw. Base kann <strong>nicht</strong> stattfinden?<br />
+(A) ⁺NH₃CH₂COOH + OH⁻ · (B) NH₃ + OH⁻ · (C) CH₃COO⁻ + H₃O⁺ · (D) ⁺NH₃CH₂COO⁻ + OH⁻ · (E) ⁺NH₃CH₂COO⁻ + H₃O⁺</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> NH₃⁩ <strong>قاعدة</strong>، والقاعدة مش بتتفاعل مع قاعدة. والصح إن الـ ⁦NH₃⁩ يتفاعل مع <strong>⁦H₃O⁺⁩</strong>، والـ ⁦NH₄⁺⁩ يتفاعل مع ⁦OH⁻⁩. وفي ⁦HK21/22⁩ كانت الإجابة الصح “⁦CH₃COO⁻ + HCl”⁩، يعني قاعدة البفر مع حمض. أما <strong>⁦D⁩ و⁦E⁩</strong> فالـ ⁦Zwitterion Ampholyt⁩، يتفاعل مع الاتنين.</p>
+</details>
+<div class="q">
+<p><strong>F42</strong> <span class="src">(HK14/15 Nr. 40)</span></p>
+<p>Zu 10 mL Essigsäure (1,0 mol/L) soll Natriumacetat (fest) gegeben werden, um pH 5,0 zu erhalten. Wieviel Gramm? (pKs = 4,76; M(CH₃COONa) = 82 g/mol)<br />
+(A) 14,2 g · (B) 1,42 g · (C) 0,142 g · (D) 4,72 g · (E) 0,472 g</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> 5,0 = 4,76 + log(n(Ac⁻)/n(HAc))⁩، يعني النسبة = ⁦10⁰·²⁴ ≈ 1,74⁩. و⁦n(HAc) = 10 mmol⁩، فـ ⁦n(Ac⁻) = 17,4 mmol⁩، والكتلة = ⁦17,4 mmol · 82 g/mol = 1,42 g⁩.</p>
+</details>
+<h2 id="k8-6">⁦4.6⁩ اختبر نفسك (⁦Säuren, Basen, Puffer⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>.</p>
+<div class="quiz">
+<ol type="1">
+<li>H₂SO₄ / SO₄²⁻ ist ein konjugiertes Säure-Base-Paar.</li>
+<li>Der Äquivalenzpunkt der Titration von Essigsäure mit NaOH liegt bei pH 7.</li>
+<li>Je kleiner der pKs, desto stärker die Säure.</li>
+<li>Ein Puffer aus gleichen Teilen NH₄⁺ und NH₃ hat pH = 9,25.</li>
+<li>Gibt man HCl zu einem Acetat-Puffer, steigt der Anteil an Acetat.</li>
+<li>Eine 0,001 M HCl hat pH 3.</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦4⁩</strong></p>
+<ol type="1">
+<li><strong>⁦falsch⁩:</strong> فرق ⁦2 H⁺⁩. والزوج الصح ⁦H₂SO₄/HSO₄⁻⁩.</li>
+<li><strong>⁦falsch⁩:</strong> قاعدي (حوالي ⁦8,7⁩)، لأن ⁦Acetat⁩ قاعدة.</li>
+<li><strong>richtig.</strong></li>
+<li><strong>⁦richtig:</strong> 1:1⁩ يعني ⁦pH = pKs(NH₄⁺) = 9,25⁩.</li>
+<li><strong>⁦falsch⁩:</strong> الـ ⁦Acetat⁩ بيمسك الحمض ويتحول لـ ⁦Essigsäure⁩، فالـ ⁦Acetat⁩ <strong>بيقل</strong>.</li>
+<li><strong>richtig:</strong> −log 10⁻³ = 3.</li>
+</ol>
+</details>
+<h1 id="k9">الفصل ⁦5 · Stunde 9 + 10: Wasser, Aggregatzustände und Phasendiagramme⁩</h1>
+<p><strong>اليوم ⁦5⁩ في الخطة.</strong> فصل أخف بعد فصل الأحماض. هنا هتفهم ليه الماء “غريب” (الثلج بيعوم!)، وإيه الفرق بين الصلب والسائل والغاز، وإزاي تقرا <strong>⁦Phasendiagramm⁩</strong>. وأشهر سؤال هنا هو الـ <strong>⁦Dichteanomalie⁩</strong>، لأنه جه <strong>⁦6⁩ مرات</strong>.</p>
+<h2 id="k9-1">5.1 Das Wassermolekül</h2>
+<ul>
+<li>الـ ⁦O⁩ في الماء <strong>⁦sp³-hybridisiert⁩</strong>: فيه ⁦2 Orbitale⁩ في روابط مع ⁦H⁩، و<strong>⁦2⁩ أزواج حرة</strong>. عشان كده الجزيء <strong>⁦gewinkelt⁩</strong> (مش خطي)، والزاوية حوالي <strong>⁦104,5°⁩</strong>.</li>
+<li>⁦O⁩ عالي ⁦EN⁩، فبيبقى <strong>⁦δ⁩−</strong>، والـ ⁦H⁩ بيبقوا <strong>⁦δ⁩+</strong>. يعني الماء <strong>⁦Dipol⁩ قوي</strong>.</li>
+<li>كل جزيء ماء يقدر يعمل لحد <strong>⁦4 H-Brücken</strong> (2⁩ بالـ ⁦H⁩ بتوعه، و⁦2⁩ بالأزواج الحرة).</li>
+<li><strong>مقارنة بـ ⁦H₂S:</strong> S⁩ أقل ⁦EN⁩، فمفيش ⁦H-Brücken⁩ تقريبًا. عشان كده ⁦H₂S⁩ <strong>غاز</strong> والماء <strong>سائل</strong> (الفصل ⁦3⁩).</li>
+</ul>
+<p><strong>الماء كمذيب (⁦Lösungsmittel⁩):</strong> بيدوّب حاجات كتير من غير ما يتفاعل معاها.</p>
+<ul>
+<li><strong><span class="hl">⁦Hydratation = Anlagerung von Wassermolekülen an Ionen/Moleküle unter Bildung einer Hydrathülle</span></strong><sup class="cnt">×2⁩</sup>. ولو المذيب مش ماء، اسمها بشكل عام <strong>⁦Solvatation⁩</strong>.</li>
+<li>لما ⁦NaCl⁩ يدوب، الـ ⁦Na⁺⁩ بيلفّ حواليه الـ ⁦O (δ−)⁩ بتاع الماء، والـ ⁦Cl⁻⁩ بيلفّ حواليه الـ ⁦H (δ+)⁩. وده <strong>⁦Ion-Dipol⁩</strong>.</li>
+</ul>
+<h2 id="k9-2">5.2 Die Dichteanomalie des Wassers</h2>
+<p>أغلب المواد الصلب فيها <strong>أتقل</strong> من السائل. <strong>الماء عكس كده:</strong></p>
+<ul>
+<li>في <strong>الثلج</strong>: كل جزيء ماسك ⁦4 H-Brücken⁩ <strong>ثابتة</strong>، فبيتكون <strong>⁦Gitter⁩ مفتوح</strong> فيه <strong>فراغات سداسية</strong> كبيرة. يعني الثلج <strong>أخف (أقل كثافة)</strong> من الماء السائل، وعشان كده بيعوم.</li>
+<li>لما الثلج يدوب ونسخّن من ⁦0°C⁩ لـ ⁦4°C⁩: الـ ⁦H-Brücken⁩ بتتكسر، والجزيئات بتملا الفراغات، فالكثافة <strong>بتزيد</strong>.</li>
+<li><span class="hl"><strong>عند ⁦4°C (Normaldruck)⁩ الماء ليه أعلى كثافة.</strong></span><sup class="cnt">×⁦6⁩</sup> وبعد ⁦4°C⁩، الحركة الحرارية بتبعّد الجزيئات، فالكثافة بتقل تاني.</li>
+<li><strong>السبب = ⁦H-Brücken⁩</strong> (مش ⁦hydrophobe Wechselwirkung⁩!).</li>
+<li><strong>أهميتها:</strong> البحيرات بتتجمد من فوق بس، والماء اللي عند ⁦4°C⁩ بيفضل تحت، فالسمك بيعيش.</li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="star">★ ×6</span> <span class="src">(NK24/25 Nr. 28, NK15/16, HK16/17, NK18/19, HK19/20, HK21/22)</span></p>
+<p>Welche Aussage zur Dichteanomalie des Wassers trifft zu?<br />
+(A) Wasserdampf ist dichter als flüssiges Wasser.<br />
+(B) Eis ist immer dichter als flüssiges Wasser.<br />
+(C) Wasser hat die größte Dichte bei einer Temperatur, bei der keine Änderung des Aggregatzustands stattfindet.<br />
+(D) Wasserdampf verteilt sich anomal in einem begrenzten Volumen.<br />
+(E) Wasser hat die geringste Dichte bei minus 4 Grad Celsius.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩.</strong> أعلى كثافة عند +⁦4°C⁩، والماء عندها <strong>سائل</strong> عادي ومفيش أي تحول طور. وده الشرح المعقّد لنفس المعلومة البسيطة. <strong>⁦A⁩</strong> غلط: البخار أخف بحوالي ⁦1000⁩ مرة. <strong>⁦B⁩</strong> عكس الصح: الثلج <strong>أخف</strong>. <strong>⁦D⁩</strong> كلام مالوش معنى. <strong>⁦E⁩</strong> فخ: الرقم ⁦4⁩ بس الإشارة غلط، وكمان “⁦geringste”⁩ غلط.</p>
+</details>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(HK25/26 Nr. 22)</span></p>
+<p>Welche Aussage zu Wasser ist richtig?<br />
+(A) Wasser hat seine höchste Dichte bei +4 °C.<br />
+(B) … bei 0 °C. · (C) … bei 100 °C.<br />
+(D) Die Dichte von Wasser nimmt zwischen 0 und 4 °C kontinuierlich ab.<br />
+(E) Eis besitzt eine höhere Dichte als flüssiges Wasser.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> <strong>D⁩</strong> عكس الصح: بين ⁦0⁩ و⁦4⁩ الكثافة <strong>بتزيد</strong>. <strong>⁦E⁩</strong> عكس الصح.</p>
+</details>
+<h2 id="k9-3">5.3 Aggregatzustände und Gase</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>fest (s)</th>
+<th>flüssig (l)</th>
+<th>gasförmig (g)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ordnung</td>
+<td>عالية (⁦Gitter⁩)</td>
+<td>متوسطة</td>
+<td>مفيش تقريبًا</td>
+</tr>
+<tr class="even">
+<td>Energie (E_kin)</td>
+<td>الأقل</td>
+<td>متوسطة</td>
+<td><strong>الأعلى</strong></td>
+</tr>
+<tr class="odd">
+<td>الشكل والحجم</td>
+<td>ثابتين</td>
+<td>حجم ثابت وشكل متغير</td>
+<td>الاتنين متغيرين</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="hl"><strong>من ⁦fest⁩ لـ ⁦flüssig⁩ لـ ⁦gasförmig⁩: الطاقة (وكمان الـ ⁦Entropie⁩) بتزيد في الخطوتين.</strong></span><sup class="cnt">×⁦3⁩</sup></p>
+<p><strong>أسماء التحولات (احفظها بالألماني):</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>من ← لـ</th>
+<th>الاسم</th>
+<th>الطاقة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>fest → flüssig</td>
+<td><strong>Schmelzen</strong></td>
+<td>بياخد طاقة</td>
+</tr>
+<tr class="even">
+<td>flüssig → fest</td>
+<td><strong>Erstarren / Gefrieren</strong></td>
+<td>بيطلّع طاقة</td>
+</tr>
+<tr class="odd">
+<td>flüssig → gasförmig</td>
+<td><strong>⁦Verdampfen / Sieden⁩</strong> (عند درجة الغليان) · <strong>⁦Verdunsten⁩</strong> (تحت درجة الغليان)</td>
+<td>بياخد</td>
+</tr>
+<tr class="even">
+<td>gasförmig → flüssig</td>
+<td><strong>Kondensieren</strong></td>
+<td>بيطلّع</td>
+</tr>
+<tr class="odd">
+<td>fest → gasförmig</td>
+<td><strong>⁦Sublimieren⁩</strong> (زي ⁦Trockeneis⁩)</td>
+<td>بياخد</td>
+</tr>
+<tr class="even">
+<td>gasförmig → fest</td>
+<td><span class="hl"><strong>Resublimieren</strong></span><sup class="cnt">×2</sup></td>
+<td>بيطلّع</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gase und Gasgesetze:</strong></p>
+<ul>
+<li><strong>⁦Ideales Gas⁩</strong> (نموذج): الجزيئات (⁦1⁩) <strong>مالهاش حجم</strong>، و(⁦2⁩) <strong>مفيش تجاذب ولا تنافر</strong> (تصادمات مرنة بس)، و(⁦3⁩) الطاقة حركة انتقالية بس.</li>
+<li><strong>⁦Boyle-Mariotte:</strong> <strong>p · V = konstant⁩</strong> (عند ⁦T⁩ و⁦n⁩ ثابتين). يعني لو الضغط زاد، الحجم يقل. <strong>(حاصل الضرب، مش المجموع!)</strong></li>
+<li><strong>⁦Gay-Lussac:</strong> <strong>V / T = konstant⁩</strong> (عند ⁦p⁩ و⁦n⁩ ثابتين).</li>
+<li><span class="hl"><strong>⁦Ideales Gasgesetz: p · V = n · R · T</strong></span><sup class="cnt">×2⁩</sup>، و⁦R = 8,314 J/(mol·K)⁩، و⁦T⁩ بالـ <strong>⁦Kelvin</strong> (K = °C + 273)⁩.</li>
+<li><strong>⁦Molvolumen:</strong> 1 mol⁩ من أي غاز = <strong>⁦22,4 L⁩</strong>، بس <strong>عند ⁦Normalbedingungen (0°C⁩ و⁦1 atm⁩)</strong> مش دايمًا.</li>
+<li><strong>⁦Druck:</strong> 1 atm = 760 mmHg = 760 Torr = 1,013 bar = 1013 hPa⁩. ووحدة الـ ⁦SI⁩ هي ⁦Pascal: 10⁵ Pa = 1 bar⁩. وضغط الدم لسه بالـ <strong>⁦mmHg</strong> (RR 120/80)⁩.</li>
+<li><strong>غازات في الطب:</strong> ⁦Xe⁩ و⁦N₂O⁩ (تخدير)، و⁦O₂⁩.</li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F3</strong> <span class="star">★ ×3</span> <span class="src">(NK22/23 Nr. 15, Test14/15, HK20/21)</span></p>
+<p>Wie ändert sich die Energie eines Stoffes beim Übergang von fest über flüssig nach gasförmig?<br />
+(A) Im ersten Schritt nimmt sie zu, im zweiten ab.<br />
+(B) Im ersten Schritt nimmt sie ab, im zweiten zu.<br />
+(C) Sie nimmt in beiden Schritten ab.<br />
+(D) Sie nimmt in beiden Schritten zu.<br />
+(E) Die Entropie ist als Stoffkonstante vom Aggregatzustand unabhängig.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩.</strong> لازم تدي طاقة عشان تدوّب، ولازم تدي طاقة تاني عشان تبخّر. <strong>⁦E⁩</strong> غلط: الـ ⁦Entropie⁩ بتزيد جدًا من صلب لغاز (⁦Stunde 15⁩).</p>
+</details>
+<div class="q">
+<p><strong>F4</strong> <span class="src">(HK15/16 Nr. 10)</span></p>
+<p>Welche Begriffszuordnung ist richtig?<br />
+(A) flüssig → gasförmig: desaggregieren<br />
+(B) flüssig → fest: schmelzen<br />
+(C) flüssig → fest: kondensieren<br />
+(D) gasförmig → fest: resublimieren<br />
+(E) gasförmig → flüssig: verdunsten</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> <strong>A⁩</strong> اسم مخترع. <strong>⁦B⁩</strong> عكس الصح: ⁦schmelzen = fest → flüssig. <strong>C⁩</strong> غلط: ⁦kondensieren = gas → flüssig. <strong>E⁩</strong> غلط: ⁦verdunsten = flüssig → gas⁩ (تحت درجة الغليان).</p>
+</details>
+<div class="q">
+<p><strong>F5</strong> <span class="src">(NK14/15 Nr. 5)</span></p>
+<p>Aussagen zu Aggregatzuständen: 1. Am Tripelpunkt liegt Wasser zu gleichen Teilen gasförmig, flüssig und fest vor. 2. Die Phasenumwandlung von gasförmig zu fest wird Resublimation genannt. 3. Resublimation und Kondensation sind mit Energieabgabe verbunden. 4. Die kinetische Energie nimmt in der Reihenfolge fest &gt; flüssig &gt; gasförmig ab.<br />
+(A) 1 · (B) 1, 2 und 3 · (C) 1, 2 und 4 · (D) 2, 3 und 4 · (E) Alle</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الأقرب: ⁦B⁩</strong> (مفيش حل رسمي للامتحان ده). <strong>⁦4⁩</strong> أكيد غلط لأنها معكوسة: الغاز عنده <strong>أعلى</strong> طاقة حركة، فـ ⁦C⁩ و⁦D⁩ و⁦E⁩ مستبعدين. و⁦2⁩ و⁦3⁩ صح. أما ⁦1⁩ فكلمة “⁦zu gleichen Teilen”⁩ مش دقيقة، لأن الـ ⁦3⁩ أطوار <strong>موجودين مع بعض في توازن</strong> بس مش بنفس الكمية. لكن مفيش اختيار “⁦2⁩ و⁦3⁩ بس”، فالدكتور غالبًا قاصد إن ⁦1⁩ صح، والإجابة ⁦B⁩. <strong>في الامتحان:</strong> لو لقيت “⁦Tripelpunkt = alle drei Phasen”⁩ اعتبرها صح.</p>
+</details>
+<div class="q">
+<p><strong>F6</strong> <span class="src">(HK22/23 Nr. 29)</span></p>
+<p>Welche Aussage zu den Eigenschaften eines idealen Gases trifft <strong>nicht</strong> zu?<br />
+(A) Das Molvolumen eines Gases beträgt immer 22,4 L.<br />
+(B) Die Summe aus Druck und Volumen ist konstant (bei gleicher T und n).<br />
+(C) V/T ist konstant (bei gleichem p und n).<br />
+(D) Im idealen Gasgesetz ist ein Faktor die ideale Gaskonstante R = 8,314 J mol⁻¹ K⁻¹.<br />
+(E) Ein ideales Gas ist eine idealisierte Modellvorstellung eines realen Gases.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦B⁩.</strong> القانون <strong>⁦p · V⁩</strong> (ضرب) مش ⁦p + V⁩. ملحوظة: <strong>⁦A⁩</strong> كمان غلط علميًا، لأن ⁦22,4 L⁩ بس عند ⁦0°C⁩ و⁦1 atm⁩. بس الحل الرسمي ⁦B⁩. <strong>في الامتحان دور على “⁦Summe”⁩ مكان “⁦Produkt”⁩، دي الغلطة اللي الدكتور قاصدها.</strong></p>
+</details>
+<h2 id="k9-4">5.4 Flüssigkeiten und Feststoffe</h2>
+<p><strong>⁦Viskosität⁩:</strong> <span class="hl">مقياس “التخانة”، يعني <strong>مقاومة السائل للسيلان</strong>.</span> العسل ⁦viskoser⁩ من الماء. وفي تجربة الـ ⁦Pechtropfen⁩، الزفت ⁦viskos⁩ جدًا جدًا (نقطة كل ⁦10⁩ سنين!).</p>
+<ul>
+<li><strong>حرارة أعلى → ⁦Viskosität⁩ أقل</strong>، و<strong>ضغط أعلى → ⁦Viskosität⁩ أعلى</strong>.</li>
+<li>مثال طبي: <strong>⁦EPO⁩</strong> (منشط) بيزود كريات الدم الحمرا، فبيزود ⁦viskosität⁩ الدم.</li>
+</ul>
+<p><strong>⁦Oberflächenspannung⁩:</strong> قوة جوه سطح السائل <strong>بتشده لجوه</strong> وبتخلي السطح أصغر ما يمكن (عشان كده النقطة كروية). مثال طبي: <strong>⁦Simeticon⁩</strong> (أقراص النفخة) بيقلل الـ ⁦Oberflächenspannung⁩، فالفقاعات بتفرقع.</p>
+<p><strong>Feststoffe:</strong></p>
+<ul>
+<li><strong>⁦kristallin⁩:</strong> ترتيب منتظم جدًا (<strong>⁦Fernordnung⁩</strong>)، وليها <strong>درجة انصهار محددة</strong>. مثال: ⁦Quarz⁩، والملح.</li>
+<li><strong>⁦amorph⁩:</strong> مفيش ترتيب منتظم (زي “سائل متجمد”، ⁦unterkühlte Schmelze⁩)، وبتنصهر على <strong>مدى حرارة</strong> (⁦Schmelzbereich⁩). مثال: الزجاج، والغراء الناشف، وبعض البلاستيك.</li>
+</ul>
+<p><strong>Modifikationen:</strong></p>
+<ul>
+<li><strong>⁦Allotropie⁩:</strong> <strong>عنصر واحد</strong> بأشكال مختلفة: ⁦O₂⁩ و⁦O₃ (Ozon)⁩، و<strong>⁦Graphit (sp²)⁩ و⁦Diamant (sp³)⁩ و⁦Fulleren⁩</strong> (كلهم كربون).</li>
+<li><strong>⁦Polymorphie⁩:</strong> <strong>مادة صلبة واحدة</strong> بأشكال بلورية مختلفة. مثال طبي: <strong>⁦Zink-Insulin⁩</strong>، الشكل الـ ⁦amorph⁩ بيتمتص أسرع (مفعول متوسط)، والـ ⁦kristallin⁩ أبطأ (مفعول أطول).</li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F7</strong> <span class="src">(HK19/20 Nr. 25)</span></p>
+<p>Aussagen zur Viskosität: (1) Maß für die Zähflüssigkeit einer Flüssigkeit. (2) Wasser ist viskoser als Honig. (3) Das Pechtropfenexperiment zeigt die geringere Viskosität von Pech im Vergleich zu Sonnenblumenöl. (4) Viskosität ist die Eigenschaft von Flüssigkeiten, dem Fließen einen Widerstand entgegenzusetzen. (5) Die Viskosität ist abhängig von Temperatur und Druck.<br />
+(A) Alle · (B) Nur 1 · (C) Nur 1, 2 und 3 · (D) Nur 1, 4 und 5 · (E) Keine</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> 2⁩ و⁦3⁩ معكوسين: العسل أتخن من الماء، والزفت <strong>أتخن</strong> بكتير من الزيت.</p>
+</details>
+<h2 id="k9-5">5.5 Phasenumwandlungen und Phasendiagramme</h2>
+<p><strong>⁦Phase⁩</strong> = جزء من المادة في حالة واحدة متجانسة. <strong>⁦Siedetemperatur⁩</strong> = الحرارة اللي الـ <strong>⁦Dampfdruck⁩</strong> بتاع السائل فيها بيساوي الضغط الخارجي. عشان كده <strong>فوق الجبل</strong> (ضغط أقل) الماء بيغلي <strong>تحت ⁦100°C⁩</strong>.</p>
+<p><strong>⁦Dampfdruck⁩:</strong> بيعتمد على <strong>الحرارة</strong> وعلى نوع المادة، وبيقل لو ضفت مادة مش متطايرة (زي الملح أو السكر). بس <span class="hl"><strong>ما بيعتمدش على كمية السائل</strong></span>.</p>
+<p><strong>قراءة الـ ⁦Phasendiagramm (p⁩ على المحور الرأسي، و⁦T⁩ على الأفقي):</strong></p>
+<ul>
+<li>⁦3⁩ مناطق: <strong>⁦fest⁩</strong> (فوق على الشمال: حرارة واطية وضغط عالي)، و<strong>⁦flüssig⁩</strong> (في النص فوق)، و<strong>⁦gasförmig⁩</strong> (تحت على اليمين: حرارة عالية وضغط واطي).</li>
+<li>⁦3⁩ خطوط: <strong>⁦Schmelzkurve⁩</strong> (صلب/سائل)، و<strong>⁦Verdampfungs-/Siedekurve⁩</strong> (سائل/غاز)، و<strong>⁦Sublimationskurve⁩</strong> (صلب/غاز).</li>
+<li><span class="hl"><strong>⁦Tripelpunkt: alle drei Phasen im Gleichgewicht</strong></span><sup class="cnt">×3⁩</sup>. للماء: <strong>⁦0,01°C⁩ و⁦6 mbar</strong> (“⁩كوباية الماء اللي بتغلي وتتجمد في نفس الوقت”).</li>
+<li><strong>⁦Kritischer Punkt⁩:</strong> نهاية خط الغليان. بعده مفيش فرق بين سائل وغاز. (للماء حوالي ⁦374°C⁩ و⁦221 bar⁩، <strong>مش</strong> ⁦100°C⁩ و⁦1 atm⁩.)</li>
+</ul>
+<div class="merke">
+<p><strong>⁦Wasser vs. CO₂⁩ (أهم فرق):</strong></p>
+<ul>
+<li><strong>⁦Wasser⁩:</strong> الـ ⁦Schmelzkurve⁩ ليها <strong>ميل سالب</strong> (مايلة لليسار). يعني <span class="hl"><strong>لو زودت الضغط على الثلج عند حرارة ثابتة، بيدوب</strong></span><sup class="cnt">×⁦3⁩</sup>. والسبب الـ ⁦Dichteanomalie⁩: الماء السائل أكثف، والضغط بيفضّل الشكل الأكثف. ومثال من المحاضرة: التزلج على الجليد بيعمل طبقة ماء تحت الشفرة (بس في القطب عند −⁦45°C⁩ ما بيحصلش).</li>
+<li><strong>⁦CO₂⁩:</strong> الـ ⁦Schmelzkurve⁩ ليها <strong>ميل موجب</strong> (طبيعي). يعني الضغط بيحوّل السائل لصلب. وعند ⁦Normaldruck⁩، الـ ⁦CO₂⁩ مالوش حالة سائلة: الـ <strong>⁦Trockeneis⁩ بيعمل ⁦Sublimation⁩ عند −⁦78,5°C⁩</strong> على طول لغاز. والـ ⁦Tripelpunkt⁩ بتاعه فوق ⁦1 atm⁩ (حوالي ⁦5 bar⁩).</li>
+<li><strong>⁦Lyophilisation (Gefriertrocknung):</strong> (1)⁩ تجميد، و(⁦2⁩) <strong>تقليل الضغط</strong> تحت الـ ⁦Tripelpunkt⁩، و(⁦3⁩) تسخين خفيف، فالثلج يعمل <strong>⁦Sublimation⁩</strong> على طول. ودي طريقة حفظ اللقاحات.</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F8</strong> <span class="star">★ ×2</span> <span class="src">(HK22/23 Nr. 30, HK19/20)</span></p>
+<p>Welche Aussage zum Phasendiagramm trifft zu?<br />
+(A) Die Verdampfungskurve könnte man ebenso gut Gefrierkurve nennen.<br />
+(B) Liegen feste, flüssige und gasförmige Phase im Gleichgewicht vor, befinden sie sich am Tripelpunkt.<br />
+(C) Ein flüssiger Stoff sublimiert zu einem festen Stoff.<br />
+(D) Ein fester Stoff verdampft zu einem gasförmigen Stoff.<br />
+(E) Ein Feststoff schmilzt zu einem gasförmigen Stoff.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> <strong>A⁩</strong> غلط: الـ ⁦Gefrierkurve⁩ هي نفسها الـ ⁦Schmelzkurve. <strong>C⁩</strong> غلط: الـ ⁦Sublimation⁩ صلب لغاز. <strong>⁦D⁩</strong> غلط: صلب لغاز اسمها ⁦sublimiert⁩ مش ⁦verdampft. <strong>E⁩</strong> غلط: ⁦schmelzen⁩ بتدّي سائل.</p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="src">(NK22/23 Nr. 16)</span></p>
+<p>Welche Aussage kann aus dem Phasendiagramm des Wassers abgeleitet werden?<br />
+(A) Es gibt keine Phasengrenzlinie zwischen fester und gasförmiger Phase.<br />
+(B) Die Siedekurve hat eine negative Steigung.<br />
+(C) Es gibt für Wasser keinen Tripelpunkt.<br />
+(D) Bei zunehmendem Druck und gleichbleibender Temperatur schmilzt Eis.<br />
+(E) Wasser siedet immer bei 100 °C.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩.</strong> دي الـ ⁦Schmelzkurve⁩ السالبة. <strong>⁦A⁩</strong> غلط لأن فيه ⁦Sublimationskurve. <strong>B⁩</strong> غلط: الـ <strong>⁦Schmelz</strong>kurve⁩ هي السالبة، والـ ⁦Siedekurve⁩ موجبة. <strong>⁦C⁩</strong> غلط: فيه، عند ⁦0,01°C⁩ و⁦6 mbar. <strong>E⁩</strong> غلط: ⁦100°C⁩ بس عند ⁦1 atm⁩.</p>
+</details>
+<div class="q">
+<p><strong>F10</strong> <span class="src">(HK25/26 Nr. 23)</span></p>
+<p>Welche Aussage ist richtig?<br />
+(A) Mit höherem Druck schmilzt das Eis.<br />
+(B) Unter 0 Grad ist das Wasser niemals flüssig.<br />
+(C) Der Tripelpunkt von Wasser ist bei 100 Grad und 1 bar.<br />
+(D) Bei hohem Druck kann Eis nie sublimieren.<br />
+(E) Der kritische Punkt von Wasser liegt bei 100 Grad und 1 atm.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> <strong>B⁩</strong> غلط: تحت ضغط عالي ممكن يفضل سائل تحت ⁦0⁩ (ومحلول الملح كمان). <strong>⁦C⁩ و⁦E⁩</strong> غلط: ⁦100°C⁩ و⁦1 atm⁩ دي مجرد <strong>نقطة غليان عادية</strong>، والـ ⁦Tripelpunkt 0,01°C⁩ و⁦6 mbar. <strong>D⁩</strong> كلامه صح تقريبًا (الـ ⁦Sublimation⁩ محتاجة ضغط <strong>واطي</strong>)، بس كلمة “⁦nie”⁩ هنا مش هي المقصودة، والإجابة الواضحة ⁦A⁩.</p>
+</details>
+<div class="q">
+<p><strong>F11</strong> <span class="src">(HK23/24 Nr. 34)</span></p>
+<p>Welche Aussage trifft <strong>nicht</strong> zu? Der Dampfdruck einer Flüssigkeit …<br />
+(A) hängt von der Menge der Flüssigkeit ab.<br />
+(B) hängt von der Temperatur ab.<br />
+(C) kann durch Zugabe nicht-flüchtiger Komponenten vermindert werden.<br />
+(D) bestimmt den Siedepunkt der Flüssigkeit.<br />
+(E) bestimmt die Sättigungsdampfdichte.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩ (غلط).</strong> كوباية ماء وحمام سباحة عند نفس الحرارة ليهم نفس الـ ⁦Dampfdruck⁩. هو خاصية للمادة والحرارة بس.</p>
+</details>
+<div class="q">
+<p><strong>F12</strong> <span class="src">(NK24/25 Nr. 13)</span></p>
+<p>Lyophilisation (Gefriertrocknung): 1. rasch einfrieren. Was geschieht im 2. Schritt, bevor im 3. Schritt die Temperatur erhöht wird (Sublimation des Wassers)?<br />
+(A) radioaktive Bestrahlung · (B) Druckverminderung · (C) rasche Erwärmung auf etwa 300 °C · (D) Laser-Bestrahlung · (E) mechanische Vibrationen</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> عشان الثلج يعمل ⁦Sublimation⁩ (من غير ما يدوب الأول)، لازم الضغط ينزل <strong>تحت الـ ⁦Tripelpunkt</strong> (6 mbar)⁩. شوف الـ ⁦Phasendiagramm⁩: تحت الخط ده مفيش منطقة سائل خالص.</p>
+</details>
+<h2 id="k9-6">⁦5.6⁩ اختبر نفسك (⁦Stunde 9 + 10⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>.</p>
+<div class="quiz">
+<ol type="1">
+<li>Eis hat eine geringere Dichte als flüssiges Wasser bei 4 °C.</li>
+<li>Die Dichteanomalie beruht auf hydrophoben Wechselwirkungen.</li>
+<li>Bei Normaldruck sublimiert festes CO₂.</li>
+<li>Nach Boyle-Mariotte ist p + V konstant.</li>
+<li>Amorphe Feststoffe haben einen scharfen Schmelzpunkt.</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦5⁩</strong></p>
+<ol type="1">
+<li><strong>richtig.</strong></li>
+<li><strong>⁦falsch⁩:</strong> السبب <strong>⁦H-Brücken⁩</strong>.</li>
+<li><strong>⁦richtig⁩:</strong> عند −⁦78,5°C (Trockeneis)⁩.</li>
+<li><strong>⁦falsch:</strong> <strong>p · V⁩</strong> هو اللي ثابت.</li>
+<li><strong>⁦falsch⁩:</strong> الـ ⁦amorph⁩ ليها <strong>⁦Schmelzbereich⁩</strong>، والـ ⁦kristallin⁩ هي اللي ليها نقطة محددة.</li>
+</ol>
+</details>
+<h1 id="k10">الفصل ⁦6 · Stunde 11 + 12: Stoffgemische, Verteilung, Osmose und Stofftrennung⁩</h1>
+<p><strong>اليوم ⁦6⁩ في الخطة.</strong> الفصل ده <strong>طبي جدًا</strong>: ليه كريات الدم الحمرا بتنكمش في المحلول المالح، وإزاي الغطاس بيتعب لو طلع بسرعة، وإزاي غسيل الكلى (⁦Dialyse⁩) بيشتغل. وفيه صندوق <strong>⁦Praktikum VT8⁩</strong> للـ <strong>⁦Chromatographie⁩</strong>، ودي بتيجي تقريبًا في <strong>كل</strong> امتحان.</p>
+<h2 id="k10-1">6.1 Reinstoffe und Stoffgemische</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Reinstoff</th>
+<th>Stoffgemisch</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>التركيب</td>
+<td>ثابت ومحدد</td>
+<td>متغير</td>
+</tr>
+<tr class="even">
+<td>الخواص</td>
+<td>ثابتة (درجة غليان محددة مثلًا)</td>
+<td>بتتغير مع النسب</td>
+</tr>
+<tr class="odd">
+<td>ينفصل بطرق فيزيائية؟</td>
+<td><strong>لأ</strong></td>
+<td><strong>أيوه</strong></td>
+</tr>
+<tr class="even">
+<td>أمثلة</td>
+<td>⁦Element (Gold)⁩ أو ⁦Verbindung (Wasser)⁩</td>
+<td>⁦Luft⁩، ماء بملح</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>⁦homogen⁩:</strong> شكله <strong>طور واحد</strong> (مش هتشوف حدود): الهوا، وملح في ماء، وكحول في ماء. و<span class="hl"><strong>⁦Gasgemische sind immer homogen⁩</strong></span>.</li>
+<li><strong>⁦heterogen⁩:</strong> فيه <strong>طورين على الأقل</strong> تقدر تميزهم: رمل في ماء، أو برادة حديد مع رمل.</li>
+<li>بينهم <strong>⁦kolloidale Lösungen⁩</strong> (حالة وسط).</li>
+</ul>
+<p><strong>أنواع الخلائط الـ ⁦heterogen⁩ (احفظ الأسماء!):</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الطورين</th>
+<th>الاسم</th>
+<th>أمثلة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>fest + fest</td>
+<td><strong>Gemenge / Konglomerat</strong></td>
+<td>⁦Granit⁩، ⁦Beton⁩، قرص أسبرين</td>
+</tr>
+<tr class="even">
+<td>fest + flüssig</td>
+<td><strong>Suspension</strong></td>
+<td>⁦Zink-Insulin⁩، حقن معلّقة</td>
+</tr>
+<tr class="odd">
+<td>flüssig + flüssig</td>
+<td><span class="hl"><strong>Emulsion</strong></span><sup class="cnt">×3</sup></td>
+<td>كريم، <strong>لبن</strong> (دهن في ماء)</td>
+</tr>
+<tr class="even">
+<td>fest + gasförmig</td>
+<td><strong>Aerosol</strong> (Rauch)</td>
+<td>دخان، ⁦Pulverinhalation⁩</td>
+</tr>
+<tr class="odd">
+<td>flüssig + gasförmig</td>
+<td><strong>Aerosol</strong> (Nebel)</td>
+<td><strong>ضباب</strong>، بخاخ ربو (⁦Dosieraerosol⁩)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ملحوظة:</strong> في الـ ⁦Emulsion⁩ السائلين <strong>ما بيدوبوش في بعض</strong> (زيت وماء). لو كانوا بيدوبوا، كان هيبقى محلول ⁦homogen⁩.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="star">★ ×2</span> <span class="src">(NK22/23 Nr. 39, NK15/16)</span></p>
+<p>Bei welchem der Gemische handelt es sich am ehesten um eine Emulsion? Gemisch aus …<br />
+(A) zwei festen Phasen · (B) einer festen und einer flüssigen Phase · (C) einer festen und einer gasförmigen Phase · (D) zwei flüssigen Phasen · (E) einer flüssigen und einer gasförmigen Phase</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> A⁩ اسمها ⁦Gemenge⁩، و⁦B⁩ اسمها ⁦Suspension⁩، و⁦C⁩ و⁦E⁩ اسمهم ⁦Aerosol⁩.</p>
+</details>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(NK17/18 Nr. 39)</span></p>
+<p>Welche Aussage zu den Begriffen Suspension, Emulsion, Aerosol ist <strong>falsch</strong>?<br />
+(A) Eine Suspension ist eine heterogene Mischung aus einem Feststoff und einer Flüssigkeit.<br />
+(B) Eine Emulsion ist eine heterogene Mischung von Flüssigkeiten.<br />
+(C) Ein Aerosol ist eine heterogene Mischung aus einer gasförmigen Komponente und einer festen oder flüssigen Komponente.<br />
+(D) Bei Emulsionen sind alle beteiligten Stoffe ineinander gut löslich.<br />
+(E) Nebel ist ein Aerosol von Wasser in Luft.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩ (غلط).</strong> لو كانوا بيدوبوا في بعض، كان هيبقى <strong>محلول ⁦homogen⁩</strong> مش ⁦Emulsion⁩. وكل الباقي تعريفات صح.</p>
+</details>
+<h2 id="k10-2">6.2 Lösungen, Partialdruck und Gase in Flüssigkeiten</h2>
+<ul>
+<li><strong>⁦Lösung = Stoffgemisch (homogen)⁩.</strong> والقاعدة: <strong>“⁦Gleiches löst sich in Gleichem”⁩</strong>. يعني الـ ⁦polar (hydrophil)⁩ بيدوب في ⁦polar⁩ زي الإيثانول في الماء، والـ ⁦unpolar (lipophil)⁩ بيدوب في ⁦unpolar⁩ زي الدهون في الزيت.</li>
+<li><strong>⁦Gesättigte Lösung⁩:</strong> فيها <strong>أقصى كمية</strong> ممكن تدوب عند الحرارة دي. ولو زودت، الزيادة بتفضل راسبة (⁦Bodenkörper⁩) في <strong>⁦dynamisches Gleichgewicht⁩</strong> (اللي بيدوب = اللي بيترسب). وده هيرجع في الـ ⁦Löslichkeitsprodukt⁩ (الفصل ⁦7⁩).</li>
+</ul>
+<p><strong>⁦Dalton-Gesetz der Partialdrücke⁩:</strong> كل غاز في الخليط بيساهم في الضغط الكلي بنسبة <strong>كمية مادته</strong>: ⁦p_gesamt = p₁ + p₂ + …⁩ ، و ⁦pᵢ = (nᵢ / n) · p_gesamt⁩. مثال: الهوا فيه حوالي ⁦21% O₂⁩، فـ ⁦p(O₂) ≈ 0,21 bar⁩. <strong>تطبيق طبي:</strong> إنك تدي أكسجين (⁦Präoxygenierung⁩ قبل التخدير) بيرفع <strong>⁦p(O₂)⁩</strong>، فبتزيد الـ ⁦Sauerstoffsättigung⁩.</p>
+<p><strong>⁦Henry-Dalton-Gesetz (Gase in Flüssigkeiten):</strong> <strong>p_A = k_H · [A]⁩</strong>، يعني <strong>كل ما ضغط الغاز فوق السائل يزيد، يدوب منه أكتر</strong>.</p>
+<ul>
+<li>المياه الغازية بتتعبى تحت ضغط ⁦CO₂⁩ عالي، ولما تفتحها الضغط بيقل، فالـ ⁦CO₂⁩ بيطلع فقاعات.</li>
+<li><strong>الحرارة ↑ → ذوبان الغاز ↓</strong> (الفقاعات في الكوباية لما تدفى).</li>
+<li><strong>⁦Taucherkrankheit⁩:</strong> تحت الماء الضغط عالي، فالـ ⁦N₂⁩ بيدوب في الدم أكتر. ولو طلع بسرعة، الضغط بيقل فجأة، فالـ ⁦N₂⁩ بيطلع <strong>فقاعات في الأوعية</strong>. والعلاج: <strong>⁦Dekompressionskammer⁩</strong>.</li>
+<li><strong>⁦Narkose (Blut/Gas-Verteilungskoeffizient)⁩:</strong> المخدر اللي <strong>⁦BGV⁩ بتاعه واطي</strong> (زي ⁦Lachgas 0,47⁩) بيوصل للمخ <strong>بسرعة</strong> وبيخلص بسرعة، يعني <strong>سهل التحكم</strong>. والقديم زي ⁦Diethylether (12,1)⁩ كان بطيء.</li>
+</ul>
+<h2 id="k10-3">6.3 Verteilung und Adsorption</h2>
+<p><strong>⁦Heterogenes Gleichgewicht⁩:</strong> مادة <strong>متوزعة بين طورين</strong> وثابتة مع الوقت (توازن ديناميكي، يعني الانتقال شغال في الاتجاهين بنفس السرعة).</p>
+<p><strong>Nernstsches Verteilungsgesetz (flüssig/flüssig):</strong></p>
+<p><span class="hl">**K = [A]_Phase1 / [A]_Phase2**</span><sup class="cnt">×3</sup></p>
+<ul>
+<li>⁦K⁩ نسبة <strong>تركيزات</strong> في التوازن، و<strong>بيعتمد على الحرارة</strong>. و<strong>⁦K⁩ مالوش أي علاقة بالسرعة.</strong></li>
+<li>لو زودت المادة في طور، هتزيد في التاني كمان (النسبة ثابتة).</li>
+<li>النقل بيحصل عبر <strong>الـ ⁦Phasengrenzfläche⁩</strong> (السطح الفاصل).</li>
+<li>في الطب: <strong>⁦log P</strong> = log K (Octanol/Wasser)⁩، وده مقياس للـ <strong>⁦Lipophilie⁩</strong> بتاعة الدوا. وهو أساس الـ <strong>⁦Extraktion⁩</strong> (الفصل في الـ ⁦Scheidetrichter⁩).</li>
+</ul>
+<p><strong>⁦Adsorption (flüssig/fest⁩ أو ⁦gas/fest⁩):</strong> المادة <strong>بتلزق على سطح</strong> مادة صلبة (⁦Adsorbens⁩). مثال: <strong>⁦medizinische Kohle</strong> (Kohletabletten)⁩ في التسمم، لأن سطحها ضخم.</p>
+<p><strong>Langmuirsche Adsorptionsisotherme:</strong> Θ = K·p / (1 + K·p)</p>
+<ul>
+<li><strong>Θ = ⁦Bedeckungsgrad⁩</strong> = عدد الجزيئات الملزوقة <strong>÷</strong> عدد الأماكن (قسمة مش ضرب!). وبيوصل لحد أقصى <strong>Θ = ⁦1 (Sättigung)⁩</strong> لما كل الأماكن تتملا.</li>
+<li>كل ما <strong>⁦p⁩ أو ⁦c ↑⁩</strong> يزيد الـ ⁦adsorbiert⁩ (لحد الـ ⁦Sättigung⁩)، وكل ما <strong>السطح ↑</strong> يزيد كمان.</li>
+<li><span class="hl"><strong>كل ما الحرارة ↑ الـ ⁦Adsorption ↓⁩، و⁦K⁩ بيعتمد على ⁦T⁩. يعني لكل حرارة ⁦Isotherme⁩ لوحدها (عشان كده اسمها “⁦iso-therm”).</strong></span><sup class="cnt">×3⁩</sup></li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F3</strong> <span class="star">★ ×3</span> <span class="src">(HK24/25 Nr. 1, HK21/22, HK22/23)</span></p>
+<p>Welche Aussage zu Langmuirschen Adsorptionsisothermen trifft zu?<br />
+(A) Eine Substanz wird bei geringerer Temperatur schlechter adsorbiert.<br />
+(B) Der Bedeckungsgrad-Grenzwert Θ = 1 (Sättigung) wird bei Schmelztemperatur erreicht.<br />
+(C) Für jede Temperatur gilt eine temperaturspezifische Isothermen-Kurve.<br />
+(D) Der Verteilungskoeffizient K hängt nicht von der Temperatur ab.<br />
+(E) Der Bedeckungsgrad ist die Anzahl der adsorbierten Teilchen mal die Anzahl der Adsorptionsplätze.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> <strong>A⁩</strong> عكس الصح: الحرارة <strong>الواطية</strong> بتحسّن الـ ⁦Adsorption. <strong>B⁩</strong> غلط: الـ ⁦Sättigung⁩ بتيجي لما <strong>كل الأماكن تتملا</strong> (ضغط أو تركيز عالي)، ومالهاش علاقة بدرجة الانصهار. <strong>⁦D⁩</strong> غلط: ⁦K⁩ بيعتمد على ⁦T. <strong>E⁩</strong> غلط: <strong>قسمة</strong> مش ضرب.</p>
+</details>
+<div class="q">
+<p><strong>F4</strong> <span class="star">★ ×2</span> <span class="src">(HK20/21 Nr. 1, HK19/20)</span></p>
+<p>Welche Aussage zur Verteilung gelöster Stoffe auf zwei Phasen (Nernst-Verteilungsgesetz) trifft <strong>nicht</strong> zu?<br />
+(A) Der Stofftransport zwischen den Phasen erfolgt über die Phasengrenzfläche.<br />
+(B) Der Verteilungskoeffizient K ist von der Temperatur abhängig.<br />
+(C) K ist der Quotient aus den Konzentrationen des Stoffes in den beiden Phasen.<br />
+(D) K gibt die Geschwindigkeit der Verteilung an.<br />
+(E) Die Erhöhung der Konzentration in der einen Phase führt zu einer Erhöhung der Konzentration in der anderen Phase.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩ (غلط).</strong> ⁦K⁩ ثابت <strong>توازن</strong> وبيقول “قد إيه” في كل طور في الآخر، <strong>مش “بسرعة قد إيه”</strong>. والباقي كله صح.</p>
+</details>
+<div class="q">
+<p><strong>F5</strong> <span class="src">(NK18/19 Nr. 12)</span></p>
+<p>Ein Stoff X hat bei der Verteilung zwischen Diethylether (ρ ≈ 0,7 g/cm³) und Wasser den Verteilungskoeffizienten K = 3,0. Die Volumina beider Phasen sind gleich. Welche Aussage trifft zu?<br />
+(A) Dies spricht für besonders hohe Hydrophilie des Stoffes X.<br />
+(B) 25 % des Stoffes X befinden sich nach Einstellung des Gleichgewichts in der wässrigen Phase.<br />
+(C) 33 % … in der wässrigen Phase. · (D) 75 % … in der wässrigen Phase.<br />
+(E) Wasser bildet die Oberphase.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> K = c(Ether) / c(Wasser) = 3⁩، يعني من كل <strong>⁦4⁩ أجزاء</strong>: ⁦3⁩ في الإيثر و<strong>⁦1⁩ في الماء = ⁦25 %</strong>. <strong>A⁩</strong> عكس الصح: المادة بتحب الإيثر، يعني <strong>⁦lipophil</strong>. <strong>C⁩</strong> فخ: ⁦1/3⁩ مش صح، لأن المجموع ⁦4⁩ مش ⁦3. <strong>D⁩</strong> دي نسبة الإيثر. <strong>⁦E⁩</strong> غلط: الإيثر أخف (⁦0,7⁩)، فهو اللي <strong>فوق</strong>.</p>
+</details>
+<h2 id="k10-4">6.4 Diffusion, Osmose und Tonizität</h2>
+<ul>
+<li><strong>⁦Diffusion⁩:</strong> انتشار تلقائي للجزيئات <strong>من التركيز العالي للواطي</strong> بسبب حركتها الذاتية.</li>
+<li><strong>⁦Semipermeable Membran⁩:</strong> غشاء بيعدّي <strong>حاجات معينة بس</strong> (زي الماء)، وكأنه “منخل جزيئي”. وجدران الأوعية الدموية مثال عليه.</li>
+<li><span class="hl"><strong>⁦Osmose = Diffusion des Lösungsmittels (Wasser) durch eine semipermeable Membran</strong></span><sup class="cnt">×2⁩</sup>: الماء بيروح <strong>من المحلول المخفف للمحلول المركز</strong>، فمستوى المركز بيعلى لحد ما الضغط الهيدروستاتيكي يوقفه. والضغط ده هو الـ <strong>⁦osmotischer Druck⁩</strong>. وفي التوازن، الماء بيعدي في الاتجاهين <strong>بنفس المعدل</strong>.</li>
+</ul>
+<p><strong>Van’t Hoff:</strong> <strong>p_osm = z · c · R · T</strong></p>
+<ul>
+<li><strong>⁦z⁩ = عدد الجزيئات بعد التفكك</strong>: ⁦Glucose z = 1⁩، و⁦NaCl z = 2⁩، و⁦KBr z = 2⁩، و⁦CaCl₂ z = 3⁩.</li>
+<li><span class="hl"><strong>⁦p_osm⁩ بيعتمد بس على عدد الجزيئات (⁦z · c⁩) وعلى ⁦T⁩، و</strong>مش** على نوع المادة ولا شحنتها ولا حجمها ولا كتلتها.**</span><sup class="cnt">×⁦4⁩</sup></li>
+<li>⁦R = 8,314⁩ بيدي <strong>⁦kPa⁩</strong>، و⁦R = 0,08314⁩ بيدي <strong>⁦bar⁩</strong>.</li>
+</ul>
+<div class="bsp">
+<p><strong>مثال من المحاضرة (⁦37°C = 310 K⁩)، ⁦1 mol/L⁩:</strong></p>
+<ul>
+<li>⁦NaCl (z = 2): 2 · 1 · 0,08314 · 310 ≈ <span class="hl"><strong>51,5 bar</strong></span><sup class="cnt">×2⁩</sup>. ونفس الرقم لـ <strong>⁦KBr⁩</strong> (برضه ⁦z = 2⁩).</li>
+<li>CaCl₂ (z = 3): ≈ 77,3 bar.</li>
+<li>Glucose (z = 1): ≈ 25,8 bar.</li>
+</ul>
+</div>
+<p><strong>⁦Tonizität (effektive Osmolarität)⁩:</strong> مقارنة الوسط <strong>اللي برة</strong> الخلية باللي جواها:</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الوسط برة</th>
+<th>الماء بيروح فين</th>
+<th>الـ ⁦Erythrozyt⁩</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>⁦hyperton⁩</strong> (أركز)</td>
+<td><strong>بيطلع من الخلية</strong></td>
+<td><strong>بينكمش (⁦schrumpft⁩)</strong></td>
+</tr>
+<tr class="even">
+<td><strong>isoton</strong></td>
+<td>توازن</td>
+<td>مفيش تغيير</td>
+</tr>
+<tr class="odd">
+<td><strong>⁦hypoton⁩</strong> (أخف، زي الماء المقطر)</td>
+<td><strong>بيدخل الخلية</strong></td>
+<td><strong>بينفخ ويفرقع (⁦Hämolyse⁩)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="hl"><strong>⁦Isotonische Kochsalzlösung = 0,9 % NaCl = 9 g/L ≈ 0,154 mol/L⁩، و ⁦p_osm ≈ 7,9 bar⁩ = نفس البلازما.</strong></span><sup class="cnt">×⁦3⁩</sup> و<strong>⁦Meerwasser</strong> hyperton⁩. و<strong>الماء المقطر</strong> ⁦hypoton⁩ بالنسبة للبلازما.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F6</strong> <span class="star">★ ×2</span> <span class="src">(NK15/16 Nr. 14, HK15/16)</span></p>
+<p>Wie hoch ist der osmotische Druck einer 1 molaren Kaliumbromid-Lösung bei 37 °C (= 310 K)?<br />
+(A) 1 bar · (B) 51,52 bar · (C) 0 bar · (D) 0,0831 bar · (E) 103,04 bar</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> KBr → K⁺ + Br⁻⁩، يعني ⁦z = 2⁩. والحساب: ⁦2 · 1 · 0,08314 · 310 = 51,5 bar. <strong>E⁩</strong> فخ: ضاعفت مرتين (⁦z = 4). <strong>D⁩</strong> هو ⁦R⁩ بس.</p>
+</details>
+<div class="q">
+<p><strong>F7</strong> <span class="star">★ ×2</span> <span class="src">(NK18/19 Nr. 14, HK16/17)</span></p>
+<p>Der osmotische Druck einer Lösung ist abhängig …<br />
+(A) von der Ladung der gelösten Teilchen. · (B) von der Konzentration der gelösten Teilchen. · (C) von der Reaktionsenthalpie. · (D) von der Reaktionsentropie. · (E) von der Masse der gelösten Teilchen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> p = z·c·R·T⁩. والشحنة والكتلة <strong>مش</strong> في المعادلة (⁦A⁩ و⁦E⁩ غلط). و⁦C⁩ و⁦D⁩ مالهمش علاقة.</p>
+</details>
+<div class="q">
+<p><strong>F8</strong> <span class="src">(HK13/14 Nr. 28)</span></p>
+<p>Welche Aussage zum osmotischen Druck ist <strong>falsch</strong>?<br />
+(A) Er ist von Größe und Ladungszustand der Teilchen abhängig.<br />
+(B) Er ist von der Teilchenzahl in der Lösung abhängig.<br />
+(C) Eine wässrige Lösung mit 1 mol/L NaCl ist gegenüber 1 mol/L Glucose hypertonisch.<br />
+(D) Eine physiologische Kochsalzlösung (0,9 g NaCl in 100 g Wasser) ist gegenüber Erythrozyten isotonisch.<br />
+(E) Meerwasser ist gegenüber den Körperflüssigkeiten hypertonisch.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩ (غلط).</strong> <strong>⁦C⁩</strong> صح: ⁦NaCl⁩ بيدي جزيئين، يعني ضعف الضغط. و⁦D⁩ و⁦E⁩ صح.</p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="src">(HK14/15 Nr. 36)</span></p>
+<p>Welche Aussage zur Osmose ist <strong>falsch</strong>?<br />
+(A) Die Membran ist nur für das Lösungsmittel, nicht aber für den gelösten Stoff permeabel.<br />
+(B) Der osmotische Druck einer (verdünnten) Lösung ist proportional zur Konzentration der gelösten Substanz.<br />
+(C) Der osmotische Druck ist von der Temperatur unabhängig.<br />
+(D) Eine 0,1 M CaCl₂-Lösung entwickelt einen etwa dreimal so hohen osmotischen Druck wie eine 0,1 M Glucose-Lösung.<br />
+(E) Reines Wasser ist im Vergleich zu Blutplasma hypotonisch.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩ (غلط).</strong> ⁦T⁩ موجودة في المعادلة. <strong>⁦D⁩</strong> صح: ⁦z = 3⁩ مقابل ⁦1⁩.</p>
+</details>
+<div class="q">
+<p><strong>F10</strong> <span class="src">(HK17/18 Nr. 37)</span></p>
+<p>Eine wässrige Salzlösung und reines Wasser sind durch eine semipermeable Membran getrennt; nach einiger Zeit ist der Flüssigkeitsspiegel der Salzlösung höher. Welche Aussagen sind richtig?<br />
+1) Es findet Osmose statt. 2) Im Gleichgewicht diffundieren gleich viele Wassermoleküle pro Zeit in beide Richtungen. 3) Der hydrostatische Überdruck im Gleichgewicht hängt von der Temperatur ab. 4) … hängt von der Salzkonzentration ab. 5) Die Salzlösung ist gegenüber Wasser isotonisch.<br />
+(A) Nur 1 · (B) Nur 3 und 4 · (C) Nur 1, 2 und 5 · (D) Nur 1, 2, 3 und 4 · (E) Alle</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> 2⁩ صح (توازن ديناميكي). و⁦3⁩ و⁦4⁩ صح (⁦T⁩ و⁦c⁩ في المعادلة). <strong>⁦5⁩</strong> غلط: المحلول الملحي <strong>⁦hyperton⁩</strong> بالنسبة للماء، ولو كان ⁦isoton⁩ ماكانش الماء اتحرك أصلًا.</p>
+</details>
+<div class="q">
+<p><strong>F11</strong> <span class="src">(HK25/26 Nr. 21)</span></p>
+<p>Was passiert mit Erythrozyten in hypertoner 3%iger NaCl-Lösung?<br />
+(A) Wasser tritt aus und die Zelle schrumpft. · (B) Wasser tritt ein und die Zelle platzt. · (C) Der osmotische Druck steigt in der Zelle. · (D) Die Zelle bleibt unverändert. · (E) Die Zellmembran wird aufgelöst.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩.</strong> برة أركز، فالماء بيطلع. <strong>⁦B⁩</strong> دي حالة الـ ⁦hypoton. <strong>D⁩</strong> دي حالة الـ ⁦isoton⁩.</p>
+</details>
+<div class="q">
+<p><strong>F12</strong> <span class="src">(HK18/19 Nr. 1)</span></p>
+<p>Was passiert physiologisch, wenn man 10 ml einer 10%igen NaCl-Lösung intravenös injiziert?<br />
+(A) Erys schrumpfen · (B) Erys platzen · (C) Die Zahl der Erys nimmt stark zu · (D) … nimmt stark ab · (E) Nichts, da die Lösung isotonisch ist</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> 10 %⁩ أعلى بكتير من ⁦0,9 %⁩، فهو <strong>⁦hyperton⁩</strong>، والكريات بتنكمش (على الأقل محليًا عند مكان الحقن). <strong>⁦E⁩</strong> غلط: الـ ⁦isoton⁩ هو ⁦0,9 %⁩. وعدد الكريات ما بيتغيرش (⁦C⁩ و⁦D⁩).</p>
+</details>
+<div class="q">
+<p><strong>F13</strong> <span class="src">(NK22/23 Nr. 27)</span></p>
+<p>Welche Aussage trifft auf einen Liter wässriger Lösung mit 9 g NaCl <strong>nicht</strong> zu?<br />
+(A) Das Kochsalz löst sich komplett auf. · (B) NaCl dissoziiert vollständig zu Na⁺ und Cl⁻. · (C) Die Lösung ist isotonisch zu Blut. · (D) Alle Ionen sind hydratisiert. · (E) Cl⁻-Ionen reagieren mit H⁺ aus dem Wasser zu einer schwach alkalischen Lösung.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩ (غلط).</strong> ⁦Cl⁻⁩ هو الـ ⁦Base⁩ المرافقة لـ ⁦HCl⁩ (حمض قوي جدًا)، فهو <strong>ضعيف جدًا كقاعدة</strong> وما بيتفاعلش (الفصل ⁦4⁩). يعني المحلول <strong>⁦neutral⁩</strong>. و⁦9 g/L = 0,9 %⁩، فهو ⁦isoton (C⁩ صح).</p>
+</details>
+<div class="q">
+<p><strong>F14</strong> <span class="src">(HK19/20 Nr. 12)</span></p>
+<p>Welche Aussage zu Lösungen von Saccharose in Wasser trifft zu?<br />
+(A) Bei gleicher Konzentration ist eine Saccharose-Lösung elektrisch leitfähiger als eine Kupfersulfat-Lösung.<br />
+(B) Beim Verdünnen einer gesättigten Saccharose-Lösung nimmt der (potenzielle) osmotische Druck ab.<br />
+(C) Beim Auflösen von Saccharose wird ein Äquivalent CO₂ freigesetzt.<br />
+(D) Bei Temperaturerhöhung bleibt die Löslichkeit konstant.<br />
+(E) Durch Zugabe von Saccharose wird das optische Drehvermögen nicht verändert.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> تركيز أقل يعني ⁦p_osm⁩ أقل. <strong>⁦A⁩</strong> غلط: السكروز <strong>مش أيونات</strong> فما بيوصّلش، و⁦CuSO₄⁩ ملح بيوصّل. <strong>⁦C⁩</strong> كلام فاضي. <strong>⁦D⁩</strong> غلط: ذوبان السكر بيزيد مع الحرارة. <strong>⁦E⁩</strong> غلط: السكروز <strong>⁦chiral⁩</strong>، فبيلفّ الضوء المستقطب (⁦Stunde 27⁩).</p>
+</details>
+<h2 id="k10-5">6.5 Donnan-Gleichgewicht</h2>
+<p>الحالة: غشاء بيعدّي <strong>أيونات صغيرة</strong> (⁦K⁺⁩ و⁦Cl⁻⁩) والماء، بس <strong>مش البروتينات</strong> (⁦Protein⁻⁩ متحبوسة جوه).</p>
+<ul>
+<li>عشان كل جهة لازم تفضل <strong>⁦elektroneutral⁩</strong>، الأيونات اللي بتتحرك بتتوزع <strong>بشكل مش متساوي</strong>.</li>
+<li><strong>شرط التوازن:</strong> <span class="hl">**[⁦K⁺]_außen · [Cl⁻]_außen = [K⁺]_innen · [Cl⁻]_innen**</span><sup class="cnt">×3⁩</sup> (للأيونات اللي بتتحرك بس).</li>
+</ul>
+<div class="bsp">
+<p><strong>مثال المحاضرة:</strong> برة ⁦6 K⁺⁩ و⁦6 Cl⁻⁩، وجوه ⁦9 K⁺⁩ و⁦4 Cl⁻⁩ و⁦5⁩ شحنات سالبة على البروتين.</p>
+<ul>
+<li>الشرط: ⁦6 · 6 = 9 · 4 = 36 ✓⁩.</li>
+<li>جوه: ⁦9⁩ موجب = ⁦4 + 5⁩ سالب ✓ (⁦elektroneutral⁩).</li>
+<li>النتيجة: جوه فيه <strong>جزيئات أكتر</strong>، فالـ <strong>⁦osmotischer Druck⁩ جوه أعلى</strong> (⁦Donnan-Druck⁩)، وفيه <strong>فرق جهد</strong> (⁦Donnan-Potential⁩).</li>
+</ul>
+</div>
+<ul>
+<li><strong>⁦Donnan-Potential⁩:</strong> فرق الجهد الناتج عن التوزيع غير المتساوي.</li>
+<li><strong>⁦Donnan-Druck⁩:</strong> فرق الضغط الأسموزي بين الجهتين، وبيتحسب من تركيز <strong>كل</strong> الجزيئات في كل جهة.</li>
+<li><strong>شرط الغشاء:</strong> لازم يكون <strong>⁦semipermeabel⁩</strong>، يعني بيعدّي أيونات الأملاح البسيطة (⁦KCl⁩) ومش بيعدّي الـ ⁦Makroionen⁩.</li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F15</strong> <span class="star">★ ×2</span> <span class="src">(HK24/25 Nr. 2, HK22/23)</span></p>
+<p>Welche Aussage zum Donnan-Gleichgewicht trifft zu?<br />
+(A) Im Gleichgewicht diffundieren die wanderungsfähigen Ionen weiter von außen nach innen.<br />
+(B) Im Gleichgewicht sind Anionen- und Kationen-Produkt für die wanderungsfähigen Ionen innen und außen gleich Null.<br />
+(C) Im Gleichgewicht kann der osmotische Druck von den Konzentrationen der wanderungsfähigen Teilchen abgeleitet werden.<br />
+(D) Im Donnan-Gleichgewicht reagieren negative und positive Ionen zu neutralen Ionen.<br />
+(E) Das Donnan-Potential entspricht im Gleichgewicht 22,4 V (Naturkonstante).</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩</strong> (بالاستبعاد، ومفيش حل رسمي منشور). من التركيزات في التوازن تقدر تحسب الفرق الأسموزي. <strong>⁦A⁩</strong> غلط: في التوازن مفيش <strong>صافي</strong> حركة في اتجاه واحد. <strong>⁦B⁩</strong> غلط: حاصل الضرب <strong>متساوي</strong> جوه وبرة، مش صفر. <strong>⁦D⁩</strong> كلام مالوش معنى (“أيونات متعادلة”). <strong>⁦E⁩</strong> فخ: ⁦22,4⁩ ده الـ ⁦Molvolumen⁩ باللتر، مش فولت.</p>
+</details>
+<div class="q">
+<p><strong>F16</strong> <span class="src">(HK13/14 Nr. 37)</span></p>
+<p>Welche Eigenschaften muss eine Membran haben, damit sich ein Donnan-Gleichgewicht einstellen kann?<br />
+(A) undurchlässig für alle geladenen Teilchen · (B) undurchlässig für alle ungeladenen Teilchen · (C) nur durchlässig für Lösungsmittelmoleküle · (D) semipermeabel für die Ionen einfacher Salze (z. B. KCl) · (E) komplett undurchlässig</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩.</strong> لازم أيونات صغيرة <strong>تعدي</strong> وأيونات كبيرة <strong>ما تعديش</strong>. ولو مفيش أيونات بتعدي خالص (⁦A⁩ و⁦C⁩)، يبقى ده ⁦Osmose⁩ عادي ومفيش ⁦Donnan⁩.</p>
+</details>
+<h2 id="k10-6">6.6 Stofftrennungen (Labor und Körper)</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الطريقة</th>
+<th>بتفصل على أساس</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Filtration</strong></td>
+<td>الحجم (صلب من سائل)</td>
+<td>فلتر ورق</td>
+</tr>
+<tr class="even">
+<td><strong>Extraktion</strong></td>
+<td><strong>الذوبان</strong> (⁦Nernst K⁩) بين سائلين ما بيختلطوش</td>
+<td>⁦Scheidetrichter⁩، و⁦Soxhlet⁩ (من مادة صلبة)</td>
+</tr>
+<tr class="odd">
+<td><strong>Destillation</strong></td>
+<td><strong>درجة الغليان</strong> (مش الانصهار!)</td>
+<td>فصل الكحول عن الماء</td>
+</tr>
+<tr class="even">
+<td><strong>Lyophilisation</strong></td>
+<td>⁦Sublimation⁩ تحت ضغط واطي (الفصل ⁦5⁩)</td>
+<td>بروتينات، ولقاحات</td>
+</tr>
+<tr class="odd">
+<td><span class="hl"><strong>Dialyse</strong></span></td>
+<td>الحجم عبر <strong>⁦semipermeable Membran⁩</strong></td>
+<td>غسيل الكلى، و⁦Glomeruläre Filtration⁩</td>
+</tr>
+<tr class="even">
+<td><strong>Chromatographie</strong></td>
+<td>اختلاف الـ ⁦WW⁩ مع ⁦stationäre⁩ و⁦mobile Phase⁩</td>
+<td>⁦DC⁩، والعمود</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>⁦Dialyse⁩:</strong> الجزيئات الصغيرة (يوريا، وأملاح) بتعدي في سائل الغسيل، والكبيرة (بروتينات، وخلايا) بتفضل في الدم. وسائل الغسيل لازم يكون <strong>⁦isoton⁩ تقريبًا</strong> مع الدم، عشان الماء ما يدخلش الدم بالـ ⁦Osmose⁩.</p>
+<div class="praktikum">
+<p><strong>Praktikum VT8: Adsorption und Chromatographie</strong></p>
+<p><strong>المبدأ:</strong> خليط بيتحرك مع <strong>⁦mobile Phase</strong> (Laufmittel/Lösungsmittel)⁩ على <strong>⁦stationäre Phase</strong> (Kieselgel = Silikagel⁩، وده <strong>⁦polar⁩ جدًا</strong>). المادة اللي بتتشد للـ ⁦stationäre Phase⁩ أكتر <strong>بتتأخر</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>polare</strong> Substanz</th>
+<th><strong>unpolare</strong> Substanz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>⁦WW⁩ مع ⁦Kieselgel⁩</td>
+<td>قوية</td>
+<td>ضعيفة</td>
+</tr>
+<tr class="even">
+<td>السرعة على الـ ⁦DC⁩</td>
+<td><strong>بطيئة</strong></td>
+<td><strong>سريعة</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Rf</strong></td>
+<td><strong>صغير</strong></td>
+<td><strong>كبير</strong></td>
+</tr>
+<tr class="even">
+<td>في العمود</td>
+<td>بتطلع <strong>آخر</strong></td>
+<td>بتطلع <strong>الأول</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="hl"><strong>⁦Rf = Laufstrecke der Substanz / Laufstrecke der Laufmittelfront</strong></span><sup class="cnt">×2⁩</sup>، ودايمًا بين ⁦0⁩ و⁦1⁩. وهو نسبة، فما بيعتمدش على المسافة اللي الجبهة مشيتها، بس <strong>بيعتمد على الـ ⁦Laufmittel⁩</strong> (فهو <strong>مش</strong> ⁦Stoffkonstante⁩).</li>
+<li><span class="hl"><strong>⁦Elutionskraft⁩: كل ما الـ ⁦Laufmittel⁩ يكون ⁦polarer⁩، يزق المواد أسرع</strong></span><sup class="cnt">×⁦4⁩</sup> (بينافسها على أماكن الـ ⁦Kieselgel⁩). فكل الـ ⁦Rf⁩ بتزيد.</li>
+<li><strong>ترتيب الـ ⁦Polarität⁩ (من الـ ⁦Skript):</strong> Hexan/Pentan &lt; Dichlormethan &lt; Ethylacetat &lt; 2-Propanol &lt; Ethanol &lt; Methanol &lt; Wasser⁩. (الـ ⁦Alkohole⁩ الأصغر أكثر ⁦polar⁩.)</li>
+<li><strong>فصل كويس</strong> = فرق ⁦Rf⁩ <strong>كبير</strong> بين المادتين. والمواد اللي ⁦polarität⁩ بتاعتهم قريبة صعب تتفصل.</li>
+<li><strong>قراءة لوحة ⁦DC⁩ بعد تفاعل:</strong> لو بقعة ⁦Edukt⁩ لسه موجودة في عمود المنتج، يبقى التفاعل <strong>ما خلصش</strong>، أو الـ ⁦Edukt⁩ كان <strong>⁦Überschuss⁩</strong>.</li>
+<li><strong>⁦Adsorption⁩ بالـ ⁦Kohle:</strong> Methylenblau + Kohletabletten⁩، فاللون بيختفي (اتلزق على الفحم). ودي نفس فكرة الفحم الطبي في التسمم.</li>
+<li><strong>⁦Extraktion / log P:</strong> K = c(Octanol) / c(Wasser)⁩. لو ⁦log P⁩ كبير يبقى ⁦lipophil⁩.</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده (⁦Trennverfahren + Praktikum VT8⁩)
+</div>
+<div class="q">
+<p><strong>F17</strong> <span class="src">(NK15/16 Nr. 24)</span></p>
+<p>Welches Trennverfahren bedient sich einer semipermeablen Membran?<br />
+(A) Chromatographie · (B) Extraktion · (C) Dialyse · (D) Lyophilisation · (E) Destillation</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩.</strong></p>
+</details>
+<div class="q">
+<p><strong>F18</strong> <span class="star">★ ×2</span> <span class="src">(HK14/15 Nr. 11, HK13/14)</span></p>
+<p>Welchen Rf-Wert hat eine Substanz, die bei einer DC 5 cm zurückgelegt hat, während die Laufmittelfront bei 7 cm liegt?<br />
+(A) 2,00 · (B) 0,71 · (C) 1,40 · (D) −2,00 · (E) 0,50</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> 5 ÷ 7 = 0,71. <strong>C</strong> = 7 ÷ 5⁩ (مقلوبة)، ومستحيل تكون ⁦Rf⁩ أكبر من ⁦1⁩. و⁦A⁩ و⁦D⁩ أرقام من الفرق (⁦7 − 5⁩).</p>
+</details>
+<div class="q">
+<p><strong>F19</strong> <span class="star">★ ×2</span> <span class="src">(HK24/25 Nr. 17, NK17/18) Praktikum</span></p>
+<p>Mit welchem Lösungsmittel würden Sie eine Substanz von einer Säule (Silikagel als stationäre Phase) am schnellsten eluieren?<br />
+(A) Methanol · (B) Pentan · (C) Ethylacetat · (D) Dichlormethan · (E) 2-Propanol</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩.</strong> أكتر واحد ⁦polar⁩ في القايمة، يعني أعلى ⁦Elutionskraft. <strong>B</strong> Pentan⁩ هو الأبطأ (⁦unpolar⁩ خالص). و⁦2-Propanol polar⁩ بس أقل من ⁦Methanol⁩.</p>
+</details>
+<div class="q">
+<p><strong>F20</strong> <span class="star">★ ×2</span> <span class="src">(HK21/22 Nr. 6, HK17/18) Praktikum</span></p>
+<p>Welche Aussage zur Chromatographie trifft zu?<br />
+(A) Polare Verbindungen werden an einer polaren stationären Phase länger festgehalten als unpolare.<br />
+(B) Der Rf-Wert ist eine Stoffkonstante und hat unabhängig vom Lösungsmittel den gleichen Wert.<br />
+(C) Bei der Säulenchromatographie mit Kieselgel gilt: je unpolarer das Lösungsmittel, desto höher seine Elutionskraft.<br />
+(D) Eine Substanz mit Rf ≈ 0,8 ist deutlich polarer als eine mit Rf 0,2 (Kieselgel).<br />
+(E) Je kleiner die Differenz der Rf-Werte, desto einfacher die Trennung.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> <strong>B⁩</strong> غلط: الـ ⁦Rf⁩ بيتغير مع الـ ⁦Laufmittel. <strong>C⁩</strong> عكس الصح: الـ <strong>⁦polarer⁩</strong> هو الأقوى. <strong>⁦D⁩</strong> عكس الصح: ⁦Rf⁩ الكبير معناه <strong>أقل</strong> ⁦polar. <strong>E⁩</strong> عكس الصح: الفرق الأكبر = فصل أسهل.</p>
+</details>
+<div class="q">
+<p><strong>F21</strong> <span class="src">(HK19/20 Nr. 32) Praktikum</span></p>
+<p>Welche Aussage trifft <strong>nicht</strong> zu?<br />
+(A) Je polarer eine Substanz ist, desto schneller läuft sie auf einer DC-Platte mit Silikagel.<br />
+(B) Methanol ist polarer als Propanol.<br />
+(C) Stoffe mit sehr ähnlicher Polarität lassen sich mittels Säulenchromatographie meist schlecht trennen.<br />
+(D) Je größer der Polaritätsunterschied zweier Substanzen, desto größer die Differenz ihrer Rf-Werte.<br />
+(E) Polare Lösungsmittel haben eine hohe Elutionskraft.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩ (غلط).</strong> المادة الـ ⁦polar⁩ بتلزق في الـ ⁦Silikagel⁩، فبتمشي <strong>أبطأ</strong>. <strong>⁦B⁩</strong> صح: سلسلة الكربون الأقصر = أكثر ⁦polar⁩.</p>
+</details>
+<div class="q">
+<p><strong>F22</strong> <span class="src">(NK18/19 Nr. 6) Praktikum</span></p>
+<p>Welche Aussage trifft zu?<br />
+(A) Ester sind polarer als Alkohole. · (B) Die stationäre Phase Kieselgel ist unpolar. · (C) Polare Lösungsmittel haben ein schwach ausgeprägtes Dipolmoment. · (D) Unpolare Lösungsmittel eluieren die Stoffe von der polaren stationären Phase am schnellsten. · (E) Bei der Säulenchromatographie verlässt die Substanz mit dem höchsten Rf-Wert die Säule am schnellsten.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E.</strong> Rf⁩ العالي يعني أقل ⁦WW⁩، فبتطلع الأول. <strong>⁦A⁩</strong> عكس الصح: الـ ⁦Alkohole⁩ أكثر ⁦polar⁩ لأن فيها ⁦OH⁩ و⁦H-Brücken. <strong>B⁩</strong> غلط: ⁦Kieselgel (Si-OH) <strong>polar</strong>. <strong>C⁩</strong> عكس الصح. <strong>⁦D⁩</strong> عكس الصح: الـ <strong>⁦polar⁩</strong> هي الأسرع.</p>
+</details>
+<div class="merke">
+<p><strong>أسئلة صور الـ ⁦DC (HK23/24 Nr. 10⁩، ⁦HK22/23 Nr. 22⁩، ⁦NK18/19 Nr. 25⁩، ⁦HK21/22 Nr. 15⁩):</strong> بتلاقي لوحة وعليها بقع. اتبع نفس القواعد:</p>
+<ul>
+<li>البقعة <strong>الأوطى</strong> (⁦Rf⁩ صغير) هي <strong>الأكثر ⁦polar⁩</strong>.</li>
+<li>لو كل البقع اتحركت لفوق في تجربة تانية، يبقى الـ ⁦Laufmittel⁩ كان <strong>أكثر ⁦polar⁩</strong>.</li>
+<li>أحسن ⁦Laufmittel⁩ للفصل هو اللي بيدي <strong>أكبر مسافة</strong> بين البقع (ومش كلهم لازقين تحت أو طايرين فوق).</li>
+<li>لو بقعة <strong>⁦Edukt⁩</strong> ظاهرة في عمود المنتج، يبقى الـ ⁦Edukt⁩ لسه موجود (تفاعل ناقص أو ⁦Überschuss⁩). ولو ظهرت بقعة جديدة مش ⁦Edukt⁩ ولا ⁦Produkt⁩، يبقى ده <strong>⁦Nebenprodukt⁩</strong>.</li>
+</ul>
+</div>
+<h2 id="k10-7">⁦6.7⁩ اختبر نفسك (⁦Stunde 11 + 12⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>.</p>
+<div class="quiz">
+<ol type="1">
+<li>Eine 1 M CaCl₂-Lösung hat einen höheren osmotischen Druck als eine 1 M NaCl-Lösung.</li>
+<li>Erythrozyten platzen in hypertoner Lösung.</li>
+<li>Der Nernstsche Verteilungskoeffizient beschreibt die Geschwindigkeit der Verteilung.</li>
+<li>Mit steigender Temperatur wird bei der Langmuir-Adsorption weniger adsorbiert.</li>
+<li>Auf Kieselgel hat eine unpolare Substanz einen höheren Rf-Wert als eine polare.</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦6⁩</strong></p>
+<ol type="1">
+<li><strong>⁦richtig:</strong> z = 3⁩ مقابل ⁦2⁩.</li>
+<li><strong>⁦falsch⁩:</strong> بتنكمش في الـ ⁦hyperton⁩، وبتفرقع في الـ <strong>⁦hypoton⁩</strong>.</li>
+<li><strong>⁦falsch:</strong> K⁩ ثابت توازن (نسبة تركيزات).</li>
+<li><strong>richtig.</strong></li>
+<li><strong>richtig.</strong></li>
 </ol>
 </details>
 
