@@ -15,5 +15,14 @@ links = ('<header><a class="mt" href="/" aria-label="رجوع لـ Medizin-Train
          '<a class="mt" href="Chemie_Buch.pdf" target="_blank" rel="noopener" aria-label="الكتاب PDF">PDF</a>'
          '<button id="menu"')
 h = h.replace(old, links, 1)
+# Prüfungsmodus (quiz.js/quiz.css) einbauen
+import os
+d = os.path.dirname(os.path.abspath(__file__))
+qcss = open(os.path.join(d, 'quiz.css'), encoding='utf-8').read()
+qjs = open(os.path.join(d, 'quiz.js'), encoding='utf-8').read()
+h = h.replace('</head>', '<style>' + qcss + '</style></head>', 1)
+assert '</body>' in h
+i = h.rfind('</body>')
+h = h[:i] + '<script>' + qjs + '</script>' + h[i:]
 open(out, 'w', encoding='utf-8').write(h)
 print('ok', out, len(h), 'bytes')

@@ -1,0 +1,42 @@
+.cq-box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.cq-go{font:inherit;font-size:18px;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:12px;min-height:48px;padding:6px 16px;cursor:pointer;width:100%;line-height:1.4}
+.cq-go small{font-weight:400;font-size:14px;opacity:.9;display:block}
+.cq-st{font-size:15px;color:var(--mute);margin-top:8px}.cq-st b{color:var(--tealt)}
+.cq-sp{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:8px;direction:ltr}
+.cq-sp i{flex:1;max-width:22px;background:var(--tealt);border-radius:4px 4px 0 0;opacity:.85}.cq-sp i.low{background:var(--red)}
+html.cq-on{overflow:hidden}
+#cq{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+#cq[hidden]{display:none}
+.cq-top{position:sticky;top:0;z-index:2;background:var(--teal);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}
+.cq-top b{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cq-top span{font-size:15px;direction:ltr}
+.cq-x{font:inherit;font-size:16px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+.cq-x.warn{background:#b0413e}
+.cq-bar{height:4px;background:var(--line)}.cq-bar i{display:block;height:100%;background:#ffd84a;transition:width .2s}
+.cq-body{max-width:760px;margin:0 auto;padding:16px}
+.cq-q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;direction:ltr;text-align:left;font-family:"Noto Sans",system-ui,sans-serif;font-size:17px;line-height:1.6}
+.cq-q p{margin:0}.cq-q .src{color:var(--mute);font-size:14px}
+.cq-opts{display:grid;gap:10px;margin-top:14px}
+.cq-o{font:inherit;display:flex;gap:12px;align-items:flex-start;text-align:left;direction:ltr;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px;cursor:pointer;font-family:"Noto Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+.cq-o:hover:not([disabled]){border-color:var(--tealt)}
+.cq-o:focus-visible{outline:3px solid var(--tealt);outline-offset:2px}
+.cq-l{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--tealt)}
+.cq-o.right{border-color:#2e8b57;background:light-dark(#e6f4ea,#173326)}.cq-o.right .cq-l{background:#2e8b57;color:#fff}
+.cq-o.wrong{border-color:var(--red);background:light-dark(#fbe9e8,#3a1d1c)}.cq-o.wrong .cq-l{background:var(--red);color:#fff}
+.cq-o[disabled]{cursor:default}
+.cq-hint{color:var(--mute);font-size:16px}
+.cq-show,.cq-next,.cq-self button,.cq-acts button{font:inherit;font-size:17px;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:6px 18px;cursor:pointer;background:var(--teal);color:#fff;margin-top:12px}
+.cq-sol{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--teal);border-radius:12px;padding:6px 16px 14px;margin-top:14px}
+.cq-v{font-weight:700;font-size:19px;margin:8px 0}.cq-v.ok,.ok{color:#2e8b57}.cq-v.no,.low{color:var(--red)}
+.cq-self{display:flex;gap:10px;flex-wrap:wrap}.cq-self button[data-v="0"]{background:var(--red)}
+.cq-next{width:100%}
+.cq-end{text-align:center}
+.cq-score{margin:20px auto 10px;width:170px;height:170px;border-radius:50%;border:10px solid currentColor;display:grid;place-content:center}
+.cq-score b{font-size:44px;line-height:1;direction:ltr}.cq-score span{font-size:16px;color:var(--ink)}
+.cq-end .cq-sp{justify-content:center}
+.cq-sync{color:var(--mute);font-size:15px}
+.cq-acts{display:grid;gap:4px;max-width:420px;margin:10px auto 0}.cq-acts .cq-close{background:var(--soft);color:var(--tealt)}
+.cq-tab{width:100%;border-collapse:collapse;font-size:16px}.cq-tab th,.cq-tab td{padding:8px;border-bottom:1px solid var(--line);text-align:start}
+.cq-tab td:not(:first-child),.cq-tab th:not(:first-child){text-align:center;white-space:nowrap}
+.cq-tab a{color:var(--tealt)}
+.cq-hist{list-style:none;padding:0}.cq-hist li{padding:6px 0;border-bottom:1px solid var(--line)}.cq-hist li span{color:var(--mute);font-size:14px;margin-inline-end:6px}

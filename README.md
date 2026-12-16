@@ -11,6 +11,7 @@ Live: https://chemie-1semester-abouelmagd.pages.dev
 ## Chemie neu (Lernbuch)
 
 Web-Buch unter `pdf/chemie-neu/` (nur mit Anmeldung, wie alle Skripte), Kachel „Chemie neu“ neben Chemie.
+Prüfungsmodus pro Kapitel (`src/chemie_neu/quiz.js` + `quiz.css`, von `patch.py` eingebaut): liest die Altfragen beim Laden aus dem Buch, Ergebnisse in `localStorage.chnQ` und in der Cloud unter `user_data.data.chn`.
 Aktualisieren, wenn neue Kapitel fertig sind:
 
 ```bash
