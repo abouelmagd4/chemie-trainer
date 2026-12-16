@@ -48,6 +48,7 @@ td{padding:7px 9px;border-top:1px solid var(--line)}
 .q ol,.quiz ol{margin:.3em 0;padding-left:1.4em}
 .praktikum{background:light-dark(#fbf6ea,#2a2516);border:2px solid #c9a24a;border-radius:10px;padding:6px 16px;margin:1.2em 0}.praktikum th{background:#9a7a2e}
 .star{color:var(--red);font-weight:700}
+.doubt{background:#f6e3c5;color:#8a4b00;font-weight:700;padding:0 6px;border-radius:4px}
 .src{color:var(--mute);font-size:13px}
 .hl{background:var(--hl);border-radius:3px;box-shadow:0 0 0 2px var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .cnt{color:var(--red);font-size:.66em;font-weight:700;margin:0 2px}
@@ -67,7 +68,7 @@ details[open]{padding-bottom:6px}
 <div id="bar"></div>
 <header><a class="mt" href="/" aria-label="رجوع لـ Medizin-Trainer">⌂<span class="tx">&nbsp;Trainer</span></a><a class="mt" href="Chemie_Buch.pdf" target="_blank" rel="noopener" aria-label="الكتاب PDF">PDF</a><button id="menu" aria-label="الفهرس">☰ الفهرس</button><b id="cur">Chemie für Mediziner</b><button id="all" aria-label="افتح كل الحلول">الحلول</button></header>
 <div id="shade"></div>
-<nav id="nav" aria-label="الفصول"><a class="t1" href="#k2">إزاي تستخدم الكتاب ده</a><a class="t1" href="#k3">إحصائية الـ ⁦Altfragen⁩</a><a class="t1" href="#k4">خطة المذاكرة: ⁦16⁩ يوم × ⁦3⁩ ساعات</a><a class="t1" href="#k5">الفصل ⁦1 · Stunde 1 + 2: Atomaufbau und Elektronenhülle⁩</a><a class="t2" href="#k5-1">⁦1.1⁩ الذرة متكونة من إيه؟</a><a class="t2" href="#k5-2">1.2 Ordnungszahl und Massenzahl</a><a class="t2" href="#k5-3">1.3 Element, Isotope, Atommasse</a><a class="t2" href="#k5-4">1.4 Radioaktivität</a><a class="t2" href="#k5-5">1.5 Stoffmenge, Mol und Molmasse</a><a class="t2" href="#k5-6">⁦1.6 Stunde 2⁩: الإلكترونات فين بالظبط؟ (⁦Orbitale⁩)</a><a class="t2" href="#k5-7">⁦1.7⁩ اختبر نفسك (⁦Stunde 1 + 2⁩)</a><a class="t1" href="#k6">الفصل ⁦2 · Stunde 3 + 4: Periodensystem und chemische Bindungen⁩</a><a class="t2" href="#k6-1">⁦2.1⁩ الـ ⁦PSE⁩ متبني إزاي؟</a><a class="t2" href="#k6-2">⁦2.2⁩ الـ ⁦Trends⁩ (أهم جزء في ⁦Stunde 3⁩)</a><a class="t2" href="#k6-3">⁦2.3 Stunde 4⁩: الذرات بتربط في بعض ليه؟ (⁦Oktettregel⁩)</a><a class="t2" href="#k6-4">2.4 Ionenbindung und Salze</a><a class="t2" href="#k6-5">2.5 Metallbindung</a><a class="t2" href="#k6-6">2.6 Atombindung (kovalente Bindung)</a><a class="t2" href="#k6-7">⁦2.7⁩ مقارنة أنواع الروابط</a><a class="t2" href="#k6-8">⁦2.8⁩ اختبر نفسك (⁦Stunde 3 + 4⁩)</a><a class="t1" href="#k7">الفصل ⁦3 · Stunde 5 + 6: Molekülorbitale, Hybridisierung und Wechselwirkungen⁩</a><a class="t2" href="#k7-1">⁦3.1⁩ الـ ⁦MO-Theorie⁩: الرابطة جوه بتحصل إزاي؟</a><a class="t2" href="#k7-2">3.2 Bindungsordnung, Sauerstoff und Radikale</a><a class="t2" href="#k7-3">⁦3.3 Hybridisierung⁩: ليه الكربون بيعمل ⁦4⁩ روابط متساوية؟</a><a class="t2" href="#k7-4">3.4 Stunde 6: polare Bindung und Dipol</a><a class="t2" href="#k7-5">⁦3.5 Nicht-kovalente Wechselwirkungen⁩ (القوى بين الجزيئات)</a><a class="t2" href="#k7-6">3.6 Zusammenfassung Stunde 4 + 5 + 6</a><a class="t2" href="#k7-7">⁦3.7⁩ اختبر نفسك (⁦Stunde 5 + 6⁩)</a><a class="t1" href="#k8">الفصل ⁦4 · Stunde 7 (+8): Säuren, Basen, pH, Titration und Puffer⁩</a><a class="t2" href="#k8-1">4.1 Säuren und Basen nach Brønsted</a><a class="t2" href="#k8-2">4.2 Säurestärke, Ks und pKs</a><a class="t2" href="#k8-3">4.3 Autoprotolyse, Ionenprodukt und pH-Wert</a><a class="t2" href="#k8-4">4.4 Neutralisation und Titration</a><a class="t2" href="#k8-5">4.5 Puffer</a><a class="t2" href="#k8-6">⁦4.6⁩ اختبر نفسك (⁦Säuren, Basen, Puffer⁩)</a><a class="t1" href="#k9">الفصل ⁦5 · Stunde 9 + 10: Wasser, Aggregatzustände und Phasendiagramme⁩</a><a class="t2" href="#k9-1">5.1 Das Wassermolekül</a><a class="t2" href="#k9-2">5.2 Die Dichteanomalie des Wassers</a><a class="t2" href="#k9-3">5.3 Aggregatzustände und Gase</a><a class="t2" href="#k9-4">5.4 Flüssigkeiten und Feststoffe</a><a class="t2" href="#k9-5">5.5 Phasenumwandlungen und Phasendiagramme</a><a class="t2" href="#k9-6">⁦5.6⁩ اختبر نفسك (⁦Stunde 9 + 10⁩)</a><a class="t1" href="#k10">الفصل ⁦6 · Stunde 11 + 12: Stoffgemische, Verteilung, Osmose und Stofftrennung⁩</a><a class="t2" href="#k10-1">6.1 Reinstoffe und Stoffgemische</a><a class="t2" href="#k10-2">6.2 Lösungen, Partialdruck und Gase in Flüssigkeiten</a><a class="t2" href="#k10-3">6.3 Verteilung und Adsorption</a><a class="t2" href="#k10-4">6.4 Diffusion, Osmose und Tonizität</a><a class="t2" href="#k10-5">6.5 Donnan-Gleichgewicht</a><a class="t2" href="#k10-6">6.6 Stofftrennungen (Labor und Körper)</a><a class="t2" href="#k10-7">⁦6.7⁩ اختبر نفسك (⁦Stunde 11 + 12⁩)</a></nav>
+<nav id="nav" aria-label="الفصول"><a class="t1" href="#k2">إزاي تستخدم الكتاب ده</a><a class="t1" href="#k3">إحصائية الـ ⁦Altfragen⁩</a><a class="t1" href="#k4">خطة المذاكرة: ⁦16⁩ يوم × ⁦3⁩ ساعات</a><a class="t1" href="#k5">الفصل ⁦1 · Stunde 1 + 2: Atomaufbau und Elektronenhülle⁩</a><a class="t2" href="#k5-1">⁦1.1⁩ الذرة متكونة من إيه؟</a><a class="t2" href="#k5-2">1.2 Ordnungszahl und Massenzahl</a><a class="t2" href="#k5-3">1.3 Element, Isotope, Atommasse</a><a class="t2" href="#k5-4">1.4 Radioaktivität</a><a class="t2" href="#k5-5">1.5 Stoffmenge, Mol und Molmasse</a><a class="t2" href="#k5-6">⁦1.6 Stunde 2⁩: الإلكترونات فين بالظبط؟ (⁦Orbitale⁩)</a><a class="t2" href="#k5-7">⁦1.7⁩ اختبر نفسك (⁦Stunde 1 + 2⁩)</a><a class="t1" href="#k6">الفصل ⁦2 · Stunde 3 + 4: Periodensystem und chemische Bindungen⁩</a><a class="t2" href="#k6-1">⁦2.1⁩ الـ ⁦PSE⁩ متبني إزاي؟</a><a class="t2" href="#k6-2">⁦2.2⁩ الـ ⁦Trends⁩ (أهم جزء في ⁦Stunde 3⁩)</a><a class="t2" href="#k6-3">⁦2.3 Stunde 4⁩: الذرات بتربط في بعض ليه؟ (⁦Oktettregel⁩)</a><a class="t2" href="#k6-4">2.4 Ionenbindung und Salze</a><a class="t2" href="#k6-5">2.5 Metallbindung</a><a class="t2" href="#k6-6">2.6 Atombindung (kovalente Bindung)</a><a class="t2" href="#k6-7">⁦2.7⁩ مقارنة أنواع الروابط</a><a class="t2" href="#k6-8">⁦2.8⁩ اختبر نفسك (⁦Stunde 3 + 4⁩)</a><a class="t1" href="#k7">الفصل ⁦3 · Stunde 5 + 6: Molekülorbitale, Hybridisierung und Wechselwirkungen⁩</a><a class="t2" href="#k7-1">⁦3.1⁩ الـ ⁦MO-Theorie⁩: الرابطة جوه بتحصل إزاي؟</a><a class="t2" href="#k7-2">3.2 Bindungsordnung, Sauerstoff und Radikale</a><a class="t2" href="#k7-3">⁦3.3 Hybridisierung⁩: ليه الكربون بيعمل ⁦4⁩ روابط متساوية؟</a><a class="t2" href="#k7-4">3.4 Stunde 6: polare Bindung und Dipol</a><a class="t2" href="#k7-5">⁦3.5 Nicht-kovalente Wechselwirkungen⁩ (القوى بين الجزيئات)</a><a class="t2" href="#k7-6">3.6 Zusammenfassung Stunde 4 + 5 + 6</a><a class="t2" href="#k7-7">⁦3.7⁩ اختبر نفسك (⁦Stunde 5 + 6⁩)</a><a class="t1" href="#k8">الفصل ⁦4 · Stunde 7 (+8): Säuren, Basen, pH, Titration und Puffer⁩</a><a class="t2" href="#k8-1">4.1 Säuren und Basen nach Brønsted</a><a class="t2" href="#k8-2">4.2 Säurestärke, Ks und pKs</a><a class="t2" href="#k8-3">4.3 Autoprotolyse, Ionenprodukt und pH-Wert</a><a class="t2" href="#k8-4">4.4 Neutralisation und Titration</a><a class="t2" href="#k8-5">4.5 Puffer</a><a class="t2" href="#k8-6">⁦4.6⁩ اختبر نفسك (⁦Säuren, Basen, Puffer⁩)</a><a class="t1" href="#k9">الفصل ⁦5 · Stunde 9 + 10: Wasser, Aggregatzustände und Phasendiagramme⁩</a><a class="t2" href="#k9-1">5.1 Das Wassermolekül</a><a class="t2" href="#k9-2">5.2 Die Dichteanomalie des Wassers</a><a class="t2" href="#k9-3">5.3 Aggregatzustände und Gase</a><a class="t2" href="#k9-4">5.4 Flüssigkeiten und Feststoffe</a><a class="t2" href="#k9-5">5.5 Phasenumwandlungen und Phasendiagramme</a><a class="t2" href="#k9-6">⁦5.6⁩ اختبر نفسك (⁦Stunde 9 + 10⁩)</a><a class="t1" href="#k10">الفصل ⁦6 · Stunde 11 + 12: Stoffgemische, Verteilung, Osmose und Stofftrennung⁩</a><a class="t2" href="#k10-1">6.1 Reinstoffe und Stoffgemische</a><a class="t2" href="#k10-2">6.2 Lösungen, Partialdruck und Gase in Flüssigkeiten</a><a class="t2" href="#k10-3">6.3 Verteilung und Adsorption</a><a class="t2" href="#k10-4">6.4 Diffusion, Osmose und Tonizität</a><a class="t2" href="#k10-5">6.5 Donnan-Gleichgewicht</a><a class="t2" href="#k10-6">6.6 Stofftrennungen (Labor und Körper)</a><a class="t2" href="#k10-7">⁦6.7⁩ اختبر نفسك (⁦Stunde 11 + 12⁩)</a><a class="t1" href="#k11">الفصل ⁦7 · Stunde 13 + 14: Metallkomplexe, Reaktionsgleichungen und Stöchiometrie⁩</a><a class="t2" href="#k11-1">7.1 Koordinative Bindung und Aufbau von Komplexen</a><a class="t2" href="#k11-2">7.2 Stabilität, Chelate und Ligandenaustausch</a><a class="t2" href="#k11-3">7.3 Reaktionsgleichungen</a><a class="t2" href="#k11-4">7.4 Stöchiometrie (Rechnen mit Mol)</a><a class="t2" href="#k11-5">⁦7.5⁩ اختبر نفسك (⁦Stunde 13 + 14⁩)</a><a class="t1" href="#k12">الفصل ⁦8 · Stunde 15 + 16: Thermodynamik und Kinetik⁩</a><a class="t2" href="#k12-1">8.1 Systeme und Zustandsgrößen</a><a class="t2" href="#k12-2">8.2 Reaktionsenthalpie ΔH</a><a class="t2" href="#k12-3">8.3 Entropie ΔS und Gibbs-Energie ΔG</a><a class="t2" href="#k12-4">8.4 Kinetik vs. Thermodynamik, Energiediagramme</a><a class="t2" href="#k12-5">8.5 Reaktionsgeschwindigkeit und Reaktionsordnung</a><a class="t2" href="#k12-6">8.6 Temperatur, Arrhenius und Katalysatoren</a><a class="t2" href="#k12-7">⁦8.7⁩ اختبر نفسك (⁦Stunde 15 + 16⁩)</a><a class="t1" href="#k13">الفصل ⁦9 · Stunde 17 + 18: Chemisches Gleichgewicht, Redox und Elektrochemie⁩</a><a class="t2" href="#k13-1">9.1 Chemisches Gleichgewicht und Massenwirkungsgesetz</a><a class="t2" href="#k13-2">9.2 Le Chatelier und gekoppelte Reaktionen</a><a class="t2" href="#k13-3">9.3 Redox: Grundbegriffe und Oxidationszahlen</a><a class="t2" href="#k13-4">9.4 Redoxgleichungen aufstellen</a><a class="t2" href="#k13-5">9.5 Elektrochemie: Spannungsreihe, galvanische Zelle</a><a class="t2" href="#k13-6">9.6 Nernst-Gleichung</a><a class="t2" href="#k13-7">⁦9.7⁩ اختبر نفسك (⁦Stunde 17 + 18⁩)</a><a class="t1" href="#k14">الفصل ⁦10 · Stunde 19: Salze, Löslichkeitsprodukt und Analytik⁩</a><a class="t2" href="#k14-1">10.1 Salze: Eigenschaften und Lösen</a><a class="t2" href="#k14-2">10.2 Löslichkeitsprodukt (Lp, K_L)</a><a class="t2" href="#k14-3">10.3 Praktikum VT4: Analytik (Nachweisreaktionen)</a><a class="t2" href="#k14-4">⁦10.4⁩ اختبر نفسك (⁦Stunde 19⁩)</a><a class="t1" href="#k15">أسئلة أنا شاكك فيها</a></nav>
 <main>
 <h1 id="k1" class="title">
 ⁦Chemie für Mediziner⁩<br><span style="font-size:18pt">كتاب المذاكرة من الصفر</span>
@@ -101,98 +102,134 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 </div>
 <p><strong>⁦Stunden 35⁩ لحد ⁦48</strong> (Kohlenhydrate⁩، ⁦Lipide⁩، ⁦Aminosäuren⁩، ⁦Proteine⁩، ⁦Enzyme⁩) لسه ما اتشرحوش، وآخر محاضرة يوم ⁦21.01.2027⁩. كل امتحان فيه حوالي ⁦5⁩ لـ⁦8⁩ أسئلة عليهم، وهيتضافوا للكتاب كفصول أول ما الملفات تنزل.</p>
 <h1 id="k3">إحصائية الـ ⁦Altfragen⁩</h1>
-<p><strong>الخلاصة:</strong> في الامتحانات الأخيرة، من ربع لنص الأسئلة كانت متكررة من امتحانات قديمة. وأكتر امتحانين بيتاخد منهم هما <strong>⁦WS14/15⁩</strong> و<strong>⁦WS15/16⁩</strong>.</p>
-<p>قارنت ⁦21⁩ امتحان (حوالي ⁦820⁩ سؤال) سؤال بسؤال. الأرقام دي حد أدنى، لأن الأسئلة اللي معتمدة على صورة، أو اللي اتغيرت صياغتها بقوة، مش بتظهر في المقارنة.</p>
+<p><strong>الخلاصة:</strong> في آخر ⁦8⁩ امتحانات، <strong>⁦9⁩ من كل ⁦10⁩ أسئلة فكرتها جت قبل كده</strong> في امتحان أقدم، وحوالي <strong>ثلث لنص الأسئلة</strong> جه بنفس الكلام تقريبًا. وأكتر امتحانين بيتاخد منهم هما <strong>⁦WS14/15⁩</strong> و<strong>⁦WS15/16⁩</strong>.</p>
+<p>قارنت ⁦21⁩ امتحان (حوالي ⁦820⁩ سؤال) سؤال بسؤال، وكل سؤال اتقارن بس بالامتحانات <strong>اللي قبله</strong>:</p>
+<ul>
+<li><strong>نفس الكلام تقريبًا:</strong> نفس السؤال، أو نفس الصياغة مع تغيير بسيط (رقم، أو ترتيب الاختيارات، أو “⁦richtig”⁩ بقت “⁦falsch”⁩).</li>
+<li><strong>نفس الفكرة:</strong> نفس المعلومة اللي بتتسأل، حتى لو الكلام والاختيارات مختلفين خالص. مثال: “⁦Einheit von Lp für Ag₂CrO₄”⁩ و”⁦Einheit von Lp für Aluminiumsulfat”⁩ = فكرة واحدة.</li>
+</ul>
+<p>الأرقام دي تقريبية (المقارنة بالبرنامج، ومراجعة يدوية لـ ⁦HK 25/26⁩: فيه ⁦39⁩ من ⁦40⁩، والسؤال الجديد الوحيد هو ⁦Nr. 7⁩ عن الـ ⁦Stickstofffixierung⁩).</p>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
 <th>الامتحان</th>
-<th>أسئلة متكررة من امتحانات أقدم</th>
-<th>منها من قبل ⁦2019⁩</th>
-<th>أكتر مصادر</th>
+<th>نفس الكلام تقريبًا</th>
+<th>نفس الفكرة</th>
+<th>أكتر مصادر (نفس الكلام)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>HK 25/26</td>
-<td>5 / 40</td>
-<td>5</td>
+<td>12 / 40</td>
+<td><strong>39 / 40</strong> (98 %)</td>
 <td>⁦15/16 (4)⁩، ⁦22/23 (2)⁩</td>
 </tr>
 <tr class="even">
 <td>NK 24/25</td>
-<td>10 / 40</td>
-<td>10</td>
+<td>16 / 40</td>
+<td>39 / 40 (98 %)</td>
 <td>⁦14/15 (4)⁩، ⁦13/14 (3)⁩، ⁦15/16 (3)⁩</td>
 </tr>
 <tr class="odd">
 <td>HK 24/25</td>
-<td>12 / 38</td>
-<td>7</td>
+<td>18 / 38</td>
+<td>38 / 38 (100 %)</td>
 <td>⁦20/21 (3)⁩، ⁦15/16⁩، ⁦19/20⁩، ⁦22/23⁩</td>
 </tr>
 <tr class="even">
 <td>HK 23/24</td>
-<td><strong>20 / 40</strong></td>
-<td><strong>17</strong></td>
+<td>22 / 40</td>
+<td><strong>39 / 40</strong> (98 %)</td>
 <td>⁦14/15 (9)⁩، ⁦13/14 (5)⁩، ⁦15/16 (5)⁩</td>
 </tr>
 <tr class="odd">
 <td>NK 22/23</td>
-<td>6 / 40</td>
-<td>6</td>
+<td>13 / 38</td>
+<td>36 / 38 (95 %)</td>
 <td>⁦15/16 (3)⁩، ⁦17/18 (2)⁩</td>
 </tr>
 <tr class="even">
 <td>HK 22/23</td>
-<td>10 / 40</td>
-<td>6</td>
+<td>15 / 40</td>
+<td>37 / 40 (92 %)</td>
 <td>⁦17/18 (3)⁩، ⁦21/22 (3)⁩</td>
 </tr>
 <tr class="odd">
 <td>HK 21/22</td>
-<td>14 / 40</td>
-<td>10</td>
+<td>20 / 40</td>
+<td>36 / 40 (90 %)</td>
 <td>⁦14/15⁩، ⁦15/16⁩، ⁦19/20 (5⁩ لكل واحد)</td>
 </tr>
 <tr class="even">
 <td>HK 20/21</td>
-<td>15 / 40</td>
-<td>13</td>
+<td>18 / 40</td>
+<td>37 / 40 (92 %)</td>
 <td>⁦14/15 (9)⁩، ⁦13/14 (4)⁩</td>
 </tr>
 <tr class="odd">
 <td>HK 19/20</td>
-<td>8 / 40</td>
-<td>8</td>
+<td>14 / 40</td>
+<td>38 / 40 (95 %)</td>
 <td>⁦18/19 (4)⁩، ⁦14/15 (3)⁩، ⁦15/16 (3)⁩</td>
 </tr>
 <tr class="even">
 <td>NK 18/19</td>
-<td>8 / 40</td>
-<td>8</td>
+<td>12 / 40</td>
+<td>38 / 40 (95 %)</td>
 <td>⁦15/16 (3)⁩، ⁦16/17 (3)⁩</td>
 </tr>
 <tr class="odd">
+<td>HK 18/19</td>
+<td>3 / 38</td>
+<td>36 / 38 (95 %)</td>
+<td>—</td>
+</tr>
+<tr class="even">
 <td>NK 17/18</td>
-<td>11 / 40</td>
-<td>11</td>
+<td>13 / 40</td>
+<td>37 / 40 (92 %)</td>
 <td>14/15 (4)</td>
+</tr>
+<tr class="odd">
+<td>HK 17/18</td>
+<td>7 / 40</td>
+<td>36 / 40 (90 %)</td>
+<td>—</td>
 </tr>
 <tr class="even">
 <td>HK 16/17</td>
-<td>5 / 40</td>
-<td>5</td>
+<td>9 / 40</td>
+<td>36 / 40 (90 %)</td>
 <td>⁦14/15 (3)⁩، ⁦15/16 (3)⁩</td>
 </tr>
 <tr class="odd">
 <td>NK 15/16</td>
 <td>10 / 40</td>
-<td>10</td>
+<td>34 / 40 (85 %)</td>
 <td>14/15 (8)</td>
+</tr>
+<tr class="even">
+<td>HK 15/16</td>
+<td>6 / 40</td>
+<td>36 / 40 (90 %)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>NK 14/15</td>
+<td>9 / 40</td>
+<td>29 / 40 (72 %)</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>HK 14/15</td>
+<td>7 / 40</td>
+<td>32 / 40 (80 %)</td>
+<td>—</td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>يعني إيه ده ليك:</strong> لو فهمت <strong>فكرة</strong> كل ⁦Altfrage⁩ في الكتاب ده، هتكون غطيت حوالي ⁦90 %⁩ من أي امتحان جديد، حتى لو الصياغة اتغيرت.</p>
 <h3 id="أكتر-الأسئلة-تكرارا">أكتر الأسئلة تكرارًا</h3>
 <div class="scroll"><table>
 <thead>
@@ -910,7 +947,8 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (E) [Ar]3d¹⁰4p⁵</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة: ⁦D⁩</strong> (الحل الرسمي). نفس فكرة ⁦F19⁩: ترتيب الملء. <strong>⁦E⁩</strong> ناقصها ⁦4s²⁩، فمجموعها ⁦33⁩ بس. <strong>⁦B⁩ و⁦C⁩</strong> مش كونفيجوريشن كاملة أصلًا.</p>
+<p><strong>الإجابة: ⁦D⁩</strong> (مفيش حل رسمي لـ ⁦HK25/26⁩، بس ده نفس منطق الحل الرسمي في ⁦HK21/22⁩: ترتيب <strong>الملء</strong>). <strong>⁦E⁩</strong> ناقصها ⁦4s²⁩، فمجموعها ⁦33⁩ بس. <strong>⁦B⁩ و⁦C⁩</strong> مش كونفيجوريشن كاملة أصلًا. وخلي بالك: <strong>⁦A⁩</strong> فيها نفس الإلكترونات بس مكتوبة بترتيب الـ ⁦Schale⁩، وده مش غلط علميًا، بس الامتحانات بتعتبر ترتيب الملء هو الصح.</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
 </details>
 <div class="q">
 <p><strong>F21</strong> <span class="src">(Test14/15 Nr. 1, HK20/21 Nr. 17)</span> Die Elektronenkonfiguration von Eisen entspricht:<br />
@@ -933,7 +971,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (E) (Ar) 3s² 3p⁶ 3d⁸ 4s²</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة: ⁦A⁩</strong> (الحل الرسمي). ⁦Ni = 28: [Ar] = 18⁩، و⁦4s² = 20⁩، و⁦3d⁸ = 28 ✓. <strong>B⁩</strong> ترتيب ⁦Schale⁩ مش ترتيب ملء. <strong>⁦C⁩</strong> حاطة كل الـ ⁦s⁩ الأول، وده غلط. <strong>⁦D⁩</strong> ناقصها ⁦3s² 3p⁶⁩ (المجموع ⁦20⁩ بس). <strong>⁦E⁩</strong> بتكرر ⁦3s² 3p⁶⁩ اللي جوه [⁦Ar⁩] أصلًا (المجموع ⁦36⁩).</p>
+<p><strong>الإجابة: ⁦A⁩</strong> (الحل الرسمي). ⁦Ni = 28: [Ar] = 18⁩، و⁦4s² = 20⁩، و⁦3d⁸ = 28 ✓. <strong>B⁩</strong> ترتيب ⁦Schale⁩ مش ترتيب ملء. <strong>⁦C⁩</strong> حاطة كل الـ ⁦s⁩ الأول، وده غلط. <strong>⁦D⁩</strong> ناقصها ⁦3s² 3p⁶⁩ (المجموع ⁦20⁩ بس). <strong>⁦E⁩</strong> بتكرر ⁦3s² 3p⁶⁩ اللي جوه [⁦Ar⁩] أصلًا (المجموع ⁦36⁩). <strong>وفي ⁦HK15/16 Nr. 31⁩</strong> (نفس الفكرة بعبارات مرقّمة) الحل الرسمي كان <strong>⁦C = “1⁩ و⁦4⁩ بس”</strong>، يعني “⁦1s²…3p⁶ 4s² 3d⁸”⁩ و”[⁦Ar] 4s² 3d⁸”⁩. والكتابة “…⁦3d⁸ 4s²”⁩ (ترتيب الـ ⁦Schale⁩) اتحسبت <strong>غلط</strong>.</p>
 </details>
 <h2 id="k5-7">⁦1.7⁩ اختبر نفسك (⁦Stunde 1 + 2⁩)</h2>
 <p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>. ولو ⁦falsch⁩، صححها في دماغك.</p>
@@ -1224,7 +1262,8 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (E) Be besitzt eine höhere Elektronenaffinität als Cl.</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة الرسمية: ⁦C⁩</strong> (الـ ⁦EN⁩ <strong>بتزيد</strong> يمين). ملحوظة: ⁦E⁩ كمان شكلها غلط في المعنى، لأن ⁦Cl⁩ هو اللي عايز الإلكترون أكتر. بس في المحاضرة الـ ⁦Elektronenaffinität⁩ بتتكتب كـ <strong>رقم</strong>، و”⁦je geringer der Wert, desto höher die Affinität”⁩. يعني ⁦Cl⁩ رقمه سالب جدًا، و⁦Be⁩ رقمه أعلى. عشان كده ⁦C⁩ هي الإجابة الواضحة. في الامتحان، دور على الغلط <strong>الأكيد</strong>.</p>
+<p><strong>الإجابة: ⁦C⁩</strong> (مفيش حل رسمي للامتحان ده؛ الـ ⁦EN⁩ <strong>بتزيد</strong> يمين). ملحوظة: ⁦E⁩ كمان شكلها غلط في المعنى، لأن ⁦Cl⁩ هو اللي عايز الإلكترون أكتر. بس في المحاضرة الـ ⁦Elektronenaffinität⁩ بتتكتب كـ <strong>رقم</strong>، و”⁦je geringer der Wert, desto höher die Affinität”⁩. يعني ⁦Cl⁩ رقمه سالب جدًا، و⁦Be⁩ رقمه أعلى. عشان كده ⁦C⁩ هي الإجابة الواضحة. في الامتحان، دور على الغلط <strong>الأكيد</strong>.</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
 </details>
 <div class="q">
 <p><strong>F10</strong> <span class="star">★ ×2</span> <span class="src">(NK24/25 Nr. 35, NK13/14 mit Li/Na)</span></p>
@@ -1851,7 +1890,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (E) ¹⁶₈O ist elektronegativer als ¹⁹₉F.</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة: ⁦C⁩</strong> (الحل الرسمي). ده نفس العدّ اللي فوق: ⁦8 bindend⁩ و⁦4 antibindend. <strong>A⁩</strong> عكس الصح: الـ ⁦Triplett⁩ هو الـ <strong>⁦Grundzustand⁩</strong>، والـ ⁦Singulett⁩ هو المثار. <strong>⁦B⁩</strong> غلط: النيوترونات = ⁦16 − 8 = <strong>8⁩</strong>، و⁦16⁩ دي الـ ⁦Massenzahl. <strong>D⁩</strong> غلط: ⁦O⁩ فيه <strong>⁦6</strong> Valenzelektronen (2s² 2p⁴)⁩، و⁦8⁩ دي كل الإلكترونات. <strong>⁦E⁩</strong> غلط: ⁦F⁩ هو أعلى ⁦EN⁩.</p>
+<p><strong>الإجابة: ⁦C⁩.</strong> ده نفس العدّ اللي فوق: ⁦8 bindend⁩ و⁦4 antibindend. <strong>A⁩</strong> عكس الصح: الـ ⁦Triplett⁩ هو الـ <strong>⁦Grundzustand⁩</strong>، والـ ⁦Singulett⁩ هو المثار. <strong>⁦B⁩</strong> غلط: النيوترونات = ⁦16 − 8 = <strong>8⁩</strong>، و⁦16⁩ دي الـ ⁦Massenzahl. <strong>D⁩</strong> غلط: ⁦O⁩ فيه <strong>⁦6</strong> Valenzelektronen (2s² 2p⁴)⁩، و⁦8⁩ دي كل الإلكترونات. <strong>⁦E⁩</strong> غلط: ⁦F⁩ هو أعلى ⁦EN⁩.</p>
 </details>
 <div class="q">
 <p><strong>F2</strong> <span class="src">(HK25/26 Nr. 27)</span></p>
@@ -1863,7 +1902,8 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (E) Die Bindungsordnung steigt mit zunehmender Zahl antibindender Elektronen.</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة الرسمية: ⁦D⁩</strong> (من القانون على طول). <strong>⁦A⁩</strong> غلط: π من <strong>⁦p⁩</strong> بس. <strong>⁦B⁩</strong> عكس الصح: الـ ⁦antibindend⁩ بيضعّف. <strong>⁦E⁩</strong> عكس ⁦D⁩. ملحوظة: <strong>⁦C⁩</strong> كمان صح علميًا (الـ ⁦antibindend⁩ طاقته أعلى)، بس الحل الرسمي ⁦D⁩. لو جه السؤال ده تاني، اختار <strong>⁦D⁩</strong>.</p>
+<p><strong>الإجابة: ⁦D⁩</strong> (من القانون على طول؛ مفيش حل رسمي لـ ⁦HK25/26). <strong>A⁩</strong> غلط: π من <strong>⁦p⁩</strong> بس. <strong>⁦B⁩</strong> عكس الصح: الـ ⁦antibindend⁩ بيضعّف. <strong>⁦E⁩</strong> عكس ⁦D⁩. ملحوظة: <strong>⁦C⁩</strong> كمان صح علميًا (الـ ⁦antibindend⁩ طاقته أعلى)، بس ⁦D⁩ هي الأوضح. لو جه السؤال ده تاني، اختار <strong>⁦D⁩</strong>.</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
 </details>
 <div class="q">
 <p><strong>F3</strong> <span class="src">(NK22/23 Nr. 38)</span></p>
@@ -2089,7 +2129,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (E) NH₄⁺</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة: ⁦C⁩</strong> (الحل الرسمي). ⁦Se⁩ في نفس ⁦Gruppe O⁩، فـ ⁦H₂Se⁩ شكله <strong>⁦gewinkelt⁩</strong> زي ⁦H₂O⁩، فعنده ⁦Dipol⁩ (حتى لو صغير). الباقي كلهم متماثلين: ⁦CO₂⁩ خطي، و⁦CCl₄⁩ و⁦CH₄⁩ و⁦NH₄⁺ Tetraeder⁩.</p>
+<p><strong>الإجابة: ⁦C.</strong> Se⁩ في نفس ⁦Gruppe O⁩، فـ ⁦H₂Se⁩ شكله <strong>⁦gewinkelt⁩</strong> زي ⁦H₂O⁩، فعنده ⁦Dipol⁩ (حتى لو صغير). الباقي كلهم متماثلين: ⁦CO₂⁩ خطي، و⁦CCl₄⁩ و⁦CH₄⁩ و⁦NH₄⁺ Tetraeder⁩.</p>
 </details>
 <div class="q">
 <p><strong>F9</strong> <span class="star">★ ×2</span> <span class="src">(NK24/25 Nr. 30, NK14/15)</span></p>
@@ -2299,6 +2339,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
 <p><strong>الإجابة المقصودة: ⁦D⁩ (غلط).</strong> الـ ⁦Dichteanomalie⁩ (الثلج أخف من الماء) سببها شبكة الـ <strong>⁦H-Brücken⁩</strong> في الثلج (⁦Stunde 9⁩). <strong>ملحوظة مهمة:</strong> عبارة <strong>⁦B⁩</strong> كمان غلط علميًا، لأن الـ ⁦Entropie⁩ الكلية <strong>بتزيد</strong> لما الماء يتحرر. بس ⁦D⁩ هو الغلط الصريح اللي الدكتور قاصده. في الامتحان اختار ⁦D⁩.</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
 </details>
 <h2 id="k7-6">3.6 Zusammenfassung Stunde 4 + 5 + 6</h2>
 <div class="scroll"><table>
@@ -2665,7 +2706,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (A) −2,9 · (B) 1,3 · (C) 0,05 · (D) 2,9 · (E) −1,3</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة: ⁦B.</strong> pKs⁩ سالب، يعني حمض قوي، فـ ⁦pH = −log 0,05 = 1,3⁩. والـ ⁦pKs⁩ هنا معلومة للتشتيت بس. <strong>⁦D⁩</strong> هي النتيجة لو حد استخدم معادلة الحمض الضعيف غلط: ½(−⁦7 + 1,3)…⁩ ما تستخدمهاش مع حمض قوي.</p>
+<p><strong>الإجابة: ⁦B.</strong> pKs⁩ سالب، يعني حمض قوي، فـ ⁦pH = −log 0,05 = 1,3⁩. والـ ⁦pKs⁩ هنا معلومة للتشتيت بس. <strong>⁦A</strong> (−2,9)⁩ هي النتيجة لو حد استخدم معادلة الحمض الضعيف غلط: ½(−⁦7 + 1,3) ≈ −2,9⁩. ما تستخدمهاش مع حمض قوي. و<strong>⁦E</strong> (−1,3)⁩ نسيت السالب.</p>
 </details>
 <div class="q">
 <p><strong>F15</strong> <span class="src">(HK13/14 Nr. 34)</span></p>
@@ -2794,7 +2835,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 </table></div>
 <ul>
 <li><strong>قاعدة الاختيار:</strong> حمض قوي مع قاعدة قوية: أي واحد ينفع تقريبًا (القفزة كبيرة جدًا)، و⁦Bromthymolblau⁩ مثالي. <strong>حمض ضعيف (⁦Essigsäure⁩، و⁦Ameisensäure⁩) مع ⁦NaOH: Phenolphthalein⁩</strong> (لأن الـ ⁦ÄP⁩ قاعدي). أما ⁦Bromthymolblau⁩ فمش مناسب هنا.</li>
-<li><strong>⁦Phenolphthalein⁩ مش مناسب</strong> لحمض ⁦pKs⁩ بتاعه عالي جدًا زي <strong>⁦NH₄⁺ (9,25)⁩</strong>: القفزة صغيرة وفي نفس مكان تغير اللون.</li>
+<li><strong>في الامتحان (رسميًا):</strong> القاعدة هي “⁦pKs⁩ الـ ⁦Indikator ≈ pH⁩ عند الـ ⁦ÄP”⁩. فلو اتسألت “⁦Phenolphthalein <strong>nicht</strong> geeignet⁩؟”، الإجابة هي <strong>الحمض القوي</strong> (⁦H₂SO₄⁩ أو ⁦HCl⁩، لأن الـ ⁦ÄP⁩ عند ⁦7⁩)، مع إن القفزة الكبيرة عمليًا بتغطيه.</li>
 <li><strong>⁦Titerfaktor t = c(real) / c(Nenn)⁩.</strong> الـ ⁦NaOH⁩ بتتغير مع الوقت لأنها بتمتص <strong>⁦CO₂⁩ من الهوا</strong> (⁦2 NaOH + CO₂ → Na₂CO₃ + H₂O⁩)، فلازم يتحسب الـ ⁦t⁩ قبل كل مرة. ⁦t &gt; 1⁩ يعني المحلول أركز من المكتوب، و⁦t &lt; 1⁩ يعني أخف.</li>
 <li><strong>⁦Titrationskurve⁩ حمض قوي:</strong> الـ ⁦pH⁩ بيفضل واطي، وبعدين <strong>قفزة كبيرة</strong> عند الـ ⁦ÄP⁩. ومع الحمض الضعيف، أول الكورفة فيه <strong>منطقة ⁦Puffer⁩</strong> مسطحة، ونصها عند ⁦pH = pKs⁩.</li>
 <li><strong>⁦Neutralpunkt (pH 7) ≠ Äquivalenzpunkt⁩</strong> إلا في حالة حمض قوي مع قاعدة قوية.</li>
@@ -2833,7 +2874,8 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (E) Indikatoren sind schwache Basen/Säuren, deren protonierte und deprotonierte Form unterschiedliche Farben besitzen.</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة الرسمية: ⁦E.</strong> <strong>A⁩</strong> غلط: الـ ⁦ÄP⁩ بتاع الخل قاعدي (حوالي ⁦8,7⁩)، فلازم ⁦Phenolphthalein. <strong>D⁩</strong> غلط لأن القاعدة المترافقة <strong>ضعيفة</strong>. <strong>⁦B⁩</strong> كلام مالوش معنى. وعبارة <strong>⁦C⁩</strong> صح ككلام عام، بس الإجابة الرسمية هي التعريف اللي في ⁦E⁩.</p>
+<p><strong>الإجابة: ⁦E⁩</strong> (مفيش حل رسمي لـ ⁦HK25/26). <strong>A⁩</strong> غلط: الـ ⁦ÄP⁩ بتاع الخل قاعدي (حوالي ⁦8,7⁩)، فلازم ⁦Phenolphthalein. <strong>D⁩</strong> غلط لأن القاعدة المترافقة <strong>ضعيفة</strong>. <strong>⁦B⁩</strong> كلام مالوش معنى. وعبارة <strong>⁦C⁩</strong> صح ككلام عام، بس ⁦E⁩ هي التعريف الكامل اللي في المحاضرة.</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
 </details>
 <div class="q">
 <p><strong>F23</strong> <span class="star">★ ×2</span> <span class="src">(HK20/21 Nr. 31, HK19/20)</span></p>
@@ -2865,7 +2907,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (A) Essigsäure (4,76) · (B) Kohlensäure (6,52) · (C) Schwefelsäure (−3) · (D) Ammoniumchlorid (9,25) · (E) Zitronensäure (3,13)</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة: ⁦D.</strong> NH₄⁺⁩ حمض ضعيف جدًا (⁦pKs 9,25⁩)، فالـ ⁦ÄP⁩ بتاعه عالي جدًا (فوق ⁦11⁩) والقفزة صغيرة. والإندكيتور هيغير لونه في نص منطقة الـ ⁦Puffer⁩ (حوالي ⁦9,25⁩)، قبل الـ ⁦ÄP⁩ بكتير.</p>
+<p><strong>الإجابة الرسمية: ⁦C (Schwefelsäure)⁩.</strong> منطق الامتحان: قاعدة الـ ⁦Skript⁩ إن الـ <strong>⁦pKs⁩ بتاع الـ ⁦Indikator⁩ لازم يكون قريب من الـ ⁦pH⁩ عند الـ ⁦ÄP⁩</strong>. لما تعاير <strong>حمض قوي</strong> (⁦H₂SO₄⁩) بقاعدة قوية، الـ ⁦ÄP⁩ عند <strong>⁦pH 7⁩</strong>، فالمناسب ⁦Bromthymolblau (pKs 7)⁩ مش ⁦Phenolphthalein (9,7)⁩. أما الأحماض الضعيفة (⁦Essigsäure⁩، و⁦Kohlensäure⁩، و⁦Zitronensäure⁩) فالـ ⁦ÄP⁩ بتاعها <strong>قاعدي</strong> (حوالي ⁦8–9⁩)، وده بالظبط مكان ⁦Phenolphthalein⁩. <strong>ملحوظة:</strong> ⁦NH₄Cl (D)⁩ كمان مش مثالي، لأن الـ ⁦ÄP⁩ بتاعه حوالي ⁦11⁩. بس الحل الرسمي ⁦C⁩، فاحفظ القاعدة: <strong>حمض قوي → ⁦ÄP = 7⁩ → مش ⁦Phenolphthalein⁩</strong>.</p>
 </details>
 <div class="q">
 <p><strong>F26</strong> <span class="src">(HK22/23 Nr. 18)</span></p>
@@ -3309,7 +3351,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (A) 1 · (B) 1, 2 und 3 · (C) 1, 2 und 4 · (D) 2, 3 und 4 · (E) Alle</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة الأقرب: ⁦B⁩</strong> (مفيش حل رسمي للامتحان ده). <strong>⁦4⁩</strong> أكيد غلط لأنها معكوسة: الغاز عنده <strong>أعلى</strong> طاقة حركة، فـ ⁦C⁩ و⁦D⁩ و⁦E⁩ مستبعدين. و⁦2⁩ و⁦3⁩ صح. أما ⁦1⁩ فكلمة “⁦zu gleichen Teilen”⁩ مش دقيقة، لأن الـ ⁦3⁩ أطوار <strong>موجودين مع بعض في توازن</strong> بس مش بنفس الكمية. لكن مفيش اختيار “⁦2⁩ و⁦3⁩ بس”، فالدكتور غالبًا قاصد إن ⁦1⁩ صح، والإجابة ⁦B⁩. <strong>في الامتحان:</strong> لو لقيت “⁦Tripelpunkt = alle drei Phasen”⁩ اعتبرها صح.</p>
+<p><strong>الإجابة الرسمية: ⁦B.</strong> <strong>4⁩</strong> أكيد غلط لأنها معكوسة: الغاز عنده <strong>أعلى</strong> طاقة حركة، فـ ⁦C⁩ و⁦D⁩ و⁦E⁩ مستبعدين. و⁦2⁩ و⁦3⁩ صح. أما ⁦1⁩ فكلمة “⁦zu gleichen Teilen”⁩ مش دقيقة علميًا (الـ ⁦3⁩ أطوار <strong>موجودين مع بعض في توازن</strong> بس مش بنفس الكمية)، بس الحل الرسمي اعتبرها صح. <strong>في الامتحان:</strong> لو لقيت “⁦Tripelpunkt = alle drei Phasen”⁩ اعتبرها صح.</p>
 </details>
 <div class="q">
 <p><strong>F6</strong> <span class="src">(HK22/23 Nr. 29)</span></p>
@@ -3321,7 +3363,8 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (E) Ein ideales Gas ist eine idealisierte Modellvorstellung eines realen Gases.</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة الرسمية: ⁦B⁩.</strong> القانون <strong>⁦p · V⁩</strong> (ضرب) مش ⁦p + V⁩. ملحوظة: <strong>⁦A⁩</strong> كمان غلط علميًا، لأن ⁦22,4 L⁩ بس عند ⁦0°C⁩ و⁦1 atm⁩. بس الحل الرسمي ⁦B⁩. <strong>في الامتحان دور على “⁦Summe”⁩ مكان “⁦Produkt”⁩، دي الغلطة اللي الدكتور قاصدها.</strong></p>
+<p><strong>الإجابة: ⁦B⁩</strong> (مفيش حل رسمي لـ ⁦HK22/23⁩). القانون <strong>⁦p · V⁩</strong> (ضرب) مش ⁦p + V⁩. ملحوظة: <strong>⁦A⁩</strong> كمان غلط علميًا، لأن ⁦22,4 L⁩ بس عند ⁦0°C⁩ و⁦1 atm⁩. بس ⁦B⁩ هي الغلطة الصريحة. <strong>في الامتحان دور على “⁦Summe”⁩ مكان “⁦Produkt”⁩، دي الغلطة اللي الدكتور قاصدها.</strong></p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
 </details>
 <h2 id="k9-4">5.4 Flüssigkeiten und Feststoffe</h2>
 <p><strong>⁦Viskosität⁩:</strong> <span class="hl">مقياس “التخانة”، يعني <strong>مقاومة السائل للسيلان</strong>.</span> العسل ⁦viskoser⁩ من الماء. وفي تجربة الـ ⁦Pechtropfen⁩، الزفت ⁦viskos⁩ جدًا جدًا (نقطة كل ⁦10⁩ سنين!).</p>
@@ -3407,6 +3450,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
 <p><strong>الإجابة: ⁦A.</strong> <strong>B⁩</strong> غلط: تحت ضغط عالي ممكن يفضل سائل تحت ⁦0⁩ (ومحلول الملح كمان). <strong>⁦C⁩ و⁦E⁩</strong> غلط: ⁦100°C⁩ و⁦1 atm⁩ دي مجرد <strong>نقطة غليان عادية</strong>، والـ ⁦Tripelpunkt 0,01°C⁩ و⁦6 mbar. <strong>D⁩</strong> كلامه صح تقريبًا (الـ ⁦Sublimation⁩ محتاجة ضغط <strong>واطي</strong>)، بس كلمة “⁦nie”⁩ هنا مش هي المقصودة، والإجابة الواضحة ⁦A⁩.</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
 </details>
 <div class="q">
 <p><strong>F11</strong> <span class="src">(HK23/24 Nr. 34)</span></p>
@@ -3769,7 +3813,8 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 </div>
 <ul>
 <li><strong>⁦Donnan-Potential⁩:</strong> فرق الجهد الناتج عن التوزيع غير المتساوي.</li>
-<li><strong>⁦Donnan-Druck⁩:</strong> فرق الضغط الأسموزي بين الجهتين، وبيتحسب من تركيز <strong>كل</strong> الجزيئات في كل جهة.</li>
+<li><strong>⁦Donnan-Druck⁩:</strong> فرق الضغط الأسموزي بين الجهتين، وبيتحسب من تركيز <strong>كل</strong> الجزيئات في كل جهة (مش اللي بتتحرك بس).</li>
+<li><strong>في التوازن:</strong> الأيونات <strong>بتفضل تتحرك</strong> في الاتجاهين بنفس المعدل (توازن ديناميكي).</li>
 <li><strong>شرط الغشاء:</strong> لازم يكون <strong>⁦semipermeabel⁩</strong>، يعني بيعدّي أيونات الأملاح البسيطة (⁦KCl⁩) ومش بيعدّي الـ ⁦Makroionen⁩.</li>
 </ul>
 <div class="althead">
@@ -3785,7 +3830,7 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 (E) Das Donnan-Potential entspricht im Gleichgewicht 22,4 V (Naturkonstante).</p>
 </div>
 <details class="loesung"><summary>اظهر الحل</summary>
-<p><strong>الإجابة: ⁦C⁩</strong> (بالاستبعاد، ومفيش حل رسمي منشور). من التركيزات في التوازن تقدر تحسب الفرق الأسموزي. <strong>⁦A⁩</strong> غلط: في التوازن مفيش <strong>صافي</strong> حركة في اتجاه واحد. <strong>⁦B⁩</strong> غلط: حاصل الضرب <strong>متساوي</strong> جوه وبرة، مش صفر. <strong>⁦D⁩</strong> كلام مالوش معنى (“أيونات متعادلة”). <strong>⁦E⁩</strong> فخ: ⁦22,4⁩ ده الـ ⁦Molvolumen⁩ باللتر، مش فولت.</p>
+<p><strong>الإجابة الرسمية: ⁦A⁩.</strong> الـ ⁦Gleichgewicht⁩ هنا <strong>ديناميكي</strong>: الأيونات اللي بتتحرك <strong>بتفضل تعدي الغشاء</strong> (في الاتجاهين بنفس المعدل)، بس الصافي صفر. <strong>⁦C⁩</strong> غلط: الـ ⁦Donnan-Druck⁩ بيتحسب من تركيز <strong>كل</strong> الجزيئات في المحلول (ومنها البروتينات اللي مش بتعدي)، <strong>مش</strong> من اللي بتتحرك بس، وده مكتوب في المحاضرة نصًا. <strong>⁦B⁩</strong> غلط: حاصل الضرب <strong>متساوي</strong> جوه وبرة، مش صفر. <strong>⁦D⁩</strong> كلام مالوش معنى (“أيونات متعادلة”). <strong>⁦E⁩</strong> فخ: ⁦22,4⁩ ده الـ ⁦Molvolumen⁩ باللتر، مش فولت.</p>
 </details>
 <div class="q">
 <p><strong>F16</strong> <span class="src">(HK13/14 Nr. 37)</span></p>
@@ -3971,6 +4016,1850 @@ Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze
 <li><strong>richtig.</strong></li>
 </ol>
 </details>
+<h1 id="k11">الفصل ⁦7 · Stunde 13 + 14: Metallkomplexe, Reaktionsgleichungen und Stöchiometrie⁩</h1>
+<p><strong>اليوم ⁦7⁩ في الخطة.</strong> جزئين. <strong>الأول: الـ ⁦Komplexe</strong> (Hämoglobin⁩ و⁦cis-Platin⁩)، والأسئلة الثابتة فيه: <strong>احسب شحنة الـ ⁦Zentralion⁩</strong>، وسمّي الـ ⁦Komplex⁩، وإيه اللي ⁦Chelat⁩. ومعاه صندوق <strong>⁦Praktikum VT3⁩</strong>. <strong>التاني: معادلات وحسابات</strong> (⁦Mol⁩، وتخفيف، ومعايرة)، ودي أسئلة “نقط سهلة” لو عملت الخطوات صح.</p>
+<h2 id="k11-1">7.1 Koordinative Bindung und Aufbau von Komplexen</h2>
+<ul>
+<li><strong>⁦Koordinative Bindung⁩:</strong> رابطة <strong>الإلكترونين فيها جايين من طرف واحد</strong>. الطرف اللي <strong>بيدي</strong> زوج الإلكترونات هو <strong>⁦Lewis-Base (Donator)⁩</strong>، واللي <strong>بياخد</strong> هو <strong>⁦Lewis-Säure (Akzeptor)⁩</strong>.</li>
+<li><strong>⁦Metallkomplex:</strong> <strong>Zentralion⁩</strong> (أيون فلز = ⁦Lewis-Säure⁩) وحواليه <strong>⁦Liganden</strong> (Lewis-Basen⁩، عندهم زوج حر: ⁦NH₃⁩، و⁦H₂O⁩، و⁦CN⁻⁩، و⁦Cl⁻…⁩).</li>
+<li>مثال: ⁦Zn²⁺ + 4 NH₃ → [Zn(NH₃)₄]²⁺⁩. والأقواس المربعة = الـ ⁦Komplex⁩.</li>
+<li><strong>⁦Koordinationszahl (KZ)⁩:</strong> عدد <strong>الروابط</strong> مع الـ ⁦Zentralion⁩ (= عدد الـ ⁦Liganden⁩ لو كلهم ⁦einzähnig⁩). والأشهر <strong>⁦2⁩، و⁦4⁩، و⁦6⁩</strong>. و<strong>مالهاش علاقة بشحنة الـ ⁦Zentralion⁩</strong>.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>KZ</th>
+<th>الشكل</th>
+<th>أمثلة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>linear</td>
+<td>[Ag(NH₃)₂]⁺</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>⁦tetraedrisch⁩ أو <strong>⁦quadratisch-planar⁩</strong></td>
+<td>[⁦Zn(NH₃)₄]²⁺ tetraedrisch · [Cu(NH₃)₄]²⁺⁩ و<strong>⁦cis-Platin</strong> quadratisch-planar⁩</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td><strong>oktaedrisch</strong></td>
+<td>[⁦Fe(CN)₆]⁴⁻⁩، [⁦Co(NH₃)₆]³⁺⁩</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>أمثلة في الجسم:</strong> <strong>⁦Hämoglobin</strong> (Fe²⁺⁩ في ⁦Porphyrin⁩)، و<strong>⁦Chlorophyll</strong> (Mg²⁺)⁩، و⁦Vitamin B₁₂ (Co)⁩. وفي العلاج: <strong>⁦cis-Platin</strong> [Pt(NH₃)₂Cl₂]⁩ بيربط الـ ⁦DNA⁩ ببعضها (⁦Quervernetzung⁩)، فبيوقف الـ ⁦Replikation⁩، والخلية السرطانية بتموت.</p>
+<h3 id="حساب-الشحنة-أهم-مهارة-في-الجزء-ده">حساب الشحنة (أهم مهارة في الجزء ده)</h3>
+<div class="merke">
+<p><span class="hl"><strong>Ladung des Komplexes = Ladung Zentralion + Σ Ladungen der Liganden</strong></span><sup class="cnt">×5</sup></p>
+<ol type="1">
+<li><strong>فك الملح الأول:</strong> شوف إيه اللي <strong>برة</strong> الأقواس. ⁦K₄[…]⁩ يعني الـ ⁦Komplex <strong>4⁩−</strong>، و[…]⁦Cl₂⁩ يعني الـ ⁦Komplex <strong>2⁩+</strong>.</li>
+<li><strong>شحنات الـ ⁦Liganden:</strong> neutral⁩ (صفر): ⁦NH₃⁩، و⁦H₂O⁩، و⁦CO⁩. و⁦anionisch: Cl⁻⁩، و⁦CN⁻⁩، و⁦OH⁻⁩، و⁦F⁻ (−1⁩ لكل واحد)، و⁦S₂O₃²⁻ (−2)⁩، و⁦EDTA⁴⁻ (−4)⁩.</li>
+<li><strong>احسب الـ ⁦Zentralion⁩.</strong></li>
+</ol>
+<ul>
+<li>⁦K₄[Fe(CN)₆]⁩: الـ ⁦Komplex 4⁩−، يعني ⁦Fe + 6·(−1) = −4⁩، فـ <strong>⁦Fe = +2⁩</strong>.</li>
+<li>[⁦CoCl(NH₃)₄(H₂O)]Cl₂⁩: الـ ⁦Komplex 2⁩+، يعني ⁦Co + (−1) + 0 + 0 = +2⁩، فـ <strong>⁦Co = +3⁩</strong>.</li>
+<li>⁦K₂[Fe(CN)₅NH₃]⁩: الـ ⁦Komplex 2⁩−، يعني ⁦Fe − 5 = −2⁩، فـ <strong>⁦Fe = +3⁩</strong>.</li>
+<li><strong>فقط لو كل الـ ⁦Liganden neutral⁩،</strong> شحنة الـ ⁦Komplex⁩ = شحنة الـ ⁦Zentralion⁩.</li>
+</ul>
+</div>
+<p><strong>⁦Formalladung⁩ (للمعلومية):</strong> ⁦FL = Valenzelektronen − (freie e⁻ + ½ Bindungselektronen)⁩. في [⁦Zn(NH₃)₄]²⁺⁩، كل ⁦N⁩ عليه ⁦FL = +1⁩ (لأنه بقى بيعمل ⁦4⁩ روابط)، والـ ⁦Zn⁩ عليه ⁦FL = −2⁩. والمجموع = +⁦2⁩.</p>
+<h3 id="nomenklatur">Nomenklatur</h3>
+<ol type="1">
+<li><strong>الـ ⁦Liganden⁩ الأول بالترتيب الأبجدي</strong>، وقبلهم العدد: ⁦di (2)⁩، و⁦tri (3)⁩، و⁦tetra (4)⁩، و⁦penta (5)⁩، و⁦hexa (6)⁩.</li>
+<li><strong>⁦Liganden neutral:</strong> H₂O = <strong>aqua⁩</strong>، و⁦NH₃ = <strong>ammin⁩</strong> (بـ ⁦2 m⁩!)، و⁦CO = carbonyl⁩.</li>
+<li><strong>⁦Liganden anionisch⁩</strong> بتخلص بـ <strong>-⁦o</strong>: Cl⁻ = chlorido (chloro)⁩، و⁦CN⁻ = cyanido (cyano)⁩، و⁦OH⁻ = hydroxido⁩.</li>
+<li>اسم الفلز وبعده <strong>رقم الأكسدة بالروماني</strong>: ⁦kupfer(II)⁩.</li>
+<li>لو الـ ⁦Komplex <strong>Anion⁩</strong>، بنزود <strong>-⁦at⁩</strong> (وأحيانًا بالاسم اللاتيني: ⁦Fe = ferrat⁩، و⁦Cu = cuprat⁩). ولو <strong>⁦Kation</strong>: “-ion”⁩.</li>
+<li>في الملح: الـ ⁦Kation⁩ <strong>الأول</strong>: <strong>⁦Kaliumhexacyanoferrat(II)</strong> = K₄[Fe(CN)₆]⁩، و<strong>⁦Diamminsilber(I)-chlorid</strong> = [Ag(NH₃)₂]Cl⁩، و<strong>⁦Tetraamminkupfer(II)-sulfat</strong> = [Cu(NH₃)₄]SO₄⁩.</li>
+</ol>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="star">★ ×2</span> <span class="src">(HK25/26 Nr. 19, NK18/19 Nr. 40)</span></p>
+<p>Welche Oxidationszahl (Ladung) hat das Zentralion in K₄[Fe(CN)₆]?<br />
+(A) +2 · (B) +4 · (C) −6 · (D) +3 · (E) 0</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩.</strong> الـ ⁦K⁺⁩ الأربعة بيدوا الـ ⁦Komplex⁩ شحنة ⁦4⁩−، يعني ⁦Fe − 6 = −4⁩، فـ ⁦Fe = +2. <strong>C⁩</strong> فخ: −⁦6⁩ دي شحنة الـ ⁦6 CN⁩ مع بعض. <strong>⁦B⁩</strong> فخ: +⁦4⁩ دي شحنة الـ ⁦4 K⁩.</p>
+</details>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(HK20/21 Nr. 35)</span></p>
+<p>Welche Ladung hat das Zentralatom im Komplex [CoCl(NH₃)₄(H₂O)]Cl₂?<br />
+(A) +3 · (B) +1 · (C) +2 · (D) 0 · (E) +2</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩.</strong> الـ ⁦2 Cl⁻⁩ اللي <strong>برة</strong> بيقولوا إن الـ ⁦Komplex +2⁩. وجوه: ⁦Cl⁩ واحد (−⁦1⁩)، و⁦NH₃⁩ و⁦H₂O⁩ (صفر). يعني ⁦Co − 1 = +2⁩، فـ ⁦Co = +3. <strong>C⁩</strong> فخ: دي شحنة الـ ⁦Komplex⁩ كله.</p>
+</details>
+<div class="q">
+<p><strong>F3</strong> <span class="src">(NK22/23 Nr. 4)</span></p>
+<p>In welchem Komplex hat das Koordinationszentrum die Ladung +3?<br />
+(A) K₄[Fe(CN)₆] · (B) [Zn(NH₃)₄]Cl₂ · (C) [Cu(H₂O)₄]SO₄ · (D) K₂[Fe(CN)₅NH₃] · (E) [Ag(NH₃)₄]Cl</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> Fe − 5 = −2⁩، فـ ⁦Fe = +3. <strong>A</strong> Fe = +2. <strong>B</strong> Zn = +2. <strong>C</strong> Cu = +2 (SO₄²⁻⁩ برة). <strong>⁦E</strong> Ag = +1⁩.</p>
+</details>
+<div class="q">
+<p><strong>F4</strong> <span class="src">(HK25/26 Nr. 20)</span></p>
+<p>[Co(NH₃)₆]³⁺. Welche Aussage zu dem Komplex ist richtig?<br />
+(A) Ist ein Chelatkomplex · (B) Hexaammincobalt(III)-ion · (C) Hat die Koordinationszahl 3 · (D) Hat 3 neutrale Liganden · (E) Das Zentralion besitzt die Oxidationszahl +2</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> <strong>A⁩</strong> غلط: ⁦NH₃ einzähnig⁩، فمش ⁦Chelat. <strong>C⁩</strong> غلط: ⁦KZ = 6. <strong>D⁩</strong> غلط: فيه <strong>⁦6</strong> Liganden neutral. <strong>E⁩</strong> غلط: الـ ⁦Liganden neutral⁩، فـ ⁦Co = +3⁩.</p>
+</details>
+<div class="q">
+<p><strong>F5</strong> <span class="star">★ ×2</span> <span class="src">(HK13/14 Nr. 7, Test14/15 Nr. 14)</span></p>
+<p>Tetraamminkupfer(II)-sulfat ist … · Diamminsilber(I)-chlorid ist …<br />
+(A) [Cu(NH₃)₄]SO₄ / [Ag(NH₃)₂]Cl · (B) [Cu₂(NH₃)₄]SO₄ / [Ag₂NH₃]Cl · (C) … / [Ag(NH₃)₂]Cl₂ · (D) [Cu × 4 NH₃]SO₄ / [Ag × NH₃]Cl</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩ في الاتنين.</strong> “⁦tetraammin” = 4 NH₃⁩، وكلمة “⁦kupfer”⁩ من غير عدد = ⁦Cu⁩ <strong>واحد</strong>. و⁦Cu(II)⁩ مع ⁦SO₄²⁻⁩ يبقى متعادل. و⁦Ag(I)⁩ مع ⁦Cl⁻⁩ <strong>واحد</strong> (مش ⁦Cl₂⁩).</p>
+</details>
+<div class="q">
+<p><strong>F6</strong> <span class="src">(NK14/15 Nr. 36)</span></p>
+<p>Welche Verbindungen enthalten das Cl⁻-Ion als <strong>Ligand</strong> eines Metallkomplexes? 1. [Ag(NH₃)₂]Cl · 2. [Cu(NH₃)₄]Cl · 3. [Pt(NH₃)₂Cl₂] · 4. CaCl₂ · 6 H₂O · 5. [Cu(H₂O)₂Cl₂]<br />
+(A) 1 und 2 · (B) 3 und 5 · (C) 1, 2 und 4 · (D) 3, 4 und 5 · (E) Nur 4</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> Ligand⁩ = <strong>جوه</strong> الأقواس. في ⁦1⁩ و⁦2⁩ الـ ⁦Cl⁩ <strong>برة</strong> (⁦Gegenion⁩). و⁦4⁩ ملح عادي فيه ماء تبلور.</p>
+</details>
+<div class="q">
+<p><strong>F7</strong> <span class="src">(NK13/14 Nr. 13)</span></p>
+<p>Welcher der folgenden Komplexe besitzt eine oktaedrische Struktur?<br />
+(A) [Ag(NH₃)₂]Cl · (B) Fe(CO)₅ · (C) K₄[Fe(CN)₆] · (D) Kupferglycinat · (E) cis-Platin [PtCl₂(NH₃)₂]</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> KZ 6⁩ يبقى ⁦oktaedrisch. <strong>A</strong> KZ 2 (linear). <strong>B</strong> KZ 5 (trigonal-bipyramidal). <strong>D⁩ و⁦E</strong> KZ 4 (quadratisch-planar)⁩.</p>
+</details>
+<div class="q">
+<p><strong>F8</strong> <span class="star">★ ×3</span> <span class="src">(HK22/23 Nr. 1, HK19/20, HK21/22)</span></p>
+<p>Welche der folgenden Verbindungen ist <strong>kein</strong> Komplex?<br />
+(A) Kaliumhexacyanoferrat · (B) Kupfersulfat-Pentahydrat · (C) Kupferhydroxid · (D) Chlorophyll · (E) Hämoglobin</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> Cu(OH)₂ <strong>Hydroxid⁩</strong> عادي (راسب أزرق فاتح). <strong>⁦B</strong> Komplex: [Cu(H₂O)₄]SO₄ · H₂O⁩ (من الـ ⁦Praktikum⁩). و⁦D (Mg)⁩ و⁦E (Fe) Komplexe⁩ بيولوجية.</p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="src">(NK18/19 Nr. 15)</span></p>
+<p>Welche Aussage trifft <strong>nicht</strong> zu? Ammoniakmoleküle …<br />
+(A) sind gewinkelt gebaut. · (B) enthalten vierbindigen Stickstoff. · (C) können als Liganden bei Metallkomplexen auftreten. · (D) reagieren mit Ketonen als Nucleophil. · (E) bilden untereinander H-Brücken aus.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩ (غلط).</strong> ⁦N⁩ في ⁦NH₃⁩ عامل <strong>⁦3⁩ روابط</strong> وزوج حر. وبيبقى ⁦4-bindig⁩ بس في <strong>⁦NH₄⁺⁩</strong> أو لما يرتبط كـ ⁦Ligand⁩. و⁦A⁩ مقبولة: الشكل ⁦pyramidal⁩، مش خطي. و⁦C⁩ و⁦D⁩ و⁦E⁩ صح (الزوج الحر).</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
+</details>
+<h2 id="k11-2">7.2 Stabilität, Chelate und Ligandenaustausch</h2>
+<ul>
+<li><strong>⁦Komplexbildungskonstante K_B</strong> (Stabilitätskonstante): <span class="hl"><strong>K_B⁩ كبيرة = ⁦Komplex⁩ مستقر = ربط قوي = تركيز الـ ⁦Metallion⁩ الحر صغير جدًا.</strong></span><sup class="cnt">×⁦4⁩</sup></li>
+<li><strong>⁦Komplexdissoziationskonstante K_D = 1 / K_B⁩</strong>: <strong>صغيرة</strong> = مستقر.</li>
+<li><strong>⁦Ligandenaustausch:</strong> Ligand⁩ <strong>أقوى</strong> بيطرد الأضعف. مثال: [⁦Cu(H₂O)₄]²⁺⁩ (أزرق فاتح) + ⁦4 NH₃ → [Cu(NH₃)₄]²⁺⁩ (<strong>أزرق غامق</strong>). والترتيب عند ⁦Cu²⁺: H₂O &lt; NH₃ &lt; CN⁻⁩.</li>
+<li><strong>⁦ein- vs. mehrzähnig:</strong> einzähnig⁩ يعني ذرة واحدة بتربط (⁦NH₃⁩، و⁦H₂O⁩، و⁦Cl⁻⁩، و⁦CN⁻⁩). و⁦mehrzähnig⁩ يعني أكتر من ذرة: <strong>⁦Ethylendiamin (en) = 2⁩</strong>، و<strong>⁦Glycinat = 2⁩</strong>، و<span class="hl"><strong>⁦EDTA⁴⁻ = 6-zähnig</strong></span><sup class="cnt">×3⁩</sup>.</li>
+<li><strong>⁦Chelatkomplex:</strong> Ligand <strong>mehrzähnig⁩</strong> بيمسك الفلز زي “الكماشة” وبيعمل <strong>حلقات</strong> (غالبًا ⁦5⁩ أعضاء). و<span class="hl"><strong>⁦Chelateffekt⁩: الـ ⁦Chelat⁩ أكثر استقرارًا من الـ ⁦Komplex⁩ بـ ⁦Liganden einzähnig</strong></span><sup class="cnt">×2⁩</sup>، والسبب ⁦Entropie: ligand⁩ واحد بيطلّع كذا جزيء ماء، فعدد الجزيئات الحرة بيزيد.</li>
+<li><strong>في الطب:</strong> ⁦EDTA <strong>Antikoagulans⁩</strong> في أنابيب الدم (بيمسك ⁦Ca²⁺⁩). والـ ⁦Chelatoren⁩ بتعالج <strong>⁦Schwermetallvergiftung</strong> (Pb⁩، و⁦Hg⁩). و⁦Ca-EDTA⁩ بيتكتب في حدود الشحنة: ⁦Ca²⁺ + EDTA⁴⁻ = <strong>2⁩−</strong>.</li>
+</ul>
+<div class="praktikum">
+<p><strong>⁦Praktikum VT3: Komplexchemie⁩ (اللي هتشوفه بعينك)</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>التجربة</th>
+<th>المشاهدة</th>
+<th>الشرح</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>⁦CuSO₄ · 5 H₂O⁩ + تسخين</td>
+<td>الأزرق <strong>بيبقى أبيض</strong></td>
+<td>ماء التبلور طار (⁦CuSO₄⁩ لوحده أبيض). ولو زودت ماء يرجع أزرق</td>
+</tr>
+<tr class="even">
+<td>⁦CuSO₄ + NH₃⁩ (شوية)</td>
+<td><strong>راسب أزرق فاتح</strong></td>
+<td>⁦Cu(OH)₂⁩ (الأمونيا قاعدة، فبتدي ⁦OH⁻⁩)</td>
+</tr>
+<tr class="odd">
+<td>CuSO₄ + NH₃ <strong>Überschuss</strong></td>
+<td>الراسب بيدوب، و<strong>أزرق غامق (⁦tiefblau⁩)</strong></td>
+<td>[Cu(NH₃)₄]²⁺ (Ligandenaustausch)</td>
+</tr>
+<tr class="even">
+<td>CuSO₄ + K₄[Fe(CN)₆]</td>
+<td>راسب بني محمر</td>
+<td>Cu₂[Fe(CN)₆]</td>
+</tr>
+<tr class="odd">
+<td>⁦AgNO₃ + NH₃⁩ (شوية ثم كتير)</td>
+<td>راسب بني (⁦Ag₂O⁩) بيدوب، والمحلول <strong>رايق</strong></td>
+<td>[Ag(NH₃)₂]⁺</td>
+</tr>
+<tr class="even">
+<td>[Ag(NH₃)₂]⁺ + HCl</td>
+<td><strong>راسب أبيض ⁦AgCl⁩</strong></td>
+<td>⁦H⁺⁩ بيبروتن ⁦NH₃⁩ (فبيبقى ⁦NH₄⁺⁩)، فالـ ⁦Komplex⁩ بيتكسر</td>
+</tr>
+<tr class="odd">
+<td>[Ag(NH₃)₂]⁺ + KI</td>
+<td><strong>راسب أصفر ⁦AgI⁩</strong></td>
+<td>الـ ⁦Komplex⁩ <strong>مش مستقر بما فيه الكفاية</strong>، والـ ⁦Ag⁺⁩ الحر كفاية لـ ⁦AgI⁩ (صعب الذوبان جدًا)</td>
+</tr>
+<tr class="even">
+<td>[⁦Ag(NH₃)₂]⁺ + S₂O₃²⁻⁩ ثم ⁦KI⁩</td>
+<td><strong>مفيش راسب</strong></td>
+<td>[⁦Ag(S₂O₃)₂]³⁻⁩ <strong>أكثر استقرارًا</strong> (⁦K_B⁩ أكبر)، فالـ ⁦Ag⁺⁩ الحر قليل جدًا</td>
+</tr>
+<tr class="odd">
+<td>Zn²⁺ + EDTA (Komplexometrie)</td>
+<td>تغير لون <strong>⁦Eriochromschwarz T⁩</strong></td>
+<td>معايرة تركيز ⁦Zn²⁺⁩ بالـ ⁦EDTA (1:1)⁩</td>
+</tr>
+<tr class="even">
+<td>Cu²⁺ + Glycin</td>
+<td>بلورات زرقا</td>
+<td><strong>⁦Kupferglycinat</strong> = Chelat (Glycin 2-zähnig: N⁩ و⁦O⁩)</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F10</strong> <span class="star">★ ×2</span> <span class="src">(HK24/25 Nr. 7, HK16/17) Stunde 13 + Praktikum</span></p>
+<p>Welche Aussage zu Metallkomplexen trifft <strong>nicht</strong> zu?<br />
+(A) Mehrzähnige Liganden bilden mit Metallen stabilere Komplexe als einzähnige.<br />
+(B) Die Koordinationszahl bei Komplexen mit einzähnigen Liganden entspricht der Anzahl der Liganden.<br />
+(C) Die Gesamtladung des Komplexes entspricht der Ladung des Koordinationszentrums.<br />
+(D) Stabile Komplexe sind charakterisiert durch eine kleine Dissoziationskonstante.<br />
+(E) EDTA liegt bei basischem pH als sechszähniger Ligand vor.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩ (غلط).</strong> ده بيحصل <strong>بس لو الـ ⁦Liganden⁩ كلها ⁦neutral⁩</strong>. مثال: [⁦Fe(CN)₆]⁴⁻⁩ شحنته −⁦4⁩ والـ ⁦Fe +2. <strong>E⁩</strong> صح: في الوسط القاعدي الـ ⁦COOH⁩ الأربعة بيفقدوا ⁦H⁺⁩، فبيبقى ⁦EDTA⁴⁻ (4 O⁻⁩ و⁦2 N = 6⁩).</p>
+</details>
+<div class="q">
+<p><strong>F11</strong> <span class="src">(NK24/25 Nr. 18) Stunde 13 + Praktikum</span></p>
+<p>Wenn ein Komplex eine hohe Komplexbildungskonstante aufweist, …<br />
+(A) können seine Liganden relativ einfach ausgetauscht werden. · (B) befindet sich ein erheblicher Teil in Ionenform. · (C) sind die Liganden in der Regel einzähnig. · (D) ist die Bindung zwischen Zentralatom und Liganden sehr stabil. · (E) ist er sehr reaktiv.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> A⁩ و⁦B⁩ و⁦E⁩ كلهم عكس الصح (مستقر = صعب يتفك). <strong>⁦C⁩</strong> عكس الصح: أعلى ⁦K_B⁩ غالبًا للـ <strong>⁦mehrzähnig</strong> (Chelat)⁩.</p>
+</details>
+<div class="q">
+<p><strong>F12</strong> <span class="src">(HK23/24 Nr. 7)</span></p>
+<p>CuCl₂ wird in H₂O gelöst, es entsteht ein Komplex. Diese Lösung wird mit Ammoniak im Überschuss versetzt. Welches Produkt entsteht bevorzugt?<br />
+(A) [Cu(H₂O)₄]²⁺ · (B) CuCl₂ · 2 H₂O · (C) [Cu(NH₃)₄]²⁺ · (D) [Cu(OH)₂] · (E) Cu[(H₂O)(NH₃)]</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> NH₃⁩ أقوى من ⁦H₂O⁩، فبيطرده (اللون أزرق غامق). <strong>⁦A⁩</strong> ده الـ ⁦Komplex⁩ <strong>قبل</strong> الأمونيا. <strong>⁦D⁩</strong> ده الراسب لو الأمونيا <strong>قليلة</strong> (مش ⁦Überschuss⁩).</p>
+</details>
+<div class="q">
+<p><strong>F13</strong> <span class="src">(HK21/22 Nr. 7) Praktikum</span></p>
+<p>[Ag(NH₃)₂]⁺ + S₂O₃²⁻ → [Ag(S₂O₃)₂]³⁻; [Ag(S₂O₃)₂]³⁻ + KI → keine Reaktion. Welche Aussage trifft <strong>nicht</strong> zu?<br />
+(A) Die Komplexbildungskonstante von [Ag(S₂O₃)₂]³⁻ ist größer als die von [Ag(NH₃)₂]⁺.<br />
+(B) Die Konzentration an Ag⁺ in der Lösung von [Ag(NH₃)₂]⁺ ist am größten.<br />
+(C) Die Ag⁺-Konzentration in der Lösung von [Ag(S₂O₃)₂]³⁻ ist zu klein, um mit Iodid reagieren zu können.<br />
+(D) KI ist ein sehr stabiler Komplex.<br />
+(E) [Ag(NH₃)₂]⁺ hat die größte Komplexdissoziationskonstante.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩ (غلط).</strong> ⁦KI⁩ <strong>ملح</strong> عادي (⁦K⁺⁩ و⁦I⁻⁩)، مش ⁦Komplex⁩ خالص. والباقي هو بالظبط جدول الـ ⁦Praktikum⁩: الـ ⁦Thiosulfat-Komplex⁩ أقوى، فالـ ⁦Ag⁺⁩ الحر أقل، فمفيش ⁦AgI⁩.</p>
+</details>
+<div class="q">
+<p><strong>F14</strong> <span class="src">(NK22/23 Nr. 6)</span></p>
+<p>[Ag(NH₃)₂]⁺ + 2 S₂O₃²⁻ → [Ag(S₂O₃)₂]³⁻ + 2 NH₃. Welche Aussage trifft <strong>nicht</strong> zu?<br />
+(A) [Ag(S₂O₃)₂]³⁻ ist stabiler, weil er ein Chelatkomplex ist.<br />
+(B) Die Ladung des Zentralatoms bleibt unverändert.<br />
+(C) Die Koordinationszahl ist in beiden Komplexen gleich.<br />
+(D) [Ag(NH₃)₂]⁺ hat eine höhere Dissoziationskonstante.<br />
+(E) S₂O₃²⁻ ist ein zweizähniger Ligand.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>اختار ⁦A.</strong> Thiosulfat⁩ هنا بيربط بذرة ⁦S⁩ <strong>واحدة</strong> (⁦einzähnig⁩)، فمفيش ⁦Chelat⁩. وده واضح من ⁦C⁩: الـ ⁦KZ = 2⁩ في الاتنين، مع ⁦2 Liganden⁩. و⁦B⁩ صح (⁦Ag⁺ = +1⁩ في الاتنين)، و⁦D⁩ صح. <strong>تنبيه:</strong> ⁦E⁩ كمان غلطة بنفس المنطق، فالسؤال فيه إجابتين غلط. بس ⁦A⁩ هي الفكرة اللي الدكتور قاصدها (“⁦stabiler <strong>weil</strong> Chelat”⁩).</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
+</details>
+<div class="q">
+<p><strong>F15</strong> <span class="src">(HK17/18 Nr. 4) Praktikum</span></p>
+<p>Aussagen zu [Cu(H₂O)₄]²⁺, [Cu(NH₃)₄]²⁺, [Cu(CN)₄]²⁻: 1) [Cu(H₂O)₄]²⁺ ist stabiler als [Cu(CN)₄]²⁻ oder [Cu(NH₃)₄]²⁺. 2) Die KZ aller Komplexe beträgt 2. 3) [Cu(CN)₄]²⁻ hat eine höhere Komplexdissoziationskonstante als [Cu(H₂O)₄]²⁺. 4) Die Ladung des Zentralatoms beträgt in jedem Komplex +2. 5) Alle Liganden binden gleich stark, weil sie einzähnig sind.<br />
+(A) 1 und 2 · (B) Nur 4 · (C) 3 und 4 · (D) 3 und 5 · (E) Nur 2</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> 4: Cu = +2⁩ في الـ ⁦3⁩ (في الـ ⁦CN: Cu − 4 = −2). <strong>1⁩</strong> عكس الصح: الـ ⁦Aqua⁩ هو <strong>الأضعف</strong>. <strong>⁦2⁩</strong> غلط: ⁦KZ = 4. <strong>3⁩</strong> عكس الصح: ⁦CN⁩ الأقوى، يعني ⁦K_D⁩ <strong>أصغر</strong>. <strong>⁦5⁩</strong> غلط: ⁦einzähnig⁩ مش معناها إنهم بنفس القوة.</p>
+</details>
+<div class="q">
+<p><strong>F16</strong> <span class="src">(HK18/19 Nr. 14)</span></p>
+<p>Welche dieser Verbindungen ist/bildet <strong>kein</strong> Chelat-Komplex?<br />
+(A) Kupfer-Glycin-Komplex · (B) Kupfertetraammin-Komplex · (C) EDTA · (D) Zn-Erio T (Eriochromschwarz T)</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> NH₃ einzähnig⁩. و⁦Glycin (N⁩ و⁦O⁩) و⁦EDTA (6)⁩ و⁦Erio T⁩ كلهم ⁦mehrzähnig⁩.</p>
+</details>
+<div class="q">
+<p><strong>F17</strong> <span class="src">(HK14/15 Nr. 29)</span></p>
+<p>Welche Aussage über Chelatoren und Chelatkomplexe ist <strong>falsch</strong>?<br />
+(A) Chelatkomplexe benötigen mehrzähnige Liganden. · (B) Chelatkomplexe weisen maximal 4 Koordinationsstellen auf. · (C) Chelatkomplexe mit EDTA sind in der Regel sehr stabil. · (D) Chelatkomplexe können geladen und ungeladen sein. · (E) Chelatoren können zur Behandlung von Schwermetallvergiftungen genutzt werden.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩ (غلط).</strong> ⁦EDTA⁩ لوحده بيمسك <strong>⁦6⁩</strong> أماكن.</p>
+</details>
+<div class="q">
+<p><strong>F18</strong> <span class="src">(Test14/15 Nr. 12)</span></p>
+<p>Welche Aussage zum abgebildeten Chelatkomplex aus EDTA und Ca²⁺ ist richtig?<br />
+(A) EDTA⁴⁻ ist ein vierzähniger Chelator. · (B) Ca²⁺ hat die Koordinationszahl Acht. · (C) Die Gesamtladung des Chelatkomplexes ist +2. · (D) Die Pfeile kennzeichnen koordinative Bindungen. · (E) Ca²⁺ bildet mit den Ligandenatomen 7-Ringstrukturen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩.</strong> السهم (من الـ ⁦Donor⁩ للفلز) هو رمز الرابطة التناسقية. <strong>⁦A⁩</strong> غلط: ⁦6-zähnig⁩ (الـ ⁦4⁩ دي الشحنة). <strong>⁦B⁩</strong> غلط: ⁦KZ = 6. <strong>C⁩</strong> غلط: +⁦2 − 4 = <strong>−2</strong>. <strong>E⁩</strong> غلط: حلقات <strong>⁦5⁩</strong> أعضاء.</p>
+</details>
+<h2 id="k11-3">7.3 Reaktionsgleichungen</h2>
+<ul>
+<li>المعادلة بتقول <strong>مين بيتفاعل</strong> (⁦qualitativ⁩) و<strong>بكمية قد إيه</strong> (⁦quantitativ = stöchiometrisch⁩، يعني المعاملات/⁦Koeffizienten⁩).</li>
+<li><span class="hl"><strong>لازم الاتنين يكونوا متساويين: ⁦Massenerhalt⁩ (عدد كل نوع ذرة يمين = شمال) + ⁦Ladungserhalt⁩ (مجموع الشحنات يمين = شمال)</strong></span><sup class="cnt">×⁦6⁩</sup>.</li>
+<li><strong>⁦Summenformel</strong> (HCl⁩، و⁦C₂H₄O₂⁩) مقابل <strong>⁦Strukturformel⁩</strong> (بالشرط: ⁦H–Cl⁩).</li>
+<li><strong>⁦Mesomerie⁩:</strong> لما الجزيء <strong>ما ينفعش يتوصف بصيغة ⁦Lewis⁩ واحدة</strong> (⁦Acetat⁩، و⁦Sulfat⁩، و⁦Phosphat⁩)، يبقى الحقيقة “متوسط” الأشكال.</li>
+</ul>
+<div class="merke">
+<p><strong>إزاي توزن معادلة (خصوصًا تفاعلات ⁦Neutralisation⁩ و⁦Fällung⁩):</strong></p>
+<ol type="1">
+<li>اكتب المنتجات بصيغ <strong>صحيحة متعادلة الشحنة الأول</strong> (⁦Ca²⁺ + SO₄²⁻ = CaSO₄⁩ <strong>مش</strong> ⁦Ca₂SO₄⁩، و⁦Na⁺ + PO₄³⁻ = <strong>Na₃PO₄⁩</strong>، و⁦Al³⁺ + SO₄²⁻ = Al₂(SO₄)₃⁩).</li>
+<li>بعدين وزن بالمعاملات <strong>قدام</strong> الصيغ (ما تغيرش الأرقام اللي تحت).</li>
+<li><strong>⁦Säure + Base → Salz + Wasser⁩:</strong> عدد ⁦H₂O⁩ = عدد ⁦H⁺⁩ اللي اتنقلت. يعني ⁦H₃PO₄ + 3 NaOH → Na₃PO₄ + 3 H₂O⁩.</li>
+<li><strong>“⁦vollständig”⁩</strong> يعني لازم تكتب <strong>كل</strong> المنتجات، ومتنساش الماء.</li>
+</ol>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F19</strong> <span class="src">(NK24/25 Nr. 16) Stunde 14 + Praktikum</span></p>
+<p>Welche der folgenden Reaktionsgleichungen ist richtig?<br />
+(A) H₃PO₄ + NaOH → NaPO₄ + 3 H₂O · (B) H₃PO₄ + 2 NaOH → Na₂PO₄ + 2 H₂O · (C) H₃PO₄ + 3 NaOH → NaPO₄ + 3 H₂O + 2 Na · (D) H₃PO₄ + 3 NaOH → Na₃PO₄ + 3 H₂O · (E) H₃PO₄ + 3 NaOH → 3 NaPO₄ + 3 H₂O</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> PO₄³⁻⁩ محتاج ⁦3 Na⁺. <strong>A⁩ و⁦C⁩ و⁦E⁩</strong> فيهم “⁦NaPO₄”⁩ (شحنته −⁦2⁩، يعني صيغة مستحيلة). <strong>⁦B</strong> Na₂PO₄⁩ شحنته −⁦1⁩، وكمان الصح لـ ⁦2 NaOH⁩ هو <strong>⁦Na₂HPO₄⁩</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F20</strong> <span class="star">★ ×2</span> <span class="src">(HK24/25 Nr. 37, HK15/16) Stunde 14 + Praktikum</span></p>
+<p>Welche der folgenden Reaktionsgleichungen ist <strong>nicht</strong> richtig?<br />
+(A) NH₃ + H₃O⁺ → NH₄⁺ + H₂O · (B) H₂CO₃ + OH⁻ → HCO₃⁻ + H₂O · (C) OH⁻ + CH₃COOH → CH₃COO⁻ + H₂O · (D) 2 BaCl₂ + Na₂SO₄ → 2 BaSO₄ + 2 NaCl · (E) Fe + CuSO₄ → Cu + FeSO₄</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩ (غلط).</strong> شمال فيه ⁦SO₄⁩ واحدة، ويمين فيه ⁦2⁩. والصح: ⁦BaCl₂ + Na₂SO₄ → BaSO₄ + 2 NaCl. <strong>E⁩</strong> صح: ⁦Redox⁩، والـ ⁦Fe⁩ (الأقل نبلًا) بيطرد الـ ⁦Cu⁩ (الفصل ⁦9⁩).</p>
+</details>
+<div class="q">
+<p><strong>F21</strong> <span class="src">(NK22/23 Nr. 32)</span></p>
+<p>Welche der folgenden Reaktionsgleichungen ist <strong>nicht</strong> richtig ausgeglichen?<br />
+(A) CaC₂O₄ + 2 HCl → H₂C₂O₄ + CaCl₂ · (B) NH₃ + H₂SO₄ → NH₄SO₄ · (C) CH₃COOH + NaOH → CH₃COONa + H₂O · (D) HNO₃ + NaOH → NaNO₃ + H₂O · (E) Ca(OH)₂ + H₂SO₄ → CaSO₄ + 2 H₂O</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> “NH₄SO₄”⁩ شحنته −⁦1⁩، يعني مش ملح متعادل. والصح: ⁦2 NH₃ + H₂SO₄ → (NH₄)₂SO₄⁩.</p>
+</details>
+<div class="q">
+<p><strong>F22</strong> <span class="src">(HK22/23 Nr. 23)</span></p>
+<p>Welche der folgenden Reaktionsgleichungen trifft zu?<br />
+(A) CaC₂O₄ + HCl → HC₂O₄ + CaCl · (B) NH₃ + AgNO₃ → [Ag(NH₃)₂] + NO₃ · (C) CH₃COOH + NH₃ → CH₃COO⁻ + NH₄⁺ · (D) H₃PO₄ + NaOH → NaPO₄ + 2 H₂O · (E) Al(OH)₃ + H₂SO₄ → AlSO₄ + 3 H₂O</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩.</strong> تفاعل ⁦Säure-Base⁩، وموزون في الذرات والشحنة. <strong>⁦A</strong> “CaCl”⁩ غلط (⁦CaCl₂⁩)، والشحنات ناقصة. <strong>⁦B⁩</strong> مش موزون (⁦NH₃⁩ واحد مقابل ⁦2⁩)، والشحنات مش مكتوبة. <strong>⁦D</strong> NaPO₄⁩ مستحيل. <strong>⁦E</strong> “AlSO₄”⁩ غلط (⁦Al₂(SO₄)₃⁩).</p>
+</details>
+<div class="q">
+<p><strong>F23</strong> <span class="src">(HK17/18 Nr. 20)</span></p>
+<p>Welche Reaktionsgleichungen sind richtig <strong>und vollständig</strong>? 1) H₂SO₄ + Ca(OH)₂ → Ca₂SO₄ + 2 H₂O · 2) H₃O⁺ + OH⁻ → H₂O · 3) CH₃COOH + NaOH → CH₃COO⁻ + Na⁺ · 4) H₂C₂O₄ + Ca(OH)₂ → CaC₂O₄ · 5) H₂CO₃ + 2 KOH → K₂CO₃ + 2 H₂O<br />
+(A) 2 und 5 · (B) 1 und 2 · (C) Nur 5 · (D) 1 und 4 · (E) Nur 1</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> <strong>1</strong> Ca₂SO₄⁩ غلط (⁦CaSO₄). <strong>2⁩</strong> مش موزون: ⁦H₃O⁺ + OH⁻ → <strong>2</strong> H₂O. <strong>3⁩ و⁦4⁩</strong> ناقصين الماء (مش ⁦vollständig⁩).</p>
+</details>
+<div class="q">
+<p><strong>F24</strong> <span class="src">(HK13/14 Nr. 22, NK14/15 Nr. 35)</span></p>
+<ol type="a">
+<li>Al₂(SO₄)₃ + BaCl₂ → ? · (b) Mg₃(PO₄)₂ + Al₂(C₂O₄)₃ → ?<br />
+</li>
+<li>richtig: Al₂(SO₄)₃ + 3 BaCl₂ → 3 BaSO₄ + 2 AlCl₃ · (b) Optionen: (A) 3 MgC₂O₄ + 2 AlPO₄ · (B) Mg₃(C₂O₄) + 2 AlPO₄ · (C) Mg₃(C₂O₄) + Al₂PO₄ · (D) 3 MgC₂O₄ + Al(PO₄)₂ · (E) 3 MgC₂O₄ + Al₂PO₄</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a)</strong> 3 SO₄⁩ محتاجين ⁦3 Ba⁩، و⁦2 Al⁩ محتاجين ⁦6 Cl. <strong>(b)⁩ الإجابة: ⁦A.</strong> Mg²⁺ + C₂O₄²⁻ = MgC₂O₄ (×3)⁩، و⁦Al³⁺ + PO₄³⁻ = AlPO₄ (×2)⁩. واعدّ: ⁦3 Mg⁩ و⁦2 Al⁩ و⁦2 P⁩ و⁦3 C₂O₄⁩ في الناحيتين ✓.</p>
+</details>
+<h2 id="k11-4">7.4 Stöchiometrie (Rechnen mit Mol)</h2>
+<div class="merke">
+<p><strong>الأدوات (كلها من الفصل ⁦1⁩):</strong></p>
+<ul>
+<li><strong>⁦N_A = 6,022 · 10²³ /mol⁩</strong> = <span class="hl"><strong>عدد الذرات في ⁦12 g⁩ من ⁦¹²C⁩ بالظبط</strong></span><sup class="cnt">×⁦3⁩</sup>.</li>
+<li><strong>n = m / M</strong> (mol = g ÷ g/mol).</li>
+<li><strong>⁦c = n / V</strong> (mol/L) = Molarität⁩. و⁦1 mmol/L = 10⁻³ mol/L⁩.</li>
+<li><strong>⁦Massenanteil (w/w %)</strong> = g⁩ مادة في ⁦100 g⁩ محلول.</li>
+<li><strong>⁦Verdünnung:</strong> <span class="hl"><strong>c₁ · V₁ = c₂ · V₂</strong></span><sup class="cnt">×3⁩</sup> (بتشتغل كمان بالنسب المئوية).</li>
+<li><strong>⁦Titration⁩:</strong> عند الـ ⁦Äquivalenzpunkt: <strong>n(H⁺) = n(OH⁻)⁩</strong>، يعني ⁦c(Säure) · V(Säure) · z = c(Base) · V(Base) · z⁩.</li>
+</ul>
+<p><strong>الطريقة لأي سؤال “كام جرام”:</strong> جرام → ⁦mol (÷M)⁩، بعدين <strong>نسبة المعاملات</strong> من المعادلة، بعدين ⁦mol⁩ → جرام (×⁦M⁩).</p>
+</div>
+<p><strong>⁦Erster Hauptsatz der Thermodynamik⁩ (آخر ⁦Stunde 14⁩):</strong> <span class="hl"><strong>الطاقة لا تُخلق ولا تفنى، بس بتتحول من شكل لشكل.</strong></span> (⁦Epot⁩، و⁦Ekin⁩، وحرارة، وضوء، وكهربا، وطاقة كيميائية). الوحدة <strong>⁦Joule⁩</strong>، و⁦1 cal = 4,18 J⁩. في الجسم: <strong>⁦Katabolismus⁩</strong> (تكسير الغذاء = طاقة) و<strong>⁦Anabolismus⁩</strong> (بناء). والكلام ده هيكمل في الفصل ⁦8⁩.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F25</strong> <span class="star">★ ×3</span> <span class="src">(HK16/17 Nr. 31, HK13/14, NK13/14)</span></p>
+<p>Die Avogadro-Konstante ist definiert als:<br />
+(A) Teilchenzahl in 1 L Gas. · (B) Teilchenzahl in 22,4 L einer beliebigen Flüssigkeit. · (C) Teilchenzahl in 12 g des reinen Isotops ¹²C. · (D) Proportionalitätsfaktor des idealen Gasgesetzes. · (E) Proportionalitätsfaktor der Nernst-Gleichung.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> <strong>B⁩</strong> فخ مزدوج: ⁦22,4 L⁩ للـ <strong>غاز</strong> (عند ⁦Normalbedingungen⁩) مش سائل. <strong>⁦D⁩</strong> ده ⁦R⁩.</p>
+</details>
+<div class="q">
+<p><strong>F26</strong> <span class="star">★ ×3</span> <span class="src">(NK24/25 Nr. 26, NK15/16, NK17/18) Stunde 14 + Praktikum</span></p>
+<p>Sie sollen aus 25%iger Salzsäure durch Verdünnung mit Wasser 50 ml 15%ige Salzsäure herstellen. Welche Volumina?<br />
+(A) 15 ml Säure, 35 ml Wasser · (B) 30 ml Säure, 20 ml Wasser · (C) 20 ml Säure, 30 ml Wasser · (D) 35 ml Säure, 15 ml Wasser · (E) 7,5 ml Säure, 42,5 ml Wasser</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> 25 · V₁ = 15 · 50⁩، يعني ⁦V₁ = <strong>30 ml⁩</strong> حمض، والباقي ⁦50 − 30 = <strong>20 ml⁩</strong> ماء. <strong>⁦A⁩</strong> فخ: أخدت الـ ⁦15 %⁩ كأنها ⁦ml⁩. (تبسيط: الامتحان بيعتبر الكثافة ≈ ⁦1⁩.)</p>
+</details>
+<div class="q">
+<p><strong>F27</strong> <span class="src">(HK24/25 Nr. 11) Stunde 14 + Praktikum</span></p>
+<p>Für die Neutralisation von 30 ml Magensaft benötigt man 90 ml 0,1 mol/l NaOH. Wie groß ist die Molarität der HCl im Magensaft?<br />
+(A) 0,1 · (B) 0,2 · (C) 0,3 · (D) 0,6 · (E) 0,9</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> n(NaOH) = 0,1 · 0,09 = 0,009 mol = n(HCl)⁩. يعني ⁦c = 0,009 / 0,03 = <strong>0,3 mol/L⁩</strong>. (أو بسرعة: حجم ⁦3⁩ أضعاف، فتركيز ⁦3⁩ أضعاف.)</p>
+</details>
+<div class="q">
+<p><strong>F28</strong> <span class="star">★ ×2</span> <span class="src">(HK21/22 Nr. 33, NK13/14 Nr. 2)</span></p>
+<p>Wie viel O₂ wird benötigt, um 120 g Glucose zu CO₂ und H₂O zu oxidieren? M(Glucose) = 180 g/mol, M(O₂) = 32 g/mol<br />
+(A) 12,8 mg · (B) 128 mg · (C) 1,28 g · (D) 12,8 g · (E) 128 g</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E (128 g).</strong> C₆H₁₂O₆ + <strong>6</strong> O₂ → 6 CO₂ + 6 H₂O⁩. يعني ⁦120 / 180 = 0,667 mol Glucose⁩، × ⁦6 = <strong>4 mol O₂⁩</strong>، × ⁦32 = <strong>128 g⁩</strong>. (في ⁦NK13/14⁩ نفس الرقم.)</p>
+</details>
+<div class="q">
+<p><strong>F29</strong> <span class="src">(HK20/21 Nr. 37)</span></p>
+<p>Durch Infusion sollen 3 mmol Mg²⁺ zugeführt werden (als MgCl₂). Wie viel g MgCl₂?<br />
+(A) 0,095 g · (B) 2,85 g · (C) 0,178 g · (D) 1,78 g · (E) 0,285 g</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E.</strong> M(MgCl₂) = 24,3 + 2 · 35,5 ≈ 95,3 g/mol⁩. و⁦1 MgCl₂ = 1 Mg²⁺⁩، يعني ⁦0,003 mol × 95,3 ≈ <strong>0,286 g</strong>. <strong>A⁩</strong> فخ: نسيت الـ ⁦3. <strong>B⁩</strong> فخ: غلطة في الفاصلة.</p>
+</details>
+<div class="q">
+<p><strong>F30</strong> <span class="src">(NK15/16 Nr. 12)</span></p>
+<p>Wie viel Gramm Schwefelsäure sind in 10 ml einer 0,25 molaren Lösung enthalten? (M(H) = 1, M(S) = 32, M(O) = 16 g/mol)<br />
+(A) 24,5 g · (B) 0,245 g · (C) 0,122 g · (D) 2,5 · 10⁻³ g · (E) 245 g</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> M(H₂SO₄) = 2 + 32 + 64 = 98⁩. يعني ⁦n = 0,25 · 0,010 = 0,0025 mol⁩، × ⁦98 = <strong>0,245 g</strong>. <strong>D⁩</strong> فخ: دي الـ ⁦mol⁩ مش الجرامات.</p>
+</details>
+<div class="q">
+<p><strong>F31</strong> <span class="src">(HK18/19 Nr. 7)</span></p>
+<p>Wie viel g Mg benötigt man, um nach 2 Mg + O₂ → 2 MgO 0,8 g MgO zu erhalten? (M(Mg) ≈ 24, M(O) = 16)</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>≈ ⁦0,48 g.</strong> M(MgO) = 40⁩، يعني ⁦0,8 / 40 = 0,02 mol MgO⁩. والنسبة ⁦Mg : MgO = 2 : 2 = 1 : 1⁩، فـ ⁦0,02 mol Mg × 24 = <strong>0,48 g⁩</strong>.</p>
+</details>
+<h2 id="k11-5">⁦7.5⁩ اختبر نفسك (⁦Stunde 13 + 14⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>.</p>
+<div class="quiz">
+<ol type="1">
+<li>In K₃[Fe(CN)₆] hat Eisen die Ladung +3.</li>
+<li>Die Koordinationszahl hängt direkt von der Ladung des Zentralions ab.</li>
+<li>Ein Komplex mit kleiner Dissoziationskonstante ist stabil.</li>
+<li>[Cu(NH₃)₄]²⁺ ist ein Chelatkomplex.</li>
+<li>Um 100 ml 0,1 M Lösung aus 1 M Stammlösung herzustellen, braucht man 10 ml Stammlösung.</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦7⁩</strong></p>
+<ol type="1">
+<li><strong>⁦richtig:</strong> Fe − 6 = −3⁩، يعني ⁦Fe = +3⁩.</li>
+<li><strong>⁦falsch⁩:</strong> مالهاش علاقة (بتعتمد على حجم الـ ⁦Liganden⁩ والـ ⁦Elektronenkonfiguration⁩).</li>
+<li><strong>richtig.</strong></li>
+<li><strong>falsch:</strong> NH₃ einzähnig.</li>
+<li><strong>⁦richtig:</strong> 1 · V₁ = 0,1 · 100⁩، يعني ⁦V₁ = 10 ml⁩.</li>
+</ol>
+</details>
+<h1 id="k12">الفصل ⁦8 · Stunde 15 + 16: Thermodynamik und Kinetik⁩</h1>
+<p><strong>اليوم ⁦8⁩ في الخطة.</strong> سؤالين كبار لأي تفاعل: <strong>هل هيحصل لوحده؟</strong> (⁦Thermodynamik: ΔH⁩ و⁦ΔS⁩ و⁦ΔG⁩)، و<strong>بسرعة قد إيه؟</strong> (⁦Kinetik: Aktivierungsenergie⁩ و⁦Ordnung⁩ و⁦Katalysator⁩). الفصل ده فيه أكتر سؤال متكرر في الكتاب كله: <strong>سؤال الـ ⁦Energiediagramm⁩ بتاع ⁦kinetische vs. thermodynamische Kontrolle⁩ (جه ⁦7⁩ مرات)</strong>، وأسئلة الـ <strong>⁦Katalysator⁩</strong> (جات ⁦7⁩ مرات بأشكال مختلفة).</p>
+<h2 id="k12-1">8.1 Systeme und Zustandsgrößen</h2>
+<ul>
+<li><strong>⁦1. Hauptsatz⁩:</strong> الطاقة <strong>لا تُخلق ولا تفنى</strong>، بس بتتحول. و<strong>الإشارة السالبة = طاقة طالعة (⁦freigesetzt⁩)</strong>، و<strong>الموجبة = طاقة داخلة (⁦benötigt⁩)</strong>.</li>
+<li><strong>⁦System⁩</strong> = المكان اللي التفاعل بيحصل فيه، و<strong>⁦Umgebung⁩</strong> = كل اللي حواليه.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>النوع</th>
+<th>تبادل طاقة</th>
+<th>تبادل مادة</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>offen</strong></td>
+<td>✓</td>
+<td>✓</td>
+<td><strong>الكائنات الحية</strong> (الخلية، والإنسان)</td>
+</tr>
+<tr class="even">
+<td><strong>geschlossen</strong></td>
+<td>✓</td>
+<td>✗</td>
+<td>دورق مقفول</td>
+</tr>
+<tr class="odd">
+<td><strong>abgeschlossen</strong></td>
+<td>✗</td>
+<td>✗</td>
+<td>(نادر جدًا) ترمس مثالي</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>⁦Zustandsgrößen⁩</strong> بتوصف <strong>الحالة</strong> (مش الطريق): ⁦T⁩، و⁦p⁩، و⁦V⁩، والتركيب، وكمان <strong>⁦H⁩ و⁦S⁩ و⁦G⁩</strong>.</li>
+<li><strong>⁦Standardbedingungen</strong> (ΔH⁰⁩ و⁦ΔS⁰⁩ و⁦ΔG⁰): <strong>25°C (298 K⁩)، و⁦1 bar⁩، و⁦1 mol (1 mol/L)⁩</strong>. و<strong>⁦biochemische Standardbedingungen</strong> (ΔG⁰′): <strong>37°C⁩ و⁦pH 7⁩</strong>.</li>
+</ul>
+<h2 id="k12-2">8.2 Reaktionsenthalpie ΔH</h2>
+<ul>
+<li><strong>⁦ΔH⁩</strong> = الحرارة اللي بتطلع أو بتدخل عند <strong>ضغط ثابت</strong> = ⁦H(Produkte) − H(Edukte)⁩. ووحدتها <strong>⁦kJ/mol⁩</strong>.</li>
+<li><span class="hl"><strong>⁦exotherm: ΔH &lt; 0⁩ (حرارة طالعة، والمكان بيسخن) · ⁦endotherm: ΔH &gt; 0⁩ (حرارة داخلة، والمكان بيبرد)</strong></span><sup class="cnt">×⁦4⁩</sup></li>
+<li><strong>⁦Knallgasreaktion:</strong> H₂ + ½ O₂ → H₂O(l)⁩، و<strong>⁦ΔH⁰ = −286 kJ/mol</strong> (exotherm⁩ جدًا). ولـ ⁦2 mol H₂⁩ يبقى −⁦572 kJ⁩. و<strong>لازم تكتب حالة المادة</strong> (⁦l⁩ أو ⁦g⁩)، لأن لو الماء طلع بخار الرقم بيبقى أقل (بفرق الـ ⁦Verdampfungswärme 40,7 kJ/mol⁩).</li>
+<li><strong>⁦Satz von Heß:</strong> ΔH⁩ الكلي = <strong>مجموع</strong> ⁦ΔH⁩ بتاع الخطوات، <strong>مهما كان الطريق</strong> (لأن ⁦H Zustandsgröße⁩).</li>
+<li><strong>⁦Glucose:</strong> C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O⁩، و<strong>⁦ΔH⁰ = −2815 kJ/mol⁩</strong>. والجسم بيعمل نفس الحرق بس على خطوات (⁦Glykolyse⁩، و⁦Citratcyclus⁩، و⁦Atmungskette⁩)، وبيطلع ⁦38 ATP × 64,4 ≈ 2455 kJ⁩، والباقي بيضيع حرارة.</li>
+</ul>
+<h2 id="k12-3">8.3 Entropie ΔS und Gibbs-Energie ΔG</h2>
+<ul>
+<li><strong>⁦Entropie S⁩ = مقياس العشوائية (⁦Unordnung)</strong>. <strong>ΔS &gt; 0⁩</strong> يعني العشوائية <strong>زادت</strong>، و<strong>⁦ΔS &lt; 0⁩</strong> يعني النظام <strong>زاد</strong>. والوحدة <strong>⁦J/(mol·K)⁩</strong> (لاحظ: ⁦J⁩ مش ⁦kJ⁩!).</li>
+<li><span class="hl"><strong>⁦S(gasförmig) &gt; S(flüssig) &gt; S(fest)⁩</strong></span>. والذوبان (بلورة → أيونات في محلول) بيزود ⁦S⁩. و⁦S⁩ بتعتمد على <strong>⁦T⁩ و⁦p⁩</strong>.</li>
+<li>الأنظمة <strong>بتميل</strong> لـ <strong>طاقة أقل (⁦ΔH &lt; 0⁩)</strong> و<strong>عشوائية أكتر (⁦ΔS &gt; 0⁩)</strong>.</li>
+</ul>
+<div class="merke">
+<p><strong>⁦Gibbs-Helmholtz:</strong> <span class="hl"><strong>ΔG = ΔH − T · ΔS</strong></span><sup class="cnt">×5⁩</sup> (خلي بالك من الوحدات: حوّل ⁦ΔS⁩ لـ ⁦kJ⁩ بالقسمة على ⁦1000⁩، و⁦T⁩ بالـ ⁦Kelvin⁩).</p>
+<ul>
+<li><span class="hl"><strong>⁦ΔG &lt; 0: exergon⁩ = بيحصل ⁦freiwillig · ΔG &gt; 0: endergon⁩ = مش هيحصل لوحده · ⁦ΔG = 0: Gleichgewicht</strong></span><sup class="cnt">×5⁩</sup></li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>ΔH</th>
+<th>ΔS</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>−</td>
+<td>+</td>
+<td><strong>دايمًا ⁦exergon⁩</strong> (عند أي ⁦T⁩)</td>
+</tr>
+<tr class="even">
+<td>+</td>
+<td>−</td>
+<td><strong>أبدًا</strong> مش هيحصل (دايمًا ⁦endergon⁩)</td>
+</tr>
+<tr class="odd">
+<td>−</td>
+<td>−</td>
+<td>⁦exergon⁩ عند <strong>⁦T⁩ واطية</strong></td>
+</tr>
+<tr class="even">
+<td>+</td>
+<td>+</td>
+<td>⁦exergon⁩ عند <strong>⁦T⁩ عالية</strong> (الـ ⁦Entropie⁩ بتكسب)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ما تخلطش:</strong> ⁦exo/endo<strong>therm⁩</strong> = <strong>حرارة</strong> (⁦ΔH⁩). و⁦ex/ender<strong>gon</strong> = <strong>freiwillig⁩</strong> ولا لأ (⁦ΔG⁩). ممكن تفاعل يكون <strong>⁦endotherm⁩ و⁦exergon⁩</strong> في نفس الوقت (زي ذوبان بعض الأملاح: الكوباية بتبرد، بس الملح بيدوب لوحده لأن ⁦ΔS⁩ كبيرة).</p>
+</div>
+<p><strong>⁦Knallgas⁩ بالأرقام:</strong> ⁦ΔG⁰ = −237⁩ و⁦ΔH⁰ = −286⁩، يعني ⁦T·ΔS = −49 kJ/mol⁩، فـ ⁦ΔS⁩ <strong>سالبة</strong> (⁦3⁩ جزيئات غاز بقوا ⁦2⁩ جزيء سائل، والنظام زاد). ومع كده التفاعل <strong>⁦exergon⁩</strong> لأن ⁦ΔH⁩ هي اللي كسبت.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="star">★ ×3</span> <span class="src">(HK24/25 Nr. 25, NK15/16, HK20/21)</span></p>
+<p>Für eine Reaktion gilt unter Normaldruck ΔH = 130 kJ/mol und ΔS = 0,13 kJ/(mol·K). Sie verläuft …<br />
+(A) bei T = 300 K exergon. · (B) bei T = 100 K endergon. · (C) bei T = 1500 K endergon. · (D) unabhängig von T immer endergon. · (E) unabhängig von T immer exergon.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦B.</strong> ΔG = 130 − T · 0,13⁩. الحد بين الاتنين عند ⁦ΔG = 0⁩، يعني <strong>⁦T = 1000 K⁩</strong>.</p>
+<ul>
+<li>⁦100 K: ΔG = 130 − 13 = <strong>+117⁩</strong>، يعني ⁦endergon ✓⁩.</li>
+<li><strong>⁦A⁩</strong> غلط: ⁦300 K⁩ بتدي ⁦130 − 39 = +91 (endergon)⁩.</li>
+<li><strong>⁦C⁩</strong> غلط: ⁦1500 K⁩ بتدي ⁦130 − 195 = −65 (<strong>exergon</strong>)⁩.</li>
+<li><strong>⁦D⁩ و⁦E⁩</strong> غلط: لما ⁦ΔH⁩ و⁦ΔS⁩ إشارتهم واحدة، الـ <strong>⁦T⁩ هي اللي بتحدد</strong>.</li>
+</ul>
+</details>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(HK23/24 Nr. 40)</span></p>
+<p>Für welches Salz verläuft der Lösungsvorgang <strong>exergon, aber endotherm</strong> (fiktive Werte ΔH / ΔG in kJ/mol)?<br />
+(A) +19 / +40 · (B) +15 / −6 · (C) −155 / −34 · (D) −25 / −68 · (E) +8 / +40</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦B.</strong> endotherm⁩ يعني <strong>⁦ΔH &gt; 0⁩</strong>، و⁦exergon⁩ يعني <strong>⁦ΔG &lt; 0⁩</strong>. و⁦B⁩ هي الوحيدة اللي فيها +⁦15⁩ و−⁦6. <strong>A⁩ و⁦E</strong> endergon. <strong>C⁩ و⁦D</strong> exotherm⁩.</p>
+</details>
+<div class="q">
+<p><strong>F3</strong> <span class="src">(NK22/23 Nr. 9)</span></p>
+<p>Welche Aussage zur Knallgasreaktion trifft zu?<br />
+(A) H₂ wird reduziert. · (B) Sie verläuft endotherm. · (C) Sie läuft nicht freiwillig ab. · (D) Im Verlauf der Reaktion nimmt die Ordnung ab. · (E) Die Reaktionsenthalpie hat ein negatives Vorzeichen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E</strong> (−286 kJ/mol). <strong>A⁩</strong> غلط: ⁦H₂⁩ بيتأكسد (من ⁦0⁩ لـ +⁦1⁩)، والـ ⁦O₂⁩ هو اللي بيتختزل. <strong>⁦B⁩</strong> عكس الصح. <strong>⁦C⁩</strong> غلط: ⁦ΔG = −237⁩، يعني ⁦exergon⁩ (هو بس محتاج شرارة عشان يبدأ، ودي ⁦Kinetik). <strong>D⁩</strong> عكس الصح: الغاز بقى سائل، فالنظام <strong>زاد</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F4</strong> <span class="src">(HK21/22 Nr. 38) Stunde 15</span></p>
+<p>Welche Aussage zur Entropie (S) trifft zu?<br />
+(A) ΔS &lt; 0: Unordnung nimmt zu, Ordnung nimmt ab. · (B) Bei der Knallgasreaktion nimmt die Entropie während der Umsetzung von Produkt zu Edukt ab. · (C) Die Entropie eines gasförmigen Stoffes ist von T und p abhängig. · (D) Es gilt ΔG = H + TΔS. · (E) Es gilt S(gasförmig) &gt; S(fest) &gt; S(flüssig).</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦C.</strong> <strong>A⁩</strong> معكوسة. <strong>⁦B⁩</strong> غلط: الرجوع من ماء لغازات (⁦Produkt → Edukt⁩) بيزود ⁦S. <strong>D⁩</strong> الإشارة غلط (لازم <strong>−</strong> ⁦TΔS). <strong>E⁩</strong> الترتيب غلط: لازم ⁦gas &gt; <strong>flüssig</strong> &gt; fest⁩.</p>
+</details>
+<div class="q">
+<p><strong>F5</strong> <span class="src">(NK13/14 Nr. 27)</span></p>
+<p>Welche Aussage(n) ist/sind <strong>falsch</strong>? 1. Die Gibbs-Energie führt Enthalpie- und Entropieanteil zusammen. 2. Eine freiwillig ablaufende Reaktion heißt endergon (ΔG &lt; 0). 3. Die Gibbs-Energie ist T-abhängig. 4. Abnahme der Enthalpie und Zunahme der Entropie begünstigen eine Reaktion. 5. Im Gleichgewicht ist ΔG = 0.<br />
+(A) Alle · (B) Nur 2 · (C) 1 und 2 · (D) 2, 3 und 4 · (E) 1, 2 und 4</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> freiwillig = <strong>ex</strong>ergon⁩. والباقي كله صح.</p>
+</details>
+<div class="q">
+<p><strong>F6</strong> <span class="src">(HK14/15 Nr. 38, HK15/16 Nr. 33)</span></p>
+<ol type="a">
+<li>Welche Aussage über G, H und S ist richtig? (A) S = freie Energie, H = Entropie · (B) Ein Katalysator verändert G und S · (C) H = Enthalpie, S = Entropie · (D) Ein Katalysator verändert G und H · (E) G = Enthalpie, H = Entropie<br />
+</li>
+<li>Ein Lösungsvorgang ist exotherm, wenn: (A) Wärme freigegeben wird und die Temperatur der Lösung steigt · (B) die Reaktion freiwillig abläuft · (C) die Entropie abnimmt · (D) Solvatationsenthalpie = Gitterenergie · (E) die Reaktion thermodynamisch günstig ist</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) C⁩.</strong> والـ ⁦Katalysator⁩ <strong>ما بيغيرش</strong> أي حاجة من ⁦G⁩ و⁦H⁩ و⁦S (B⁩ و⁦D⁩ غلط). <strong>(⁦b) A⁩</strong> (رسمي في ⁦HK15/16). <strong>B⁩ و⁦E⁩</strong> دول وصف ⁦exergon⁩ مش ⁦exotherm. <strong>D⁩</strong> معناها ⁦ΔH = 0⁩.</p>
+</details>
+<div class="q">
+<p><strong>F7</strong> <span class="src">(NK18/19 Nr. 30)</span></p>
+<p>N₂ + 3 H₂ ⇌ 2 NH₃ mit ΔH⁰ = −92,28 kJ/mol und ΔS⁰ = −198,9 J/(mol·K). Welche Aussage gilt?<br />
+(A) ΔG⁰ = −32,98 kJ/mol · (B) endergone Reaktion · (C) K = 2[NH₃] / ([N₂] · 3[H₂]) · (D) K = 1,33 · (E) Fließgleichgewicht</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> ΔG = −92,28 − 298 · (−0,1989) = −92,28 + 59,3 ≈ <strong>−33 kJ/mol⁩</strong>، يعني ⁦exergon (B⁩ غلط). وخلي بالك: الامتحان كتب ⁦ΔS⁩ بـ “⁦kJ”⁩، بس الحساب الصح بالـ <strong>⁦J</strong>. <strong>C⁩</strong> غلط: المعاملات بتبقى <strong>أسس</strong> مش أرقام مضروبة: ⁦K = [NH₃]² / ([N₂][H₂]³)⁩ (الفصل ⁦9⁩).</p>
+</details>
+<h2 id="k12-4">8.4 Kinetik vs. Thermodynamik, Energiediagramme</h2>
+<ul>
+<li><strong>⁦Thermodynamik⁩:</strong> <strong>هل</strong> هيحصل؟ وقد إيه منتج في الآخر (مكان التوازن)؟ وبتبص على <strong>البداية والنهاية بس</strong> (⁦ΔG⁩).</li>
+<li><strong>⁦Kinetik⁩:</strong> <strong>بسرعة قد إيه؟</strong> وبتبص على <strong>الطريق</strong> (⁦Reaktionsmechanismus⁩، و⁦Aktivierungsenergie⁩).</li>
+<li>مثال: الجلوكوز في الهوا ⁦ΔG = −2893 kJ/mol⁩، بس <strong>مش بيولّع لوحده</strong>، لأن الـ ⁦Aktivierungsenergie⁩ عالية. ومثله الـ ⁦Knallgas⁩: محتاج شرارة.</li>
+</ul>
+<div class="merke">
+<p><strong>قراءة الـ ⁦Energiediagramm (G⁩ على المحور الرأسي):</strong></p>
+<ul>
+<li><span class="hl"><strong>⁦ΔG‡ (Aktivierungsenergie)⁩ = من الـ ⁦Edukte⁩ لقمة الجبل (⁦Übergangszustand⁩). كل ما تكبر، التفاعل يبقى أبطأ.</strong></span><sup class="cnt">×⁦5⁩</sup></li>
+<li><strong>⁦ΔG⁰ (ΔRG)⁩ = من الـ ⁦Edukte⁩ للـ ⁦Produkte⁩</strong>: لو تحت يبقى ⁦exergon⁩، ولو فوق يبقى ⁦endergon⁩. ودي اللي <strong>بتحدد مكان التوازن</strong>، مش السرعة.</li>
+<li><strong>⁦Übergangszustand⁩</strong> = <strong>قمة</strong> (مش ممكن تعزله، عمره صفر تقريبًا). أما <strong>⁦Zwischenprodukt⁩</strong> = <strong>وادي</strong> بين قمتين (موجود فعلًا ولو لوقت قصير).</li>
+<li><strong>⁦mehrstufig:</strong> n⁩ خطوات يعني ⁦n⁩ قمم و⁦n−1⁩ وديان. و<span class="hl"><strong>⁦geschwindigkeitsbestimmender Schritt⁩ = الخطوة اللي ليها أعلى قمة (أعلى ⁦ΔG‡⁩) = الأبطأ</strong></span><sup class="cnt">×⁦3⁩</sup>.</li>
+</ul>
+<p><strong>⁦Kinetische vs. thermodynamische Kontrolle⁩</strong> (لما ⁦Edukt A⁩ ممكن يدي منتجين):</p>
+<ul>
+<li><strong>⁦kinetisches Produkt⁩</strong> = اللي <strong>قمته أوطى</strong> (بيتكون <strong>أسرع</strong>)، وغالبًا مش الأكثر استقرارًا.</li>
+<li><strong>⁦thermodynamisches Produkt⁩</strong> = اللي <strong>أوطى في الطاقة</strong> (أكثر استقرارًا، و⁦ΔG⁩ أكثر سالبية)، وبيكسب لو سبت الوقت والحرارة كفاية.</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F8</strong> <span class="star">★ ×7</span> <span class="src">(HK25/26 Nr. 32, HK23/24, HK22/23, HK20/21, HK17/18, NK14/15, HK13/14)</span></p>
+<p><strong>الرسمة:</strong> تفاعل 1 (A → B): قمة <strong>واطية</strong> (ΔG‡ صغيرة)، وB <strong>أوطى سنة صغيرة</strong> من A. وتفاعل 2 (A → C): قمة <strong>عالية جدًا</strong>، بس C <strong>أوطى بكتير</strong> من A.<br />
+Welche Aussage ist <strong>falsch</strong>?<br />
+(A) Reaktion 2 ist stärker exergon als Reaktion 1. · (B) Die Aktivierungsenergie für Reaktion 1 ist geringer als für Reaktion 2. · (C) Unter kinetischer Kontrolle wird aus A eher Produkt B als Produkt C gebildet. · (D) Unter thermodynamischer Kontrolle wird aus A eher Produkt C gebildet. · (E) Beide Reaktionen verlaufen gleich schnell.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩ (غلط)</strong> (مطابقة للحلول الرسمية للنسخ التانية في ⁦HK23/24⁩ و⁦NK14/15⁩). القمم مختلفة، فالسرعات مختلفة: تفاعل ⁦1⁩ <strong>أسرع</strong> بكتير.</p>
+<ul>
+<li><strong>⁦A⁩</strong> صح: ⁦C⁩ أوطى بكتير، يعني ⁦ΔG⁰⁩ أكثر سالبية.</li>
+<li><strong>⁦B⁩</strong> صح: قمة ⁦1⁩ أوطى.</li>
+<li><strong>⁦C⁩</strong> صح: ⁦B⁩ هو المنتج <strong>الكينيتيكي</strong> (الأسرع).</li>
+<li><strong>⁦D⁩</strong> صح: ⁦C⁩ هو المنتج <strong>الثيرموديناميكي</strong> (الأكثر استقرارًا).</li>
+</ul>
+<p><strong>ده أكتر سؤال متكرر في الكتاب كله (⁦7⁩ امتحانات).</strong></p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="src">(HK24/25 Nr. 23) Stunde 16</span></p>
+<p><strong>الرسمة:</strong> A + B ⇌ C. والأرقام: “1” = المسافة من A+B لخط تحت (صغيرة)، و”2” = من A+B <strong>لقمة الجبل</strong>، و”3” = <strong>القمة نفسها</strong>، وC <strong>أوطى بكتير</strong> من A+B.<br />
+Welche Aussage trifft zu?<br />
+(A) „1” gibt die Aktivierungsenergie an. · (B) „2” gibt die freie Gibbs-Energie der Gesamtreaktion an. · (C) „3” bezeichnet man als Zwischenprodukt. · (D) Die Geschwindigkeit der Reaktion wird durch die Größe von „2” bestimmt. · (E) Die Gleichgewichtslage wird durch die Differenz von „1” und „2” bestimmt.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦D.</strong> “2”⁩ هي ⁦ΔG‡⁩، وهي اللي بتحدد <strong>السرعة</strong>. <strong>⁦A⁩ و⁦B⁩</strong> معكوسين. <strong>⁦C⁩</strong> غلط: “⁦3”⁩ قمة، يعني <strong>⁦Übergangszustand⁩</strong> مش ⁦Zwischenprodukt. <strong>E⁩</strong> غلط: مكان التوازن بيتحدد بالفرق بين <strong>⁦A+B⁩ و⁦C</strong> (ΔG⁰)⁩.</p>
+</details>
+<div class="q">
+<p><strong>F10</strong> <span class="star">★ ×2</span> <span class="src">(NK24/25 Nr. 31, HK16/17) Stunde 16</span></p>
+<p><strong>الرسمة:</strong> 1 (البداية، أوطى نقطة) ثم <strong>قمة عالية</strong> ثم 2 (وادي) ثم <strong>قمة أصغر</strong> ثم 3 (النهاية، أعلى من 1 وقريبة من مستوى 2).<br />
+Welche Aussage trifft zu?<br />
+(A) Die Energiedifferenz zwischen 1 und 2 entspricht der Aktivierungsenergie. · (B) Die Reaktion von 1 zu 3 ist exergon. · (C) Es werden zwei Zwischenprodukte gebildet und ein Übergangszustand durchlaufen. · (D) Die Teilreaktion von 1 zu 2 ist geschwindigkeitsbestimmend. · (E) Die Umwandlung von 2 zu 3 erfolgt unter Energieaufnahme.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦D⁩.</strong> القمة الأولى هي الأعلى، فالخطوة ⁦1 → 2⁩ هي الأبطأ. <strong>⁦A⁩</strong> غلط: الـ ⁦Aktivierungsenergie⁩ من ⁦1⁩ <strong>للقمة</strong>، مش لـ ⁦2. <strong>B⁩</strong> غلط: ⁦3⁩ أعلى من ⁦1⁩، يعني <strong>⁦endergon</strong>. <strong>C⁩</strong> معكوسة: <strong>⁦Zwischenprodukt⁩ واحد (⁦2⁩)</strong> و<strong>⁦2 Übergangszustände⁩</strong> (القمتين). <strong>⁦E⁩</strong> غلط: ⁦3⁩ تقريبًا في مستوى ⁦2⁩ أو أوطى سنة.</p>
+</details>
+<div class="q">
+<p><strong>F11</strong> <span class="src">(HK16/17 Nr. 34)</span></p>
+<p>Die chemische Kinetik beschreibt bei einer chemischen Reaktion …<br />
+(A) die Energieänderung · (B) die Änderung des Redoxpotenzials · (C) den Reaktionsmechanismus · (D) den zeitlichen Reaktionsverlauf · (E) die molekulare Eigenbewegung der Reaktionspartner</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> Kinetik⁩ = <strong>السرعة مع الزمن</strong>. <strong>⁦A⁩</strong> دي ⁦Thermodynamik⁩. و<strong>⁦C⁩</strong> قريبة (الـ ⁦Kinetik⁩ بتعتمد على الـ ⁦Mechanismus⁩ وبتساعد تستنتجه)، بس التعريف المباشر هو ⁦D⁩.</p>
+</details>
+<h2 id="k12-5">8.5 Reaktionsgeschwindigkeit und Reaktionsordnung</h2>
+<ul>
+<li><strong>ν = −⁦d[A]/dt⁩</strong> = قد إيه تركيز الـ ⁦Edukt⁩ بيقل في الثانية (⁦mol/(L·s)⁩).</li>
+<li><strong>⁦Geschwindigkeitsgesetz:</strong> ν = k · [A]ˣ · [B]ʸ⁩. و<strong>⁦k = Geschwindigkeitskonstante⁩</strong> (بتعتمد على <strong>⁦T⁩</strong> والـ ⁦Katalysator⁩، ومش على التركيز). والأسس <strong>بتتحدد بالتجربة</strong> (مش دايمًا زي معاملات المعادلة).</li>
+<li><span class="hl"><strong>⁦Reaktionsordnung⁩ = مجموع الأسس (⁦x + y)</strong></span><sup class="cnt">×5⁩</sup>.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Ordnung</th>
+<th>القانون</th>
+<th>معناها</th>
+<th>مثال من المحاضرة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>0.</strong></td>
+<td>ν = k</td>
+<td>السرعة <strong>ثابتة</strong> مهما كان التركيز</td>
+<td><strong>تكسير الكحول في الدم</strong></td>
+</tr>
+<tr class="even">
+<td><strong>1.</strong></td>
+<td>ν = k[A]</td>
+<td>السرعة ∝ التركيز، و<strong>⁦t½⁩ ثابتة</strong> (مش بتعتمد على التركيز)</td>
+<td><strong>التحلل الإشعاعي</strong>، ونمو البكتيريا</td>
+</tr>
+<tr class="odd">
+<td><strong>2.</strong></td>
+<td>ν = ⁦k[A]²⁩ أو ⁦k[A][B]⁩</td>
+<td>لو ضاعفت [⁦A⁩] في ⁦k[A]²⁩، السرعة <strong>×⁦4⁩</strong></td>
+<td>2 NO₂ → N₂O₄</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>⁦Molekularität⁩</strong> = عدد الجزيئات اللي بتتصادم في <strong>خطوة واحدة</strong> (⁦uni = 1⁩، و⁦bi = 2⁩). ودي حاجة غير الـ ⁦Ordnung⁩.</li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F12</strong> <span class="star">★ ×5</span> <span class="src">(HK23/24 Nr. 35, HK15/16, NK14/15, HK13/14, HK14/15 Nr. 9)</span></p>
+<p>Bei welcher Reaktion handelt es sich um eine Reaktion <strong>2. Ordnung</strong>?<br />
+(A) −d[A]/dt = k[A][B][C] · (B) −d[A]/dt = k[A]²[B] · (C) −d[A]/dt = k[A] · (D) −d[A]/dt = k · (E) −d[A]/dt = k[A][B]</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦E</strong> (1 + 1 = 2). <strong>A⁩ و⁦B</strong> = 3. <strong>C</strong> = 1. <strong>D</strong> = 0⁩. وفي نسخة ⁦HK14/15⁩ الاختيار الصح كان ⁦k·[A]·[B]⁩، أما ⁦k·2·[A]⁩ فـ <strong>⁦1. Ordnung⁩</strong> (الـ ⁦2⁩ معامل مش أُس).</p>
+</details>
+<div class="q">
+<p><strong>F13</strong> <span class="src">(HK25/26 Nr. 38)</span></p>
+<p>Für eine Reaktion gilt v = k · [A]². Welche Aussage ist richtig?<br />
+(A) Reaktion nullter Ordnung · (B) Wenn sich die Konzentration verdoppelt, verdoppelt sich die Geschwindigkeit · (C) … vervierfacht sich die Geschwindigkeit · (D) k ist unabhängig von A · (E) Die Reaktionsordnung kann nicht bestimmt werden</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> 2² = 4. <strong>A⁩ و⁦E⁩</strong> غلط: دي <strong>⁦2. Ordnung</strong>. <strong>B⁩</strong> ده لو كانت ⁦1. Ordnung. <strong>D⁩:</strong> فعلًا ⁦k⁩ مش بيعتمد على [⁦A⁩]، بس الحرف “⁦K”⁩ والصياغة مقصود بيها تشتتك، والإجابة المطلوبة ⁦C⁩.</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
+</details>
+<div class="q">
+<p><strong>F14</strong> <span class="src">(HK19/20 Nr. 20)</span></p>
+<p>A → B läuft nach einer Kinetik 1. Ordnung mit der Konstanten k. Welche Aussage trifft zu?<br />
+(A) k nimmt mit abnehmender Substratkonzentration ab. · (B) k ist nicht T-abhängig. · (C) Die Reaktionsgeschwindigkeit ist abhängig von [A]. · (D) −d[A]/dt bleibt während der Reaktion konstant. · (E) Es handelt sich um eine bimolekulare Reaktion.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C</strong> (ν = k[A]). <strong>A⁩</strong> غلط: ⁦k⁩ <strong>ثابت</strong>. <strong>⁦B⁩</strong> غلط: ⁦k⁩ بيعتمد على ⁦T (Arrhenius). <strong>D⁩</strong> ده وصف ⁦0. Ordnung. <strong>E⁩</strong> غلط: ⁦A → B <strong>unimolekular⁩</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F15</strong> <span class="src">(NK13/14 Nr. 14)</span></p>
+<p>Welche Aussage ist richtig?<br />
+(A) Die Halbwertszeit einer Reaktion 1. Ordnung ist abhängig von der Konzentration. · (B) Mit der Arrhenius-Gleichung lässt sich die T-Abhängigkeit der Reaktionsgeschwindigkeit veranschaulichen. · (C) Die alkalische Esterspaltung ist ein Beispiel für 1. Ordnung. · (D) Chemische Reaktionen verlaufen immer exotherm. · (E) Die Halbwertszeit einer Reaktion 0. Ordnung ist nicht abhängig von k.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> <strong>A⁩</strong> غلط: ⁦t½⁩ في الـ ⁦1. Ordnung⁩ <strong>ثابتة</strong> (⁦ln2/k). <strong>C⁩</strong> غلط: ⁦Ester + OH⁻ = <strong>2. Ordnung</strong>. <strong>D⁩</strong> غلط: فيه ⁦endotherm. <strong>E⁩</strong> غلط: أي ⁦t½⁩ بتعتمد على ⁦k⁩.</p>
+</details>
+<h2 id="k12-6">8.6 Temperatur, Arrhenius und Katalysatoren</h2>
+<p><strong>إيه اللي بيسرّع التفاعل؟</strong> (⁦1⁩) <strong>الحرارة</strong> ↑، و(⁦2⁩) <strong>حالة المادة</strong> (الغاز أو المحلول أسرع، والسطح الأكبر أسرع)، و(⁦3⁩) <strong>التركيز</strong> ↑، و(⁦4) <strong>Katalysator⁩</strong>.</p>
+<ul>
+<li>بس الجزيئات اللي <strong>طاقتها الحركية أكبر من الـ ⁦Aktivierungsenergie⁩</strong> هي اللي بتتفاعل. ولما الحرارة تزيد، عددها بيزيد.</li>
+<li><strong>⁦Arrhenius-Gleichung:</strong> k = A · e^(−Ea/RT)⁩. يعني <strong>⁦T ↑ → k ↑⁩</strong>، و<strong>⁦Ea ↓ → k ↑</strong>. (A⁩ = الـ ⁦Frequenzfaktor⁩، أقصى سرعة ممكنة.)</li>
+<li><strong>⁦K = k_hin / k_rück⁩:</strong> ثابت التوازن = نسبة ثابتي السرعة (في التوازن ν_⁦hin = ν_rück⁩).</li>
+</ul>
+<div class="merke">
+<p><strong>⁦Katalysator⁩ (احفظه صم، جه ⁦7⁩ مرات):</strong></p>
+<ul>
+<li><span class="hl"><strong>بيقلل الـ ⁦Aktivierungsenergie⁩، فبيسرّع التفاعل في الاتجاهين (⁦Hin⁩- </strong>و** ⁦Rückreaktion⁩) بنفس النسبة، فالتوازن بيتوصل له أسرع.**</span><sup class="cnt">×⁦7⁩</sup></li>
+<li><span class="hl"><strong>ما بيغيرش: مكان التوازن (⁦K⁩)، ولا ⁦ΔH⁩، ولا ⁦ΔG⁩، ولا ⁦ΔS⁩، ولا طاقة الـ ⁦Edukte⁩ والـ ⁦Produkte⁩. وبيطلع من التفاعل زي ما دخل (مش بيتستهلك).</strong></span><sup class="cnt">×⁦7⁩</sup></li>
+<li>⁦endergon⁩ هيفضل ⁦endergon⁩. الـ ⁦Katalysator⁩ مش بيخلي تفاعل مستحيل يحصل.</li>
+<li><strong>⁦Enzyme</strong> = Katalysatoren⁩ بيولوجية (⁦Stunde 47⁩).</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F16</strong> <span class="star">★ ×2</span> <span class="src">(HK24/25 Nr. 24, NK13/14) Stunde 16</span></p>
+<p>Welche Aussage über einen Katalysator trifft zu?<br />
+(A) Das Gleichgewicht wird zugunsten des Endprodukts verschoben. · (B) Der Katalysator erhöht die Reaktionsgeschwindigkeit der Hin- und Rückreaktion. · (C) Eine endergone Reaktion kann in eine exergone umgewandelt werden. · (D) Der Katalysator wird verbraucht und muss in ausreichender Konzentration zugegeben werden. · (E) Der Katalysator erhöht die Aktivierungsenergie der Rückreaktion.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦B.</strong> <strong>A⁩</strong> غلط: مفيش تغيير في التوازن. <strong>⁦C⁩</strong> غلط: ⁦ΔG⁩ ما بيتغيرش. <strong>⁦D⁩</strong> غلط: مش بيتستهلك (كمية صغيرة كفاية). <strong>⁦E⁩</strong> غلط: بيقلل الـ ⁦Aktivierungsenergie⁩ للاتجاهين.</p>
+</details>
+<div class="q">
+<p><strong>F17</strong> <span class="star">★ ×2</span> <span class="src">(HK21/22 Nr. 39, HK19/20) Stunde 16</span></p>
+<p>Ein Katalysator beeinflusst …<br />
+(A) nur die Geschwindigkeit der Hin- oder Rückreaktion · (B) die Reaktionsenthalpie · (C) die Geschwindigkeit der Gleichgewichtseinstellung · (D) die Lage des Gleichgewichts · (E) nicht die Aktivierungsenergie</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦C.</strong> <strong>A⁩</strong> غلط: الاتنين. <strong>⁦B⁩ و⁦D⁩</strong> مش بيتغيروا. <strong>⁦E⁩</strong> عكس الصح.</p>
+</details>
+<div class="q">
+<p><strong>F18</strong> <span class="star">★ ×3</span> <span class="src">(NK14/15 Nr. 30, HK13/14 Nr. 18, NK22/23 Nr. 40, HK18/19 Nr. 29)</span></p>
+<p>Varianten: „Welche Aussage ist <strong>falsch</strong>? Ein Katalysator …” (A) senkt die Aktivierungsenergie · (B) erhöht die Reaktionsgeschwindigkeit · (C) verschiebt das Gleichgewicht / beeinflusst die Gleichgewichtslage · (D) beschleunigt die Einstellung des Gleichgewichts · (E) geht unverändert aus der Reaktion hervor<br />
+„Welche trifft zu?” (A) erhöht Ea · (B) senkt die Geschwindigkeit · (C) verändert die Energien der Edukte und Produkte · (D) beschleunigt die Einstellung des Gleichgewichts · (E) verändert seine chemischen Eigenschaften</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>في “⁦falsch”: C</strong> (Gleichgewicht/Gleichgewichtslage)⁩. <strong>في “⁦trifft zu”: D</strong> (beschleunigt die Einstellung des GG)⁩، وفي ⁦HK18/19⁩ الصح “⁦ändert das Gleichgewicht <strong>nicht</strong>”⁩. <strong>القاعدة:</strong> أي اختيار فيه “⁦Gleichgewicht verschieben/Lage”⁩ يبقى <strong>غلط</strong>، وأي اختيار فيه “⁦Einstellung des GG schneller”⁩ يبقى <strong>صح</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F19</strong> <span class="src">(NK24/25 Nr. 36) Stunde 15</span></p>
+<p>Welche Aussage trifft zu?<br />
+(A) ΔG⁰ kann nicht mit Hilfe der Gleichgewichtskonstanten bestimmt werden. · (B) Durch Kopplung einer endergonen mit einer stark exergonen Teilreaktion bleibt die Gesamtreaktion endergon. · (C) Fließgleichgewichte sind typisch für geschlossene Systeme. · (D) Ein Fließgleichgewicht kann ohne Energiezufuhr aufrechterhalten werden. · (E) Wenn alle biochemischen Reaktionen im Körper den Gleichgewichtszustand erreicht haben, ist der Mensch tot.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦E⁩.</strong> الحياة = <strong>⁦Fließgleichgewicht⁩</strong> (نظام ⁦offen⁩، فيه دخول وخروج مستمر للمادة والطاقة). ولو وصلنا لتوازن حقيقي (⁦ΔG = 0⁩)، مفيش طاقة شغالة. <strong>⁦A⁩</strong> غلط: <strong>⁦ΔG⁰ = −R·T·ln K⁩</strong> (الفصل ⁦9). <strong>B⁩</strong> غلط: الـ ⁦Kopplung⁩ بتخلي الكلي <strong>⁦exergon⁩</strong> (زي ⁦ATP). <strong>C⁩</strong> غلط: ⁦Fließgleichgewicht⁩ في الأنظمة <strong>⁦offen</strong>. <strong>D⁩</strong> غلط: محتاج طاقة مستمرة.</p>
+</details>
+<h2 id="k12-7">⁦8.7⁩ اختبر نفسك (⁦Stunde 15 + 16⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>.</p>
+<div class="quiz">
+<ol type="1">
+<li>Eine endotherme Reaktion kann exergon sein.</li>
+<li>Ein Katalysator verschiebt das Gleichgewicht auf die Produktseite.</li>
+<li>Der Übergangszustand liegt im Energiediagramm in einem Tal zwischen zwei Bergen.</li>
+<li>Bei einer Reaktion 0. Ordnung ist die Geschwindigkeit unabhängig von der Konzentration.</li>
+<li>Der Mensch ist ein offenes System.</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦8⁩</strong></p>
+<ol type="1">
+<li><strong>⁦richtig⁩:</strong> لو ⁦ΔS⁩ موجبة كبيرة و⁦T⁩ عالية.</li>
+<li><strong>⁦falsch⁩:</strong> مكان التوازن ما بيتغيرش.</li>
+<li><strong>⁦falsch⁩:</strong> ده الـ <strong>⁦Zwischenprodukt⁩</strong>. الـ ⁦Übergangszustand⁩ هو <strong>القمة</strong>.</li>
+<li><strong>⁦richtig⁩</strong> (زي تكسير الكحول).</li>
+<li><strong>richtig.</strong></li>
+</ol>
+</details>
+<h1 id="k13">الفصل ⁦9 · Stunde 17 + 18: Chemisches Gleichgewicht, Redox und Elektrochemie⁩</h1>
+<p><strong>اليوم ⁦9⁩ في الخطة.</strong> الفصل ده <strong>تقيل في الأسئلة</strong> (فيه حوالي ⁦4–6⁩ أسئلة في كل امتحان). <strong>الجزء الأول:</strong> الـ ⁦Gleichgewicht⁩، والـ ⁦MWG⁩، والـ ⁦Le Chatelier⁩. <strong>الجزء التاني:</strong> الـ ⁦Redox⁩، وأهم مهارة فيه <strong>حساب ⁦Oxidationszahl⁩</strong> (بتيجي كل سنة)، وبعدها الـ ⁦Spannungsreihe⁩ والـ ⁦Nernst-Gleichung⁩. ومعاه صندوق <strong>⁦Praktikum VT5 (Redox)⁩</strong>.</p>
+<h2 id="k13-1">9.1 Chemisches Gleichgewicht und Massenwirkungsgesetz</h2>
+<ul>
+<li><strong>⁦Gleichgewicht (GG)⁩</strong> = تفاعل <strong>⁦reversibel⁩</strong>، <span class="hl"><strong>فيه الـ ⁦Hin⁩- والـ ⁦Rückreaktion⁩ شغالين بنفس السرعة بالظبط</strong></span><sup class="cnt">×⁦4⁩</sup>. يعني التركيزات <strong>ثابتة</strong> بس <strong>مش صفر ومش متساوية بالضرورة</strong>. والتوازن <strong>ديناميكي</strong> (التفاعل شغال، بس الصافي صفر). وفيه <strong>⁦ΔG = 0⁩</strong>.</li>
+<li><strong>⁦MWG⁩</strong> لـ ⁦aA + bB ⇌ cC + dD⁩:</li>
+</ul>
+<div class="ltr">
+<p><strong>K = [C]^c · [D]^d / ([A]^a · [B]^b)</strong> (Produkte oben, Edukte unten; Koeffizienten → Exponenten)</p>
+</div>
+<ul>
+<li><span class="hl"><strong>المعاملات بتبقى أُسس، والمنتجات فوق.</strong></span><sup class="cnt">×⁦4⁩</sup> وللغازات بنستخدم الـ <strong>⁦Partialdrücke⁩</strong> بدل التركيزات.</li>
+<li><strong>⁦K ≫ 1⁩:</strong> التوازن ناحية <strong>اليمين</strong> (المنتجات كتير). و<strong>⁦K ≪ 1⁩:</strong> ناحية <strong>الشمال</strong>.</li>
+<li><span class="hl"><strong>⁦K⁩ بتعتمد بس على التفاعل نفسه وعلى ⁦T⁩، ومش بتعتمد على ⁦p⁩ ولا على التركيزات.</strong></span><sup class="cnt">×⁦3⁩</sup> وما لهاش وحدة ثابتة (حسب التفاعل).</li>
+<li><strong>⁦Q (Reaktionsquotient)⁩:</strong> نفس الصيغة بس <strong>في أي لحظة</strong>. لو ⁦Q &lt; K⁩، التفاعل بيمشي لليمين لحد ما ⁦Q = K⁩.</li>
+<li><strong>مع ⁦ΔG:</strong> <strong>ΔG⁰ = −R·T·ln K⁩</strong>. يعني ⁦K &gt; 1⁩ لما ⁦ΔG⁰ &lt; 0 (exergon)⁩.</li>
+<li><strong>تفاعلات متتالية/مقرونة:</strong> <strong>⁦K_ges = K₁ · K₂⁩</strong> (ضرب)، و<strong>⁦ΔG_ges = ΔG₁ + ΔG₂⁩</strong> (جمع).</li>
+<li><strong>⁦K = k_hin / k_rück⁩</strong> (الفصل ⁦8⁩).</li>
+<li><strong>الـ ⁦MWG⁩ بيشتغل بس في نظام ⁦geschlossen⁩ وبعد ما التوازن يتوصل له.</strong></li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="star">★ ×4</span> <span class="src">(HK24/25 Nr. 22, HK20/21, NK14/15, NK13/14)</span></p>
+<p>Das zur Gleichgewichtsreaktion H₂SO₄ + 2 NaOH ⇌ Na₂SO₄ + 2 H₂O gehörige MWG ist:<br />
+(A) K = [H₂SO₄]·2[NaOH] / [Na₂SO₄]·2[H₂O] · (B) K = [Na₂SO₄]·2[H₂O] / [H₂SO₄]·2[NaOH] · (C) K = [Na₂SO₄]·[H₂O]² / ([H₂SO₄]·[NaOH]²) · (D) K = [H₂SO₄]·[NaOH]² / ([Na₂SO₄]·[H₂O]²) · (E) [H₂SO₄][NaOH] / [Na₂SO₄][H₂O]</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦C⁩.</strong> المنتجات فوق، والمعامل ⁦2⁩ بيبقى <strong>أُس</strong>. <strong>⁦B⁩</strong> فخ: المعامل اتكتب كضرب (⁦2⁩·) مش أُس. <strong>⁦D⁩</strong> مقلوبة. <strong>⁦E⁩</strong> نسيت الأسس، ومقلوبة كمان.</p>
+</details>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(HK13/14 Nr. 2)</span></p>
+<p>Welche Aussagen zum MWG sind <strong>falsch</strong>? 1. K ist temperatur- und druckabhängig. 2. Das MWG gilt streng nur für konzentrierte Lösungen. 3. Bei Gasreaktionen verwendet man statt der Konzentration den Partialdruck. 4. K &gt; 1 zeigt an, dass die Edukte überwiegen. 5. K hat die Dimension g/L.<br />
+(A) Alle · (B) 1, 2, 4 und 5 · (C) 2, 4 und 5 · (D) 1, 4 und 5 · (E) 4 und 5</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> <strong>1⁩</strong> غلط: ⁦K⁩ بتعتمد على ⁦T⁩ بس، <strong>مش ⁦p</strong>. <strong>2⁩</strong> غلط: بالظبط بيشتغل في المحاليل <strong>المخففة</strong>. <strong>⁦4⁩</strong> معكوسة. <strong>⁦5⁩</strong> غلط: ⁦K⁩ مش ⁦g/L⁩. و<strong>⁦3⁩ صح</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F3</strong> <span class="src">(NK14/15 Nr. 16)</span></p>
+<p>Welche Aussage zur Gleichgewichtskonstanten K ist richtig?<br />
+(A) Bei gekoppelten Reaktionen ist K_ges die <strong>Summe</strong> der Einzelkonstanten. · (B) K ist von der Reaktionstemperatur abhängig. · (C) K ist die Differenz der Geschwindigkeiten von Hin- und Rückreaktion. · (D) K ist direkt proportional zu ΔG. · (E) Im Gleichgewicht erreicht K den Wert 0.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> <strong>A⁩</strong> غلط: <strong>ضرب</strong> مش جمع. <strong>⁦C⁩</strong> غلط: ⁦K⁩ = <strong>نسبة</strong> ثوابت السرعة (⁦k_hin/k_rück⁩)، مش فرق السرعات. <strong>⁦D⁩</strong> غلط: العلاقة <strong>لوغاريتمية</strong> وبالسالب (⁦ΔG⁰ = −RT ln K). <strong>E⁩</strong> غلط: في التوازن <strong>⁦ΔG = 0⁩</strong>، مش ⁦K⁩.</p>
+</details>
+<div class="q">
+<p><strong>F4</strong> <span class="src">(HK22/23 Nr. 2, HK17/18 Nr. 35)</span></p>
+<ol type="a">
+<li>Was gilt im chemischen Gleichgewicht? (A) ΔG &gt; 0 · (B) Die Geschwindigkeit der Hin- und Rückreaktion ist gleich · (C) Druckerhöhung verändert das GG immer, wenn Festkörper reagieren · (D) Temperaturerhöhung beeinflusst das GG nicht · (E) K gibt an, ob eine Veränderung der Reaktanden das GG verändert<br />
+</li>
+<li>Im eingestellten GG (geschlossenes System): 1) ΔG = 0 · 2) Die Gesamtreaktionsgeschwindigkeit ist Null · 3) Die Aktivierungsenergie ist Null · 4) Die Konzentration der Edukte ist Null · 5) Der Netto-Stoffumsatz ist ungleich Null. → (A) Nur 1 · (B) 1 und 2 · (C) 2 und 3 · (D) 1, 4, 5 · (E) 2, 3, 4</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) B.</strong> <strong>A⁩</strong> غلط: ⁦ΔG = 0. <strong>C⁩</strong> غلط: الضغط بيأثر بس لو عدد جزيئات <strong>الغاز</strong> اتغير. <strong>⁦D⁩</strong> غلط: ⁦T⁩ بتغير ⁦K⁩ نفسها. <strong>(⁦b) B⁩.</strong> السرعة <strong>الصافية</strong> صفر (الاتجاهين متساويين). <strong>⁦3⁩</strong> غلط: الـ ⁦Aktivierungsenergie⁩ ما بتتغيرش. <strong>⁦4⁩</strong> غلط: الـ ⁦Edukte⁩ موجودة. <strong>⁦5⁩</strong> عكس الصح: الصافي <strong>صفر</strong>.</p>
+</details>
+<h2 id="k13-2">9.2 Le Chatelier und gekoppelte Reaktionen</h2>
+<div class="merke">
+<p><span class="hl"><strong>⁦Prinzip von Le Chatelier (des kleinsten Zwanges)⁩: لو ضغطت على نظام في توازن، التوازن بيتحرك في الاتجاه اللي بيقلل الضغط ده.</strong></span><sup class="cnt">×⁦3⁩</sup></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>التغيير</th>
+<th>التوازن بيروح فين</th>
+<th>⁦K⁩ بتتغير؟</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>تزود <strong>⁦Edukt⁩</strong> (أو تشيل ⁦Produkt⁩)</td>
+<td><strong>يمين</strong> (⁦Produkte⁩)</td>
+<td><strong>لأ</strong></td>
+</tr>
+<tr class="even">
+<td>تزود <strong>⁦Produkt⁩</strong> (أو تشيل ⁦Edukt⁩)</td>
+<td><strong>شمال</strong></td>
+<td><strong>لأ</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>ضغط ↑</strong> (غازات)</td>
+<td>الناحية اللي فيها <strong>عدد جزيئات غاز أقل</strong> (وبس لو العدد بيتغير)</td>
+<td><strong>لأ</strong></td>
+</tr>
+<tr class="even">
+<td><strong>T ↑</strong></td>
+<td>الاتجاه <strong>⁦endotherm⁩</strong> (اللي بيمتص الحرارة). يعني الـ <strong>⁦exotherm⁩ بيرجع لورا</strong></td>
+<td><strong>أيوه!</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Katalysator</strong></td>
+<td><strong>مفيش تغيير</strong> (بس بيوصل أسرع)</td>
+<td>لأ</td>
+</tr>
+</tbody>
+</table></div>
+<p>مثال المحاضرة: ⁦2 NO₂ ⇌ N₂O₄⁩. لو زودت الضغط، التوازن بيروح لـ ⁦N₂O₄⁩ (جزيء واحد بدل اتنين).</p>
+</div>
+<p><strong>⁦Gekoppelte Reaktionen⁩:</strong> تفاعل ⁦endergon⁩ بيتعمل لما <strong>تربطه</strong> بتفاعل ⁦exergon⁩ أقوى منه. مثال: ⁦Glucose → Glucose-6-phosphat (ΔG = +13,8) + ATP → ADP + Pi (ΔG = −30,5)⁩، والمجموع <strong>−⁦16,7 kJ/mol⁩</strong>، يعني ⁦exergon ✓⁩.</p>
+<p><strong>⁦Fließgleichgewicht (steady state)⁩:</strong> في الأنظمة <strong>⁦offen⁩</strong> (الكائنات الحية): مادة بتدخل وبتخرج باستمرار، و<strong>تركيزات الـ ⁦Zwischenprodukte⁩ ثابتة</strong>، بس <strong>⁦ΔG ≠ 0⁩</strong>.</p>
+<ul>
+<li><strong>محتاج طاقة باستمرار</strong> عشان يفضل موجود.</li>
+<li><strong>بيقدر يعمل شغل</strong> (⁦Arbeit⁩)، و<strong>ممكن يتنظم</strong> (⁦regulierbar⁩).</li>
+<li>لو الجسم وصل لتوازن حقيقي (⁦ΔG = 0⁩)، يبقى <strong>مات</strong>.</li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F5</strong> <span class="src">(NK24/25 Nr. 39) Stunde 18</span></p>
+<p>Welche Aussage zum chemischen Gleichgewicht trifft zu?<br />
+(A) Druckänderungen können das GG verändern, wenn sich die Teilchenzahl bei der Reaktion verändert. · (B) Eine Temperatur-Erniedrigung führt dazu, dass die wärmeliefernde Reaktion zurückgedrängt wird. · (C) Eine Zugabe von Edukt verschiebt das GG auf die Seite der Edukte. · (D) Eine Druckänderung führt (bei gleicher T) zu einer Änderung von K. · (E) Im GG laufen Hin- und Rückreaktion unterschiedlich schnell ab.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦A.</strong> <strong>B⁩</strong> معكوسة: <strong>الحرارة لما تزيد</strong> هي اللي بترجّع الـ ⁦exotherm⁩ لورا. <strong>⁦C⁩</strong> معكوسة: بيروح ناحية <strong>المنتجات</strong>. <strong>⁦D⁩</strong> غلط: ⁦K⁩ بتتغير مع ⁦T⁩ بس. <strong>⁦E⁩</strong> غلط: نفس السرعة.</p>
+</details>
+<div class="q">
+<p><strong>F6</strong> <span class="star">★ ×2</span> <span class="src">(HK20/21 Nr. 3, HK14/15)</span></p>
+<p>Die Reaktion A ⇌ B + C befindet sich im GG. Welche Auswirkung hat (bei gleichem p und T) die weitere Zugabe von B?<br />
+(A) Der Wert von K bleibt unverändert. · (B) Die Konzentrationen von A und C bleiben unverändert. · (C) Die Konzentrationen von A und C nehmen zu. · (D) K nimmt proportional zur Menge von B zu. · (E) Die Konzentrationen von A und C nehmen ab.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> B⁩ منتج، فلما تزوده التوازن بيروح <strong>شمال</strong>: ⁦B⁩ و⁦C⁩ بيتفاعلوا وبيدّوا ⁦A⁩. يعني <strong>⁦A⁩ بتزيد و⁦C⁩ بتقل</strong>، عشان كده ⁦B⁩ و⁦C⁩ و⁦E⁩ كلهم غلط. <strong>⁦D⁩</strong> غلط: ⁦K⁩ ثابتة (⁦T⁩ ما اتغيرتش).</p>
+</details>
+<div class="q">
+<p><strong>F7</strong> <span class="src">(NK18/19 Nr. 13)</span></p>
+<p>Welche Aussage zu Fließgleichgewichten trifft zu?<br />
+(A) Sie können in geschlossenen und offenen Systemen auftreten. · (B) Sie existieren ohne externe Energiezufuhr. · (C) Im Fließgleichgewicht sind die Konzentrationen der Intermediate konstant. · (D) Die Geschwindigkeitskonstanten der Teilreaktionen sind gleich groß. · (E) Systeme im Fließgleichgewicht können keine Arbeit leisten.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> <strong>A⁩</strong> غلط: بيحصل في الأنظمة <strong>⁦offen⁩</strong> بس. <strong>⁦B⁩</strong> غلط: محتاج طاقة. <strong>⁦D⁩</strong> غلط: <strong>السرعات</strong> (ν) هي اللي متساوية، مش الثوابت (⁦k). <strong>E⁩</strong> غلط: بيقدر يعمل شغل.</p>
+</details>
+<h2 id="k13-3">9.3 Redox: Grundbegriffe und Oxidationszahlen</h2>
+<ul>
+<li><span class="hl"><strong>⁦Oxidation⁩ = فقدان إلكترونات (⁦Oxidationszahl ↑) · Reduktion⁩ = اكتساب إلكترونات (⁦Oxidationszahl ↓)</strong></span><sup class="cnt">×4⁩</sup>. والاتنين <strong>دايمًا مع بعض</strong>، عشان كده اسمها <strong>⁦Redox⁩</strong>.</li>
+<li><span class="hl"><strong>⁦Oxidationsmittel⁩ = بيأكسد غيره وهو نفسه بيتختزل (⁦Elektronen-</strong>Akzeptor<strong>). Reduktionsmittel⁩ = بيختزل غيره وهو نفسه بيتأكسد (⁦Elektronen-</strong>Donator<strong>).</strong></span><sup class="cnt">×4⁩</sup></li>
+<li><strong>مقارنة بالأحماض:</strong> ⁦Säure/Base⁩ = نقل <strong>⁦H⁺⁩</strong>، و⁦Redox⁩ = نقل <strong>⁦e⁻⁩</strong>. وزي ما فيه ⁦korrespondierende Säure-Base-Paare⁩، فيه <strong>⁦Redoxpaare</strong> (Zn/Zn²⁺⁩، و⁦Fe²⁺/Fe³⁺⁩، و⁦NADH/NAD⁺⁩).</li>
+<li><strong>⁦Disproportionierung⁩:</strong> <strong>نفس العنصر</strong> بيتأكسد ويتختزل في نفس الوقت (⁦2 H₂O₂ → 2 H₂O + O₂⁩، فالـ ⁦O⁩ من −⁦1⁩ بيروح لـ −⁦2⁩ ولـ ⁦0⁩). و<strong>⁦Komproportionierung⁩</strong> عكسها.</li>
+<li><strong>⁦Dehydrierung⁩</strong> (شيل ⁦H⁩) في الكيمياء العضوية = <strong>⁦Oxidation⁩</strong>.</li>
+</ul>
+<div class="merke">
+<p><strong>قواعد ⁦Oxidationszahl (OZ)⁩، بالترتيب:</strong></p>
+<ol type="1">
+<li><strong>العنصر لوحده = ⁦0</strong> (Na⁩، و⁦Cl₂⁩، و⁦O₂⁩، و⁦H₂⁩).</li>
+<li><strong>أيون ذرة واحدة = شحنته</strong> (⁦Na⁺ = +1⁩، و⁦Cl⁻ = −1⁩، و⁦Fe³⁺ = +3⁩).</li>
+<li><strong>⁦F = −1⁩ دايمًا.</strong> والفلزات دايمًا موجبة (⁦Alkali +1⁩، و⁦Erdalkali +2⁩).</li>
+<li><strong>⁦H = +1⁩</strong> (إلا في الهيدريدات زي ⁦NaH: −1⁩).</li>
+<li><strong>⁦O = −2⁩</strong> (إلا في <strong>⁦H₂O₂: −1⁩</strong>، و⁦O₂: 0⁩، و⁦OF₂⁩).</li>
+<li><strong>المجموع = شحنة الجزيء/الأيون</strong> (⁦0⁩ في الجزيء المتعادل).</li>
+</ol>
+<p><strong>أمثلة مهمة (احفظها):</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>المادة</th>
+<th>OZ</th>
+<th></th>
+<th>المادة</th>
+<th>OZ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>⁦N⁩</strong> في ⁦NH₃ / NH₄⁺⁩</td>
+<td>−3</td>
+<td></td>
+<td><strong>⁦S⁩</strong> في ⁦H₂S⁩</td>
+<td><strong>−2</strong></td>
+</tr>
+<tr class="even">
+<td><strong>⁦N⁩</strong> في ⁦N₂O / NO / NO₂⁻ / NO₃⁻⁩</td>
+<td>+1 / <strong>+2</strong> / +3 / +5</td>
+<td></td>
+<td><strong>⁦S⁩</strong> في ⁦SO₂ / SO₃²⁻ / H₂SO₄⁩</td>
+<td>+4 / +4 / <strong>+6</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>⁦N⁩</strong> في ⁦CN⁻⁩</td>
+<td>−3</td>
+<td></td>
+<td><strong>⁦Cl⁩</strong> في ⁦HOCl / HClO₂ / ClO₃⁻ / ClO₄⁻⁩</td>
+<td>+1 / +3 / <strong>+5</strong> / +7</td>
+</tr>
+<tr class="even">
+<td><strong>⁦Mn⁩</strong> في ⁦MnO₄⁻ (KMnO₄)⁩</td>
+<td><strong>+7</strong></td>
+<td></td>
+<td><strong>⁦Mn⁩</strong> في ⁦MnO₄²⁻ (BaMnO₄) / MnO₂ / Mn²⁺⁩</td>
+<td><strong>+6</strong> / +4 / +2</td>
+</tr>
+<tr class="odd">
+<td><strong>⁦P⁩</strong> في ⁦H₃PO₄ / HPO₄²⁻⁩</td>
+<td><strong>+5</strong></td>
+<td></td>
+<td><strong>⁦Cr⁩</strong> في ⁦CrO₄²⁻ / CrC₂O₄⁩</td>
+<td>+6 / <strong>+2</strong></td>
+</tr>
+<tr class="even">
+<td><strong>⁦C⁩</strong> في ⁦CH₄ / CO / CO₂⁩</td>
+<td>−4 / +2 / +4</td>
+<td></td>
+<td><strong>⁦C⁩</strong> في ⁦Glucose⁩ (المتوسط)</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F8</strong> <span class="src">(HK24/25 Nr. 12, NK24/25 Nr. 21) Stunde 17 + Praktikum</span></p>
+<ol type="a">
+<li>In welchem Molekül weist das N-Atom die höchste OZ auf? (A) Ammoniumchlorid · (B) Kaliumcyanid · (C) Lachgas N₂O · (D) Stickstoffmonoxid NO · (E) Stickstoff N₂<br />
+</li>
+<li>In welcher Verbindung hat Chlor die höchste OZ? (A) CaCl₂ · (B) Cl₂ · (C) HOCl · (D) HClO₂ · (E) KClO₃</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦D.</strong> NO: N + (−2) = 0⁩، يعني <strong>+⁦2⁩</strong>. أما ⁦NH₄⁺⁩ فـ −⁦3⁩، و⁦CN⁻⁩ فـ −⁦3⁩، و⁦N₂O⁩ فـ +⁦1⁩، و⁦N₂⁩ فـ ⁦0. <strong>(b)⁩ الإجابة الرسمية: ⁦E.</strong> KClO₃: +1 + Cl + 3·(−2) = 0⁩، يعني ⁦Cl = <strong>+5⁩</strong>. أما ⁦CaCl₂⁩ فـ −⁦1⁩، و⁦Cl₂⁩ فـ ⁦0⁩، و⁦HOCl⁩ فـ +⁦1⁩، و⁦HClO₂⁩ فـ +⁦3⁩.</p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="src">(HK21/22 Nr. 20, HK22/23 Nr. 14, NK22/23 Nr. 31) Praktikum</span></p>
+<ol type="a">
+<li>Mangan mit OZ +VI? (A) MnO₂ · (B) Mn₂O₃ · (C) BaMnO₄ · (D) MnO · (E) KMnO₄<br />
+</li>
+<li>Chrom mit OZ +2? (A) CrBr₃ · (B) CrO₂ · (C) Cr(OH)₃ · (D) CrO₃ · (E) CrC₂O₄<br />
+</li>
+<li>Schwefel mit OZ −II? (A) SO₃ · (B) H₂SO₃ · (C) H₂S · (D) FeS₂ · (E) H₂SO₄</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦C.</strong> Ba²⁺⁩ و⁦MnO₄²⁻⁩، يعني ⁦Mn − 8 = −2⁩، فـ ⁦Mn = <strong>+6</strong> (Manganat⁩، أخضر). أما ⁦KMnO₄⁩ فـ +⁦7⁩، و⁦MnO₂⁩ فـ +⁦4⁩، و⁦Mn₂O₃⁩ فـ +⁦3⁩، و⁦MnO⁩ فـ +⁦2. <strong>(b) E.</strong> C₂O₄²⁻ (Oxalat)⁩ شحنته −⁦2⁩، فـ ⁦Cr = +2⁩. و⁦A⁩ و⁦C = +3⁩، و⁦B = +4⁩، و⁦D = +6. <strong>(c) C.</strong> H₂S: 2·(+1) + S = 0⁩، فـ ⁦S = −2⁩. أما ⁦FeS₂ (Pyrit)⁩ فـ ⁦S = −1⁩ (لأنه ⁦S₂²⁻⁩).</p>
+</details>
+<div class="q">
+<p><strong>F10</strong> <span class="src">(HK14/15 Nr. 5, HK13/14 Nr. 17, HK20/21 Nr. 20)</span></p>
+<p>Falsch/Richtig zu Oxidationszahlen:<br />
+(a) falsch? (A) Na elementar: 0 · (B) O in H₂SO₄: −2 · (C) Cu in CuCl₂: +2 · (D) P in H₃PO₄: +7 · (E) C in CO₂: +4<br />
+(b) richtig? (A) Cl in HCl: +1 · (B) N in NaNO₂: +3 · (C) Mn in KMnO₄: +5 · (D) P in Na₂HPO₄: +2 · (E) C in CO: +4<br />
+(c) nicht zu? (A) Reduktion = Elektronenaufnahme · (B) Disproportionierung ist eine Redoxreaktion · (C) Fe³⁺ ist die oxidierte Form von Fe²⁺ · (D) Fe kann CuSO₄ reduzieren · (E) In H₂SO₄ hat S die OZ +IV</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) D</strong> (P = <strong>+5</strong>). <strong>(b) B</strong> (Na⁺ + N + 2·(−2) = 0⁩، فـ ⁦N = +3). <strong>(c) E</strong> (S⁩ في ⁦H₂SO₄ = <strong>+6⁩</strong>). و<strong>⁦D⁩</strong> صح: ⁦Fe⁩ أقل نبلًا من ⁦Cu⁩، فبيدّيله إلكترونات (⁦Fe + Cu²⁺ → Fe²⁺ + Cu⁩).</p>
+</details>
+<div class="q">
+<p><strong>F11</strong> <span class="src">(NK24/25 Nr. 22, HK21/22 Nr. 28, HK22/23 Nr. 4) Stunde 17</span></p>
+<p>2 Na + 2 H₂O → 2 NaOH + H₂. Was passiert? / Was ist <strong>nicht</strong> richtig?<br />
+(NK24/25) (A) Natrium wird oxidiert · (B) Sauerstoff wird reduziert · (C) Wasserstoff wird reduziert · (D) Der pH-Wert sinkt · (E) Natrium wird reduziert<br />
+(HK21/22, „nicht richtig”) (A) Na hat links OZ 0 · (B) Natrium ist ein Reduktionsmittel und wird reduziert · (C) Die OZ von O ändert sich nicht · (D) Ein H⁺ des Wassers wird zu ½ H₂ reduziert · (E) NaOH zerfällt in Wasser zu Na⁺ und OH⁻</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>⁦NK24/25⁩: الإجابة الرسمية ⁦A.</strong> Na⁩ من ⁦0⁩ لـ +⁦1. <strong>C⁩</strong> كمان صح علميًا (⁦H⁩ من +⁦1⁩ لـ ⁦0⁩)، بس الحل الرسمي ⁦A. <strong>B⁩</strong> غلط: الـ ⁦O⁩ فضل −⁦2. <strong>D⁩</strong> غلط: بيتكون ⁦NaOH⁩، فالـ ⁦pH⁩ <strong>بيعلى</strong>. <strong>⁦HK21/22⁩: الإجابة الرسمية ⁦B⁩ (غلط).</strong> الـ ⁦Reduktionsmittel⁩ <strong>بيتأكسد</strong> مش بيتختزل. وفي ⁦HK22/23⁩ الصح: “⁦Na⁩ على الشمال ⁦OZ = 0”⁩.</p>
+</details>
+<div class="q">
+<p><strong>F12</strong> <span class="star">★ ×2</span> <span class="src">(NK14/15 Nr. 13, HK14/15)</span></p>
+<p>Bei welchen Reaktionen handelt es sich <strong>nicht</strong> um Redoxreaktionen? 1. CuCl₂ + ZnS → CuS + ZnCl₂ · 2. 2 KI + Br₂ → 2 KBr + I₂ · 3. Zn + 2 HCl → ZnCl₂ + H₂ · 4. NH₃ + H₂O → NH₄⁺ + OH⁻<br />
+(A) Alle · (B) 1 und 4 · (C) 2 und 3 · (D) 2, 3 und 4 · (E) Keine</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> 1 = <strong>Fällung⁩</strong> (مفيش ⁦OZ⁩ اتغيرت: ⁦Cu +2⁩ و⁦S −2⁩ في الاتنين). و⁦4 = <strong>Säure-Base⁩</strong>. أما ⁦2⁩ و⁦3⁩ ففيهم عنصر لوحده (⁦Br₂⁩، و⁦Zn⁩) بيتحول لأيون، يعني ⁦Redox⁩ أكيد.</p>
+</details>
+<div class="q">
+<p><strong>F13</strong> <span class="src">(HK15/16 Nr. 22)</span></p>
+<p>Welche Aussage ist <strong>falsch</strong>?<br />
+(A) Sauerstoff kann die OZ 0, −I und −II haben. · (B) Die OZ des reduzierten Atoms verringert sich um die Zahl der aufgenommenen Elektronen. · (C) Ein Reduktionsmittel ist ein Elektronenakzeptor. · (D) Bei einatomigen Ionen ist die OZ gleich der Ladung. · (E) Bei der Disproportionierung reagieren zwei Moleküle derselben Verbindung, wobei eines oxidiert und das andere reduziert wird.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦C⁩ (غلط).</strong> الـ ⁦Reduktionsmittel <strong>Donator⁩</strong> (بيدي إلكترونات).</p>
+</details>
+<div class="q">
+<p><strong>F14</strong> <span class="src">(HK19/20 Nr. 35, HK20/21 Nr. 6)</span></p>
+<ol type="a">
+<li>6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ (Photosynthese): (A) Disproportionierung · (B) Die sechs C-Atome im Produkt haben unterschiedliche OZ, deren Mittelwert 0 ergibt · (C) Die OZ von H ändert sich · (D) Komproportionierung · (E) Wasser wird reduziert<br />
+</li>
+<li>Bei der Dehydrierung einer organischen Verbindung wird diese … (A) oxidiert · (B) Hydrathülle abgebaut · (C) Wasser abgespalten · (D) Wasserstoff addiert · (E) reduziert</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) B⁩.</strong> في الجلوكوز: الـ ⁦C⁩ بتاع ⁦CHO = +1⁩، وكل ⁦CHOH = 0⁩، و⁦CH₂OH = −1. <strong>E⁩</strong> معكوسة: الـ ⁦O⁩ في الماء (−⁦2⁩) بيتحول لـ ⁦O₂ (0)⁩، يعني الماء <strong>بيتأكسد</strong>، والـ ⁦CO₂⁩ هو اللي بيتختزل (+⁦4 → 0). <strong>A⁩ و⁦D⁩</strong> غلط: عنصرين مختلفين. <strong>(⁦b) A⁩.</strong></p>
+</details>
+<h2 id="k13-4">9.4 Redoxgleichungen aufstellen</h2>
+<div class="merke">
+<p><strong>الخطوات (مثال: ⁦MnO₄⁻ → Mn²⁺⁩ في وسط حمضي):</strong></p>
+<ol type="1">
+<li><strong>⁦OZ:</strong> Mn⁩ من +⁦7⁩ لـ +⁦2⁩، يعني <strong>⁦5 e⁻⁩</strong> داخلين.</li>
+<li><strong>وزن الإلكترونات:</strong> ⁦MnO₄⁻ + <strong>5 e⁻</strong> → Mn²⁺⁩.</li>
+<li><strong>وزن الشحنة بـ ⁦H⁺⁩</strong> (في الحمضي) أو ⁦OH⁻⁩ (في القاعدي): الشمال −⁦1 − 5 = −6⁩، واليمين +⁦2⁩، يعني محتاج <strong>⁦8 H⁺⁩</strong> على الشمال.</li>
+<li><strong>وزن الـ ⁦O⁩ بـ ⁦H₂O:</strong> 4 O⁩، يعني <strong>⁦4 H₂O⁩</strong> على اليمين.</li>
+</ol>
+<p><strong>النتيجة: ⁦MnO₄⁻ + 5 e⁻ + 8 H⁺ → Mn²⁺ + 4 H₂O</strong> ✓⁩.</p>
+<ol start="5" type="1">
+<li><strong>التفاعل الكلي:</strong> اضرب كل ⁦Teilgleichung⁩ عشان عدد الإلكترونات يتساوى، واجمع.</li>
+</ol>
+</div>
+<div class="praktikum">
+<p><strong>Praktikum VT5: Redoxreaktionen</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>التجربة</th>
+<th>المشاهدة</th>
+<th>المعادلة/الشرح</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I₂ + Na₂S</td>
+<td>لون اليود البني <strong>بيختفي</strong>، والمحلول <strong>بيعكّر أصفر</strong> (كبريت)</td>
+<td>⁦S²⁻ + I₂ → S + 2 I⁻⁩ (الـ ⁦S⁩ بيتأكسد)</td>
+</tr>
+<tr class="even">
+<td>I₂ + <strong>Thiosulfat</strong></td>
+<td><strong>بيختفي اللون</strong></td>
+<td>⁦2 S₂O₃²⁻ + I₂ → <strong>S₄O₆²⁻ (Tetrathionat)</strong> + 2 I⁻⁩ (أساس الـ <strong>⁦Iodometrie⁩</strong>)</td>
+</tr>
+<tr class="odd">
+<td>I₂ + NaOH</td>
+<td>البني بيختفي</td>
+<td><strong>Disproportionierung:</strong> I₂ + 2 OH⁻ → I⁻ + IO⁻ + H₂O</td>
+</tr>
+<tr class="even">
+<td>⁦KMnO₄⁩ (بنفسجي، +⁦7⁩) في <strong>وسط حمضي</strong></td>
+<td><strong>بيبقى بلا لون</strong></td>
+<td>→ <strong>Mn²⁺</strong> (+2)</td>
+</tr>
+<tr class="odd">
+<td>⁦KMnO₄⁩ في <strong>⁦neutral/schwach basisch⁩</strong></td>
+<td><strong>راسب بني (⁦Braunstein⁩)</strong></td>
+<td>→ <strong>MnO₂</strong> (+4)</td>
+</tr>
+<tr class="even">
+<td>⁦KMnO₄⁩ في <strong>⁦stark basisch⁩</strong></td>
+<td><strong>أخضر</strong></td>
+<td>→ <strong>⁦MnO₄²⁻</strong> (+6⁩، ⁦Manganat⁩)</td>
+</tr>
+<tr class="odd">
+<td>Na + H₂O</td>
+<td>بيجري ويفرقع، والـ ⁦Phenolphthalein⁩ بيحمّر</td>
+<td>2 Na + 2 H₂O → 2 NaOH + H₂</td>
+</tr>
+<tr class="even">
+<td>فلز + أيون فلز تاني</td>
+<td>الفلز <strong>الأقل نبلًا</strong> بيدوب، والأنبل بيترسب</td>
+<td>⁦Fe + Cu²⁺ → Fe²⁺ + Cu⁩ (طبقة نحاس على المسمار)</td>
+</tr>
+<tr class="odd">
+<td>Hydrochinon ⇌ Chinon</td>
+<td>تغيير لون</td>
+<td>زي <strong>⁦Vitamin K⁩</strong> و⁦Ubichinon⁩ في الـ ⁦Atmungskette⁩</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>القاعدة:</strong> الـ ⁦KMnO₄⁩ <strong>أقوى ⁦Oxidationsmittel⁩ في الوسط الحمضي</strong> (بياخد ⁦5 e⁻⁩ مش ⁦3⁩ أو ⁦1⁩).</p>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F15</strong> <span class="src">(HK15/16 Nr. 4)</span></p>
+<p>MnO₄⁻ + …e⁻ + …H⁺ → Mn²⁺ + …H₂O<br />
+(A) 3e⁻, 4H⁺, 2H₂O · (B) 5e⁻, 6H⁺, 3H₂O · (C) 4e⁻, 8H⁺, 4H₂O · (D) 5e⁻, 8H⁺, 4H₂O · (E) 2e⁻, 4H⁺, 2H₂O</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦D⁩</strong> (شوف الخطوات فوق). وبسرعة: <strong>⁦4 O⁩ يعني ⁦4 H₂O⁩ يعني ⁦8 H⁺⁩</strong>، فـ ⁦A⁩ و⁦B⁩ و⁦E⁩ مستبعدين، و⁦C⁩ غلط في الإلكترونات (+⁦7 → +2 = 5⁩).</p>
+</details>
+<div class="q">
+<p><strong>F16</strong> <span class="star">★ ×2</span> <span class="src">(HK13/14 Nr. 40, NK13/14)</span></p>
+<p>MnO₄⁻ + 5 Cl⁻ + 8 H⁺ → Mn²⁺ + 2,5 Cl₂ + 4 H₂O. Richtig? 1. MnO₄⁻ wird zu Mn²⁺ reduziert. 2. Cl⁻ und H⁺ werden zu Cl₂ und H₂O oxidiert. 3. Die OZ von Mn in MnO₄⁻ ist +7. 4. Cl⁻ ist das Reduktionsmittel. 5. H⁺ ist Elektronendonator.<br />
+(A) 1, 2, 3, 4 · (B) 1, 3, 4 · (C) 1, 3, 5 · (D) 2, 4, 5 · (E) 3 und 4</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> <strong>2⁩</strong> غلط: الـ ⁦H⁺⁩ فضل +⁦1⁩ (مش بيتأكسد). <strong>⁦5⁩</strong> غلط: ⁦H⁺⁩ مش بيدي إلكترونات هنا، ده بيوزن الشحنة بس.</p>
+</details>
+<div class="q">
+<p><strong>F17</strong> <span class="src">(NK22/23 Nr. 11)</span></p>
+<p>PbS + ……. → PbSO₄ + ……. (Pb bleibt +II). Welche Kombination ergänzt richtig?<br />
+(A) 2 H₂O → 4 e⁻ + 4 H⁺ · (B) 8 e⁻ + 8 H⁺ → 4 H₂O · (C) 2 e⁻ + 2 H⁺ → H₂O · (D) 4 H₂O → 8 e⁻ + 8 H⁺ · (E) 4 H₂O + 8 e⁻ → 8 H⁺</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩.</strong> الـ ⁦S⁩ من <strong>−⁦2⁩ لـ +⁦6⁩</strong>، يعني <strong>⁦8 e⁻⁩ طالعين</strong> (على اليمين). ومحتاج ⁦4 O⁩، يعني ⁦4 H₂O⁩ على الشمال، و⁦8 H⁺⁩ على اليمين. والمعادلة: ⁦PbS + 4 H₂O → PbSO₄ + 8 H⁺ + 8 e⁻ ✓⁩.</p>
+</details>
+<div class="q">
+<p><strong>F18</strong> <span class="src">(HK21/22 Nr. 19) Praktikum</span></p>
+<p>SO₃²⁻ + ……. → SO₄²⁻ + ……. Welche Aussage trifft <strong>nicht</strong> zu?<br />
+(A) Es ist eine Oxidation. · (B) In der Reaktion wird Wasser frei. · (C) Die OZ von S steigt. · (D) Zwei Elektronen werden abgegeben. · (E) Um die Ladung auszugleichen, werden 2 Protonen benötigt.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦B⁩.</strong> المعادلة: ⁦SO₃²⁻ + <strong>H₂O</strong> → SO₄²⁻ + 2 H⁺ + 2 e⁻⁩. يعني الماء <strong>بيتستهلك</strong> مش بيطلع. والـ ⁦S⁩ من +⁦4⁩ لـ +⁦6 (A⁩ و⁦C⁩ و⁦D⁩ صح).</p>
+</details>
+<div class="q">
+<p><strong>F19</strong> <span class="src">(HK23/24 Nr. 5)</span></p>
+<p>2 K₄[Fe(CN)₆] + H₂O₂ + 2 H⁺ → 2 K₃[Fe(CN)₆] + 2 H₂O + 2 K⁺. Welche Aussage trifft <strong>nicht</strong> zu?<br />
+(A) Die Ladung des Zentralatoms verändert sich nicht. · (B) Die KZ der Komplexe verändert sich nicht. · (C) Es ist eine Redoxreaktion. · (D) Eisen wird oxidiert. · (E) Die Anzahl der Gegen-Ionen ist unterschiedlich, weil die Komplexe unterschiedliche Ladungen haben.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦A⁩ (غلط).</strong> ⁦Fe⁩ من <strong>+⁦2⁩</strong> (في [⁦Fe(CN)₆]⁴⁻⁩) لـ <strong>+⁦3⁩</strong> (في [⁦Fe(CN)₆]³⁻⁩)، والـ ⁦H₂O₂⁩ هو الـ ⁦Oxidationsmittel (O⁩ من −⁦1⁩ لـ −⁦2⁩).</p>
+</details>
+<div class="q">
+<p><strong>F20</strong> <span class="src">(NK18/19 Nr. 24, NK13/14 Nr. 10)</span></p>
+<ol type="a">
+<li>Welche Redoxreaktion von H₂O₂ trifft <strong>nicht</strong> zu? (A) H₂O₂ → O₂ + 2e⁻ + 2H⁺ · (B) H₂O₂ + 2e⁻ → 2 OH⁻ · (C) H₂O₂ + 2e⁻ + 2H⁺ → 2 H₂O · (D) 2 H₂O₂ → 2 H₂O + O₂ · (E) H₂O₂ → H₂O + 2e⁻ + 2H⁺<br />
+</li>
+<li>Welches Produkt entsteht bei der Reaktion von Natriumthiosulfat mit Iod? (A) KI · (B) Na₂S · (C) S · (D) Natriumtetrathionat · (E) Na₂SO₄</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) E.</strong> O⁩ من −⁦1⁩ لـ −⁦2⁩ يعني <strong>⁦Reduktion⁩</strong>، فلازم الإلكترونات تبقى <strong>على الشمال</strong>، مش طالعة. والـ ⁦H₂O₂⁩ ممكن يتأكسد (⁦A⁩) أو يتختزل (⁦B⁩ و⁦C⁩) أو يعمل ⁦Disproportionierung (D). <strong>(b) D⁩</strong> (جدول الـ ⁦Praktikum⁩).</p>
+</details>
+<h2 id="k13-5">9.5 Elektrochemie: Spannungsreihe, galvanische Zelle</h2>
+<ul>
+<li><strong>⁦Galvanische Zelle⁩</strong> = تفاعل ⁦Redox⁩ <strong>تلقائي</strong> بيدّي <strong>كهربا</strong> (بطارية). و<strong>⁦Elektrolyse⁩</strong> = عكسها: كهربا من برة <strong>بتجبر</strong> التفاعل يحصل.</li>
+<li><strong>⁦Daniell-Element:</strong> Zn | Zn²⁺ ‖ Cu²⁺ | Cu⁩. والـ ⁦Zn⁩ بيدوب (⁦Oxidation⁩)، والإلكترونات بتمشي <strong>في السلك</strong> للـ ⁦Cu⁩، والـ ⁦Cu⁩ بيترسب (⁦Reduktion⁩). و<strong>الـ ⁦Salzbrücke⁩</strong> بتوازن الشحنات: الـ <strong>⁦Kationen⁩</strong> بتروح للـ ⁦Kathode (Cu)⁩، والـ <strong>⁦Anionen⁩</strong> للـ ⁦Anode (Zn)⁩.</li>
+<li><span class="hl"><strong>Anode = Oxidation (Donator-Halbzelle) · Kathode = Reduktion (Akzeptor-Halbzelle)</strong></span><sup class="cnt">×2</sup></li>
+<li><strong>⁦Normalwasserstoffelektrode:</strong> <strong>E⁰(H⁺/H₂) = 0 V⁩</strong> (تعريف!)، عند [⁦H⁺] = 1 mol/L⁩ و⁦p(H₂) = 1 bar⁩ و⁦25°C⁩.</li>
+<li><span class="hl"><strong>⁦Spannungsreihe⁩ = ترتيب الـ ⁦Redoxpaare⁩ حسب الـ ⁦Normalpotential E⁰</strong></span><sup class="cnt">×2⁩</sup>:</li>
+</ul>
+<div class="merke">
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>⁦E⁰⁩ سالب جدًا (⁦Li⁩، و⁦K⁩، و⁦Na⁩، و⁦Mg⁩، و⁦Zn −0,76⁩)</th>
+<th>⁦E⁰⁩ موجب جدًا (⁦Cu +0,34⁩، و⁦Ag +0,80⁩، و⁦Au⁩، و⁦F₂⁩)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوصف</td>
+<td><strong>unedel</strong></td>
+<td><strong>edel</strong></td>
+</tr>
+<tr class="even">
+<td>الشكل المختزل (الفلز)</td>
+<td><strong>⁦Reduktionsmittel⁩ قوي</strong> (بيتأكسد بسهولة)</td>
+<td>⁦Reduktionsmittel⁩ ضعيف</td>
+</tr>
+<tr class="odd">
+<td>الشكل المؤكسد (الأيون)</td>
+<td>⁦Oxidationsmittel⁩ ضعيف</td>
+<td><strong>⁦Oxidationsmittel⁩ قوي</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>القاعدة:</strong> <span class="hl"><strong>الفلز اللي ⁦E⁰⁩ بتاعه أصغر (⁦unedler⁩) بيختزل أيون الفلز اللي ⁦E⁰⁩ بتاعه أكبر</strong></span><sup class="cnt">×⁦3⁩</sup>. يعني ⁦Zn + Cu²⁺ ✓⁩، بس ⁦Cu + Zn²⁺ ✗⁩. ونفس الكلام: الفلزات اللي ⁦E⁰⁩ بتاعها سالب بتدوب في الحمض وبتطلّع ⁦H₂ (Zn ✓⁩، و⁦Cu ✗⁩).</li>
+<li><strong>⁦ΔE⁰ = E⁰(Kathode) − E⁰(Anode)⁩</strong>. ولو ⁦ΔE &gt; 0⁩، يبقى ⁦freiwillig⁩. والـ ⁦Daniell: 0,34 − (−0,76) = <strong>1,10 V⁩</strong>.</li>
+<li><span class="hl"><strong>⁦ΔG = −z · F · ΔE</strong></span><sup class="cnt">×2</sup> (F = 96 485 C/mol ≈ 96,5 kJ/(V·mol))⁩. يعني <strong>⁦ΔE &gt; 0 ⇔ ΔG &lt; 0⁩</strong>.</li>
+</ul>
+</div>
+<p><strong>⁦Atmungskette:</strong> NADH (E⁰′ ≈ −0,32 V)⁩ بيدّي إلكترونات لحد ⁦O₂ (+0,81 V)⁩، والفرق ≈ ⁦1,13 V⁩، يعني ⁦ΔG ≈ −218 kJ/mol⁩، والطاقة دي بتعمل ⁦ATP⁩.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F21</strong> <span class="src">(HK25/26 Nr. 5, HK14/15 Nr. 28)</span></p>
+<ol type="a">
+<li>Spannungsreihe: Li – K – Ca – Na – Mg – Fe – H – Zn – Ag – Au. (A) Gold lässt sich am leichtesten oxidieren · (B) Elemente links lassen sich leichter oxidieren als Elemente rechts · (C) Elemente links lassen sich besser reduzieren · (D) Elemente rechts sind stärkere Reduktionsmittel · (E) Wasserstoff wirkt am stärksten oxidierend<br />
+</li>
+<li>Was versteht man unter „Spannungsreihe”? (A) anderer Ausdruck für die Nernst-Gleichung · (B) Folge von Redoxreaktionen im Fließgleichgewicht · (C) Aufreihung von Redoxteilsystemen nach ihrem Normalpotential · (D) Messreihe an der H-Elektrode in Abhängigkeit vom pH · (E) Differenz zwischen E und E⁰</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) B⁩.</strong> الشمال = ⁦unedel⁩، يعني بيدّي إلكترونات بسهولة. <strong>⁦A⁩ و⁦D⁩</strong> معكوسين. <strong>⁦C⁩</strong> عكس الصح. <strong>⁦E⁩</strong> غلط: الأقوى كـ ⁦Oxidationsmittel⁩ أيون <strong>⁦Au⁩</strong> (أقصى اليمين). (ملحوظة: الترتيب اللي في السؤال حاطط ⁦Zn⁩ بعد ⁦H⁩، وده غلط علميًا لأن ⁦Zn −0,76⁩، بس ده مش اللي بيتسأل فيه.) <strong>(⁦b) C⁩.</strong></p>
+</details>
+<div class="q">
+<p><strong>F22</strong> <span class="src">(NK17/18 Nr. 8)</span></p>
+<p>E⁰: Zn²⁺/Zn −0,76 · 2H⁺/H₂ 0 · Cu²⁺/Cu +0,35 · Ag⁺/Ag +0,81 V. Welche Reaktion läuft <strong>nicht</strong> spontan ab?<br />
+(A) Zn + 2 H⁺ → Zn²⁺ + H₂ · (B) Zn + Cu²⁺ → Zn²⁺ + Cu · (C) Cu + 2 H⁺ → Cu²⁺ + H₂ · (D) Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag · (E) H₂ + 2 Ag⁺ → 2 H⁺ + 2 Ag</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩.</strong> الـ ⁦Cu⁩ <strong>أنبل</strong> من الـ ⁦H (E⁰⁩ أكبر)، فمش بيقدر يختزل ⁦H⁺⁩. يعني النحاس <strong>ما بيدوبش</strong> في ⁦HCl⁩. وفي الباقي، الطرف اللي ⁦E⁰⁩ بتاعه أقل هو اللي بيتأكسد ✓.</p>
+</details>
+<div class="q">
+<p><strong>F23</strong> <span class="src">(NK18/19 Nr. 21)</span></p>
+<p>Galvanische Zelle mit Cu/Cu²⁺ (+0,34 V) und Zn/Zn²⁺ (−0,76 V). Welche Aussage trifft <strong>nicht</strong> zu?<br />
+(A) Die in der Zn-Halbzelle freigesetzten Elektronen wandern zur Kupferelektrode. · (B) An der Kupferelektrode wird immer mehr Cu abgeschieden. · (C) Das Cu/Cu²⁺-Paar besitzt ein höheres Bestreben, Elektronen abzugeben, als Zn/Zn²⁺. · (D) Die Cu-Halbzelle ist die Akzeptor-Halbzelle. · (E) Durch die Salzbrücke wandern Kationen zur Akzeptor- und Anionen zur Donator-Halbzelle.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩ (غلط)</strong>، ومعكوسة: الـ <strong>⁦Zn⁩</strong> هو اللي عايز يدي إلكترونات (⁦E⁰⁩ أصغر).</p>
+</details>
+<div class="q">
+<p><strong>F24</strong> <span class="src">(HK16/17 Nr. 33)</span></p>
+<p>Unter biologischen Standardbedingungen: NAD⁺/NADH ≈ −0,32 V, ½ O₂/H₂O ≈ +0,81 V, F ≈ 96,5 kJ·V⁻¹·mol⁻¹. Etwa wie groß ist ΔG⁰′?<br />
+(A) −436 · (B) −218 · (C) +436 · (D) −47 · (E) +218 kJ/mol</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> ΔE = 0,81 − (−0,32) = 1,13 V⁩، و⁦z = 2 (NADH⁩ بيدي ⁦2 e⁻⁩). يعني ⁦ΔG = −2 · 96,5 · 1,13 ≈ <strong>−218 kJ/mol</strong>. <strong>A⁩</strong> فخ: ⁦z = 4. <strong>C⁩ و⁦E⁩</strong> الإشارة غلط.</p>
+</details>
+<h2 id="k13-6">9.6 Nernst-Gleichung</h2>
+<div class="ltr">
+<p><strong>E = E⁰ + (R·T / z·F) · ln([Ox]/[Red]) → bei 25 °C: E = E⁰ + (0,059 V / z) · lg([Ox]/[Red])</strong></p>
+</div>
+<ul>
+<li>⁦E⁩ = الجهد <strong>الفعلي</strong>، و⁦E⁰⁩ = الجهد في الظروف القياسية (كل التركيزات ⁦1 mol/L⁩).</li>
+<li><strong>⁦z⁩</strong> = عدد الإلكترونات. يعني الجهد <strong>بيعتمد على التركيز، و⁦T⁩، و⁦z⁩</strong>.</li>
+<li>العلاقة <strong>لوغاريتمية</strong>: لو ضاعفت [⁦Ox⁩]، ⁦E⁩ بتزيد بـ ⁦0,059/z · lg 2⁩ بس (<strong>مش بتتضاعف</strong>).</li>
+<li><strong>للفلز:</strong> [⁦Red] = [Me] = 1⁩ (صلب)، يعني ⁦E = E⁰ + (0,059/z) · lg[Meⁿ⁺]⁩.</li>
+<li><strong>⁦pH⁩:</strong> للـ ⁦H-Elektrode: <strong>E = −0,059 · pH⁩</strong>. يعني عند ⁦pH 7⁩، <strong>⁦E⁰′ = −0,42 V⁩</strong>. وده مبدأ <strong>الـ ⁦pH-Elektrode⁩</strong>.</li>
+<li><strong>⁦Konzentrationszelle⁩:</strong> نفس الـ ⁦Redoxpaar⁩ بتركيزين مختلفين. والـ <strong>⁦Reduktion (Kathode)⁩ بتحصل في الناحية المركزة</strong>.</li>
+<li><strong>في الفسيولوجيا:</strong> ⁦Membranpotential⁩ عند ⁦37°C: <strong>E = 0,061 · lg([K⁺]außen / [K⁺]innen)⁩</strong>. مثلًا ⁦4⁩ و⁦120 mmol/L⁩ يدّوا ≈ −⁦90 mV⁩.</li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F25</strong> <span class="star">★ ×4</span> <span class="src">(HK23/24 Nr. 2, HK20/21, NK14/15, NK13/14 / HK13/14 Nr. 4)</span></p>
+<ol type="a">
+<li>Elektrodenpotential einer Cu²⁺/Cu-Elektrode mit [Cu²⁺] = 0,002 mol/L bei 25 °C (E⁰ = 0,34 V)? (A) 0,49 · (B) 0,41 · (C) 0,34 · (D) 0,26 · (E) 0,22 V<br />
+</li>
+<li>Zn²⁺/Zn mit [Zn²⁺] = 0,02 mol/L (E⁰ = −0,76 V)? (A) −0,81 · (B) −0,74 · (C) −0,71 · (D) −0,66 · (E) −0,76 V</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦D.</strong> z = 2⁩، يعني ⁦E = 0,34 + (0,059/2) · lg 0,002⁩. و⁦lg 0,002 ≈ −2,7⁩، يعني ⁦E = 0,34 − 0,0295 · 2,7 ≈ 0,34 − 0,08 = <strong>0,26 V</strong>. <strong>(b) A.</strong> lg 0,02 ≈ −1,7⁩، يعني −⁦0,76 − 0,0295 · 1,7 ≈ −0,76 − 0,05 = <strong>−0,81 V⁩</strong>. <strong>قاعدة سريعة:</strong> تركيز <strong>أقل من ⁦1⁩</strong> يعني ⁦E⁩ <strong>أقل</strong> من ⁦E⁰⁩، فالإجابات الأعلى من ⁦E⁰⁩ أو المساوية ليه بتتشال على طول.</p>
+</details>
+<div class="q">
+<p><strong>F26</strong> <span class="src">(HK17/18 Nr. 19)</span></p>
+<p>Potential des Daniell-Elements bei 25 °C, wenn [Zn²⁺]/[Cu²⁺] = 100 (ΔE⁰ = 1,11 V)?<br />
+(A) 1,05 V · (B) 1,17 V · (C) 0,99 V · (D) 117 V · (E) 105 V</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> ΔE = ΔE⁰ − (0,059/2) · lg([Zn²⁺]/[Cu²⁺]) = 1,11 − 0,0295 · 2 = <strong>1,05 V⁩</strong>. والمنطق: ناتج كتير (⁦Zn²⁺⁩) و⁦Edukt⁩ قليل (⁦Cu²⁺⁩)، فالدافع أقل، فالجهد أقل. <strong>⁦D⁩ و⁦E⁩</strong> أرقام مستحيلة.</p>
+</details>
+<div class="q">
+<p><strong>F27</strong> <span class="star">★ ×2</span> <span class="src">(NK15/16 Nr. 26, Test14/15; NK17/18 Nr. 33)</span></p>
+<ol type="a">
+<li>Welche Aussage zu Redox und Nernst ist <strong>falsch</strong>? (A) Das aktuelle Redoxpotential hängt von den Konzentrationen des Redoxpaares ab · (B) Das aktuelle Redoxpotential ist unabhängig von der Anzahl der übertragenen Elektronen · (C) In der Normalwasserstoffelektrode ist [H⁺] = 1 mol/L · (D) NADH₂/NAD⁺ ist ein korrespondierendes Redoxpaar · (E) Bei pH 7 gilt E⁰(2H⁺/H₂) = −0,42 V<br />
+</li>
+<li><strong>falsch</strong>? (A) Das Redoxpotential ist eine Funktion von T · (B) Bei Verdopplung von [Ox] verdoppelt sich das Redoxpotential · (C) E⁰ ist das Normalpotential · (D) R ist die Gaskonstante · (E) n = Anzahl übertragener Elektronen</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦B</strong> (z⁩ موجودة في المعادلة). <strong>(⁦b) B⁩:</strong> العلاقة <strong>لوغاريتمية</strong> مش خطية.</p>
+</details>
+<h2 id="k13-7">⁦9.7⁩ اختبر نفسك (⁦Stunde 17 + 18⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>.</p>
+<div class="quiz">
+<ol type="1">
+<li>Eine Druckerhöhung verändert die Gleichgewichtskonstante K.</li>
+<li>In KMnO₄ hat Mangan die Oxidationszahl +7.</li>
+<li>Ein Oxidationsmittel wird bei der Reaktion selbst oxidiert.</li>
+<li>Kupfer löst sich in Salzsäure unter H₂-Entwicklung.</li>
+<li>Eine Temperaturerhöhung verschiebt das Gleichgewicht einer exothermen Reaktion zu den Edukten.</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦9⁩</strong></p>
+<ol type="1">
+<li><strong>⁦falsch⁩:</strong> الضغط ممكن يحرك التوازن، بس ⁦K⁩ <strong>ثابتة</strong> (بتتغير مع ⁦T⁩ بس).</li>
+<li><strong>richtig.</strong></li>
+<li><strong>⁦falsch⁩:</strong> هو نفسه <strong>بيتختزل</strong>.</li>
+<li><strong>⁦falsch:</strong> Cu⁩ أنبل من ⁦H (E⁰ = +0,34)⁩.</li>
+<li><strong>richtig.</strong></li>
+</ol>
+</details>
+<h1 id="k14">الفصل ⁦10 · Stunde 19: Salze, Löslichkeitsprodukt und Analytik⁩</h1>
+<p><strong>اليوم ⁦10⁩ في الخطة.</strong> فصل قصير في الشرح بس <strong>غني جدًا بالأسئلة</strong>: حساب الـ <strong>⁦Löslichkeitsprodukt⁩</strong> ووحداته (حوالي سؤالين في كل امتحان)، و<strong>الـ ⁦Nachweisreaktionen⁩ من الـ ⁦Praktikum VT4</strong> (Ca²⁺⁩، و⁦Cl⁻⁩، و⁦SO₄²⁻⁩)، وتسمم الـ ⁦Barium⁩. أما الـ ⁦Chelate⁩ والـ ⁦EDTA⁩ (جزء تاني من ⁦Stunde 19⁩) فشرحناهم في الفصل ⁦7⁩، فارجع لهم.</p>
+<h2 id="k14-1">10.1 Salze: Eigenschaften und Lösen</h2>
+<ul>
+<li><strong>⁦Salz⁩</strong> = مركّب مبني من <strong>أيونات</strong> في الحالة الصلبة، من عناصر <strong>فرق ⁦EN⁩ بينها كبير</strong>. وصفاته: بيتبلّر بسهولة، و<strong>درجة انصهاره عالية</strong>، و<strong>بيوصّل الكهربا لما يكون منصهر أو دايب</strong> (أيونات حرة)، بس <strong>مش وهو صلب</strong>.</li>
+<li><strong>⁦Elektrolyt⁩</strong> = مادة بتتفكك لأيونات بتتحرك في المجال الكهربي. و<strong>⁦Elektrolyse</strong> = Redox⁩ <strong>مش تلقائي</strong>، بيتعمل بجهد من برة (الفصل ⁦9⁩).</li>
+<li><strong>مش كل الأملاح بتدوب كويس!</strong> (⁦BaSO₄⁩، و⁦AgCl⁩، و⁦CaC₂O₄⁩ أمثلة على أملاح صعب ذوبانها.)</li>
+<li><strong>⁦Hydratation⁩:</strong> الأيونات بتلبس “⁦Hydrathülle”⁩. و<strong>كل ما الأيون أصغر، الـ ⁦Hydrathülle⁩ أكبر</strong>: ⁦Li⁺⁩ نفسه أصغر من ⁦K⁺⁩، بس <strong>⁦Li⁺(aq)⁩ أكبر</strong> من ⁦K⁺(aq)⁩. وده بيأثر على مرورها في قنوات الغشاء.</li>
+</ul>
+<div class="merke">
+<p><strong>⁦Lösungsenthalpie⁩ = تكسير الشبكة (⁦Gitterenergie⁩، بتاخد طاقة) + ⁦Hydratation (Hydratationsenthalpie⁩، بتطلّع طاقة).</strong></p>
+<ul>
+<li><strong>⁦Gitterenergie &gt; Hydratationsenthalpie</strong> → <strong>endotherm⁩</strong>، والمحلول <strong>بيبرد</strong> (زي <strong>⁦NH₄NO₃⁩</strong>، اللي بيستخدم في الـ ⁦Kältepacks⁩).</li>
+<li><strong>⁦Gitterenergie &lt; Hydratationsenthalpie</strong> → <strong>exotherm⁩</strong>، والمحلول <strong>بيسخن</strong> (زي <strong>⁦CaCl₂⁩</strong> اللامائي).</li>
+<li>وحتى لو الذوبان ⁦endotherm⁩، ممكن يحصل لوحده (⁦exergon⁩) لأن ⁦ΔS⁩ موجبة (الفصل ⁦8⁩).</li>
+</ul>
+</div>
+<p><strong>أملاح في الطب:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الملح</th>
+<th>الاستخدام/الأهمية</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>⁦MgSO₄</strong> (Bittersalz)⁩، و<strong>⁦Na₂SO₄ · 10 H₂O</strong> (Glaubersalz)⁩</td>
+<td><strong>⁦Abführmittel⁩</strong> (ملين: بيسحب ماء بالـ ⁦Osmose⁩)</td>
+</tr>
+<tr class="even">
+<td><strong>Li⁺-Salze</strong></td>
+<td><strong>⁦Antidepressiva</strong> (Lithium⁩ في الاكتئاب ثنائي القطب)</td>
+</tr>
+<tr class="odd">
+<td><strong>(NH₄)₂SO₄</strong></td>
+<td><strong>⁦Aussalzen⁩</strong> (ترسيب البروتينات)</td>
+</tr>
+<tr class="even">
+<td><strong>BaSO₄</strong></td>
+<td><strong>⁦Röntgenkontrastmittel⁩</strong>، و<strong>مش سام</strong> لأنه صعب الذوبان جدًا</td>
+</tr>
+<tr class="odd">
+<td><strong>Natriumurat</strong></td>
+<td><strong>⁦Gicht⁩</strong> (بلورات في المفاصل)</td>
+</tr>
+<tr class="even">
+<td><strong>⁦Ca-Oxalat⁩</strong> و⁦Ca-Phosphat⁩</td>
+<td><strong>Nieren-/Harnsteine</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Ca₃(PO₄)₂ / Hydroxylapatit</strong></td>
+<td><strong>العظام</strong> والأسنان</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="k14-2">10.2 Löslichkeitsprodukt (Lp, K_L)</h2>
+<ul>
+<li>لملح ⁦AₓBᵧ⁩ في <strong>محلول مشبع</strong> فيه راسب (⁦Bodenkörper): AₓBᵧ(s) ⇌ x Aᵐ⁺ + y Bⁿ⁻⁩.</li>
+<li><span class="hl"><strong>⁦Lp = [Aᵐ⁺]ˣ · [Bⁿ⁻]ʸ</strong></span><sup class="cnt">×4</sup> (MWG⁩، والصلب = ⁦1⁩، فمش بيتكتب). وبيعتمد على <strong>⁦T⁩</strong>.</li>
+<li><strong>عدد الأيونات = الأس</strong>: مثلًا ⁦Ag₂S⁩ يبقى [⁦Ag⁺]² · [S²⁻⁩]، و<strong>مش</strong> [⁦Ag₂⁺⁩] ولا [⁦S⁻⁩].</li>
+</ul>
+<div class="merke">
+<p><strong>الوحدة = (⁦mol/L)^⁩(عدد الأيونات الكلي)</strong> <span class="hl"><strong>(سؤال بيتكرر كتير)</strong></span><sup class="cnt">×⁦7⁩</sup></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>النوع</th>
+<th>أمثلة</th>
+<th>عدد الأيونات</th>
+<th>وحدة ⁦Lp⁩</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AB</td>
+<td>⁦AgCl⁩، و⁦AgI⁩، و⁦AgBr⁩، و⁦BaSO₄⁩، و⁦CaSO₄⁩، و<strong>⁦CaC₂O₄⁩</strong>، و⁦PbS⁩</td>
+<td>2</td>
+<td><strong>mol²/L²</strong></td>
+</tr>
+<tr class="even">
+<td>A₂B / AB₂</td>
+<td><strong>⁦Ag₂S⁩</strong>، و<strong>⁦Ag₂CrO₄⁩</strong>، و⁦K₂SO₄⁩، و⁦PbCl₂⁩، و⁦Ca(OH)₂⁩</td>
+<td>3</td>
+<td><strong>mol³/L³</strong></td>
+</tr>
+<tr class="odd">
+<td>AB₃</td>
+<td>⁦Fe(OH)₃⁩، و⁦Al(OH)₃⁩</td>
+<td>4</td>
+<td>mol⁴/L⁴</td>
+</tr>
+<tr class="even">
+<td>A₂B₃</td>
+<td><strong>⁦Al₂(SO₄)₃⁩</strong>، و⁦Bi₂S₃⁩</td>
+<td>5</td>
+<td>mol⁵/L⁵</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>خلي بالك:</strong> ⁦C₂O₄²⁻ (Oxalat)⁩ و ⁦SO₄²⁻⁩ و ⁦CO₃²⁻⁩ أيونات <strong>واحدة</strong>، متعدّش ذراتها!</p>
+<p><strong>حساب الذوبان (لملح ⁦AB):</strong> [A⁺] = [B⁻] = <strong>√Lp</strong> (mol/L⁩). وبعدين:</p>
+<ul>
+<li><strong>عدد ⁦mol</strong> = c × V(L)⁩،</li>
+<li>و<strong>جرامات</strong> = ⁦mol × M⁩.</li>
+</ul>
+<p><strong>المقارنة:</strong> تقدر تقارن الـ ⁦Lp⁩ بشكل مباشر <strong>بس لو الوحدة واحدة</strong>. ⁦Lp⁩ أكبر يعني أسهل في الذوبان.</p>
+<p><strong>Fällung vs. Auflösen:</strong></p>
+<ul>
+<li><span class="hl"><strong>لو حاصل ضرب التركيزات (⁦Ionenprodukt) &gt; Lp⁩، الملح بيترسب</strong></span><sup class="cnt">×⁦2⁩</sup>. ولو أقل، بيدوب.</li>
+<li><strong>عشان تدوّب راسب:</strong> <strong>شيل واحد من الأيونات من التوازن</strong> (⁦Le Chatelier⁩)، <strong>من المحلول</strong> (مش بالتفاعل مع الصلب مباشرة):
+<ul>
+<li><strong>⁦CaC₂O₄⁩ + حمض قوي (⁦HCl):</strong> C₂O₄²⁻ + H⁺ → HC₂O₄⁻⁩ (بيتبروتن)، فالراسب بيدوب. أما في الخل (حمض ضعيف) فما بيدوبش.</li>
+<li><strong>⁦AgCl + NH₃:</strong> Ag⁺⁩ بيعمل ⁦Komplex [Ag(NH₃)₂]⁺⁩، يعني الـ <strong>⁦Ag⁺⁩</strong> هو اللي بيتشال (<strong>مش ⁦Cl⁻⁩</strong>!).</li>
+</ul></li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="star">★ ×2</span> <span class="src">(HK25/26 Nr. 31, NK15/16; HK14/15 Nr. 3)</span></p>
+<ol type="a">
+<li>Welche Einheit besitzt das Löslichkeitsprodukt von Ag₂CrO₄? (A) mol⁴/L⁻⁴ · (B) mol³/L³ · (C) mol⁻³/L³ · (D) mol²/L² · (E) mol/L<br />
+</li>
+<li>Welche Dimension hat Lp von Aluminiumsulfat? (A) L/mol · (B) mol⁵/L⁵ · (C) mol/L · (D) mol³/L³ · (E) L⁵/mol⁵</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) B.</strong> 2 Ag⁺ + 1 CrO₄²⁻ = 3⁩ أيونات. <strong>(⁦b) B.</strong> Al₂(SO₄)₃ = 2 Al³⁺ + 3 SO₄²⁻ = 5⁩ أيونات.</p>
+</details>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(NK24/25 Nr. 20, NK22/23 Nr. 37, HK22/23 Nr. 21) Stunde 19 + Praktikum</span></p>
+<ol type="a">
+<li>Welches Salz hat eine <strong>andere</strong> Einheit für Lp? (A) CaSO₄ · (B) CaC₂O₄ · (C) Ag₂S · (D) AgI · (E) BaSO₄<br />
+</li>
+<li>Welche zwei Salze haben Lp mit <strong>gleicher</strong> Einheit? (A) AgCl und Ag₂S · (B) Cs₂C₂O₄ und CaC₂O₄ · (C) CaSO₄ und AgCl · (D) Ag₂S und CaC₂O₄ · (E) Bi₂S₃ und Al(OH)₃<br />
+</li>
+<li>Welche Lp kann man wegen <strong>verschiedener</strong> Einheiten nicht direkt vergleichen? (A) Ag₂S &amp; Ca(OH)₂ · (B) PbCl₂ &amp; PbSO₄ · (C) CaC₂O₄ &amp; CaSO₄ · (D) AgBr &amp; AgCl · (E) CaSO₄ &amp; AgI</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦C</strong> (Ag₂S = 3⁩ أيونات، والباقي ⁦2). <strong>(b) C⁩</strong> (الاتنين ⁦2). <strong>(c) B:</strong> PbCl₂ = 3⁩ و⁦PbSO₄ = 2⁩. أما <strong>⁦A⁩</strong> فالاتنين ⁦3⁩، فـ <strong>ينفع</strong> تقارنهم.</p>
+</details>
+<div class="q">
+<p><strong>F3</strong> <span class="src">(HK16/17 Nr. 9)</span></p>
+<p>Welche Löslichkeitsprodukte sind <strong>falsch</strong>? 1) Lp CaCl₂ = [Ca⁺]·[Cl₂⁻] · 2) Lp Ag₂S = [Ag⁺]²·[S²⁻] · 3) Lp BaSO₄ = [Ba⁺]·[SO₄⁻] · 4) Lp CaC₂O₄ = [Ca²⁺]·[C₂]·[O₄²⁻] · 5) Lp Fe(OH)₃ = [Fe³⁺]·[OH⁻]³<br />
+(A) Nur 1 · (B) Nur 4 · (C) 1 und 4 · (D) 1, 3 und 4 · (E) Alle</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> <strong>1⁩</strong> غلط: لازم [⁦Ca²⁺]·[Cl⁻]². <strong>3⁩</strong> غلط: الشحنات غلط (⁦Ba²⁺⁩ و⁦SO₄²⁻). <strong>4⁩</strong> غلط: الـ ⁦Oxalat⁩ أيون <strong>واحد</strong>. و⁦2⁩ و⁦5⁩ صح.</p>
+</details>
+<div class="q">
+<p><strong>F4</strong> <span class="star">★ ×3</span> <span class="src">(HK23/24 Nr. 6, HK22/23, HK16/17)</span></p>
+<p>Wie viel Gramm BaSO₄ lösen sich in 1 L Wasser? Lp = 1,08 · 10⁻¹⁰ mol²/L², M = 233,38 g/mol<br />
+(A) 0,024 · (B) 5,4 · 10⁻⁵ · (C) 2,42 · 10⁻³ · (D) 1,04 · 10⁻⁵ · (E) 3,9 · 10⁻²</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦C.</strong> √(1,08 · 10⁻¹⁰) = 1,04 · 10⁻⁵ mol/L⁩، × ⁦233,38 = <strong>2,42 · 10⁻³ g</strong>. <strong>D⁩</strong> فخ: دي الـ <strong>⁦mol⁩</strong> (نسيت تضرب في ⁦M). <strong>B⁩</strong> فخ: قسمت ⁦Lp⁩ على ⁦2⁩ بدل الجذر.</p>
+</details>
+<div class="q">
+<p><strong>F5</strong> <span class="src">(HK24/25 Nr. 16; HK15/16 Nr. 21; NK18/19 Nr. 3; HK17/18 Nr. 8) Stunde 19 + Praktikum</span></p>
+<ol type="a">
+<li>Wie viel <strong>Mol</strong> Cl⁻ in <strong>10 L</strong> gesättigter AgCl-Lösung? Lp = 2 · 10⁻¹⁰ → (A) 1,41 · 10⁻⁵ · (B) 1,41 · 10⁻¹⁰ · (C) 1,41 · 10⁻⁴ · (D) 14,1 · 10⁻¹⁰ · (E) 14,1 · 10⁻⁴ mol<br />
+</li>
+<li>[Cl⁻] in gesättigter AgCl-Lösung, Lp = 1,56 · 10⁻¹⁰? → (A) 0,12 · 10⁻⁵ · (B) 1,16 · 10⁻⁵ · (C) 1,248 · 10⁻⁵ mol/L · (D) 1,248 · 10⁻¹⁰ · (E) 1,16 · 10⁻⁵ mol²/L²<br />
+</li>
+<li>[Ca²⁺] in gesättigter CaC₂O₄-Lösung, Lp = 2,57 · 10⁻⁹? → (a) 5,07 · 10⁻⁵ mol²/L² · (b) 2,57 · 10⁻⁹ mol/L · (c) 6,60 · 10⁻¹⁸ · (d) 1,26 · 10⁻⁴ · (e) 5,07 · 10⁻⁵ mol/L<br />
+</li>
+<li>Gramm AgCl in 1 L, Lp = 6,3 · 10⁻¹⁵, M = 143,32? → (A) 1,14 · 10⁻⁵ g · (B) 7,93 · 10⁻⁸ g · …</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦C.</strong> √(2 · 10⁻¹⁰) = 1,41 · 10⁻⁵ mol/L⁩، <strong>× ⁦10 L</strong> = 1,41 · 10⁻⁴ mol. <strong>A⁩</strong> فخ: نسيت الـ ⁦10 L. <strong>(b)⁩ الإجابة الرسمية: ⁦C</strong> (√1,56 = 1,249). <strong>(c) e⁩</strong> (الوحدة لازم تكون <strong>⁦mol/L⁩</strong>، فـ ⁦a⁩ فخ). <strong>(⁦d) A:</strong> √(6,3 · 10⁻¹⁵) = 7,94 · 10⁻⁸ mol⁩، × ⁦143,32 = 1,14 · 10⁻⁵ g. <strong>B⁩</strong> = الـ ⁦mol⁩.</p>
+</details>
+<div class="q">
+<p><strong>F6</strong> <span class="src">(NK22/23 Nr. 35, HK21/22 Nr. 10, NK14/15 Nr. 11) Praktikum</span></p>
+<ol type="a">
+<li>Welche gesättigte Lösung hat die höchste Konzentration? CaC₂O₄ 2,57 · 10⁻⁹ · CaSO₄ 6,26 · 10⁻⁵ · AgCl 1,56 · 10⁻¹⁰ · Ag₂S 5,5 · 10⁻⁵¹ (mol³/L³) · BaSO₄ 1,08 · 10⁻¹⁰<br />
+</li>
+<li>Steigende Wasserlöslichkeit? (A) BaCl₂, CaSO₄, BaSO₄ · (B) CaSO₄, BaCl₂, BaSO₄ · (C) BaSO₄, CaSO₄, BaCl₂ · (D) BaCl₂, BaSO₄, CaSO₄ · (E) CaSO₄, BaSO₄, BaCl₂</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) CaSO₄⁩</strong> (في ⁦HK21/22⁩ الرسمي <strong>⁦A = CaSO₄⁩</strong>). أكبر ⁦Lp⁩ من نفس الوحدة. و⁦Ag₂S⁩ حتى لو حسبته ((⁦Lp/4)^⅓⁩) هيطلع صغير جدًا. <strong>(⁦b) C.</strong> BaSO₄ (Lp 10⁻¹⁰) &lt; CaSO₄ (10⁻⁵) &lt; BaCl₂⁩ (<strong>بيدوب كويس</strong>، وسام).</p>
+</details>
+<div class="q">
+<p><strong>F7</strong> <span class="src">(HK25/26 Nr. 14)</span></p>
+<p>Wie lässt sich ein schwerlösliches Salz fällen?<br />
+(A) Man unterschreitet das Löslichkeitsprodukt · (B) Erhöhung der Temperatur · (C) Erhöhung des pH-Werts · (D) Zugabe eines Komplexbildners · (E) Verdünnung der Lösung</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>مفيش حل رسمي.</strong> القاعدة: الترسيب بيحصل لما حاصل ضرب التركيزات <strong>يزيد عن</strong> (⁦überschreitet⁩) الـ ⁦Lp⁩. يعني ⁦A⁩ زي ما هي مكتوبة <strong>غلط حرفيًا</strong> (“⁦unterschreitet”⁩)، وغالبًا دي غلطة كتابة والمقصود ⁦A. <strong>C⁩</strong> ممكن تتقبل علميًا (رفع الـ ⁦pH⁩ بيرسّب ⁦Hydroxide⁩، وبيرجّع ⁦Ca-Oxalat⁩ يترسب). <strong>⁦D⁩ و⁦E⁩</strong> بيدوّبوا الراسب مش بيرسّبوه. <strong>في الامتحان:</strong> دور على “<strong>⁦überschreiten</strong>”⁩. ولو مش موجودة، فكّر في ⁦C⁩.</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
+</details>
+<div class="q">
+<p><strong>F8</strong> <span class="src">(HK20/21 Nr. 25, NK18/19 Nr. 23, HK18/19 Nr. 2)</span></p>
+<p>Varianten „Welche Aussage trifft <strong>nicht</strong> zu?“:<br />
+(A) BaSO₄ ist so schwer löslich, dass sogar die Magensäure es nicht auflösen kann; deshalb ungiftig. · (B) Die Ionenkonzentration in gesättigter Lösung ist bei konstanter T immer gleich und aus Lp berechenbar. · (C) Damit ein Niederschlag aufgelöst wird, muss der Bodenkörper mit einem zugesetzten Reagenz chemisch reagieren. · (D) Die Einheit von Lp ergibt sich aus der Struktur des Salzes. · (E) Ein Niederschlag wird aufgelöst, wenn eine Ionenart aus dem GG entfernt wird und das Ionenprodukt unter Lp sinkt.<br />
+(NK18/19 d) „AgCl wird durch Zugabe von Ammoniak aufgelöst, weil die <strong>Chlorid</strong>-Ionen aus dem GG entfernt werden.”</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>⁦HK20/21: C⁩ (غلط).</strong> الكاشف بيتفاعل مع <strong>الأيونات في المحلول</strong> (بيشيلها من التوازن)، مش مع الصلب نفسه. والصلب بعد كده بيدوب لوحده (⁦E). <strong>NK18/19: d⁩ (غلط).</strong> الـ ⁦NH₃⁩ بيشيل <strong>⁦Ag⁺</strong> (Komplex)⁩، مش ⁦Cl⁻⁩.</p>
+<p><span class="doubt">⚠ سؤال أنا شاكك فيه</span> شوف قسم «أسئلة أنا شاكك فيها» في آخر الكتاب.</p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="src">(HK21/22 Nr. 9, NK24/25 Nr. 19, HK21/22 Nr. 11) Praktikum</span></p>
+<ol type="a">
+<li>Zu einer <strong>salzsauren</strong> Lösung mit Ca²⁺ wird Ammoniumoxalat gegeben. (A) CaC₂O₄ fällt aus · (B) Oxalat-Ionen werden protoniert, es entsteht Hydrogenoxalat bzw. Oxalsäure · (C) CaCl₂ fällt aus · (D) NH₄Cl fällt aus · (E) Alle bleiben Ionen<br />
+</li>
+<li>Welche Reaktion findet statt, wenn CaC₂O₄ gelöst wird (Anionen werden aus dem GG entfernt)? (A) Ca²⁺ + 2 Cl⁻ → CaCl₂ · (B) Ca²⁺ + C₂O₄²⁻ → CaC₂O₄ · (C) C₂O₄²⁻ + H⁺ → HC₂O₄⁻ · (D) H₂C₂O₄ → 2 H⁺ + C₂O₄²⁻ · (E) CaSO₄ + (NH₄)₂C₂O₄ → …<br />
+</li>
+<li>Was passiert, wenn man zu gesättigter AgCl-Lösung Ammoniak gibt? … (E) Ammoniak reagiert mit den Silber-Ionen und bildet einen Komplex.</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦B⁩.</strong> في ⁦HCl⁩ القوي، الـ ⁦Oxalat⁩ بيتبروتن على طول، فمفيش ⁦C₂O₄²⁻⁩ حر كفاية عشان يترسب. <strong>(⁦b⁩) الإجابة الرسمية: ⁦C.</strong> <strong>(c)⁩ الإجابة الرسمية: ⁦E</strong> ([Ag(NH₃)₂]⁺)⁩.</p>
+</details>
+<div class="q">
+<p><strong>F10</strong> <span class="star">★ ×2</span> <span class="src">(HK23/24 Nr. 14, HK16/17 Nr. 11; HK17/18 Nr. 9, NK14/15 Nr. 24)</span></p>
+<ol type="a">
+<li>Welche Bariumverbindung ist (wegen Schwerlöslichkeit) ungiftig? BaCl₂ · Ba(NO₃)₂ · <strong>BaSO₄</strong> · Ba-acetat · Ba(OH)₂ / BaCO₃<br />
+</li>
+<li>Womit behandelt man eine <strong>Bariumvergiftung</strong> (Ba²⁺ in eine schwerlösliche Form überführen)? 1) CaCl₂ · 2) Na₂SO₄ · 3) Na-acetat · 4) CaC₂O₄ · 5) AgCl / (NK14/15) Na₂SO₄ · AgNO₃ · MgCl₂ · NH₄Cl · CaC₂O₄</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) BaSO₄⁩</strong> (رسمي في ⁦HK23/24 = C⁩). وخلي بالك: <strong>⁦BaCO₃⁩</strong> بيدوب في حمض المعدة، فهو <strong>سام</strong>. <strong>(⁦b) Na₂SO₄:</strong> Ba²⁺ + SO₄²⁻ → BaSO₄↓⁩ (غير سام). أما ⁦CaC₂O₄⁩ و⁦AgCl⁩ فصلبين أصلًا ومش بيدّوا أيونات كفاية.</p>
+</details>
+<h2 id="k14-3">10.3 Praktikum VT4: Analytik (Nachweisreaktionen)</h2>
+<div class="praktikum">
+<p><strong>Praktikum VT4: Qualitative Analyse, Löslichkeit, Photometrie</strong></p>
+<p><span class="hl"><strong>المبدأ: كل الـ ⁦Nachweise⁩ هنا = ⁦Niederschlagsbildung⁩ (راسب أبيض)</strong></span></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الأيون</th>
+<th>الكاشف</th>
+<th>الراسب</th>
+<th>ملحوظات</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ca²⁺</strong></td>
+<td><strong>Ammoniumoxalat</strong> (NH₄)₂C₂O₄</td>
+<td><strong>⁦CaC₂O₄⁩</strong> أبيض</td>
+<td>بيدوب في <strong>⁦HCl⁩</strong>، ومش بيدوب في الخل. وأي ملح ⁦Ca⁩ بيرسّب (⁦CaCl₂⁩، و⁦Ca(OH)₂⁩، و⁦CaCO₃⁩)، لكن ⁦Mg²⁺⁩ لأ</td>
+</tr>
+<tr class="even">
+<td><span class="hl"><strong>Cl⁻</strong></span><sup class="cnt">×4</sup></td>
+<td><span class="hl"><strong>AgNO₃</strong></span></td>
+<td><strong>⁦AgCl⁩</strong> أبيض</td>
+<td>بيدوب في <strong>⁦NH₃</strong> (Komplex)⁩، ومش بيدوب في ⁦HNO₃⁩. والعكس: ⁦NaCl⁩ بيكشف ⁦Ag⁺⁩</td>
+</tr>
+<tr class="odd">
+<td><strong>SO₄²⁻</strong></td>
+<td><strong>BaCl₂</strong></td>
+<td><strong>⁦BaSO₄⁩</strong> أبيض</td>
+<td><strong>أحسن</strong> من ⁦CaCl₂⁩ (لأن ⁦CaSO₄⁩ بيدوب أكتر). والعكس: <strong>⁦Na₂SO₄⁩ أو ⁦H₂SO₄⁩ بيكشفوا ⁦Ba²⁺⁩</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>⁦Milch⁩:</strong> فيها ⁦Ca²⁺⁩ (بعد الترشيح بيدّي ⁦CaC₂O₄⁩).</li>
+<li><strong>حرارة الذوبان:</strong> ⁦NH₄NO₃⁩ + ماء → <strong>بارد</strong> (⁦endotherm⁩). و⁦CaCl₂⁩ (لامائي) + ماء → <strong>سخن</strong> (⁦exotherm⁩).</li>
+<li><strong>⁦Photometrie/Kolorimetrie (Lambert-Beer):</strong> <strong>E = lg(I₀/I) = ε · c · d⁩</strong>. يعني الـ ⁦Extinktion⁩ <strong>بتتناسب طرديًا مع التركيز</strong>. ولو اتمتص ⁦90 %⁩ من الضوء (⁦I = 0,1 · I₀⁩)، يبقى ⁦E = lg 10 = <strong>1⁩</strong>. ولو ⁦99 %⁩، يبقى ⁦E = 2⁩. (في الـ ⁦Praktikum⁩: تركيز ⁦CuSO₄⁩.)</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F11</strong> <span class="star">★ ×4</span> <span class="src">(HK23/24 Nr. 29, HK13/14, HK14/15, NK14/15; HK15/16 Nr. 36)</span></p>
+<ol type="a">
+<li>Mit welchem Reagenz lassen sich Chlorid-Ionen nachweisen? (A) Ammoniumoxalat · (B) Silbernitrat · (C) Bariumchlorid · (D) Calciumsulfat · (E) Ammoniaklösung<br />
+</li>
+<li>Welche Ionen können Sie mit Natriumsulfat nachweisen? (A) Calcium · (B) Chlorid · (C) Barium · (D) Magnesium · (E) Ammonium</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦B.</strong> <strong>A⁩</strong> للـ ⁦Ca²⁺⁩، و<strong>⁦C⁩</strong> للـ ⁦SO₄²⁻. <strong>(b)⁩ الإجابة الرسمية: ⁦C</strong> (BaSO₄). <strong>A⁩</strong> فخ: ⁦CaSO₄⁩ بيدوب كتير، فمش كاشف كويس.</p>
+</details>
+<div class="q">
+<p><strong>F12</strong> <span class="src">(HK15/16 Nr. 1, HK15/16 Nr. 16, HK20/21 Nr. 18)</span></p>
+<ol type="a">
+<li>Nachweisreaktion für Ca²⁺? (A) Ca²⁺ + 2 Cl⁻ → CaCl₂ · (B) Ca²⁺ + C₂O₄²⁻ → CaC₂O₄ · (C) Ca²⁺ + SO₃²⁻ → CaSO₃ · (D) Ca²⁺ + 2 NO₃⁻ → Ca(NO₃)₂ · (E) Ca²⁺ + 2 OH⁻ → Ca(OH)₂<br />
+</li>
+<li>Prinzip der Nachweise für Ca²⁺, Mg²⁺, Cl⁻, SO₄²⁻? (A) Elektronenübertragung · (B) Komplexsalzbildung · (C) Farbumschlag · (D) Niederschlagsbildung · (E) Energieübertragung<br />
+</li>
+<li>Welche Verbindungen ergeben mit Ammoniumoxalat einen Niederschlag? 1) AgNO₃ · 2) CaCl₂ · 3) Ca(OH)₂ · 4) MgCl₂ · 5) Na₂SO₄ → (A) 4 · (B) 3, 4 · (C) 3 · (D) 2, 3 · (E) 1</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦B. (b)⁩ الإجابة الرسمية: ⁦D. (c) D⁩:</strong> أي مصدر ⁦Ca²⁺⁩ بيدّي ⁦CaC₂O₄⁩. و⁦MgCl₂⁩ و⁦Na₂SO₄⁩ لأ.</p>
+</details>
+<div class="q">
+<p><strong>F13</strong> <span class="star">★ ×2</span> <span class="src">(HK24/25 Nr. 14, HK19/20; NK13/14 Nr. 17; HK16/17 Nr. 25) Praktikum</span></p>
+<ol type="a">
+<li>Bei welcher Reaktion entsteht <strong>kein</strong> schwerlöslicher Niederschlag? (A) BaCl₂ + AgNO₃ · (B) BaCl₂ + Na₂SO₄ · (C) NaCl + H₂SO₄ · (D) CaCl₂ + Na₂SO₄ · (E) CaCl₂ + (NH₄)₂C₂O₄<br />
+</li>
+<li>Welche Verbindung gibt mit verdünnter H₂SO₄ einen weißen Niederschlag? NaCl · AlCl₃ · <strong>BaCl₂</strong> · Fe₂O₃ · K₂CO₃<br />
+</li>
+<li>Welche ergeben mit H₂SO₄ einen Niederschlag? 1) AgNO₃ · 2) CaCl₂ · 3) CaCO₃ · 4) BaCl₂ · 5) Na₂SO₄ → (A) 1 · (B) 2, 3, 4 · (C) 3 · (D) 2, 3 · (E) 4</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a⁩) الإجابة الرسمية: ⁦C.</strong> Na₂SO₄⁩ و⁦HCl⁩ الاتنين بيدوبوا. <strong>⁦A</strong> = AgCl⁩، و<strong>⁦B</strong> = BaSO₄⁩، و<strong>⁦D</strong> = CaSO₄⁩ (بيترسب لو التركيز عالي)، و<strong>⁦E</strong> = CaC₂O₄. <strong>(b) BaCl₂.</strong> <strong>(c) B</strong> (CaSO₄⁩ و⁦BaSO₄). (Ag₂SO₄⁩ بيدوب بشكل متوسط، فمش بيتحسب راسب في الكورس ده.)</p>
+</details>
+<div class="q">
+<p><strong>F14</strong> <span class="src">(HK13/14 Nr. 16, NK14/15 Nr. 33)</span></p>
+<ol type="a">
+<li>Welche Aussage zu Salzen ist <strong>falsch</strong>? (A) Schmelzen und wässrige Lösungen leiten Strom · (B) Salze bilden sich aus Elementen deutlich unterschiedlicher EN · (C) Die bei der Bildung von Ionenkristallen frei werdende Energie heißt Gitterenergie · (D) Alle Salze sind gut wasserlöslich · (E) Salze können sich endotherm oder exotherm lösen<br />
+</li>
+<li>Eine Farbstofflösung verringert die Intensität des Lichts um 90 %. Die Absorption lg(I₀/I) beträgt? (A) 10 · (B) 1 · (C) 9 · (D) 99 · (E) 2</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) D.</strong> (BaSO₄⁩ و⁦AgCl…) <strong>(b) B:</strong> I = 0,1 · I₀⁩، يعني ⁦I₀/I = 10⁩، و⁦lg 10 = <strong>1</strong>. <strong>A⁩</strong> فخ: نسيت الـ ⁦lg⁩.</p>
+</details>
+<h2 id="k14-4">⁦10.4⁩ اختبر نفسك (⁦Stunde 19⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>.</p>
+<div class="quiz">
+<ol type="1">
+<li>Das Löslichkeitsprodukt von CaC₂O₄ hat die Einheit mol³/L³.</li>
+<li>Ein Salz fällt aus, wenn das Ionenprodukt das Löslichkeitsprodukt überschreitet.</li>
+<li>AgCl löst sich in Ammoniak, weil Chlorid-Ionen gebunden werden.</li>
+<li>Bariumsulfat ist ungiftig, weil es sehr schwer löslich ist.</li>
+<li>Das Lösen von NH₄NO₃ in Wasser ist endotherm.</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦10⁩</strong></p>
+<ol type="1">
+<li><strong>⁦falsch:</strong> <strong>mol²/L²⁩</strong> (أيونين بس: ⁦Ca²⁺⁩ و⁦C₂O₄²⁻⁩).</li>
+<li><strong>richtig.</strong></li>
+<li><strong>⁦falsch⁩:</strong> الـ <strong>⁦Ag⁺⁩</strong> هو اللي بيعمل ⁦Komplex⁩.</li>
+<li><strong>richtig.</strong></li>
+<li><strong>⁦richtig⁩</strong> (المحلول بيبرد).</li>
+</ol>
+</details>
+<h1 id="k15">أسئلة أنا شاكك فيها</h1>
+<p><strong>راجعت كل الأسئلة اللي في الكتاب (الفصول ⁦1⁩ لـ ⁦10⁩، ⁦237⁩ سؤال):</strong></p>
+<ul>
+<li><strong>⁦127⁩ سؤال</strong> ليهم حل رسمي (من نسخ “⁦mit Lösung”⁩، اللي الإجابة الصح فيها مكتوبة ⁦bold⁩). <strong>كلهم متطابقين مع الكتاب.</strong></li>
+<li><strong>⁦110⁩ سؤال</strong> ملهمش حل رسمي، وراجعتهم واحد واحد. <strong>⁦12⁩</strong> منهم هتلاقيهم تحت. في الأسئلة دي فيه اختيار تاني ممكن يكون صح، أو السؤال نفسه فيه غلطة. أما الباقي فأنا متأكد منه.</li>
+</ul>
+<p>جنب كل سؤال من دول في الكتاب هتلاقي علامة <span class="doubt">⚠ سؤال أنا شاكك فيه</span>.</p>
+<p><strong>القاعدة العامة في الأسئلة دي:</strong> اختار الإجابة اللي بتعبر عن <strong>الفكرة الأساسية في المحاضرة</strong>. الدكتور بيكتب سؤاله حوالين معلومة واحدة، والاختيار التاني اللي “ممكن يبقى صح” غالبًا جه من صياغة مش دقيقة.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>السؤال</th>
+<th>إجابتي</th>
+<th>الاختيار التاني</th>
+<th>ليه أنا شاكك</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>الفصل ⁦1⁩، ⁦F20 (HK25/26 Nr. 34): Elektronenkonfiguration von Brom⁩</td>
+<td><strong>⁦D⁩</strong> (ترتيب الملء: ⁦4s² 3d¹⁰ 4p⁵⁩)</td>
+<td>⁦A⁩ (نفس الإلكترونات بترتيب الـ ⁦Schale: 3d¹⁰ 4s² 4p⁵⁩)</td>
+<td>الاتنين فيهم ⁦35⁩ إلكترون. بس في ⁦HK21/22⁩ و⁦HK15/16⁩ الحل الرسمي اعتبر ترتيب الملء بس هو الصح، فـ ⁦D⁩ أضمن.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>الفصل ⁦2⁩، ⁦F9 (HK17/18 Nr. 11): PSE⁩، “⁦falsch”⁩</td>
+<td><strong>⁦C</strong> (EN⁩ بتقل يمين)</td>
+<td>⁦E (Be⁩ عنده ⁦Elektronenaffinität⁩ أعلى من ⁦Cl⁩)</td>
+<td>⁦E⁩ كمان غلط علميًا (⁦Cl⁩ بيحب الإلكترون أكتر بكتير). يعني فيه عبارتين غلط، بس ⁦C⁩ هي الغلطة الصريحة اللي في المحاضرة.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>الفصل ⁦3⁩، ⁦F2 (HK25/26 Nr. 27): MO⁩</td>
+<td><strong>⁦D</strong> (antibindend⁩ بيقلل ⁦Bindungsordnung⁩)</td>
+<td>⁦C (bindend⁩ و⁦antibindend⁩ مستوياتهم مختلفة)</td>
+<td>العبارتين صح علميًا، والسؤال عايز واحدة بس. ⁦D⁩ هي القانون المباشر من المحاضرة.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>الفصل ⁦3⁩، ⁦F19 (NK17/18 Nr. 30): hydrophobe WW⁩، “⁦falsch”⁩</td>
+<td><strong>⁦D⁩</strong> (مسؤولة عن الـ ⁦Dichteanomalie⁩)</td>
+<td>⁦B⁩ (الربط بيقلل الـ ⁦Entropie⁩)</td>
+<td>⁦B⁩ كمان غلط علميًا (الـ ⁦Entropie⁩ الكلية بتزيد). بس ⁦D⁩ غلط واضح ومباشر (الـ ⁦Dichteanomalie⁩ سببها ⁦H-Brücken⁩).</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>الفصل ⁦4⁩، ⁦F22 (HK25/26 Nr. 12): Titration⁩</td>
+<td><strong>⁦E⁩</strong> (تعريف الـ ⁦Indikator⁩)</td>
+<td>C (“Die Säure oder Base wird neutralisiert”)</td>
+<td>⁦C⁩ صح ككلام عام بس مبهم. ⁦E⁩ هو التعريف الدقيق اللي في المحاضرة.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>الفصل ⁦5⁩، ⁦F6 (HK22/23 Nr. 29): ideales Gas⁩، “⁦nicht”⁩</td>
+<td><strong>⁦B</strong> (“Summe”⁩ من ⁦p⁩ و⁦V⁩)</td>
+<td>A (Molvolumen “immer” 22,4 L)</td>
+<td>⁦A⁩ كمان غلط (⁦22,4 L⁩ بس عند ⁦0 °C⁩ و⁦1 atm⁩). بس “⁦Summe”⁩ مكان “⁦Produkt”⁩ هي الغلطة المقصودة.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>الفصل ⁦5⁩، ⁦F10 (HK25/26 Nr. 23): Phasendiagramm Wasser⁩</td>
+<td><strong>⁦A⁩</strong> (الضغط العالي بيدوّب التلج)</td>
+<td>⁦D⁩ (في الضغط العالي التلج مش بيعمل ⁦Sublimation⁩)</td>
+<td>⁦D⁩ صح تقريبًا كمان (الـ ⁦Sublimation⁩ محتاجة ضغط تحت ⁦6 mbar⁩). بس ⁦A⁩ هي معلومة المحاضرة الأساسية (⁦Schmelzkurve⁩ سالبة).</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>الفصل ⁦7⁩، ⁦F9 (NK18/19 Nr. 15): NH₃⁩، “⁦nicht”⁩</td>
+<td><strong>⁦B</strong> (N⁩ فيه ⁦4⁩ روابط)</td>
+<td>A (NH₃ “gewinkelt”)</td>
+<td>الشكل الصح لـ ⁦NH₃⁩ هو <strong>⁦trigonal-pyramidal⁩</strong>، فكلمة “⁦gewinkelt”⁩ مش دقيقة. بس “⁦vierbindig”⁩ غلط صريح، وده اللي الدكتور قاصده.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>الفصل ⁦7⁩، ⁦F14 (NK22/23 Nr. 6): Thiosulfat-Komplex⁩، “⁦nicht”⁩</td>
+<td><strong>A</strong> (“stabiler, weil Chelat”)</td>
+<td>E (S₂O₃²⁻ zweizähnig)</td>
+<td>الاتنين غلط بنفس المنطق (الـ ⁦Thiosulfat⁩ هنا ⁦einzähnig). A⁩ هو المقصود لأنه بيربط الاستقرار بالـ ⁦Chelat⁩.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>الفصل ⁦8⁩، ⁦F13 (HK25/26 Nr. 38): v = k[A]²⁩</td>
+<td><strong>⁦C⁩</strong> (التركيز ×⁦2⁩ يبقى السرعة ×⁦4⁩)</td>
+<td>⁦D (k⁩ مش بيعتمد على ⁦A⁩)</td>
+<td>⁦D⁩ كمان صح علميًا. بس ⁦C⁩ هي اللي بتختبر فكرة الـ ⁦Reaktionsordnung⁩، وده موضوع السؤال.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>الفصل ⁦10⁩، ⁦F7 (HK25/26 Nr. 14): Salz fällen⁩</td>
+<td><strong>⁦A⁩</strong> (غالبًا غلطة كتابة: المقصود “⁦überschreitet”⁩)</td>
+<td>⁦C⁩ (رفع الـ ⁦pH⁩)</td>
+<td>زي ما هي مكتوبة، ⁦A⁩ غلط (“⁦unterschreitet”⁩ بتدوّب مش بترسّب). لو في الامتحان مكتوبة “⁦überschreitet”⁩ اختارها. ولو مكتوبة غلط زي هنا، فـ ⁦C⁩ ممكن تكون الصح.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>الفصل ⁦10⁩، ⁦F8 (HK20/21 Nr. 25): Lp⁩، “⁦nicht”⁩</td>
+<td><strong>⁦C⁩</strong> (لازم الكاشف يتفاعل مع الصلب)</td>
+<td>⁦B⁩ (تركيز الأيونات في المحلول المشبع “⁦immer gleich”⁩)</td>
+<td>⁦B⁩ مش دقيقة لو فيه أيون مشترك (⁦gleichioniger Zusatz⁩)، بس في الكورس ده بيعتبروها صح. ⁦C⁩ هي الغلطة المقصودة.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>تصحيحات عملتها في الكتاب وأنا براجع:</strong></p>
+<ul>
+<li><strong>الفصل ⁦5⁩، ⁦F5 (NK14/15 Nr. 5)⁩:</strong> لقيت الحل الرسمي، وهو <strong>⁦B⁩</strong> زي ما كنت كاتب. شلت كلمة “مفيش حل رسمي”.</li>
+<li><strong>الفصل ⁦1⁩، ⁦F22⁩:</strong> ضفت ملحوظة إن الحل الرسمي في ⁦HK15/16 Nr. 31⁩ كان <strong>⁦C</strong> (“1⁩ و⁦4⁩ بس”).</li>
+<li><strong>الفصل ⁦4⁩، ⁦F14⁩:</strong> التفسير كان بيقول إن الفخ هو ⁦D⁩. الصح إن الفخ هو <strong>⁦A (−2,9)⁩</strong>. الإجابة نفسها (⁦B⁩) ما اتغيرتش.</li>
+<li><strong>⁦8⁩ أسئلة</strong> كان مكتوب جنبها “الحل الرسمي” مع إن الامتحان بتاعها (⁦HK25/26⁩، أو ⁦HK22/23⁩، أو ⁦HK17/18⁩) ملوش نسخة بحل رسمي. الإجابات نفسها ما اتغيرتش، بس صلحت الكلمة عشان متتلخبطش.</li>
+</ul>
 
 </main>
 <button class="top" id="top" aria-label="لفوق">↑</button>
