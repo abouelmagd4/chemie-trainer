@@ -1492,12 +1492,14 @@ function bindTag(){ const w=document.getElementById('tgw'); if(!w) return; const
   const P=document.getElementById('tgP'); if(P) P.onclick=e=>{e.preventDefault(); const p=getTag().days[tgDay(tgOff-1)]; tgSave(d,p.it.map(x=>({s:x.s,e:x.e,t:x.t,d:0}))); tgRerender();};
 }
 setInterval(()=>{ const w=document.getElementById('tgw'); if(w&&!w.contains(document.activeElement)) tgRerender(); },60000);
+/* ---------- Chemie neu: Lernbuch (pdf/chemie-neu/, Update: bash src/chemie_neu/update.sh) ---------- */
+function chNeuTile(){ return `<a class="tile subj" href="pdf/chemie-neu/" style="--tc:#316B7A;text-decoration:none"><span class="no">Fach 1 · Lernbuch · <span style="font-family:Amiri,serif">بالعربي</span></span><span class="sym">Ch</span><span class="nm">Chemie neu</span><span class="sb">Buch von Null: Erklärung + jede Altfrage mit Lösung</span><span class="meta">📖 Lesen · PDF</span></a>`; }
 function faecher(){
   F=null; window.scrollTo(0,0); importPlan(); importLP(); lpUpdate(); tagUpdate();
   const tiles = FA.map(f=>{
     if(f.soon) return `<div class="tile soon subj" style="--tc:${FCOL[f.id]||'#1b2a6b'}" aria-disabled="true"><span class="no">${f.no}${f.exam?' · Klausur '+f.exam:''}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="meta">kommt bald</span></div>`;
     const h=hist.filter(x=>fOf(x)===f.id), b=h.length?Math.max(...h.map(x=>x.p)):null, last=h.slice(-1)[0];
-    return `<button class="tile subj" style="--tc:${FCOL[f.id]||'#1b2a6b'}" data-f="${f.id}"><span class="no">${f.no} · Klausur ${f.exam}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="sb">${f.Q.length} Fragen · ★ ${f.Q.filter(q=>q.alt).length}${tdList(f.id).length?`<span class="tdpct">✅ ${tdStat(f.id).p} %</span>`:''}</span><span class="meta">${last?'Zuletzt '+last.p+' %':''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`;
+    return `<button class="tile subj" style="--tc:${FCOL[f.id]||'#1b2a6b'}" data-f="${f.id}"><span class="no">${f.no} · Klausur ${f.exam}</span>${fIcon(f)}<span class="nm">${esc(f.name)}</span><span class="sb">${f.Q.length} Fragen · ★ ${f.Q.filter(q=>q.alt).length}${tdList(f.id).length?`<span class="tdpct">✅ ${tdStat(f.id).p} %</span>`:''}</span><span class="meta">${last?'Zuletzt '+last.p+' %':''}<span class="bar"><i class="${b!==null&&b<PASS?'low':''}" style="width:${b||0}%"></i></span></span></button>`+(f.id==='chemie'?chNeuTile():'');
   }).join('');
   app.innerHTML = `
   <header class="band top"><div class="wrap">

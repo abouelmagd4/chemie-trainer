@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chemie neu · Medizin-Trainer</title>
+<meta name="claude:search" content="كتاب مذاكرة كيمياء للطب بالعربي المصري مع المصطلحات الألمانية. شرح من الصفر لكل محاضرة، وبعد كل جزء الأسئلة القديمة من الامتحانات مع حل مخفي يتفتح بلمسة. صفحة قراءة بلون تيل هادي وخط أميري، فيها فهرس فصول ووضع ليلي.">
+<meta name="theme-color" content="#316B7A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chemie">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f9f9,#15171F);--card:light-dark(#ffffff,#1d2029);--ink:light-dark(#1b2a2f,#e4ecee);--mute:light-dark(#5b6f75,#9fb2b7);--teal:#316B7A;--tealt:light-dark(#316B7A,#7fb6c4);--soft:light-dark(#e3eff2,#1f3036);--line:light-dark(#c9dde2,#2e3d43);--hl:light-dark(#fff0a0,#5a4c12);--red:light-dark(#b0413e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.8 "Amiri","Noto Naskh Arabic",serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}
+header b{font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{font:inherit;font-size:16px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+header button:focus-visible{outline:2px solid #fff}
+#bar{position:fixed;top:0;left:0;height:3px;background:#ffd84a;z-index:6;width:0}
+nav{position:fixed;inset:0 0 0 auto;width:min(340px,88vw);background:var(--card);z-index:7;transform:translateX(105%);transition:transform .25s;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 12px 30px;box-shadow:-4px 0 20px rgba(0,0,0,.25)}
+nav.open{transform:none}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:9px 10px;border-radius:8px;line-height:1.4}
+nav a.t1{font-weight:700;color:var(--tealt);margin-top:8px;border-top:1px solid var(--line)}
+nav a.t2{font-size:16px;padding-inline-start:22px}
+nav a:hover,nav a.on{background:var(--soft)}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:6;display:none}#shade.open{display:block}
+main{max-width:760px;margin:0 auto;padding:10px 18px 60px}
+h1{background:var(--teal);color:#fff;font-size:28px;line-height:1.35;padding:18px 20px;border-radius:14px;margin:40px 0 18px}
+h1.title{display:none}
+h2{color:var(--tealt);font-size:24px;line-height:1.35;border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:2em}
+h3{color:var(--tealt);font-size:20px}
+a{color:var(--tealt)}
+strong{color:light-dark(#163f49,#cfe6ec)}
+.scroll{overflow-x:auto;margin:1em 0;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--card)}
+th{background:var(--teal);color:#fff;padding:8px;font-weight:700;white-space:nowrap}
+td{padding:7px 9px;border-top:1px solid var(--line)}
+.merke{background:var(--soft);border-inline-start:6px solid var(--teal);border-radius:10px;padding:6px 16px;margin:1.2em 0}
+.bsp{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid #7fa9b3;border-radius:10px;padding:6px 16px;margin:1.2em 0}
+.ltr{direction:ltr;text-align:left;font-family:"Noto Sans",sans-serif;font-size:16px}
+.q,.quiz{direction:ltr;text-align:left;font:16px/1.6 "Noto Sans",sans-serif;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:10px;padding:10px 14px;margin:1.2em 0 .4em}
+.quiz{border:2px dashed var(--teal)}
+.q p,.quiz p{margin:.4em 0}
+.q ol,.quiz ol{margin:.3em 0;padding-left:1.4em}
+.star{color:var(--red);font-weight:700}
+.src{color:var(--mute);font-size:13px}
+.hl{background:var(--hl);border-radius:3px;box-shadow:0 0 0 2px var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cnt{color:var(--red);font-size:.66em;font-weight:700;margin:0 2px}
+.althead{color:var(--tealt);font-weight:700;border-bottom:2px solid var(--teal);margin:2em 0 .3em;padding-bottom:2px}
+details{background:var(--soft);border-radius:10px;margin:0 0 1.4em;padding:0 14px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--tealt);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"◂";margin-inline-end:8px;transition:transform .2s}
+details[open] summary::before{transform:rotate(-90deg)}
+details[open]{padding-bottom:6px}
+.top{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:22px;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+@media (prefers-reduced-motion:reduce){nav{transition:none}}
+@media(max-width:600px){body{font-size:18px}h1{font-size:23px;margin-top:28px}h2{font-size:21px}table{font-size:14px}}
+</style>
+<style>header a.mt{font:inherit;font-size:16px;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}header a.mt:focus-visible{outline:2px solid #fff}@media(max-width:420px){header a.mt .tx{display:none}}</style></head>
+<body>
+<div id="bar"></div>
+<header><a class="mt" href="/" aria-label="رجوع لـ Medizin-Trainer">⌂<span class="tx">&nbsp;Trainer</span></a><a class="mt" href="Chemie_Buch.pdf" target="_blank" rel="noopener" aria-label="الكتاب PDF">PDF</a><button id="menu" aria-label="الفهرس">☰ الفهرس</button><b id="cur">Chemie für Mediziner</b><button id="all" aria-label="افتح كل الحلول">الحلول</button></header>
+<div id="shade"></div>
+<nav id="nav" aria-label="الفصول"><a class="t1" href="#k2">إزاي تستخدم الكتاب ده</a><a class="t1" href="#k3">إحصائية الـ ⁦Altfragen⁩</a><a class="t1" href="#k4">خطة المذاكرة: ⁦16⁩ يوم × ⁦3⁩ ساعات</a><a class="t1" href="#k5">الفصل ⁦1 · Stunde 1 + 2: Atomaufbau und Elektronenhülle⁩</a><a class="t2" href="#k5-1">⁦1.1⁩ الذرة متكونة من إيه؟</a><a class="t2" href="#k5-2">1.2 Ordnungszahl und Massenzahl</a><a class="t2" href="#k5-3">1.3 Element, Isotope, Atommasse</a><a class="t2" href="#k5-4">1.4 Radioaktivität</a><a class="t2" href="#k5-5">1.5 Stoffmenge, Mol und Molmasse</a><a class="t2" href="#k5-6">⁦1.6 Stunde 2⁩: الإلكترونات فين بالظبط؟ (⁦Orbitale⁩)</a><a class="t2" href="#k5-7">⁦1.7⁩ اختبر نفسك (⁦Stunde 1 + 2⁩)</a><a class="t1" href="#k6">الفصل ⁦2 · Stunde 3 + 4: Periodensystem und chemische Bindungen⁩</a><a class="t2" href="#k6-1">⁦2.1⁩ الـ ⁦PSE⁩ متبني إزاي؟</a><a class="t2" href="#k6-2">⁦2.2⁩ الـ ⁦Trends⁩ (أهم جزء في ⁦Stunde 3⁩)</a><a class="t2" href="#k6-3">⁦2.3 Stunde 4⁩: الذرات بتربط في بعض ليه؟ (⁦Oktettregel⁩)</a><a class="t2" href="#k6-4">2.4 Ionenbindung und Salze</a><a class="t2" href="#k6-5">2.5 Metallbindung</a><a class="t2" href="#k6-6">2.6 Atombindung (kovalente Bindung)</a><a class="t2" href="#k6-7">⁦2.7⁩ مقارنة أنواع الروابط</a><a class="t2" href="#k6-8">⁦2.8⁩ اختبر نفسك (⁦Stunde 3 + 4⁩)</a></nav>
+<main>
+<h1 id="k1" class="title">
+⁦Chemie für Mediziner⁩<br><span style="font-size:18pt">كتاب المذاكرة من الصفر</span>
+</h1>
+<p style="text-align:center;color:#316B7A;font-size:13pt">
+⁦RUB Bochum · WS 2026/27⁩ · كل المحاضرات + كل الـ ⁦Altfragen⁩ من ⁦WS13/14⁩ لحد ⁦WS25/26⁩
+</p>
+<p style="text-align:center;margin-top:30mm" class="ltr">
+Klausur: Do 04.02.2027, 10–12 Uhr · 40 MC-Fragen in 70 Min · Bestehensgrenze 60 % · 50 % Vorlesung / 50 % Praktikum
+</p>
+<h1 id="k2">إزاي تستخدم الكتاب ده</h1>
+<p>الكتاب ده معمول على إنك <strong>بتبدأ من الصفر</strong>. كل فصل بيبني على اللي قبله، فذاكر بالترتيب. الشرح بالعربي، والمصطلحات بالألماني زي ما هتشوفها في الامتحان بالظبط.</p>
+<p><strong>كل فصل فيه خمس حاجات:</strong></p>
+<ol type="1">
+<li><strong>الفكرة الأساسية:</strong> الموضوع ده إيه وليه مهم، بكلام بسيط.</li>
+<li><strong>الشرح خطوة بخطوة:</strong> من الأساس، مع أمثلة محلولة وقوانين.</li>
+<li><strong>⁦Merke⁩ (احفظ):</strong> الصناديق الملونة. دي الحاجات اللي لازم تكون في دماغك يوم الامتحان.</li>
+<li><strong>⁦Altfragen⁩ بعد كل جزء:</strong> بعد كل جزء صغير على طول، هتلاقي الأسئلة القديمة اللي جت عليه بس. كل سؤال معاه الإجابة الصح، وليه كل اختيار تاني غلط.</li>
+<li><strong>اختبر نفسك:</strong> في آخر كل فصل، ⁦5⁩ جمل متلخبطة من كل الفصل تقول صح ولا غلط، وحلها في صفحة لوحدها.</li>
+</ol>
+<p><strong>طريقة المذاكرة:</strong></p>
+<ul>
+<li>اقرا الشرح الأول. وبعدين <strong>غطي الحل وحل الـ ⁦Altfragen⁩ بنفسك</strong> قبل ما تبص على الحل. الإجابة الصح بالتخمين مش بتتحسب.</li>
+<li>لو غلطت في سؤال، اكتب رقمه في ورقة “أخطائي” وارجعله بعد يومين.</li>
+<li>أي حاجة في الشرح <span class="hl">متعلّمة بالأصفر كده</span><sup class="cnt">×⁦N⁩</sup> <strong>جت في الـ ⁦Altfragen⁩ قبل كده</strong>. والرقم الأحمر الصغير معناه جت كام مرة تقريبًا (ولو مفيش رقم، يبقى جت مرة أو اتنين). الحاجات دي ركّز عليها أكتر من أي حاجة.</li>
+<li>السؤال اللي جنبه <span class="star">★ ×⁦N⁩</span> جه ⁦N⁩ مرة في امتحانات مختلفة. دي أولوية قصوى.</li>
+<li>بعد ما تخلص الفصول، حل امتحانات كاملة بالوقت (⁦40⁩ سؤال في ⁦70⁩ دقيقة).</li>
+</ul>
+<div class="merke">
+<p><strong>ملحوظة مهمة عن الامتحان:</strong> نص الأسئلة من المحاضرات، ونصها من الـ <strong>⁦Praktikum</strong> (Nachweisreaktionen⁩، ⁦Titration⁩، ⁦Fällungen⁩، ⁦Chromatographie…⁩). عشان كده الكتاب بيشرح أسئلة الـ ⁦Praktikum⁩ كمان جوه الفصل المناسب. ولو عندك الـ <strong>⁦Praktikumsskript⁩</strong>، ابعته عشان أضيفه.</p>
+</div>
+<p><strong>⁦Stunden 35⁩ لحد ⁦48</strong> (Kohlenhydrate⁩، ⁦Lipide⁩، ⁦Aminosäuren⁩، ⁦Proteine⁩، ⁦Enzyme⁩) لسه ما اتشرحوش، وآخر محاضرة يوم ⁦21.01.2027⁩. كل امتحان فيه حوالي ⁦5⁩ لـ⁦8⁩ أسئلة عليهم، وهيتضافوا للكتاب كفصول أول ما الملفات تنزل.</p>
+<h1 id="k3">إحصائية الـ ⁦Altfragen⁩</h1>
+<p><strong>الخلاصة:</strong> في الامتحانات الأخيرة، من ربع لنص الأسئلة كانت متكررة من امتحانات قديمة. وأكتر امتحانين بيتاخد منهم هما <strong>⁦WS14/15⁩</strong> و<strong>⁦WS15/16⁩</strong>.</p>
+<p>قارنت ⁦21⁩ امتحان (حوالي ⁦820⁩ سؤال) سؤال بسؤال. الأرقام دي حد أدنى، لأن الأسئلة اللي معتمدة على صورة، أو اللي اتغيرت صياغتها بقوة، مش بتظهر في المقارنة.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الامتحان</th>
+<th>أسئلة متكررة من امتحانات أقدم</th>
+<th>منها من قبل ⁦2019⁩</th>
+<th>أكتر مصادر</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HK 25/26</td>
+<td>5 / 40</td>
+<td>5</td>
+<td>⁦15/16 (4)⁩، ⁦22/23 (2)⁩</td>
+</tr>
+<tr class="even">
+<td>NK 24/25</td>
+<td>10 / 40</td>
+<td>10</td>
+<td>⁦14/15 (4)⁩، ⁦13/14 (3)⁩، ⁦15/16 (3)⁩</td>
+</tr>
+<tr class="odd">
+<td>HK 24/25</td>
+<td>12 / 38</td>
+<td>7</td>
+<td>⁦20/21 (3)⁩، ⁦15/16⁩، ⁦19/20⁩، ⁦22/23⁩</td>
+</tr>
+<tr class="even">
+<td>HK 23/24</td>
+<td><strong>20 / 40</strong></td>
+<td><strong>17</strong></td>
+<td>⁦14/15 (9)⁩، ⁦13/14 (5)⁩، ⁦15/16 (5)⁩</td>
+</tr>
+<tr class="odd">
+<td>NK 22/23</td>
+<td>6 / 40</td>
+<td>6</td>
+<td>⁦15/16 (3)⁩، ⁦17/18 (2)⁩</td>
+</tr>
+<tr class="even">
+<td>HK 22/23</td>
+<td>10 / 40</td>
+<td>6</td>
+<td>⁦17/18 (3)⁩، ⁦21/22 (3)⁩</td>
+</tr>
+<tr class="odd">
+<td>HK 21/22</td>
+<td>14 / 40</td>
+<td>10</td>
+<td>⁦14/15⁩، ⁦15/16⁩، ⁦19/20 (5⁩ لكل واحد)</td>
+</tr>
+<tr class="even">
+<td>HK 20/21</td>
+<td>15 / 40</td>
+<td>13</td>
+<td>⁦14/15 (9)⁩، ⁦13/14 (4)⁩</td>
+</tr>
+<tr class="odd">
+<td>HK 19/20</td>
+<td>8 / 40</td>
+<td>8</td>
+<td>⁦18/19 (4)⁩، ⁦14/15 (3)⁩، ⁦15/16 (3)⁩</td>
+</tr>
+<tr class="even">
+<td>NK 18/19</td>
+<td>8 / 40</td>
+<td>8</td>
+<td>⁦15/16 (3)⁩، ⁦16/17 (3)⁩</td>
+</tr>
+<tr class="odd">
+<td>NK 17/18</td>
+<td>11 / 40</td>
+<td>11</td>
+<td>14/15 (4)</td>
+</tr>
+<tr class="even">
+<td>HK 16/17</td>
+<td>5 / 40</td>
+<td>5</td>
+<td>⁦14/15 (3)⁩، ⁦15/16 (3)⁩</td>
+</tr>
+<tr class="odd">
+<td>NK 15/16</td>
+<td>10 / 40</td>
+<td>10</td>
+<td>14/15 (8)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="أكتر-الأسئلة-تكرارا">أكتر الأسئلة تكرارًا</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>مرات</th>
+<th>السؤال</th>
+<th>الفصل</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7×</td>
+<td>مقارنة ⁦Energiediagramme⁩ لتفاعلين ⁦A→B⁩ و⁦A→C (exergon⁩، ⁦Aktivierungsenergie⁩، ⁦kinetische/thermodynamische Kontrolle⁩)</td>
+<td>Stunde 15/16</td>
+</tr>
+<tr class="even">
+<td>6×</td>
+<td>⁦Elektronenkonfiguration (Fe⁩، ⁦Ga⁩، ⁦Ge⁩، ⁦Br⁩، ⁦Ni⁩) وترتيب ملء الـ ⁦Orbitale⁩</td>
+<td>Stunde 2</td>
+</tr>
+<tr class="odd">
+<td>6×</td>
+<td>⁦Dichteanomalie des Wassers⁩ (أعلى كثافة عند +⁦4 °C⁩)</td>
+<td>Stunde 9</td>
+</tr>
+<tr class="even">
+<td>4×</td>
+<td>ترتيب ⁦pKs⁩ لأحماض كربوكسيلية فيها هالوجين</td>
+<td>Stunde 7</td>
+</tr>
+<tr class="odd">
+<td>4×</td>
+<td>Nachweis von Chlorid (AgNO₃) / Sulfat (BaCl₂)</td>
+<td>Stunde 19 / Praktikum</td>
+</tr>
+<tr class="even">
+<td>4×</td>
+<td>⁦Reaktion 2. Ordnung⁩ من قانون السرعة</td>
+<td>Stunde 16</td>
+</tr>
+<tr class="odd">
+<td>4×</td>
+<td>⁦R/S-Chiralität⁩ لمركبات مرسومة</td>
+<td>Stunde 33/34</td>
+</tr>
+<tr class="even">
+<td>4×</td>
+<td>⁦MWG⁩ لتفاعل ⁦H₂SO₄ + 2 NaOH⁩</td>
+<td>Stunde 17/18</td>
+</tr>
+<tr class="odd">
+<td>4×</td>
+<td>Histamin aus Histidin (PLP-abhängige Decarboxylierung)</td>
+<td>Biochemie</td>
+</tr>
+<tr class="even">
+<td>4×</td>
+<td>سؤال الـ ⁦Sauerstoff (Singulett/Triplett⁩، ⁦¹⁶₈O⁩، ⁦MO⁩)</td>
+<td>Stunde 5</td>
+</tr>
+<tr class="odd">
+<td>4×</td>
+<td>أقل عنصر بيميل يكوّن ⁦Ionen (C / N)⁩</td>
+<td>Stunde 4</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="k4">خطة المذاكرة: ⁦16⁩ يوم × ⁦3⁩ ساعات</h1>
+<p><strong>من الأربع ⁦16.12⁩ لحد الخميس ⁦31.12.2026⁩.</strong> كل يوم محاضرة أو اتنين، و⁦3⁩ ساعات بالكتير جنب الأناتومي. بكده بتخلص ⁦Stunden 1⁩ لحد ⁦34⁩ قبل ⁦05.01⁩، وده اليوم اللي هتبتدي فيه محاضرات الـ ⁦Biochemie-Grundlagen⁩.</p>
+<p><strong>تقسيم الـ ⁦3⁩ ساعات:</strong></p>
+<ul>
+<li><strong>⁦15⁩ دقيقة:</strong> راجع ورقة الأخطاء بتاعة امبارح.</li>
+<li><strong>ساعة ونص:</strong> اقرا الفصل في الكتاب ده، وافتح المحاضرة الأصلية جنبه.</li>
+<li><strong>ساعة و⁦15⁩ دقيقة:</strong> حل الـ ⁦Altfragen⁩ بتاعة الفصل من غير ما تبص على الحل، وبعدين صحح واقرا الشرح.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>اليوم</th>
+<th>التاريخ</th>
+<th>Stunden</th>
+<th>المواضيع</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Mi 16.12.</td>
+<td>1 + 2</td>
+<td>⁦Atomaufbau⁩، ⁦Isotope⁩، ⁦Mol⁩، ⁦Elektronenhülle⁩، ⁦Orbitale⁩، ⁦Elektronenkonfiguration⁩</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Do 17.12.</td>
+<td>3 + 4</td>
+<td>⁦PSE (EN⁩، ⁦Ionisierungsenergie⁩، ⁦Atomradius⁩)، ⁦Ionen⁩-، ⁦Atom- und Metallbindung⁩</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Fr 18.12.</td>
+<td>5 + 6</td>
+<td>⁦MO-Schema⁩، ⁦Hybridisierung⁩، ⁦Bindigkeit⁩، ⁦polare Bindungen⁩، ⁦Wasserstoffbrücken⁩</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Sa 19.12.</td>
+<td>7 Teil 1 + 2</td>
+<td>⁦Brønsted⁩، ⁦konjugierte Paare⁩، ⁦Säurestärke⁩، ⁦pH-Rechnen⁩، ⁦Titration⁩، ⁦Puffer⁩</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>So 20.12.</td>
+<td>9 + 10</td>
+<td>⁦Wasser⁩، ⁦Dichteanomalie⁩، ⁦Gasgesetze⁩، ⁦Dampfdruck⁩، ⁦Phasendiagramm⁩</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Mo 21.12.</td>
+<td>11 + 12</td>
+<td>⁦Nernst-Verteilung⁩، ⁦Adsorption⁩، ⁦Osmose⁩، ⁦Donnan⁩، ⁦Trennverfahren⁩، ⁦Chromatographie⁩</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Di 22.12.</td>
+<td>13 + 14</td>
+<td>⁦Metallkomplexe⁩، ⁦EDTA⁩، ⁦Reaktionsgleichungen⁩، ⁦Stöchiometrie⁩، ⁦Verdünnung⁩</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Mi 23.12.</td>
+<td>15 + 16</td>
+<td>⁦ΔH⁩، ⁦ΔS⁩، ⁦ΔG⁩، ⁦exergon/endergon⁩، ⁦Reaktionsordnung⁩، ⁦Aktivierungsenergie⁩، ⁦Katalysator⁩</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Do 24.12.</td>
+<td>17/18</td>
+<td>⁦Gleichgewicht⁩، ⁦MWG⁩، ⁦Le Chatelier⁩، ⁦Redox⁩، ⁦Oxidationszahlen⁩، ⁦Nernst-Gleichung⁩</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Fr 25.12.</td>
+<td>19 + 20 Zusatz</td>
+<td>⁦Salze⁩، ⁦Löslichkeitsprodukt⁩، ⁦Fällung⁩، ⁦Nachweise⁩، ⁦Priorität der funktionellen Gruppen⁩</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Sa 26.12.</td>
+<td>20/21</td>
+<td>⁦IUPAC-Nomenklatur⁩، ⁦Reaktionstypen⁩، ⁦Nukleophil/Elektrophil⁩، ⁦SN1/SN2⁩</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>So 27.12.</td>
+<td>23 + 24</td>
+<td>⁦Alkane/Alkene/Alkine⁩، ⁦Markownikow⁩، ⁦Aromaten⁩، ⁦Heterozyklen⁩</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Mo 28.12.</td>
+<td>25/26 + 27</td>
+<td>⁦Alkohole⁩، ⁦Phenole⁩، ⁦Ether⁩، ⁦Thiole⁩</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Di 29.12.</td>
+<td>28 + 29</td>
+<td>⁦Amine⁩، ⁦Aldehyde/Ketone (Fehling⁩، ⁦Tollens⁩، ⁦Halbacetal⁩، ⁦Imin⁩، ⁦Keto-Enol⁩)</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Mi 30.12.</td>
+<td>30 + 31 + 32</td>
+<td>⁦Carbonsäuren⁩، ⁦Derivate (Ester⁩، ⁦Amide⁩، ⁦Anhydride⁩)، ⁦anorganische Säuren⁩</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Do 31.12.</td>
+<td>33/34</td>
+<td>⁦Stereochemie: R/S⁩، ⁦Enantiomere⁩، ⁦Diastereomere⁩، ⁦meso⁩</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>بعد الخطة:</strong></p>
+<ul>
+<li><strong>من ⁦05.01.2027⁩:</strong> كل محاضرة جديدة (⁦Stunden 35⁩ لحد ⁦48⁩) تذاكرها في نفس الأسبوع بتاعها، وبنفس الطريقة.</li>
+<li><strong>آخر أسبوعين قبل ⁦04.02⁩.:</strong> امتحان كامل كل يوم بالوقت، من الأحدث للأقدم: ⁦HK 25/26⁩، ⁦HK 24/25⁩، ⁦NK 24/25⁩، ⁦HK 23/24⁩، وهكذا. وراجع ورقة الأخطاء كل يوم.</li>
+</ul>
+<h1 id="k5">الفصل ⁦1 · Stunde 1 + 2: Atomaufbau und Elektronenhülle⁩</h1>
+<p><strong>اليوم ⁦1⁩ في الخطة.</strong> الفصل ده هو أساس كل الكيمياء: الذرة متكونة من إيه، وإزاي الإلكترونات بتترتب حوالين النواة. لو فهمت الفصل ده كويس، هتلاقي الـ ⁦PSE⁩ والروابط والتفاعلات بعد كده منطقية بدل ما تبقى حفظ.</p>
+<h2 id="k5-1">⁦1.1⁩ الذرة متكونة من إيه؟</h2>
+<p>الذرة (<strong>⁦Atom⁩</strong>) هي أصغر وحدة من العنصر. فيها جزئين:</p>
+<ul>
+<li><strong>⁦Atomkern⁩ (النواة):</strong> في النص، صغيرة جدًا وتقيلة جدًا. فيها <strong>⁦Protonen⁩</strong> و<strong>⁦Neutronen⁩</strong> (الاتنين اسمهم مع بعض <strong>⁦Nukleonen⁩</strong>).</li>
+<li><strong>⁦Elektronenhülle⁩ (الغلاف الإلكتروني):</strong> حوالين النواة. فيه الـ <strong>⁦Elektronen⁩</strong>، وده الجزء اللي بيعمل الكيمياء كلها (الروابط والتفاعلات).</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الجسيم</th>
+<th>الرمز</th>
+<th>الشحنة</th>
+<th>الكتلة النسبية</th>
+<th>فين؟</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Proton</td>
+<td>p⁺</td>
+<td>+1</td>
+<td>≈ 1 u</td>
+<td>Kern</td>
+</tr>
+<tr class="even">
+<td>Neutron</td>
+<td>n</td>
+<td>0</td>
+<td>≈ 1 u</td>
+<td>Kern</td>
+</tr>
+<tr class="odd">
+<td>Elektron</td>
+<td>e⁻</td>
+<td>−1</td>
+<td>≈ ⁦0,0005 u⁩ (تقريبًا صفر)</td>
+<td>Hülle</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ليه ده مهم؟</strong> الإلكترون خفيف جدًا، فكتلة الذرة تقريبًا كلها في النواة (بروتونات + نيوترونات). والذرة المتعادلة فيها عدد إلكترونات <strong>قد</strong> عدد البروتونات بالظبط، عشان الشحنات تلغي بعض.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="src">(NK14/15 Nr. 25)</span> Was enthalten <strong>alle</strong> Atome (auch H) immer im Kern?<br />
+(A) Neutronen und Protonen<br />
+(B) Ein oder mehrere Protonen<br />
+(C) Ein oder mehrere Elektronen<br />
+(D) Neutronen und Positronen<br />
+(E) n und p im Verhältnis 1:1</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> ¹H⁩ نواته بروتون واحد من غير نيوترونات، فـ ⁦A⁩ و⁦E⁩ غلط. الإلكترونات مش في النواة أصلًا.</p>
+</details>
+<h2 id="k5-2">1.2 Ordnungszahl und Massenzahl</h2>
+<p><span class="hl"><strong>⁦Kernladungszahl Z = Ordnungszahl⁩ = عدد البروتونات.</strong></span><sup class="cnt">×⁦4⁩</sup> ده “الرقم القومي” للعنصر. كل عنصر ليه ⁦Z⁩ خاص بيه، ولو ⁦Z⁩ اتغير يبقى بقى عنصر تاني. مثلًا كل ذرة فيها ⁦6⁩ بروتونات هي كربون، مهما كان عدد النيوترونات.</p>
+<p><span class="hl"><strong>⁦Massenzahl A⁩ = عدد البروتونات + عدد النيوترونات.</strong></span><sup class="cnt">×⁦4⁩</sup></p>
+<p>بنكتب الذرة كده: الـ ⁦Massenzahl⁩ فوق على الشمال، والـ ⁦Ordnungszahl⁩ تحت على الشمال:</p>
+<div class="ltr">
+<p><b><sup>A</sup><sub>Z</sub>E</b> → zum Beispiel <b><sup>12</sup><sub>6</sub>C</b>: Z = 6, A = 12</p>
+</div>
+<div class="bsp">
+<p><strong>مثال محلول: ⁦³¹₁₅P⁩</strong></p>
+<ul>
+<li>Protonen = Z = <strong>15</strong></li>
+<li>⁦Elektronen⁩ (ذرة متعادلة) = <strong>⁦15⁩</strong></li>
+<li><span class="hl">Neutronen = A − Z</span><sup class="cnt">×3</sup> = 31 − 15 = <strong>16</strong></li>
+<li>⁦Massenzahl = <strong>31⁩</strong>، والـ ⁦Molmasse⁩ تقريبًا <strong>⁦31 g/mol⁩</strong></li>
+</ul>
+<p><strong>مثال على ⁦Ion: ²⁴Mg²⁺⁩</strong></p>
+<p>⁦Mg⁩ رقمه ⁦12⁩، يعني ⁦12⁩ بروتون. الشحنة +⁦2⁩ معناها إنه <strong>فقد</strong> إلكترونين. يبقى الإلكترونات = ⁦12 − 2 = <strong>10⁩</strong>. (لو كانت شحنة سالبة، زي ⁦Cl⁻⁩، يبقى <strong>كسب</strong> إلكترون: ⁦17 + 1 = 18⁩.)</p>
+</div>
+<div class="merke">
+<p><strong>Merke:</strong></p>
+<ul>
+<li>⁦Z = Protonen = Elektronen⁩ (في الذرة المتعادلة)</li>
+<li>Neutronen = A − Z</li>
+<li><span class="hl">كاتيون (+) = فقد إلكترونات. أنيون (−) = كسب إلكترونات.</span><sup class="cnt">×⁦1⁩</sup> <strong>النواة مش بتتغير في التفاعلات الكيميائية.</strong></li>
+<li><span class="hl">كل ذرة فيها بروتون واحد على الأقل.</span><sup class="cnt">×⁦1⁩</sup> فيه ذرة من غير نيوترونات: ⁦¹H⁩ العادي.</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(HK25/26 Nr. 8)</span> Welche Bedeutung hat die Kernladungszahl Z?<br />
+(A) Anzahl der Elektronen<br />
+(B) Anzahl der Neutronen<br />
+(C) Anzahl der Protonen<br />
+(D) Anzahl der Nukleonen<br />
+(E) Masse in u</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> <strong>A⁩</strong> بتتساوى معاه في الذرة المتعادلة بس، مش في الأيونات، فالتعريف هو البروتونات. <strong>⁦D⁩</strong> دي الـ ⁦Massenzahl⁩.</p>
+</details>
+<div class="q">
+<p><strong>F3</strong> <span class="src">(HK21/22 Nr. 34, HK13/14, NK14/15)</span> Welche Aussage trifft <strong>nicht</strong> zu?<br />
+(A) Die Ordnungszahl gibt die Anzahl der Protonen und Neutronen an.<br />
+(B) Isotope haben gleiche Ordnungszahl, aber unterschiedliche Atommasse.<br />
+(C) Elemente einer Gruppe haben gleich viele Valenzelektronen.<br />
+(D) EN nimmt in einer Periode von links nach rechts zu.<br />
+(E) Nebengruppenelemente: d- oder f-Schalen werden aufgefüllt.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩ (غلط).</strong> ⁦Z⁩ = البروتونات بس. البروتونات + النيوترونات = الـ ⁦Massenzahl⁩. العبارات ⁦C⁩ و⁦D⁩ و⁦E⁩ هتفهمها أكتر في الفصل ⁦2 (PSE)⁩.</p>
+</details>
+<div class="q">
+<p><strong>F4</strong> <span class="star">★ ×2</span> <span class="src">(HK24/25 Nr. 21, HK20/21)</span> Der Kern eines Kohlenstoffisotops besteht aus 6 Protonen und 7 Neutronen. Richtige Schreibweise?<br />
+(A) ⁷₆C<br />
+(B) ⁶₇C<br />
+(C) ¹³₆C<br />
+(D) ¹⁴₆C<br />
+(E) ¹³₇C</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C⁩.</strong> فوق ⁦A = 6 + 7 = 13⁩، وتحت ⁦Z = 6. <strong>E⁩</strong> عكست ⁦Z⁩، و<strong>⁦D⁩</strong> دي ⁦¹⁴C (8⁩ نيوترونات).</p>
+</details>
+<div class="q">
+<p><strong>F5</strong> <span class="src">(NK14/15 Nr. 12)</span> Der Kern eines Heliumisotops besteht aus 2 Protonen und 1 Neutron. Schreibweise?<br />
+(A) ⁴₂He<br />
+(B) ³₂He<br />
+(C) ²₃He<br />
+(D) ²₁He<br />
+(E) ¹₂He</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> A = 3⁩، ⁦Z = 2⁩.</p>
+</details>
+<div class="q">
+<p><strong>F6</strong> <span class="src">(HK23/24 Nr. 24)</span> Wie viele Elektronen enthält ²⁴Mg²⁺?<br />
+(A) 24<br />
+(B) 22<br />
+(C) 20<br />
+(D) 12<br />
+(E) 10</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E.</strong> Mg: Z = 12⁩، والشحنة ⁦2⁩+ معناها فقد ⁦2⁩، فالباقي ⁦10. <strong>A⁩</strong> دي الـ ⁦Massenzahl⁩، و<strong>⁦D⁩</strong> دي الذرة المتعادلة.</p>
+</details>
+<div class="q">
+<p><strong>F7</strong> <span class="src">(HK19/20 Nr. 19)</span> Abgebildet ist ¹²³₅₃I. Das Element hat …<br />
+(A) die Masse 53 u<br />
+(B) eine Halbwertszeit von 53 s<br />
+(C) 53 Protonen und 70 Neutronen<br />
+(D) 123 Protonen<br />
+(E) 176 Elektronen</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> 123 − 53 = 70⁩ نيوترون. <strong>⁦A⁩</strong> و<strong>⁦D⁩</strong> بيخلطوا بين ⁦Z⁩ و⁦A⁩، و<strong>⁦E⁩</strong> جمعتهم (⁦123 + 53⁩). والـ ⁦Halbwertszeit⁩ مش بتتقري من الرمز.</p>
+</details>
+<div class="q">
+<p><strong>F8</strong> <span class="src">(HK17/18 Nr. 13)</span> Aussagen zu ³¹₁₅P: 1) Kernladungszahl 15. 2) 15 Elektronen. 3) 16 Neutronen. 4) Massenzahl 31. 5) Molmasse 31 g/mol.<br />
+(A) 1,2<br />
+(B) 1,2,3<br />
+(C) 1,3,4<br />
+(D) 1,2,4,5<br />
+(E) Alle</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩ (كلهم صح)</strong>، زي المثال المحلول فوق.</p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="src">(Test14/15 Nr. 2)</span> Welche Aussage ist <strong>falsch</strong>? Das Stickstoffisotop ¹⁴₇N …<br />
+(A) hat gleich viele Neutronen wie ¹³₆C.<br />
+(B) enthält 7 Neutronen.<br />
+(C) besitzt die relative Atommasse 14.<br />
+(D) besitzt 7 Valenzelektronen.<br />
+(E) enthält gleich viele Protonen wie Neutronen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩ (غلط).</strong> ⁦N: 1s² 2s² 2p³⁩، يعني <strong>⁦5</strong> Valenzelektronen⁩. الـ ⁦7⁩ هي <strong>كل</strong> الإلكترونات. باقي العبارات صح: ⁦¹³C⁩ فيه ⁦13 − 6 = 7⁩ نيوترون، و⁦N⁩ فيه ⁦7⁩ بروتون و⁦7⁩ نيوترون.</p>
+</details>
+<h2 id="k5-3">1.3 Element, Isotope, Atommasse</h2>
+<p><strong>⁦Chemisches Element⁩:</strong> مادة كل ذراتها ليها <strong>نفس ⁦Z⁩</strong>. معروف حاليًا ⁦118⁩ عنصر.</p>
+<p><strong>⁦Isotope⁩:</strong> ذرات من <strong>نفس العنصر</strong> (نفس ⁦Z⁩، يعني نفس عدد البروتونات ونفس المكان في الـ ⁦PSE⁩)، بس <span class="hl"><strong>عدد نيوترونات مختلف</strong></span><sup class="cnt">×⁦3⁩</sup>، فالـ ⁦Massenzahl⁩ مختلفة.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Isotop</th>
+<th>Protonen</th>
+<th>Neutronen</th>
+<th>Elektronen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>¹H (Wasserstoff)</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>²H = D (Deuterium)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>³H = T (Tritium, radioaktiv)</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>¹²C / ¹³C / ¹⁴C</td>
+<td>6</td>
+<td>6 / 7 / 8</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>¹²⁷I / ¹³¹I (radioaktiv)</td>
+<td>53</td>
+<td>74 / 78</td>
+<td>53</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="hl">الأيزوتوبات ليها <strong>نفس الخواص الكيميائية</strong></span><sup class="cnt">×⁦1⁩</sup>، لأن الكيمياء بتعتمد على الإلكترونات، وعدد الإلكترونات واحد.</p>
+<p><strong>⁦Atomare Masseneinheit u (= Dalton, Da):</strong> 1 u = 1/12⁩ من كتلة ذرة ⁦¹²C⁩. يعني ⁦¹²C⁩ وزنها بالظبط ⁦12 u⁩ بالتعريف.</p>
+<p><strong>⁦Relative (mittlere) Atommasse⁩:</strong> الرقم اللي في الـ ⁦PSE⁩ (مثلًا ⁦Cl = 35,45⁩). ده <strong>متوسط</strong> كتل الأيزوتوبات حسب نسبة وجود كل واحد في الطبيعة، وعشان كده مش رقم صحيح. <strong>ملهاش وحدة ⁦g⁩</strong> (هي رقم نسبي أو بالـ ⁦u⁩).</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F10</strong> <span class="star">★ ×2</span> <span class="src">(NK24/25 Nr. 29, HK14/15 Nr. 12)</span> Welche Aussage zum Begriff „Isotope eines Elements” trifft zu?<br />
+(A) unterschiedliche Kernladungszahlen<br />
+(B) gleiche relative Atommassen<br />
+(C) unterschiedliche Stelle im PSE<br />
+(D) unterschiedliche Anzahl an Neutronen im Kern<br />
+(E) unterschiedliche Anzahl von Elektronen</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩.</strong> الأيزوتوبات = نفس العنصر، يعني <strong>نفس ⁦Z⁩</strong>، فـ ⁦A⁩ و⁦C⁩ غلط. الكتلة مختلفة، فـ ⁦B⁩ غلط. الإلكترونات = البروتونات، فـ ⁦E⁩ غلط.</p>
+</details>
+<div class="q">
+<p><strong>F11</strong> <span class="src">(NK15/16 Nr. 32)</span> Richtig? 1) Die Ordnungszahl entspricht der Anzahl Neutronen. 2) Die Massenzahl = Protonen + Neutronen. 3) Isotope sind Atome unterschiedlicher Elemente mit gleicher Neutronenzahl. 4) Die Stoffmenge ist die Anzahl der Teilchen in einer Stoffportion. 5) Die relative Atommasse hat die Einheit g.<br />
+(A) 1,2<br />
+(B) 2,4<br />
+(C) 1,2,4<br />
+(D) 2,3,4<br />
+(E) 1,2,4,5</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> <strong>1⁩</strong> غلط لأن ⁦Z⁩ = بروتونات. <strong>⁦3⁩</strong> غلط لأن الأيزوتوبات = نفس العنصر بنيوترونات مختلفة. <strong>⁦5⁩</strong> غلط لأن الـ ⁦Atommasse⁩ نسبية (⁦u⁩)، والـ <strong>⁦Molmasse⁩</strong> هي اللي وحدتها ⁦g/mol⁩.</p>
+</details>
+<h2 id="k5-4">1.4 Radioaktivität</h2>
+<p>بعض الأنوية مش مستقرة، فبتتكسر لوحدها (<strong>⁦spontaner Zerfall⁩</strong>) وتطلع إشعاع. الوحدة <span class="hl"><strong>⁦Becquerel (Bq)⁩ = تحلل واحد في الثانية</strong></span><sup class="cnt">×⁦1⁩</sup>.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>النوع</th>
+<th>بيطلع إيه</th>
+<th>Z</th>
+<th>A</th>
+<th>بيتوقف بـ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>α</td>
+<td>Heliumkern ⁴₂He²⁺ (2p + 2n)</td>
+<td>−2</td>
+<td>−4</td>
+<td>ورقة</td>
+</tr>
+<tr class="even">
+<td>β⁻</td>
+<td>Elektron</td>
+<td>+1</td>
+<td>0</td>
+<td>ألومنيوم</td>
+</tr>
+<tr class="odd">
+<td>β⁺</td>
+<td>Positron</td>
+<td>−1</td>
+<td>0</td>
+<td>ألومنيوم</td>
+</tr>
+<tr class="even">
+<td>γ</td>
+<td>⁦Photonen⁩ (طاقة بس)</td>
+<td>0</td>
+<td>0</td>
+<td>رصاص</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="hl"><strong>طاقة الإشعاع:</strong> ⁦α &lt; β &lt; γ</span><sup class="cnt">×2⁩</sup></li>
+<li><strong>الضرر لو جوه الجسم (⁦Radiotoxizität):</strong> α &gt; β &gt; γ⁩، لأن ⁦α⁩ مداها قصير فبتفرغ كل طاقتها في مساحة صغيرة.</li>
+<li><strong>⁦Halbwertszeit⁩:</strong> الوقت اللي <strong>نص</strong> الأنوية المشعة بيتحلل فيه. التحلل الإشعاعي من الرتبة الأولى، فالـ ⁦Halbwertszeit⁩ ثابتة ومش بتعتمد على الكمية.</li>
+<li><strong>في الطب:</strong> ⁦Szintigraphie (γ)⁩، ⁦PET (β⁺)⁩، ⁦Radioiodtherapie (¹³¹I⁩ للغدة الدرقية)، ⁦Strahlentherapie⁩.</li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F12</strong> <span class="src">(HK15/16 Nr. 30)</span> Welche Aussage zur Radioaktivität ist <strong>falsch</strong>?<br />
+(A) Spontaner Zerfall instabiler Kerne unter Strahlung.<br />
+(B) Die Energie der α-Strahlung ist geringer als die der γ-Strahlung.<br />
+(C) Beim γ-Zerfall werden Photonen emittiert.<br />
+(D) β⁻: Elektronen, β⁺: Positronen.<br />
+(E) Beim α-Zerfall werden Protonen emittiert.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩ (غلط).</strong> ⁦α⁩ = <strong>نواة هيليوم</strong> (⁦2p + 2n⁩)، مش بروتونات لوحدها. باقي العبارات صح، وطاقة ⁦α &lt; β &lt; γ⁩.</p>
+</details>
+<h2 id="k5-5">1.5 Stoffmenge, Mol und Molmasse</h2>
+<p>الذرات صغيرة جدًا، فمستحيل نعدها واحدة واحدة. عشان كده بنعدها “بالجملة”، زي ما بنقول “دستة” بدل ⁦12⁩.</p>
+<p><strong>⁦1 mol = 6,022 × 10²³ Teilchen⁩.</strong> الرقم ده اسمه <strong>⁦Avogadro-Konstante N_A⁩</strong>، وتعريفه: <span class="hl"><strong>عدد الذرات في ⁦12 g⁩ بالظبط من ⁦¹²C</strong></span><sup class="cnt">×3⁩</sup>.</p>
+<p><strong>⁦Molmasse M (g/mol)⁩:</strong> كتلة ⁦1 mol⁩ من المادة. رقمها هو نفس رقم الـ ⁦Atommasse⁩ من الـ ⁦PSE⁩. يعني ⁦C = 12 g/mol⁩، و⁦O = 16 g/mol⁩، و⁦H₂O = 2·1 + 16 = 18 g/mol⁩.</p>
+<div class="ltr">
+<p><strong>n = m / M</strong> (n in mol, m in g, M in g/mol) · <strong>N = n · N_A</strong></p>
+</div>
+<div class="bsp">
+<p><strong>مثال:</strong> كام ⁦mol⁩ في ⁦9 g⁩ ماء؟ → ⁦n = 9 / 18 = <strong>0,5 mol⁩</strong> → عدد الجزيئات = ⁦0,5 × 6,022·10²³ ≈ <strong>3·10²³⁩</strong></p>
+<p><strong>مثال:</strong> الـ ⁦Molmasse⁩ بتاعة ⁦H₃PO₄ = 3·1 + 31 + 4·16 = <strong>98 g/mol⁩</strong> (سؤال جه في الامتحان).</p>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F13</strong> <span class="star">★ ×3</span> <span class="src">(HK16/17 Nr. 31, HK13/14, NK13/14)</span> Die Avogadro-Konstante ist definiert als:<br />
+(A) Teilchenzahl in 1 L Gas.<br />
+(B) Teilchenzahl in 22,4 L einer beliebigen Flüssigkeit.<br />
+(C) Teilchenzahl in 12 g des reinen Isotops ¹²C.<br />
+(D) Proportionalitätsfaktor des idealen Gasgesetzes.<br />
+(E) … der Nernst-Gleichung.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> <strong>B⁩</strong> فيها فخ: الـ ⁦22,4 L⁩ هو حجم ⁦1 mol⁩ من <strong>الغاز</strong> (في الظروف القياسية)، مش من السائل. <strong>⁦D⁩</strong> ده ⁦R (Gaskonstante)⁩، و<strong>⁦E⁩</strong> ده ⁦F (Faraday)⁩.</p>
+</details>
+<h2 id="k5-6">⁦1.6 Stunde 2⁩: الإلكترونات فين بالظبط؟ (⁦Orbitale⁩)</h2>
+<p><strong>⁦Bohr (1913)⁩:</strong> كان شايف إن الإلكترونات بتلف حوالين النواة في مدارات ثابتة زي الكواكب. النموذج ده بسيط ومفيد للتخيل، بس مش دقيق.</p>
+<p><strong>⁦Quantenmechanik⁩:</strong> الإلكترون جسيم وموجة في نفس الوقت. مقدرش أعرف مكانه بالظبط (⁦Heisenberg⁩)، أقدر أعرف بس <strong>احتمال</strong> وجوده في مكان معين.</p>
+<div class="merke">
+<p><span class="hl"><strong>⁦Orbital⁩ = المنطقة حوالين النواة اللي احتمال وجود الإلكترون فيها عالي.</strong></span><sup class="cnt">×⁦1⁩</sup> (مش مدار، ومش حجم الذرة.) كل ⁦Orbital⁩ فيه <strong>إلكترونين بالكتير</strong>.</p>
+</div>
+<h3 id="الأربع-quantenzahlen-عنوان-الإلكترون">الأربع ⁦Quantenzahlen: “⁩عنوان” الإلكترون</h3>
+<p>فكّر فيها كعنوان: المدينة، والشارع، والعمارة، والشقة.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Quantenzahl</th>
+<th>بتوصف إيه</th>
+<th>القيم</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Hauptquantenzahl n</strong></td>
+<td><span class="hl">الـ <strong>⁦Schale⁩</strong> ومستوى الطاقة والحجم</span><sup class="cnt">×⁦2⁩</sup></td>
+<td>1, 2, 3, 4 … (K, L, M, N)</td>
+</tr>
+<tr class="even">
+<td><strong>Nebenquantenzahl l</strong></td>
+<td><strong>شكل</strong> الـ ⁦Orbital⁩</td>
+<td>⁦0 … n−1 → l=0: s⁩، ⁦l=1: p⁩، ⁦l=2: d⁩، ⁦l=3: f⁩</td>
+</tr>
+<tr class="odd">
+<td><strong>Magnetquantenzahl m</strong></td>
+<td><strong>اتجاه</strong> الـ ⁦Orbital⁩ في الفراغ</td>
+<td>−⁦l … +l⁩ (يعني ⁦p⁩ ليها ⁦3⁩ اتجاهات، و⁦d⁩ ليها ⁦5⁩)</td>
+</tr>
+<tr class="even">
+<td><strong>Spinquantenzahl s</strong></td>
+<td>الـ ⁦Spin⁩ بتاع الإلكترون</td>
+<td>+½ أو −½</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Schale</th>
+<th>n</th>
+<th>Orbitale</th>
+<th>أقصى عدد إلكترونات = ⁦2n²⁩</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>K</td>
+<td>1</td>
+<td>1s</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>L</td>
+<td>2</td>
+<td>2s, 2p (3)</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>M</td>
+<td>3</td>
+<td>3s, 3p (3), 3d (5)</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>N</td>
+<td>4</td>
+<td>4s, 4p, 4d (5), 4f (7)</td>
+<td>32</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>الـ ⁦Orbitale⁩ بالعدد:</strong> ⁦s = 1⁩ (يعني ⁦2 e⁻⁩)، ⁦p = 3⁩ (يعني ⁦6 e⁻⁩)، ⁦d = 5⁩ (يعني ⁦10 e⁻⁩)، ⁦f = 7⁩ (يعني ⁦14 e⁻⁩).</p>
+<p><strong>⁦entartete Orbitale</strong> = Orbitale⁩ ليها <strong>نفس الطاقة بالظبط</strong> (زي الـ ⁦3 p-Orbitale⁩ في نفس الـ ⁦Schale⁩).</p>
+<h3 id="الثلاث-قواعد-لملء-الإلكترونات">الثلاث قواعد لملء الإلكترونات</h3>
+<ol type="1">
+<li><strong>⁦Aufbauprinzip⁩ (الطاقة الأقل الأول):</strong> الإلكترونات بتملا الأقل طاقة الأول. الترتيب:</li>
+</ol>
+<div class="ltr">
+<p><strong>1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p …</strong></p>
+</div>
+<p><strong>الفخ المشهور:</strong> <span class="hl">الـ <strong>⁦4s⁩ بيتملي قبل ⁦3d</strong></span><sup class="cnt">×6⁩</sup>، لأن طاقته أقل. يعني مش لازم تخلص ⁦Schale⁩ كاملة قبل ما تبدأ اللي بعدها.</p>
+<ol start="2" type="1">
+<li><p><strong>⁦Pauli-Prinzip⁩:</strong> <span class="hl">مفيش إلكترونين في الذرة ليهم <strong>الأربع ⁦Quantenzahlen⁩ كلها نفس القيم</strong></span><sup class="cnt">×⁦2⁩</sup>. عشان كده الـ ⁦Orbital⁩ فيه إلكترونين بالكتير، بـ ⁦Spin⁩ عكس بعض (↑↓).</p></li>
+<li><p><strong>⁦Hund’sche Regel⁩:</strong> في الـ ⁦Orbitale⁩ الـ ⁦entartet⁩، كل ⁦Orbital⁩ بياخد إلكترون واحد الأول (بنفس الـ ⁦Spin⁩)، وبعدين يبدأ الازدواج. زي الركاب في الأتوبيس: كل واحد بيقعد لوحده الأول قبل ما حد يقعد جنب حد.</p></li>
+</ol>
+<div class="bsp">
+<p><strong>أمثلة محلولة (لازم تعرف تعملها بإيدك):</strong></p>
+<div class="ltr">
+<ul>
+<li><strong>C (6 e⁻):</strong> 1s² 2s² 2p²</li>
+<li><strong>O (8):</strong> 1s² 2s² 2p⁴ · <strong>F (9):</strong> 1s² 2s² 2p⁵ · <strong>Ne (10):</strong> 1s² 2s² 2p⁶ (voll)</li>
+<li><strong>Fe (26):</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ <strong>4s² 3d⁶</strong> = [Ar] 4s² 3d⁶</li>
+<li><strong>Ni (28):</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ <strong>4s² 3d⁸</strong> = [Ar] 4s² 3d⁸</li>
+<li><strong>Ga (31):</strong> … 4s² 3d¹⁰ <strong>4p¹</strong> · <strong>Ge (32):</strong> … 4s² 3d¹⁰ 4p²</li>
+<li><strong>Br (35):</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ <strong>4p⁵</strong> = [Ar] 4s² 3d¹⁰ 4p⁵</li>
+</ul>
+</div>
+<p><strong>طريقة سريعة:</strong> اجمع الأسس وتأكد إن المجموع = ⁦Z. Fe: 2+2+6+2+6+2+6 = 26 ✓⁩</p>
+</div>
+<p><strong>⁦Valenzelektronen⁩</strong> = إلكترونات الـ ⁦Schale⁩ الأخيرة (الخارجية). دي اللي بتعمل الروابط وبتحدد <strong>الخواص الكيميائية</strong> للعنصر. مثلًا ⁦N: 2s² 2p³⁩ يعني ⁦5 Valenzelektronen⁩.</p>
+<div class="merke">
+<p><strong>Merke Stunde 2:</strong></p>
+<ul>
+<li>⁦n⁩ = الطاقة/الـ ⁦Schale · l⁩ = الشكل · ⁦m⁩ = الاتجاه · ⁦s⁩ = الـ ⁦Spin⁩</li>
+<li>أقصى عدد في الـ ⁦Schale = 2n²⁩، وفي الـ ⁦Orbital = 2⁩</li>
+<li>الترتيب: ⁦1s 2s 2p 3s 3p <strong>4s 3d</strong> 4p 5s⁩</li>
+<li>⁦Pauli⁩ = مفيش إلكترونين بنفس الأربع أرقام · ⁦Hund⁩ = فرادى الأول</li>
+<li>في الامتحان، الإجابة الصح في أسئلة الـ ⁦Konfiguration⁩ بتكون غالبًا <strong>بترتيب الملء</strong> (⁦4s⁩ قبل ⁦3d⁩)</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F14</strong> <span class="src">(HK25/26 Nr. 6)</span> Was bedeutet die Hauptquantenzahl n?<br />
+(A) Ausrichtung<br />
+(B) Form des Orbitals<br />
+(C) Energieniveau des Elektrons<br />
+(D) Spin<br />
+(E) Anzahl der Elektronen im Orbital</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> Ausrichtung = m⁩، و⁦Form = l⁩، و⁦Spin = s⁩، وعدد الإلكترونات في الـ ⁦Orbital⁩ ثابت (⁦2⁩ بالكتير) ومش رقم كمّي.</p>
+</details>
+<div class="q">
+<p><strong>F15</strong> <span class="src">(HK23/24 Nr. 20)</span> Unter einem Orbital versteht man …<br />
+(A) den Durchmesser eines Atoms.<br />
+(B) den Raum, in dem sich die Neutronen mit hoher Wahrscheinlichkeit aufhalten.<br />
+(C) den Raum, in dem sich die Elektronen mit hoher Wahrscheinlichkeit aufhalten.<br />
+(D) … die Bindungselektronen …<br />
+(E) die Form des Moleküls.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> <strong>B⁩</strong> غلط لأن النيوترونات في النواة. <strong>⁦D⁩</strong> غلط لأن كل الإلكترونات ليها ⁦Orbitale⁩، مش بس اللي في الروابط.</p>
+</details>
+<div class="q">
+<p><strong>F16</strong> <span class="src">(HK15/16 Nr. 26)</span> Welche Aussage(n) zu Quantenzahlen ist/sind richtig?<br />
+1) Die Spinquantenzahl kann +½ oder −½ sein.<br />
+2) l beschreibt die Gestalt des Orbitals.<br />
+3) Für jede Hauptquantenzahl n &gt; 1 existieren Orbitale mit unterschiedlicher Nebenquantenzahl.<br />
+4) m beschreibt die Orientierung im Raum.<br />
+5) l = 2 bezeichnet das d-Orbital.<br />
+(A) 2,3<br />
+(B) 1,2,3<br />
+(C) 1<br />
+(D) 4<br />
+(E) Alle</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩ (كلهم صح).</strong> راجع جدول الـ ⁦Quantenzahlen⁩. العبارة ⁦3⁩: مثلًا ⁦n=2⁩ فيها ⁦l=0 (s)⁩ و⁦l=1 (p)⁩.</p>
+</details>
+<div class="q">
+<p><strong>F17</strong> <span class="src">(HK13/14 Nr. 26, ähnlich NK18/19, HK19/20)</span> Ordnen Sie die Atomorbitale in der Reihenfolge der Besetzung (beginnend mit dem energieärmsten) mit maximaler Besetzung: (D) 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² ist eine der Optionen. Die anderen setzen 3d vor 4s, alle s-Orbitale zuerst, oder 5s vor 4p.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: الاختيار اللي فيه ⁦1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s²⁩.</strong> افتكر الحاجتين: ⁦4s⁩ قبل ⁦3d⁩، و⁦4p⁩ قبل ⁦5s⁩. والأعداد القصوى: ⁦s = 2⁩، و⁦p = 6⁩، و⁦d = 10⁩.</p>
+</details>
+<div class="q">
+<p><strong>F18</strong> <span class="star">★ ×3</span> <span class="src">(NK24/25 Nr. 34, NK13/14, NK14/15)</span> Welche der folgenden Aussagen trifft zu?<br />
+(A) Entartete Orbitale besitzen unterschiedliche Energieniveaus.<br />
+(B) Kohlenstoff besitzt die Elektronenkonfiguration 1s² 2s² 2p⁶ 3s¹.<br />
+(C) 1s-Elektronen sind energiereicher als 2s-Elektronen.<br />
+(D) Es werden immer erst alle Elektronen in einer Hauptschale aufgefüllt, bevor mit der nächsten begonnen wird.<br />
+(E) Kein Elektron stimmt in allen Quantenzahlen mit einem anderen überein.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E</strong> (Pauli-Prinzip). <strong>A⁩</strong> عكس التعريف: ⁦entartet⁩ = نفس الطاقة. <strong>⁦B⁩</strong> دي كونفيجوريشن ⁦Na (11 e⁻)⁩، أما ⁦C⁩ فهي ⁦1s² 2s² 2p². <strong>C⁩</strong> بالعكس: ⁦1s⁩ أقرب للنواة فطاقته أقل. <strong>⁦D⁩</strong> غلط، والدليل إن ⁦4s⁩ بيتملي قبل ⁦3d⁩.</p>
+</details>
+<div class="q">
+<p><strong>F19</strong> <span class="star">★ ×6</span> <span class="src">(HK21/22 Nr. 26, ähnlich Test14/15, NK15/16, HK16/17, NK18/19, HK19/20, HK25/26)</span></p>
+<p>Die Elektronenkonfiguration von Brom entspricht:<br />
+(A) 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵<br />
+(B) 1s² 2s² 2p⁶ 3s² 4s² 4p⁶ 3d¹⁰ 4d⁵<br />
+(C) 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁵<br />
+(D) 1s² 2s² 2p⁶ 2d¹⁰ 3s² 3p⁶ 4s² 3d⁵<br />
+(E) 1s² 2s² 2p⁶ 3s² 4s² 3p⁶ 4p⁶ 3d⁹</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> Br = 35⁩ إلكترون، والملء بالترتيب: ⁦4s⁩ قبل ⁦3d⁩، وبعدين ⁦4p⁵. <strong>C⁩</strong> فيها نفس الإلكترونات بس مكتوبة بترتيب الـ ⁦Schale⁩ مش بترتيب الملء. في امتحاناتهم الإجابة المعتمدة هي ترتيب الملء (⁦A). <strong>B⁩</strong> فيها ⁦4d⁩، وده مستحيل قبل ⁦5s. <strong>D⁩</strong> فيها <strong>⁦2d⁩</strong>، ودي مش موجودة أصلًا (⁦n=2⁩ يعني ⁦l⁩ بالكتير ⁦1⁩، يعني ⁦s⁩ و⁦p⁩ بس). <strong>⁦E⁩</strong> مجموعها غلط، وفيها ⁦3p⁩ بعد ⁦4s⁩.</p>
+</details>
+<div class="q">
+<p><strong>F20</strong> <span class="src">(HK25/26 Nr. 34)</span> Welche Elektronenkonfiguration besitzt Brom?<br />
+(A) 1s²2s²2p⁶3s²3p⁶3d¹⁰4s²4p⁵<br />
+(B) 4d¹⁰<br />
+(C) 4d⁵<br />
+(D) 1s²2s²2p⁶3s²3p⁶4s²3d¹⁰4p⁵<br />
+(E) [Ar]3d¹⁰4p⁵</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩</strong> (الحل الرسمي). نفس فكرة ⁦F19⁩: ترتيب الملء. <strong>⁦E⁩</strong> ناقصها ⁦4s²⁩، فمجموعها ⁦33⁩ بس. <strong>⁦B⁩ و⁦C⁩</strong> مش كونفيجوريشن كاملة أصلًا.</p>
+</details>
+<div class="q">
+<p><strong>F21</strong> <span class="src">(Test14/15 Nr. 1, HK20/21 Nr. 17)</span> Die Elektronenkonfiguration von Eisen entspricht:<br />
+(A) 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶<br />
+(B) 1s² 2s² 2p⁶ 3s² 4s² 3p⁶ 3d⁶<br />
+(C) 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s²<br />
+(D) 1s² 2s² 2p⁶ 2d¹⁰ 3s² 3p³<br />
+(E) … 3d² 3f³</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> Fe = 26. <strong>B⁩</strong> حاطة ⁦4s⁩ قبل ⁦3p⁩، وده غلط. <strong>⁦C⁩</strong> مجموعها ⁦25 (3d⁵). <strong>D⁩</strong> فيها ⁦2d⁩، ودي مش موجودة. <strong>⁦E⁩</strong> فيها ⁦3f⁩، ودي مش موجودة (⁦n=3⁩ يعني ⁦l⁩ بالكتير ⁦2⁩، يعني ⁦d⁩).</p>
+</details>
+<div class="q">
+<p><strong>F22</strong> <span class="star">★ ×2</span> <span class="src">(HK23/24 Nr. 30, HK22/23 Nr. 35, ähnlich HK15/16)</span></p>
+<p>Die Elektronenkonfiguration von Ni entspricht:<br />
+(A) 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁸<br />
+(B) 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁸ 4s²<br />
+(C) 1s² 2s² 3s² 4s² 2p⁶ 3p⁶ 3d⁸<br />
+(D) (Ne) 4s² 3d⁸<br />
+(E) (Ar) 3s² 3p⁶ 3d⁸ 4s²</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩</strong> (الحل الرسمي). ⁦Ni = 28: [Ar] = 18⁩، و⁦4s² = 20⁩، و⁦3d⁸ = 28 ✓. <strong>B⁩</strong> ترتيب ⁦Schale⁩ مش ترتيب ملء. <strong>⁦C⁩</strong> حاطة كل الـ ⁦s⁩ الأول، وده غلط. <strong>⁦D⁩</strong> ناقصها ⁦3s² 3p⁶⁩ (المجموع ⁦20⁩ بس). <strong>⁦E⁩</strong> بتكرر ⁦3s² 3p⁶⁩ اللي جوه [⁦Ar⁩] أصلًا (المجموع ⁦36⁩).</p>
+</details>
+<h2 id="k5-7">⁦1.7⁩ اختبر نفسك (⁦Stunde 1 + 2⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>. ولو ⁦falsch⁩، صححها في دماغك.</p>
+<div class="quiz">
+<ol type="1">
+<li>Die Ordnungszahl gibt die Zahl der Protonen <strong>und</strong> Neutronen an.</li>
+<li>³⁵Cl und ³⁷Cl haben dieselben chemischen Eigenschaften.</li>
+<li>Das 3d-Orbital wird vor dem 4s-Orbital besetzt.</li>
+<li>²⁴Mg²⁺ besitzt 10 Elektronen.</li>
+<li>α-Strahlung hat die höchste Durchdringungsfähigkeit.</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦1⁩</strong></p>
+<ol type="1">
+<li><strong>⁦falsch:</strong> Z⁩ = البروتونات بس. البروتونات + النيوترونات = ⁦Massenzahl⁩.</li>
+<li><strong>⁦richtig⁩:</strong> دول ⁦Isotope⁩، ونفس عدد الإلكترونات معناه نفس الكيمياء.</li>
+<li><strong>⁦falsch⁩:</strong> الـ ⁦4s⁩ الأول (طاقته أقل).</li>
+<li><strong>richtig:</strong> 12 − 2 = 10.</li>
+<li><strong>⁦falsch:</strong> α⁩ هي <strong>أضعف</strong> اختراق (الورقة بتوقفها)، و⁦γ⁩ هي الأقوى.</li>
+</ol>
+</details>
+<h1 id="k6">الفصل ⁦2 · Stunde 3 + 4: Periodensystem und chemische Bindungen⁩</h1>
+<p><strong>اليوم ⁦2⁩ في الخطة.</strong> الفصل اللي فات اتعلمت فيه إزاي الإلكترونات بتترتب. النهارده هتشوف إن الـ ⁦PSE⁩ ما هو إلا <strong>ترتيب العناصر حسب الإلكترونات دي</strong>. ولما تفهم الترتيب ده، هتقدر تتوقع خواص أي عنصر من مكانه بس. وبعدين هنشوف الذرات بتمسك في بعض إزاي (الروابط).</p>
+<h2 id="k6-1">⁦2.1⁩ الـ ⁦PSE⁩ متبني إزاي؟</h2>
+<ul>
+<li>العناصر مترتبة حسب <strong>⁦Ordnungszahl Z⁩</strong> (عدد البروتونات) من الصغير للكبير.</li>
+<li><strong>⁦Periode⁩ (الصف الأفقي، ⁦1⁩ لحد ⁦7⁩):</strong> رقم الصف = رقم آخر <strong>⁦Schale⁩</strong> بيتملي. مثلًا ⁦Na⁩ في الـ ⁦Periode 3⁩، يعني آخر إلكترون في ⁦3s⁩.</li>
+<li><strong>⁦Gruppe⁩ (العمود الرأسي):</strong> العناصر اللي في عمود واحد ليها <span class="hl"><strong>نفس عدد الـ ⁦Valenzelektronen⁩</strong>، وعشان كده ليها <strong>خواص كيميائية متشابهة</strong></span><sup class="cnt">×⁦4⁩</sup>.</li>
+<li><strong>⁦Hauptgruppen (I⁩ لحد ⁦VIII⁩):</strong> بيتملى فيها الـ <strong>⁦s⁩ و⁦p⁩</strong> الخارجيين.</li>
+<li><strong>⁦Nebengruppen⁩ (العناصر الانتقالية زي ⁦Fe⁩ و⁦Cu⁩ و⁦Zn⁩):</strong> بيتملى فيها الـ <strong>⁦d⁩</strong> (والـ ⁦f⁩ في الـ ⁦Lanthanoide/Actinoide⁩)، يعني ⁦Schale⁩ <strong>داخلية</strong>. <span class="hl"><strong>كلها فلزات.</strong></span><sup class="cnt">×⁦1⁩</sup></li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Hauptgruppe</th>
+<th>الاسم</th>
+<th>Valenzelektronen</th>
+<th>شكلها</th>
+<th>أمثلة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I</td>
+<td>Alkalimetalle</td>
+<td>1</td>
+<td>ns¹</td>
+<td>Li, Na, K</td>
+</tr>
+<tr class="even">
+<td>II</td>
+<td>Erdalkalimetalle</td>
+<td>2</td>
+<td>ns²</td>
+<td>Be, Mg, Ca</td>
+</tr>
+<tr class="odd">
+<td>III</td>
+<td>Erdmetalle</td>
+<td>3</td>
+<td>ns² np¹</td>
+<td>B, Al, Ga</td>
+</tr>
+<tr class="even">
+<td>IV</td>
+<td>Kohlenstoffgruppe</td>
+<td>4</td>
+<td>ns² np²</td>
+<td>C, Si, Ge</td>
+</tr>
+<tr class="odd">
+<td>V</td>
+<td>Stickstoffgruppe</td>
+<td>5</td>
+<td>ns² np³</td>
+<td>N, P</td>
+</tr>
+<tr class="even">
+<td>VI</td>
+<td>Chalkogene</td>
+<td>6</td>
+<td>ns² np⁴</td>
+<td>O, S</td>
+</tr>
+<tr class="odd">
+<td>VII</td>
+<td>Halogene</td>
+<td>7</td>
+<td>ns² np⁵</td>
+<td>F, Cl, Br, I</td>
+</tr>
+<tr class="even">
+<td>VIII</td>
+<td>Edelgase</td>
+<td>8 (He: 2)</td>
+<td>ns² np⁶</td>
+<td>He, Ne, Ar</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>حقائق صغيرة بتيجي في الامتحان:</strong> <span class="hl">حوالي <strong>⁦80 %⁩</strong> من العناصر فلزات</span><sup class="cnt">×⁦1</sup> (Metalle)⁩، يعني الفلزات أكتر من اللافلزات. وفي درجة حرارة الغرفة، ⁦11⁩ عنصر غازات (الـ ⁦Edelgase⁩ و⁦H₂⁩ و⁦N₂⁩ و⁦O₂⁩ و⁦F₂⁩ و⁦Cl₂⁩)، و<strong>⁦Br₂⁩ و⁦Hg⁩</strong> سوائل.</p>
+<p><strong>⁦Periodensystem des Lebens⁩:</strong> الـ ⁦Grundelemente (C⁩ و⁦H⁩ و⁦O⁩ و⁦N⁩) بتمثل حوالي ⁦96 %⁩ من كتلة الجسم. والـ <strong>⁦Mengenelemente⁩</strong> أكتر من ⁦50 mg/kg⁩ (زي ⁦Ca⁩ و⁦P⁩ و⁦K⁩ و⁦Na⁩ و⁦Cl⁩ و⁦Mg⁩ و⁦S⁩). والـ <strong>⁦Spurenelemente</strong> 50 mg/kg⁩ أو أقل (زي ⁦Fe⁩ و⁦Zn⁩ و⁦I⁩ و⁦Se). <span class="hl"><strong>Ca⁩ هو أكتر فلز في الجسم</strong></span><sup class="cnt">×⁦1⁩</sup> (في العضم).</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F1</strong> <span class="src">(NK22/23 Nr. 12)</span></p>
+<p>Die chemischen Eigenschaften eines Elements werden vor allem bestimmt durch …<br />
+(A) die Zahl der Valenzelektronen<br />
+(B) die Zahl der Neutronen<br />
+(C) den Atomradius<br />
+(D) die Siede- und Schmelzpunkte<br />
+(E) den Anteil natürlicher Isotope</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩.</strong> الكيمياء = الإلكترونات الخارجية. والنيوترونات والأيزوتوبات مش بيغيروا الكيمياء (فاكر الفصل ⁦1⁩؟). ودرجة الانصهار <strong>نتيجة</strong> للخواص، مش سبب.</p>
+</details>
+<div class="q">
+<p><strong>F2</strong> <span class="src">(HK22/23 Nr. 34 / NK17/18 Nr. 31)</span> (a) Die Elemente einer <strong>Hauptgruppe</strong> …<br />
+(A) unterscheiden sich in der Zahl der Valenzelektronen<br />
+(B) stimmen in der Kernladungszahl überein<br />
+(C) haben denselben Atomradius<br />
+(D) haben ähnliche chemische Eigenschaften<br />
+(E) gleiche Elektronenkonfiguration (b) Die Elemente einer <strong>Periode</strong> …<br />
+(A) haben ähnliche Eigenschaften<br />
+(B) unterscheiden sich in der EN<br />
+(C) stimmen in der Zahl der Valenzelektronen überein<br />
+(D) stimmen in der Ordnungszahl überein<br />
+(E) sind alle Nichtmetalle</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>(⁦a) D⁩</strong> و<strong>(⁦b) B⁩.</strong> الـ ⁦Gruppe⁩ (عمودي) = نفس الـ ⁦Valenzelektronen⁩، فالخواص متشابهة. والـ ⁦Periode⁩ (أفقي) = نفس عدد الـ ⁦Schalen⁩، بس الـ ⁦Valenzelektronen⁩ بتزيد، فالـ ⁦EN⁩ والخواص بتتغير. والـ ⁦Ordnungszahl⁩ مختلفة لكل عنصر دايمًا.</p>
+</details>
+<div class="q">
+<p><strong>F3</strong> <span class="src">(Test14/15 Nr. 19)</span> Welche Aussage zum PSE ist <strong>falsch</strong>?<br />
+(A) nach steigender Kernladungszahl geordnet<br />
+(B) In den Perioden sind chemisch verwandte Elemente zusammengefasst.<br />
+(C) In einer Nebengruppe werden innere Schalen aufgefüllt.<br />
+(D) Es gibt mehr Metalle als Nichtmetalle.<br />
+(E) Die EN nimmt in einer Gruppe von oben nach unten ab.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩ (غلط).</strong> العناصر المتشابهة كيميائيًا بتكون في نفس <strong>الـ ⁦Gruppe⁩</strong> (العمود)، مش في نفس الـ ⁦Periode⁩.</p>
+</details>
+<div class="q">
+<p><strong>F4</strong> <span class="src">(HK17/18 Nr. 32)</span> Welche Aussage zu Calcium ist richtig?<br />
+(A) Ca bildet Salze mit analoger Zusammensetzung wie Kalium.<br />
+(B) Ca reagiert nicht mit Wasser.<br />
+(C) Ca ist nach Eisen das häufigste Metall im Organismus.<br />
+(D) Ca bildet Atombindungen aus.<br />
+(E) Ca besitzt 2 Valenzelektronen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E</strong> (Erdalkalimetall⁩، ⁦4s²). <strong>A⁩</strong> غلط لأن ⁦Ca²⁺⁩ بيعمل ⁦CaCl₂⁩ و⁦K⁺⁩ بيعمل ⁦KCl. <strong>B⁩</strong> غلط لأن ⁦Ca⁩ بيتفاعل مع الماء. <strong>⁦C⁩</strong> غلط لأن ⁦Ca⁩ هو <strong>أكتر</strong> فلز في الجسم، أكتر من ⁦Fe⁩ بكتير. <strong>⁦D⁩</strong> غلط لأن ⁦Ca⁩ بيعمل أملاح (⁦Ionenbindung⁩).</p>
+</details>
+<h2 id="k6-2">⁦2.2⁩ الـ ⁦Trends⁩ (أهم جزء في ⁦Stunde 3⁩)</h2>
+<p>كل الـ ⁦Trends⁩ بتتفسر بحاجتين بس:</p>
+<ol type="1">
+<li><strong>⁦Kernladung⁩:</strong> كل ما تمشي <strong>يمين</strong> في الـ ⁦Periode⁩، عدد البروتونات بيزيد، فالنواة بتشد الإلكترونات أقوى (والإلكترونات لسه في نفس الـ ⁦Schale⁩).</li>
+<li><strong>⁦Atomradius⁩:</strong> كل ما تنزل <strong>تحت</strong> في الـ ⁦Gruppe⁩، بتتضاف ⁦Schale⁩ جديدة، فالإلكترونات الخارجية بتبعد عن النواة وشدها بيضعف.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الخاصية</th>
+<th>التعريف</th>
+<th>→ يمين في الـ ⁦Periode⁩</th>
+<th>↓ تحت في الـ ⁦Gruppe⁩</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="hl"><strong>Atomradius</strong></span></td>
+<td>حجم الذرة</td>
+<td><span class="hl"><strong>بيقل</strong> (النواة بتشد أقوى)</span></td>
+<td><span class="hl"><strong>بيزيد</strong> (⁦Schale⁩ جديدة)</span></td>
+</tr>
+<tr class="even">
+<td><span class="hl"><strong>Ionisierungsenergie</strong></span><sup class="cnt">×8</sup></td>
+<td>الطاقة اللازمة لشيل إلكترون من ذرة غازية</td>
+<td><strong>بتزيد</strong></td>
+<td><strong>بتقل</strong></td>
+</tr>
+<tr class="odd">
+<td><span class="hl"><strong>Elektronegativität (EN)</strong></span><sup class="cnt">×8</sup></td>
+<td>قدرة الذرة إنها تشد إلكترونات الرابطة ليها</td>
+<td><strong>بتزيد</strong></td>
+<td><strong>بتقل</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Elektronenaffinität</strong></td>
+<td>قد إيه الذرة “عايزة” تاخد إلكترون زيادة</td>
+<td>بتزيد (أعلاها الهالوجينات)</td>
+<td>بتقل</td>
+</tr>
+<tr class="odd">
+<td><span class="hl"><strong>Metallcharakter</strong></span><sup class="cnt">×8</sup></td>
+<td>قد إيه العنصر بيدي إلكترونات بسهولة</td>
+<td><strong>بيقل</strong></td>
+<td><strong>بيزيد</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ببساطة:</strong> فوق على اليمين (⁦F⁩) = ذرة صغيرة وماسكة في إلكتروناتها جامد: ⁦EN⁩ عالية جدًا و⁦Ionisierungsenergie⁩ عالية. وتحت على الشمال (⁦Cs⁩ و⁦K⁩) = ذرة كبيرة وبتدي إلكترونها بسهولة: فلز قوي و⁦EN⁩ واطية.</p>
+<div class="merke">
+<p><strong>Merke:</strong></p>
+<ul>
+<li><span class="hl"><strong>⁦F⁩ هو أعلى ⁦EN</strong></span><sup class="cnt">×1⁩</sup> في الـ ⁦PSE⁩ كله (⁦4,0⁩)، وبعده ⁦O (3,5)⁩. مش ⁦O⁩ ولا ⁦He⁩.</li>
+<li><span class="hl"><strong>الـ ⁦Edelgase⁩ ليها أعلى ⁦Ionisierungsenergie</strong></span><sup class="cnt">×1⁩</sup>، لأن الـ ⁦Schale⁩ بتاعتها مقفولة (⁦Edelgaskonfiguration⁩)، فصعب جدًا تشيل منها إلكترون.</li>
+<li>الـ <strong>⁦Alkalimetalle⁩ ليها أقل ⁦Ionisierungsenergie⁩</strong>، لأنها عايزة تتخلص من إلكترونها الوحيد.</li>
+<li><strong>⁦Anion⁩ أكبر من الذرة الأصلية</strong> (⁦Cl⁻⁩ أكبر من ⁦Cl⁩). و<strong>⁦Kation⁩ أصغر</strong> (⁦Na⁺⁩ أصغر من ⁦Na⁩). وكل ما الشحنة الموجبة تزيد، الأيون بيصغر أكتر: ⁦Mg²⁺⁩ أصغر من ⁦Na⁺⁩.</li>
+<li>قوة تفاعل الفلزات مع الماء: <span class="hl"><strong>⁦K &gt; Na &gt; Mg &gt; Fe &gt; Ag</strong></span><sup class="cnt">×1⁩</sup> (كل ما الفلز يكون تحت وعلى الشمال، كل ما يتفاعل أعنف).</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F5</strong> <span class="star">★ ×3</span> <span class="src">(HK14/15 Nr. 22, NK15/16 Nr. 17, HK23/24 Nr. 31)</span></p>
+<p>Welche Aussage(n) lässt/lassen sich aus dem Bau des PSE ableiten?</p>
+<ol type="1">
+<li>Die EN nimmt innerhalb einer Gruppe von oben nach unten ab.<br />
+</li>
+<li>Die Ionisierungsenergie steigt innerhalb einer Gruppe von unten nach oben.<br />
+</li>
+<li>Die EN steigt von links nach rechts innerhalb einer Periode.<br />
+</li>
+<li>Der Atomradius wird von rechts nach links innerhalb einer Periode größer.<br />
+</li>
+<li>Der Metallcharakter wird von rechts nach links innerhalb einer Periode größer.<br />
+</li>
+</ol>
+<ol type="A">
+<li>alle<br />
+</li>
+<li>1,3,4<br />
+</li>
+<li>2,3,5<br />
+</li>
+<li>3,4,5<br />
+</li>
+<li>1,5</li>
+</ol>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩ (كلهم صح).</strong> ارجع لجدول الـ ⁦Trends⁩. الفخ هنا إن العبارات مكتوبة <strong>بالاتجاه العكسي</strong> (“⁦von unten nach oben”⁩ و”⁦von rechts nach links”⁩)، فاقلبها في دماغك. مثلًا ⁦2⁩: لما تطلع لفوق الذرة بتصغر، فالـ ⁦IE⁩ بتزيد ✓. وفي ⁦HK23/24⁩ السؤال جه ⁦single choice⁩ بعبارات زي دي، فكان فيه ⁦3⁩ إجابات صح (⁦A⁩ و⁦B⁩ و⁦E⁩)، والسؤال اتلغى بعد اعتراض.</p>
+</details>
+<div class="q">
+<p><strong>F6</strong> <span class="src">(HK25/26 Nr. 9)</span> Welche Aussage zu Elementen innerhalb einer Periode trifft zu?<br />
+(A) Atomradius steigt von links nach rechts<br />
+(B) Atomradius sinkt von links nach rechts<br />
+(C) Elektronenaffinität sinkt von links nach rechts<br />
+(D) Ionisierungsenergie sinkt von unten nach oben<br />
+(E) Atomradius bleibt konstant</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> النواة بتشد أقوى يمين. <strong>⁦C⁩</strong> عكس الصح. <strong>⁦D⁩</strong> بتتكلم عن ⁦Gruppe⁩ مش ⁦Periode⁩، وكمان غلطانة (الـ ⁦IE⁩ <strong>بتزيد</strong> لفوق).</p>
+</details>
+<div class="q">
+<p><strong>F7</strong> <span class="src">(HK24/25 Nr. 19)</span> Welche Aussage zum PSE trifft zu?<br />
+(A) Elemente einer Hauptgruppe besitzen sehr unterschiedliche chemische Eigenschaften.<br />
+(B) Der Atomradius nimmt von oben nach unten ab.<br />
+(C) He besitzt die höchste EN.<br />
+(D) Die Halogene besitzen die geringste Elektronenaffinität.<br />
+(E) Die Ionisierungsenergie nimmt von links nach rechts zu.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E.</strong> <strong>A⁩</strong> عكس الصح (نفس الـ ⁦Gruppe⁩ = خواص متشابهة). <strong>⁦B⁩</strong> عكس الصح (بيزيد). <strong>⁦C⁩</strong> غلط: ⁦F⁩ هو أعلى ⁦EN⁩، والـ ⁦Edelgase⁩ أصلًا مش بتعمل روابط فمش بيتحسبلها ⁦EN⁩ عادةً. <strong>⁦D⁩</strong> عكس الصح: الهالوجينات ليها <strong>أعلى</strong> ⁦Elektronenaffinität⁩، لأن ناقصها إلكترون واحد بس.</p>
+</details>
+<div class="q">
+<p><strong>F8</strong> <span class="src">(HK16/17 Nr. 32)</span> Welche Aussage zum PSE ist richtig?<br />
+(A) Durch Abgabe von Elektronen erreichen Halogen-Atome Edelgaskonfiguration.<br />
+(B) Bei den Alkalimetallen vermindert sich der Radius der M⁺-Ionen von oben nach unten.<br />
+(C) Bei den Halogenen vermindert sich die EN von oben nach unten.<br />
+(D) Innerhalb einer Periode nimmt die EN von links nach rechts ab.<br />
+(E) Innerhalb einer Periode nimmt die IE von links nach rechts ab.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C</strong> (F &gt; Cl &gt; Br &gt; I). <strong>A⁩</strong> غلط لأن الهالوجينات <strong>بتاخد</strong> إلكترون. <strong>⁦B⁩</strong> عكس الصح: الأيونات بتكبر لتحت. <strong>⁦D⁩ و⁦E⁩</strong> عكس الصح.</p>
+</details>
+<div class="q">
+<p><strong>F9</strong> <span class="src">(HK17/18 Nr. 11)</span> Welche Aussage zum PSE ist <strong>falsch</strong>?<br />
+(A) Die Elemente sind nach steigender Kernladungszahl geordnet.<br />
+(B) Die Chalkogene besitzen ns²np⁴.<br />
+(C) Die EN nimmt von links nach rechts ab.<br />
+(D) Edelgase besitzen die höchste Ionisierungsenergie.<br />
+(E) Be besitzt eine höhere Elektronenaffinität als Cl.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة الرسمية: ⁦C⁩</strong> (الـ ⁦EN⁩ <strong>بتزيد</strong> يمين). ملحوظة: ⁦E⁩ كمان شكلها غلط في المعنى، لأن ⁦Cl⁩ هو اللي عايز الإلكترون أكتر. بس في المحاضرة الـ ⁦Elektronenaffinität⁩ بتتكتب كـ <strong>رقم</strong>، و”⁦je geringer der Wert, desto höher die Affinität”⁩. يعني ⁦Cl⁩ رقمه سالب جدًا، و⁦Be⁩ رقمه أعلى. عشان كده ⁦C⁩ هي الإجابة الواضحة. في الامتحان، دور على الغلط <strong>الأكيد</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F10</strong> <span class="star">★ ×2</span> <span class="src">(NK24/25 Nr. 35, NK13/14 mit Li/Na)</span></p>
+<p>Li und K stehen in derselben Hauptgruppe. K hat im Verhältnis zu Li:<br />
+(A) kleineres Ionisierungspotential und kleinere EN<br />
+(B) größeres IP und kleinere EN<br />
+(C) größeres IP und größere EN<br />
+(D) kleineres IP und größere EN<br />
+(E) gleiche Werte</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> K⁩ تحت ⁦Li⁩، يعني ذرة أكبر والإلكترون الخارجي أبعد. فسهل تشيله (⁦IP⁩ أقل)، وبيشد إلكترونات أقل (⁦EN⁩ أقل). <strong>⁦E⁩</strong> غلط لأن نفس الـ ⁦Gruppe⁩ معناها نفس الخواص <strong>الكيميائية</strong>، مش نفس الأرقام.</p>
+</details>
+<div class="q">
+<p><strong>F11</strong> <span class="src">(HK18/19 Nr. 16)</span> Welche Aussage trifft bei Mg im Verhältnis zu Ca zu?<br />
+(A) Ionisierungsenergie nimmt zu und EN nimmt zu<br />
+(B) IE ab, EN ab<br />
+(C) Atomradius zu, Metallcharakter zu<br />
+(D) Atomradius zu, Metallcharakter ab<br />
+(E) IE zu, Metallcharakter zu</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> Mg⁩ فوق ⁦Ca⁩، يعني أصغر، فالـ ⁦IE⁩ والـ ⁦EN⁩ أعلى، والـ ⁦Metallcharakter⁩ أقل. <strong>⁦E⁩</strong> فيها نص صح ونص غلط (الـ ⁦Metallcharakter⁩ بيقل).</p>
+</details>
+<div class="q">
+<p><strong>F12</strong> <span class="src">(Test14/15 Nr. 4)</span> Richtig? 1. Metallatome werden durch delokalisierte Valenzelektronen zusammengehalten. 2. Alle Nebengruppenelemente sind Metalle. 3. Der metallische Charakter nimmt innerhalb einer Hauptgruppe von unten nach oben ab. 4. Der metallische Charakter nimmt innerhalb einer Periode von links nach rechts zu. 5. Metallatome haben i. d. R. weniger Valenzelektronen als Nichtmetallatome.<br />
+(A) 1,2<br />
+(B) 1,2,3,5<br />
+(C) 1,2,4<br />
+(D) 4,5<br />
+(E) alle</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B⁩.</strong> الغلط الوحيد هو <strong>⁦4⁩</strong>: الـ ⁦Metallcharakter⁩ <strong>بيقل</strong> يمين. وعبارة ⁦5⁩ صح: الفلزات عندها ⁦1⁩ لـ ⁦3⁩ إلكترونات تكافؤ، واللافلزات ⁦4⁩ لـ ⁦8⁩.</p>
+</details>
+<div class="q">
+<p><strong>F13</strong> <span class="src">(NK13/14 Nr. 12)</span> Metalle nach fallender Heftigkeit ihrer Reaktion mit Wasser?<br />
+(A) Na &gt; Fe &gt; Mg &gt; K &gt; Ag<br />
+(B) K &gt; Na &gt; Fe &gt; Mg &gt; Ag<br />
+(C) Na &gt; Fe &gt; K &gt; Ag &gt; Mg<br />
+(D) K &gt; Na &gt; Mg &gt; Fe &gt; Ag<br />
+(E) Na &gt; Mg &gt; K &gt; Fe &gt; Ag</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> Alkalimetalle (K⁩ أعنف من ⁦Na⁩ لأنه تحت)، وبعدين ⁦Erdalkali (Mg)⁩، وبعدين ⁦Fe⁩، وبعدين ⁦Ag⁩ (فلز نبيل تقريبًا مش بيتفاعل).</p>
+</details>
+<div class="q">
+<p><strong>F14</strong> <span class="src">(NK22/23 Nr. 28)</span> Element X: 1s² 2s² 2p⁴, Element Y: 1s² 2s² 2p⁵. Welche Aussage trifft zu?<br />
+(A) X und Y sind Metalle.<br />
+(B) Y ist elektronegativer als X.<br />
+(C) Y hat die Massenzahl 9.<br />
+(D) X hat Edelgaskonfiguration.<br />
+(E) X und Y reagieren miteinander zu einem Salz.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦B.</strong> X = O (8 e⁻)⁩، و⁦Y = F (9 e⁻)⁩، و⁦F⁩ على يمين ⁦O⁩، فـ ⁦EN⁩ بتاعته أعلى. <strong>⁦C⁩</strong> غلط: ⁦9⁩ هي الـ <strong>⁦Ordnungszahl⁩</strong>، أما الـ ⁦Massenzahl⁩ فمحتاجة النيوترونات (⁦¹⁹F). <strong>D⁩</strong> غلط لأن ⁦O⁩ ناقصه ⁦2. <strong>E⁩</strong> غلط لأن الاتنين لافلزات، فمش بيعملوا ملح.</p>
+</details>
+<h2 id="k6-3">⁦2.3 Stunde 4⁩: الذرات بتربط في بعض ليه؟ (⁦Oktettregel⁩)</h2>
+<p><strong>⁦Oktettregel (Edelgasregel)⁩:</strong> الذرات “عايزة” توصل لـ <strong>⁦8 Valenzelektronen⁩</strong> زي الغاز النبيل اللي جنبها، لأن ده أكتر وضع مستقر. <strong>⁦H⁩</strong> استثناء: بيكفيه ⁦2⁩ زي ⁦He⁩. والقاعدة دي مضبوطة بالظبط بس في ⁦Periode 1⁩ و⁦2⁩، وبعد كده بتبقى قاعدة تقريبية.</p>
+<p>فيه طريقتين توصل بيهم الذرة للـ ⁦Oktett⁩:</p>
+<ol type="1">
+<li><strong>إنها تدي أو تاخد إلكترونات</strong> → تبقى <strong>⁦Ionen⁩</strong>، ودي الـ <strong>⁦Ionenbindung⁩</strong>. (وفيه طريقة الفلزات، ودي الـ <strong>⁦Metallbindung⁩</strong>.)</li>
+<li><strong>إنها تشارك إلكترونات</strong> مع ذرة تانية → ودي الـ <strong>⁦Atombindung</strong> (kovalent)⁩.</li>
+</ol>
+<p><strong>إزاي تعرف نوع الرابطة؟ من الفرق في الـ ⁦EN (ΔEN)⁩:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>ΔEN</th>
+<th>نوع الرابطة</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>Atombindung unpolar</td>
+<td>H–H, Cl–Cl</td>
+</tr>
+<tr class="even">
+<td>صغير (حوالي ⁦0,4⁩ لـ ⁦1,7⁩)</td>
+<td>Atombindung <strong>polar</strong></td>
+<td>H–Cl, O–H</td>
+</tr>
+<tr class="odd">
+<td>كبير (أكتر من ⁦1,7⁩ تقريبًا)، <strong>فلز + لافلز</strong></td>
+<td><strong>Ionenbindung</strong></td>
+<td>NaCl, CaBr₂</td>
+</tr>
+<tr class="even">
+<td>فلز + فلز</td>
+<td>Metallbindung</td>
+<td>⁦Fe, Cu⁩، ⁦Legierungen⁩</td>
+</tr>
+</tbody>
+</table></div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F15</strong> <span class="star">★ ×4</span> <span class="src">(NK24/25 Nr. 40, HK14/15 Nr. 31, NK15/16 Nr. 31, HK21/22 Nr. 35)</span></p>
+<p>Welches der folgenden Elemente zeigt die geringste Tendenz, Ionen zu bilden?<br />
+(A) Na<br />
+(B) Ca<br />
+(C) Cl<br />
+(D) C<br />
+(E) Fe</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D (C⁩، ⁦Kohlenstoff).</strong> C⁩ عنده ⁦4 Valenzelektronen⁩، فعشان يوصل للـ ⁦Oktett⁩ لازم يدي ⁦4⁩ أو ياخد ⁦4⁩، وده صعب جدًا طاقيًا. عشان كده بيعمل <strong>⁦Atombindungen</strong>. Na⁩ و⁦Ca⁩ و⁦Fe⁩ فلزات بتدي إلكترونات بسهولة (⁦Kationen⁩)، و⁦Cl⁩ بياخد إلكترون واحد بسهولة (⁦Cl⁻⁩). <strong>في النسخ التانية:</strong> لو الاختيارات ⁦Zn⁩ و⁦Mg⁩ و⁦Na⁩ و⁦Cl⁩ و⁦N⁩ تبقى الإجابة <strong>⁦N⁩</strong>، ولو ⁦Br⁩ و⁦Sc⁩ و⁦Al⁩ و⁦F⁩ و⁦Ar⁩ تبقى الإجابة <strong>⁦Ar</strong> (Edelgas⁩، مقفول أصلًا).</p>
+</details>
+<h2 id="k6-4">2.4 Ionenbindung und Salze</h2>
+<p><strong>⁦Na</strong> (1 Valenzelektron)⁩ بيدي إلكترونه، فيبقى <strong>⁦Na⁺⁩</strong> بشكل ⁦Ne⁩. و<strong>⁦Cl</strong> (7⁩ إلكترونات) بياخده، فيبقى <strong>⁦Cl⁻⁩</strong> بشكل ⁦Ar⁩. والأيونات المختلفة في الشحنة بتشد بعض <strong>بقوة كهروستاتيكية</strong>. <span class="hl"><strong>⁦Ionenbindung = elektrostatische Anziehung zwischen entgegengesetzt geladenen Ionen.</strong></span><sup class="cnt">×4⁩</sup></p>
+<ul>
+<li><strong>⁦ungerichtet⁩:</strong> الأيون بيشد كل الأيونات اللي حواليه من كل الاتجاهات، فبيتكون <strong>⁦Ionengitter⁩</strong> (بلورة) مش جزيء.</li>
+<li><strong>⁦Salze⁩:</strong> صلبة، وليها <span class="hl"><strong>درجة انصهار عالية</strong></span><sup class="cnt">×⁦2⁩</sup>، وبتتبلور بسهولة.</li>
+<li><strong>التوصيل الكهربي:</strong> البلورة الصلبة <strong>مش موصلة</strong>. لكن المنصهر (⁦Schmelze⁩) أو المحلول في الماء <strong>موصل</strong>، لأن الأيونات بقت حرة تتحرك.</li>
+<li><span class="hl"><strong>مش كل الأملاح بتدوب في الماء!</strong></span><sup class="cnt">×⁦1</sup> BaSO₄⁩ و⁦AgCl⁩ و⁦CaC₂O₄⁩ مثلًا ⁦schwerlöslich⁩ (هتشوفها في ⁦Stunde 19⁩).</li>
+<li><strong>⁦Gitterenergie⁩:</strong> الطاقة اللي بتطلع لما الأيونات تتجمع وتعمل بلورة.</li>
+</ul>
+<p><strong>أسماء الأيونات المهمة (لازم تحفظها):</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Kation</th>
+<th></th>
+<th>Anion</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Na⁺</td>
+<td>Natrium</td>
+<td>Cl⁻ / F⁻ / Br⁻ / I⁻</td>
+<td>Chlorid / Fluorid / Bromid / Iodid</td>
+</tr>
+<tr class="even">
+<td>K⁺</td>
+<td>Kalium</td>
+<td>OH⁻</td>
+<td>Hydroxid</td>
+</tr>
+<tr class="odd">
+<td>Ca²⁺, Mg²⁺</td>
+<td>Calcium, Magnesium</td>
+<td>S²⁻</td>
+<td>Sulfid</td>
+</tr>
+<tr class="even">
+<td>Fe²⁺ / Fe³⁺</td>
+<td>Eisen(II) / Eisen(III)</td>
+<td>SO₄²⁻ / SO₃²⁻</td>
+<td>Sulfat / Sulfit</td>
+</tr>
+<tr class="odd">
+<td>Cu²⁺, Ag⁺</td>
+<td>Kupfer(II), Silber</td>
+<td>NO₃⁻ / NO₂⁻</td>
+<td>Nitrat / Nitrit</td>
+</tr>
+<tr class="even">
+<td>NH₄⁺</td>
+<td>Ammonium</td>
+<td>CO₃²⁻ / HCO₃⁻</td>
+<td>Carbonat / Hydrogencarbonat</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td>PO₄³⁻ / H₂PO₄⁻</td>
+<td>Phosphat / Dihydrogenphosphat</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>CH₃COO⁻</td>
+<td>Acetat</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td>C₂O₄²⁻</td>
+<td>Oxalat</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>الاسم:</strong> الكاتيون الأول وبعده الأنيون: ⁦Natriumchlorid NaCl⁩، و⁦Eisen(III)chlorid FeCl₃⁩، و⁦Ammoniumsulfat (NH₄)₂SO₄⁩. والشحنات لازم تتعادل: ⁦Ca²⁺ + 2 Cl⁻ = CaCl₂⁩.</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F16</strong> <span class="star">★ ×2</span> <span class="src">(NK18/19 Teil 10; NK17/18 Nr. 5 als Mehrfachauswahl)</span> Welche Aussage bzgl. Salzen trifft zu? (a) Die Valenzelektronen der Ionen sind im Gitter frei beweglich. (b) Valenzelektronen benachbarter Ionen bilden gemeinsame Elektronenpaare. (c) Die gegensinnig geladenen Ionen werden durch elektrostatische Anziehungskräfte zusammengehalten. (d) Die Atomkerne verschmelzen und bilden das Ionengitter. (e) Salze haben niedrige Schmelzpunkte.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦c.</strong> <strong>a⁩</strong> ده وصف الفلز. <strong>⁦b⁩</strong> ده وصف الـ ⁦Atombindung. <strong>d⁩</strong> مستحيل (الأنوية مش بتتغير في الكيمياء). <strong>⁦e⁩</strong> عكس الصح: الأملاح درجة انصهارها <strong>عالية</strong>. في نسخة ⁦NK17/18⁩ نفس العبارات جت مرقّمة من ⁦1⁩ لـ ⁦5⁩، بس العبارة ⁦5⁩ كانت “⁦Salze haben <strong>hohe</strong> Schmelzpunkte”⁩، فالإجابة كانت <strong>⁦E (3⁩ و⁦5⁩)</strong>.</p>
+</details>
+<div class="q">
+<p><strong>F17</strong> <span class="src">(HK13/14 Nr. 16)</span> Welche Aussage zu Salzen ist <strong>falsch</strong>?<br />
+(A) Schmelzen und wässrige Lösungen leiten Strom.<br />
+(B) Salze bilden sich bevorzugt aus Elementen deutlich unterschiedlicher EN.<br />
+(C) Die bei der Bildung von Ionenkristallen frei werdende Energie heißt Gitterenergie.<br />
+(D) Alle Salze sind gut wasserlöslich.<br />
+(E) Salze können sich endotherm und exotherm lösen.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D⁩ (غلط).</strong> فيه أملاح ⁦schwerlöslich⁩ كتير (⁦BaSO₄⁩، و⁦AgCl⁩، و⁦CaC₂O₄⁩)، ودي أساس ⁦Stunde 19⁩ والـ ⁦Praktikum⁩. وعبارة <strong>⁦E⁩</strong> صح: ⁦NH₄Cl⁩ بيبرّد الماء لما يدوب (⁦endotherm⁩)، و⁦CaCl₂⁩ بيسخنه (⁦exotherm⁩).</p>
+</details>
+<div class="q">
+<p><strong>F18</strong> <span class="src">(NK15/16 Nr. 18)</span> Welche Aussage zur Ionenbindung ist <strong>falsch</strong>?<br />
+(A) elektrostatische Wechselwirkung<br />
+(B) zwischen Ionen mit deutlich unterschiedlicher EN<br />
+(C) ungerichtet<br />
+(D) in Kochsalz-Kristallen wirksam<br />
+(E) Die Bindungsenergie ist niedriger als die der Wasserstoffbrücken.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩ (غلط).</strong> الـ ⁦Ionenbindung⁩ أقوى <strong>بكتير</strong> من الـ ⁦H-Brücken⁩.</p>
+</details>
+<div class="q">
+<p><strong>F19</strong> <span class="src">(HK24/25 Nr. 26)</span> Eine ionische Bindung liegt vor in<br />
+(A) B₂H₆<br />
+(B) PBr₃<br />
+(C) CaBr₂<br />
+(D) ClF₃<br />
+(E) HCN</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> Ca⁩ <strong>فلز</strong> (⁦Erdalkali⁩) و⁦Br⁩ لافلز، فده ملح. باقي الاختيارات كلها <strong>لافلز + لافلز</strong>، يعني ⁦Atombindungen⁩.</p>
+</details>
+<h2 id="k6-5">2.5 Metallbindung</h2>
+<p>ذرات الفلز بتسيب إلكترونات التكافؤ بتاعتها “حرة” (<strong>⁦delokalisierte Elektronen⁩</strong>، اسمها “⁦Elektronengas”⁩)، وبتفضل الأيونات الموجبة مرصوصة في شبكة.</p>
+<ul>
+<li><strong>ungerichtet</strong></li>
+<li><span class="hl"><strong>موصلة للكهرباء والحرارة</strong></span><sup class="cnt">×⁦2⁩</sup>، لأن الإلكترونات الحرة بتتحرك. (مش عن طريق حركة الأيونات.)</li>
+<li>لامعة، وبتتبلور.</li>
+<li><strong>⁦Legierung⁩</strong> = خليط فلزات (زي البرونز والصلب)، وده نوع من المركبات الفلزية.</li>
+</ul>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F20</strong> <span class="src">(HK25/26 Nr. 40)</span> Weshalb leitet Metall elektrischen Strom?<br />
+(A) vollständig besetzte Orbitale<br />
+(B) Ionenwanderung<br />
+(C) frei bewegliche Elektronen im Metallgitter<br />
+(D) hohe Kernladungszahl<br />
+(E) starke kovalente Bindungen</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C.</strong> <strong>B⁩</strong> دي طريقة توصيل <strong>محلول الملح</strong> أو المنصهر، مش الفلز.</p>
+</details>
+<div class="q">
+<p><strong>F21</strong> <span class="src">(NK13/14 Nr. 37)</span> Zu metallischen Verbindungen: 1. Die Metallbindung ist gerichtet. 2. Sie bildet sich zwischen Atomen stark unterschiedlicher EN. 3. Delokalisierte Elektronen im Metallgitter. 4. Die Legierung ist eine Form der metallischen Verbindung. 5. Gute Wärmeleitfähigkeit.<br />
+(A) alle<br />
+(B) 1,3,4,5<br />
+(C) 1,3,5<br />
+(D) 3,4,5<br />
+(E) 3,4</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> <strong>1⁩</strong> غلط لأنها ⁦ungerichtet. <strong>2⁩</strong> غلط لأن ⁦ΔEN⁩ الكبير ده وصف الـ <strong>⁦Ionenbindung⁩</strong>.</p>
+</details>
+<h2 id="k6-6">2.6 Atombindung (kovalente Bindung)</h2>
+<p>ذرتين <strong>لافلزات</strong> بيشاركوا <strong>زوج إلكترونات (⁦gemeinsames Elektronenpaar⁩)</strong>، وكل ذرة بتحسبه من ضمن الـ ⁦Oktett⁩ بتاعها.</p>
+<ul>
+<li><span class="hl"><strong>⁦gerichtet⁩:</strong> ليها اتجاه وزاوية محددة</span><sup class="cnt">×⁦3⁩</sup>. وعشان كده بيتكون <strong>جزيء (⁦Molekül⁩)</strong> ليه شكل.</li>
+<li>ممكن تكون <strong>⁦Einfach⁩-</strong> (زوج واحد)، أو <strong>⁦Doppel-</strong> (2)⁩، أو <strong>⁦Dreifachbindung</strong> (3)⁩، زي ⁦N≡N⁩.</li>
+<li><strong>ممكن تكون ⁦polar⁩</strong> لو الـ ⁦EN⁩ مختلفة (⁦Stunde 6⁩).</li>
+</ul>
+<p><strong>⁦Lewis-Formel⁩:</strong> كل زوج إلكترونات بيترسم كشَرطة. والإلكترونات اللي مش في رابطة اسمها <strong>⁦freie Elektronenpaare⁩</strong>.</p>
+<p><span class="hl"><strong>⁦Bindigkeit:</strong></span><sup class="cnt">×1⁩</sup> عدد الروابط اللي الذرة بتعملها عادةً = ⁦8⁩ − عدد الـ ⁦Valenzelektronen⁩ (للعناصر من ⁦IV⁩ لـ ⁦VII⁩):</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>الذرة</th>
+<th>Valenz-e⁻</th>
+<th>Bindigkeit</th>
+<th>freie Elektronenpaare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>N</td>
+<td>5</td>
+<td>3</td>
+<td>1 (NH₃)</td>
+</tr>
+<tr class="even">
+<td>O</td>
+<td>6</td>
+<td>2</td>
+<td>2 (H₂O)</td>
+</tr>
+<tr class="odd">
+<td>F, Cl</td>
+<td>7</td>
+<td>1</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bsp">
+<p><strong>عد الـ ⁦freie Elektronenpaare:</strong> HCl → Cl⁩ فيه <strong>⁦3⁩</strong>. و⁦N₂ (:N≡N:) → <strong>2⁩</strong>. و⁦H₂O → <strong>2⁩</strong>. و⁦Diethylether (O⁩ واحد) → <strong>⁦2⁩</strong>. و⁦Harnstoff (H₂N–CO–NH₂) → O⁩ فيه ⁦2⁩ وكل ⁦N⁩ فيه ⁦1⁩، يعني <strong>⁦4⁩</strong>.</p>
+</div>
+<p><strong>⁦Bindungslänge⁩</strong> حوالي ⁦0,1 nm⁩ (مثلًا ⁦O–H = 0,096 nm⁩). و<strong>⁦Bindungs(dissoziations)energie⁩</strong> = الطاقة اللازمة لكسر الرابطة، وهي حوالي ⁦400 kJ/mol⁩ (مثلًا ⁦O–H = 463⁩). وكل ما الرابطة تقصر، كل ما تبقى أقوى.</p>
+<p><strong>⁦Summenformel⁩</strong> بتقولك العدد بس (⁦C₂H₄O₂⁩)، و<strong>⁦Strukturformel⁩</strong> بتوريك مين مربوط في مين (⁦CH₃–COOH⁩).</p>
+<h3 id="koordinative-dative-bindung">Koordinative (dative) Bindung</h3>
+<p>رابطة تساهمية، <span class="hl"><strong>بس الإلكترونين الاتنين جايين من نفس الذرة</strong></span><sup class="cnt">×⁦1⁩</sup>. واحدة فيها <strong>زوج حر</strong> وبتديه (ودي <strong>⁦Lewis-Base⁩</strong>، ⁦Donor⁩)، والتانية فيها <strong>مكان فاضي</strong> وبتاخده (ودي <strong>⁦Lewis-Säure⁩</strong>، ⁦Akzeptor⁩).</p>
+<p>أمثلة: ⁦NH₃ + H⁺ → NH₄⁺⁩، والـ <strong>⁦Metallkomplexe⁩</strong> زي [⁦Cu(NH₃)₄]²⁺⁩ (هتتشرح في ⁦Stunde 13⁩).</p>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F22</strong> <span class="src">(HK16/17 Nr. 5)</span> Welche Aussage zur Atombindung ist richtig?<br />
+(A) beruht auf elektrostatischer Wechselwirkung<br />
+(B) Stoffe schmelzen erst bei höheren Temperaturen<br />
+(C) Dieser Bindungstyp findet sich im Wasserstoffmolekül.<br />
+(D) Die Zahl der Atombindungen entspricht bei jedem Atom der Zahl seiner Valenzelektronen.<br />
+(E) dissoziieren leicht in Wasser</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C</strong> (H–H). <strong>A⁩</strong> وصف الـ ⁦Ionenbindung. <strong>B⁩</strong> المواد الجزيئية غالبًا درجة انصهارها <strong>واطية</strong> (الماء، والسكر). <strong>⁦D⁩</strong> غلط: ⁦O⁩ عنده ⁦6 Valenzelektronen⁩ بس بيعمل <strong>⁦2⁩</strong> روابط (⁦8 − 6). <strong>E⁩</strong> ده سلوك الأملاح.</p>
+</details>
+<div class="q">
+<p><strong>F23</strong> <span class="src">(NK24/25 Nr. 32)</span> Welche Aussage zur Atombindung trifft <strong>nicht</strong> zu?<br />
+(A) gemeinsame Elektronenpaare<br />
+(B) gerichtet<br />
+(C) zwischen Atomen ähnlicher EN<br />
+(D) kann polarisiert sein<br />
+(E) beruht auf elektrostatischen Kräften</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦E⁩.</strong> حسب تعريف المحاضرة، “⁦elektrostatisch” = Ionenbindung⁩. وعبارة <strong>⁦D⁩</strong> صح: لو الـ ⁦EN⁩ مختلفة، الرابطة بتبقى ⁦polar⁩ (زي ⁦O–H⁩). ودي ⁦Stunde 6⁩.</p>
+</details>
+<div class="q">
+<p><strong>F24</strong> <span class="src">(NK22/23 Nr. 13)</span> Für Atombindungen ist charakteristisch, dass sie ausschließlich …<br />
+(A) zwischen Atomen gleicher oder ähnlicher EN gebildet werden<br />
+(B) ungerichtet sind<br />
+(C) durch ein einzelnes Elektron gebildet werden<br />
+(D) durch Überlappung von p-Orbitalen entstehen<br />
+(E) zwischen Atomen gleicher Ordnungszahl gebildet werden</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> <strong>B⁩</strong> عكس الصح. <strong>⁦C⁩</strong> غلط لأنها زوج، يعني إلكترونين. <strong>⁦D⁩</strong> غلط لأن ⁦s⁩ و⁦sp³⁩ كمان بيعملوا روابط، زي ⁦H–H⁩ من ⁦s+s. <strong>E⁩</strong> غلط لأن ⁦H–Cl⁩ مثلًا ذرتين مختلفتين.</p>
+</details>
+<div class="q">
+<p><strong>F25</strong> <span class="src">(NK17/18 Nr. 3)</span> Welche Aussage zur koordinativen Bindung ist richtig?<br />
+(A) Beide bindenden Elektronen stammen von einem Reaktionspartner.<br />
+(B) Sie entsteht zwischen zwei Nichtmetallen.<br />
+(C) Sie ist ungerichtet.<br />
+(D) Sie beruht auf elektrostatischen Anziehungskräften.<br />
+(E) Der Akzeptor ist eine Lewis-Base.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A.</strong> <strong>B⁩</strong> غلط لأنها غالبًا بين <strong>فلز</strong> (أيون فلزي في ⁦Komplex⁩) وليجاند. <strong>⁦C⁩</strong> غلط لأنها ⁦gerichtet. <strong>E⁩</strong> عكس الصح: الـ ⁦Akzeptor = <strong>Lewis-Säure⁩</strong>، والـ ⁦Donor = Lewis-Base⁩.</p>
+</details>
+<div class="q">
+<p><strong>F26</strong> <span class="src">(HK17/18 Nr. 33)</span> Welche Aussage ist <strong>falsch</strong>?<br />
+(A) Im Schwefelwasserstoff liegen koordinative Bindungen vor.<br />
+(B) Im CaCl₂ liegen Ionenbindungen vor.<br />
+(C) Im NH₃ ist ein freies Elektronenpaar vorhanden.<br />
+(D) Im O₂ gibt es mehrere freie Elektronenpaare.<br />
+(E) Im Harnstoff liegen Atombindungen vor.</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦A⁩ (غلط).</strong> ⁦H₂S⁩ = روابط تساهمية <strong>عادية</strong>، كل ذرة بتدي إلكترون، زي ⁦H₂O⁩. وفي <strong>⁦D⁩</strong>، ⁦O=O⁩ كل ⁦O⁩ فيه زوجين حرين.</p>
+</details>
+<div class="q">
+<p><strong>F27</strong> <span class="src">(HK14/15 Nr. 17)</span> Welches Molekül weist die größte Zahl an freien Elektronenpaaren auf?<br />
+(A) Chlorwasserstoff<br />
+(B) Diethylether<br />
+(C) Harnstoff<br />
+(D) Stickstoff<br />
+(E) Wasserstoff</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦C (Harnstoff⁩، ⁦4).</strong> HCl = 3⁩، و⁦Ether = 2⁩، و⁦N₂ = 2⁩، و⁦H₂ = 0⁩. شوف مثال العدّ فوق.</p>
+</details>
+<div class="q">
+<p><strong>F28</strong> <span class="src">(HK13/14 Nr. 27)</span> Welche Verbindungen besitzen <strong>nur</strong> Atombindungen? 1. CsCl 2. Benzol 3. [Ag(NH₃)₂]⁺ 4. CHCl₃ 5. CH₃OH<br />
+(A) 1,2,3<br />
+(B) 1,3,4<br />
+(C) 1,4,5<br />
+(D) 2,4,5<br />
+(E) 1,2,4,5</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> CsCl⁩ ملح (⁦Cs⁩ فلز قلوي)، فـ ⁦1⁩ غلط. [⁦Ag(NH₃)₂]⁺⁩ فيه روابط <strong>⁦koordinativ⁩</strong> بين ⁦Ag⁺⁩ و⁦NH₃⁩، فـ ⁦3⁩ مش “⁦Atombindung⁩ بس”. أما البنزين و⁦CHCl₃⁩ والميثانول فكلها لافلزات بس.</p>
+</details>
+<h2 id="k6-7">⁦2.7⁩ مقارنة أنواع الروابط</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Ionenbindung</th>
+<th>Atombindung</th>
+<th>Metallbindung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>بين</td>
+<td><span class="hl">فلز + لافلز (⁦ΔEN⁩ كبير)</span></td>
+<td>لافلز + لافلز</td>
+<td>فلز + فلز</td>
+</tr>
+<tr class="even">
+<td>الإلكترونات</td>
+<td>بتتنقل</td>
+<td>بتتشارك (أزواج)</td>
+<td>حرة (⁦delokalisiert⁩)</td>
+</tr>
+<tr class="odd">
+<td>الاتجاه</td>
+<td>ungerichtet</td>
+<td><strong>gerichtet</strong></td>
+<td>ungerichtet</td>
+</tr>
+<tr class="even">
+<td>الناتج</td>
+<td>Ionengitter (Salz)</td>
+<td>Moleküle</td>
+<td>Metallgitter</td>
+</tr>
+<tr class="odd">
+<td>التوصيل</td>
+<td>في المنصهر أو المحلول بس</td>
+<td>لأ (غالبًا)</td>
+<td>أيوه، صلب كمان</td>
+</tr>
+<tr class="even">
+<td>مثال</td>
+<td>NaCl, CaBr₂</td>
+<td>H₂, H₂O, CH₄</td>
+<td>Fe, Cu</td>
+</tr>
+</tbody>
+</table></div>
+<div class="merke">
+<p><strong>Merke Stunde 4:</strong></p>
+<ul>
+<li>الـ ⁦Ionen⁩- والـ ⁦Atombindung⁩ الاتنين <span class="hl"><strong>أقوى بكتير من ⁦Wasserstoffbrücken</strong></span><sup class="cnt">×3⁩</sup> (حوالي ⁦400 kJ/mol⁩ مقابل حوالي ⁦20 kJ/mol⁩).</li>
+<li>“⁦elektrostatisch” + “ungerichtet” = <strong>Ionenbindung⁩</strong>. و”⁦gemeinsame Elektronenpaare” + “gerichtet” = <strong>Atombindung⁩</strong>.</li>
+<li><strong>⁦Koordinativ⁩</strong> = الزوج كله من طرف واحد (⁦Donor = Lewis-Base⁩، و⁦Akzeptor = Lewis-Säure⁩).</li>
+<li><span class="hl">أقل عنصر <strong>بيميل يكوّن أيونات</strong></span><sup class="cnt">×⁦4⁩</sup> = اللي في نص الـ ⁦Periode (<strong>C⁩</strong>، وكمان ⁦N⁩) أو الـ <strong>⁦Edelgase⁩</strong>، لأن ⁦C⁩ صعب عليه يدي ⁦4⁩ أو ياخد ⁦4⁩.</li>
+</ul>
+</div>
+<div class="althead">
+⁦Altfragen⁩ على الجزء ده
+</div>
+<div class="q">
+<p><strong>F29</strong> <span class="src">(HK22/23 Nr. 36)</span> Was haben Atom- und Ionenbindung gemeinsam? Beide …<br />
+(A) sind für Metallkomplexe gleich<br />
+(B) entstehen zwischen Metallen und Nichtmetallen<br />
+(C) entstehen durch elektrostatische Wechselwirkungen<br />
+(D) sind stärker als Wasserstoffbrücken<br />
+(E) sind gerichtet</p>
+</div>
+<details class="loesung"><summary>اظهر الحل</summary>
+<p><strong>الإجابة: ⁦D.</strong> <strong>B⁩</strong> صح للأيونية بس. <strong>⁦C⁩</strong> المعتمد للأيونية بس. <strong>⁦E⁩</strong> صح للتساهمية بس.</p>
+</details>
+<h2 id="k6-8">⁦2.8⁩ اختبر نفسك (⁦Stunde 3 + 4⁩)</h2>
+<p>غطي الصفحة اللي جاية، وقول على كل جملة <strong>⁦richtig⁩</strong> ولا <strong>⁦falsch⁩</strong>.</p>
+<div class="quiz">
+<ol type="1">
+<li>Die Ionisierungsenergie nimmt innerhalb einer Gruppe von oben nach unten zu.</li>
+<li>Salzschmelzen leiten den elektrischen Strom.</li>
+<li>Bei der koordinativen Bindung ist der Akzeptor eine Lewis-Base.</li>
+<li>Kohlenstoff zeigt eine geringe Tendenz, Ionen zu bilden.</li>
+<li>Atombindungen sind ungerichtet.</li>
+</ol>
+</div>
+<details class="quizloesung"><summary>اظهر حلول "اختبر نفسك"</summary>
+<p><strong>حلول “اختبر نفسك” للفصل ⁦2⁩</strong></p>
+<ol type="1">
+<li><strong>⁦falsch⁩:</strong> بتقل لتحت، لأن الذرة بتكبر والإلكترون بيبعد.</li>
+<li><strong>⁦richtig⁩:</strong> الأيونات بتبقى حرة تتحرك.</li>
+<li><strong>⁦falsch⁩:</strong> الـ ⁦Akzeptor = Lewis-<strong>Säure⁩</strong>، والـ ⁦Donor = Lewis-Base⁩.</li>
+<li><strong>⁦richtig⁩:</strong> محتاج يدي أو ياخد ⁦4⁩ إلكترونات، فبيعمل ⁦Atombindungen⁩.</li>
+<li><strong>⁦falsch:</strong> Atombindung = <strong>gerichtet⁩</strong>. والـ ⁦Ionen⁩- والـ ⁦Metallbindung⁩ هما اللي ⁦ungerichtet⁩.</li>
+</ol>
+</details>
+
+</main>
+<button class="top" id="top" aria-label="لفوق">↑</button>
+<script>
+{
+const nav=document.getElementById('nav'),shade=document.getElementById('shade'),cur=document.getElementById('cur'),bar=document.getElementById('bar');
+const toggle=o=>{nav.classList.toggle('open',o);shade.classList.toggle('open',o)};
+document.getElementById('menu').onclick=()=>toggle(!nav.classList.contains('open'));
+shade.onclick=()=>toggle(false);
+nav.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});
+document.getElementById('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+let openAll=false;
+document.getElementById('all').onclick=e=>{openAll=!openAll;document.querySelectorAll('details').forEach(d=>d.open=openAll);e.target.textContent=openAll?'اخفي الحلول':'الحلول'};
+const heads=[...document.querySelectorAll('main h1[id],main h2[id]')];
+const links={};nav.querySelectorAll('a').forEach(a=>links[a.hash.slice(1)]=a);
+let t=0;
+addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;
+ const h=document.documentElement;bar.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+ let c=null;for(const x of heads){if(x.getBoundingClientRect().top<90)c=x;else break}
+ nav.querySelectorAll('a.on').forEach(a=>a.classList.remove('on'));
+ if(c){let ch=c.tagName==='H1'?c:heads.slice(0,heads.indexOf(c)).reverse().find(x=>x.tagName==='H1');cur.textContent=(ch||c).textContent;links[c.id]&&links[c.id].classList.add('on')}
+ try{localStorage.setItem('chemie-pos',String(h.scrollTop))}catch(e){}
+})},{passive:true});
+if(!location.hash){try{const p=+localStorage.getItem('chemie-pos');if(p)setTimeout(()=>scrollTo(0,p),300)}catch(e){}}
+}
+</script>
+</body>
+</html>
